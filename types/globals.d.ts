@@ -1,5 +1,5 @@
 type BaseState<T> = {
-    loading: Boolean | null,
+    loading: boolean | null,
     error: any,
     data?: T
 }
@@ -13,7 +13,7 @@ type PaginationState<T> = BaseState<T> & {
 }
 
 type BaseModel = {
-    status?: boolean;
+    active?: boolean;
     _id?: string;
     createdAt?: string;
     updatedAt?: string;

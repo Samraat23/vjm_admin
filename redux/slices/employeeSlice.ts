@@ -156,16 +156,16 @@ const employeeSlice = createSlice({
             state.employeeListState.loading = false;
             state.employeeListState.error = action.payload;
         },
-        addEditEmployeeStart(state) {
-            state.singleEmployeeState.loading = true;
-            state.singleEmployeeState.error = null;
-        },
         setEmployeeData(state, action) {
             state.singleEmployeeState.data = action.payload;
         },
         updateEmployeeData(state, action) {
             const oldData = state.singleEmployeeState.data;
             state.singleEmployeeState.data = { ...oldData, ...action.payload }
+        },
+        addEditEmployeeStart(state) {
+            state.singleEmployeeState.loading = true;
+            state.singleEmployeeState.error = null;
         },
         addEditEmployeeSuccess(state) {
             state.singleEmployeeState.loading = false;

@@ -40,7 +40,7 @@ export default function DepartmentListingPage({}: TEmployeeListingPage) {
         <div className="flex items-start justify-between">
           <Heading title={`Deparment (${totalCount})`} description="" />
           <Link
-            href={'/dashboard/department/new'}
+            href={'/dashboard/department/add'}
             className={buttonVariants({ variant: 'default' })}
           >
             <Plus className="mr-2 h-4 w-4" /> Add New

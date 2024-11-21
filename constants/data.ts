@@ -145,6 +145,13 @@ export const navItems: NavItem[] = [
     items: [] // No child items
   },
   {
+    title: `Modules`,
+    url: '/dashboard/module',
+    icon: 'page',
+    isActive: false,
+    items: [] // No child items
+  },
+  {
     title: 'Roles & Permissions',
     url: '#', // Placeholder as there is no direct link for the parent
     icon: 'billing',

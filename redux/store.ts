@@ -1,12 +1,14 @@
 import { configureStore } from '@reduxjs/toolkit';
 import employeeReducer from "./slices/employeeSlice";
 import departmentReducer from "./slices/departmentSlice";
+import moduleReducer from "./slices/moduleSlice";
 
 export const makeStore = () => {
     return configureStore({
         reducer: {
             employee: employeeReducer,
             department: departmentReducer,
+            module: moduleReducer,
         },
     })
 }
