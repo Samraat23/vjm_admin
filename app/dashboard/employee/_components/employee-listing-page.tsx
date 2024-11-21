@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import { useEffect } from 'react';
 import PageContainer from '@/components/layout/page-container';
 import { buttonVariants } from '@/components/ui/button';
@@ -38,12 +38,9 @@ export default function EmployeeListingPage({}: TEmployeeListingPage) {
     <PageContainer scrollable>
       <div className="space-y-4">
         <div className="flex items-start justify-between">
-          <Heading
-            title={`Employee (${totalCount})`}
-            description=""
-          />
+          <Heading title={`Employee (${totalCount})`} description="" />
           <Link
-            href={'/dashboard/employee/new'}
+            href={'/dashboard/employee/addEdit'}
             className={buttonVariants({ variant: 'default' })}
           >
             <Plus className="mr-2 h-4 w-4" /> Add New

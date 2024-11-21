@@ -25,9 +25,15 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import PageContainer from '@/components/layout/page-container';
 import {
   updateEmployeeData,
-  setEmployeeData
+  setEmployeeData,
+  IEmployee
 } from '@/redux/slices/employeeSlice';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import CustomTextField from '@/utils/CustomTextField';
+import { FileUploader } from '@/components/file-uploader';
+import CustomDropdown from '@/utils/CusomDropdown';
+import CustomRadioSelector from '@/utils/CustomRadioSelector';
+import { handleReduxResponse } from '@/utils/HandleReduxResponse';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -45,6 +51,9 @@ const formSchema = z.object({
   bio: z.string().min(10, {
     message: 'Please enter a valid bio'
   }),
+  // profile: z.object().min(1, {
+  //   message: 'Please add Profile pic'
+  // }),
   permissionType: z.enum(['default', 'custom'], {
     required_error: 'Please select a PermissionType'
   }),
@@ -58,6 +67,7 @@ export default function EmployeeForm() {
   const {
     singleEmployeeState: { loading, data: eData = [] }
   } = useAppSelector((state) => state.employee);
+  const [files, setFiles] = React.useState<File[]>([]);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -65,9 +75,10 @@ export default function EmployeeForm() {
       department: '',
       email: '',
       phone: '',
+      profile: '',
       bio: '',
-      permissionType: 'default', // Set default permission type
-      role: 'employee' // Set default role
+      permissionType: 'default',
+      role: 'employee'
     }
   });
 
@@ -76,7 +87,6 @@ export default function EmployeeForm() {
   // Handle Input Change
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-
     dispatch(
       updateEmployeeData({
         [name]:
@@ -89,6 +99,21 @@ export default function EmployeeForm() {
             : value
       })
     );
+  };
+
+  // Handle Dropdown Change
+  const handleDropdownChange = (e: any) => {
+    const { name, value } = e;
+    console.log(e);
+    dispatch(
+      updateEmployeeData({ [name]: value }) // .then(handleReduxResponse());
+    );
+  };
+
+  // Handle File Change
+
+  const handleFileUpload = async (files: File[]) => {
+    dispatch(updateEmployeeData({ ['profile']: files }));
   };
 
   function onSubmit(values: z.infer<typeof formSchema>) {
@@ -107,141 +132,88 @@ export default function EmployeeForm() {
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <FormItem>
-                  <FormLabel>Name</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Enter your name"
-                      name="name"
-                      onChange={handleInputChange}
-                      defaultValue={''}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
+                <CustomTextField
+                  name="name"
+                  control={form.control}
+                  label="Name"
+                  placeholder="Enter your name"
+                  value={(eData as IEmployee)?.name}
+                  onChange={handleInputChange}
+                />
 
                 {/* Department Select */}
-                <FormItem>
-                  <FormLabel>Department</FormLabel>
-                  <Select
-                    onValueChange={(value) =>
-                      handleInputChange({
-                        target: { name: 'department', value, type: 'select' }
-                      } as any)
-                    }
-                  >
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select a Department" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="hr">HR</SelectItem>
-                      <SelectItem value="development">Development</SelectItem>
-                      <SelectItem value="marketing">Marketing</SelectItem>
-                      <SelectItem value="sales">Sales</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
+                <CustomDropdown
+                  control={form.control}
+                  label="Department"
+                  name="department"
+                  data={['HR', 'Development', 'Marketing', 'Sales']}
+                  placeholder="Select a Department"
+                  onChange={handleDropdownChange}
+                />
 
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="email"
-                      placeholder="Enter your email"
-                      name="email"
-                      onChange={handleInputChange}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
+                <CustomTextField
+                  name="email"
+                  control={form.control}
+                  label="Email"
+                  placeholder="Enter your email"
+                  onChange={handleInputChange}
+                  type="email"
+                />
 
-                <FormItem>
-                  <FormLabel>Phone</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="tel"
-                      placeholder="Enter your phone number"
-                      name="phone"
-                      onChange={handleInputChange}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
+                <CustomTextField
+                  name="phone"
+                  control={form.control}
+                  label="Phone"
+                  placeholder="Enter your phone"
+                  onChange={handleInputChange}
+                  type="tel"
+                />
+
+                {/* Permission Type Select */}
+                <CustomDropdown
+                  control={form.control}
+                  label="Permission Type"
+                  name="permissionType"
+                  data={['Default', 'Custom', 'Viewer']}
+                  placeholder="Select a Permission Type"
+                  onChange={handleDropdownChange}
+                />
+
+                {/* Radio Selector */}
+                <CustomRadioSelector
+                  name="role"
+                  control={form.control}
+                  // value = {'admin'}
+                  label="Role"
+                  options={[
+                    { value: 'admin', label: 'Admin' },
+                    { value: 'employee', label: 'Employee' }
+                  ]}
+                  onChange={handleDropdownChange}
+                />
               </div>
 
-              <FormItem>
-                <FormLabel>Bio</FormLabel>
-                <FormControl>
-                  <Input
-                    placeholder="Enter a brief bio"
-                    name="bio"
-                    onChange={handleInputChange}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-
-              {/* Permission Type Select */}
-              <FormItem>
-                <FormLabel>Permission Type</FormLabel>
-                <Select
-                  onValueChange={(value) =>
-                    handleInputChange({
-                      target: { name: 'permissionType', value, type: 'select' }
-                    } as any)
-                  }
-                >
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select a Permission Type" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    <SelectItem value="default">Default</SelectItem>
-                    <SelectItem value="custom">Custom</SelectItem>
-                  </SelectContent>
-                </Select>
-              </FormItem>
-
-              <FormField
+              <CustomTextField
+                label="Bio"
+                name="bio"
                 control={form.control}
-                name="role"
-                render={({ field }) => (
-                  <FormItem className="space-y-3">
-                    <FormLabel>Role</FormLabel>
-                    <FormControl>
-                      <RadioGroup
-                        onValueChange={(value) =>
-                          handleInputChange({
-                            target: { name: 'role', value, type: 'radio' }
-                          } as any)
-                        }
-                        value={field.value}
-                        className="flex space-x-4"
-                      >
-                        <FormItem className="flex items-center space-x-2">
-                          <FormControl>
-                            <RadioGroupItem value="admin" />
-                          </FormControl>
-                          <FormLabel className="font-normal">Admin</FormLabel>
-                        </FormItem>
-                        <FormItem className="flex items-center space-x-2">
-                          <FormControl>
-                            <RadioGroupItem value="employee" />
-                          </FormControl>
-                          <FormLabel className="font-normal">
-                            Employee
-                          </FormLabel>
-                        </FormItem>
-                      </RadioGroup>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                placeholder="Enter a brief bio"
+                onChange={handleInputChange}
+                multiple={true}
               />
+
+              <FormItem className="space-y-3">
+                <FormLabel>Profile</FormLabel>
+                <FileUploader
+                  value={files}
+                  onValueChange={setFiles}
+                  onUpload={handleFileUpload}
+                  accept={{ 'image/*': [] }}
+                  // maxFiles={2}
+                  maxSize={1024 * 1024 * 5}
+                  // multiple
+                />
+              </FormItem>
 
               <Button type="submit">Submit</Button>
             </form>
