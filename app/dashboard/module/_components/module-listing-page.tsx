@@ -8,7 +8,12 @@ import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import ModuleTable from './module-tables';
-import { fetchModuleList, IModule } from '@/redux/slices/moduleSlice';
+import {
+  fetchModuleList,
+  IModule,
+  setModuleData,
+  updateModuleData
+} from '@/redux/slices/moduleSlice';
 
 type TModuleListingPage = {};
 export default function ModuleListingPage({}: TModuleListingPage) {
@@ -22,8 +27,11 @@ export default function ModuleListingPage({}: TModuleListingPage) {
     }
   } = useAppSelector((state) => state.module);
 
+  console.log("The moudle data value is:", mData);
+
   useEffect(() => {
     dispatch(fetchModuleList());
+    dispatch(setModuleData(null));
   }, [dispatch]);
 
   const module: IModule[] = mData;

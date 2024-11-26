@@ -75,7 +75,7 @@ export default function EmployeeForm() {
       department: '',
       email: '',
       phone: '',
-      profile: '',
+      // profile: '',
       bio: '',
       permissionType: 'default',
       role: 'employee'
@@ -122,7 +122,7 @@ export default function EmployeeForm() {
 
   return (
     <PageContainer scrollable>
-      <Card className="mx-auto mb-14 w-full">
+      <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
             Employee Information

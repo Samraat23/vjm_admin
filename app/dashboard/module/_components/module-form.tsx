@@ -16,7 +16,12 @@ import {
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import { addEditModule, updateModuleData } from '@/redux/slices/moduleSlice';
+import {
+  addEditModule,
+  updateModuleData,
+  getSingleModule,
+  IModule
+} from '@/redux/slices/moduleSlice';
 import { useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
 
@@ -33,7 +38,7 @@ export default function ModuleForm() {
   const entitiyId = searchParams.get('id');
   console.log('entitiyId' + entitiyId);
   const {
-    singleModuleState: { loading, data: mData = [] }
+    singleModuleState: { loading, data: mData = [] as IModule }
   } = useAppSelector((state) => state.module);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -44,6 +49,12 @@ export default function ModuleForm() {
   });
 
   console.log('The module data is:', mData, loading);
+
+  React.useEffect(() => {
+    if (entitiyId) {
+      dispatch(getSingleModule(entitiyId));
+    }
+  }, [dispatch]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, checked, files } = e.target;
@@ -69,7 +80,8 @@ export default function ModuleForm() {
 
       if (!result?.error) {
         router.push('/dashboard/module');
-        toast.success('Module added successfully!');
+        toast.success(result?.message);
+        updateModuleData(null);
       } else {
         console.warn('Error object:', result.error);
         toast.error('Failed to add module. Please try again.');
@@ -84,7 +96,7 @@ export default function ModuleForm() {
     <Card className="mx-auto w-full">
       <CardHeader>
         <CardTitle className="text-left text-2xl font-bold">
-          Module Information
+          {`${entitiyId ? 'Edit' : 'Add'} Module Information`}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -101,6 +113,7 @@ export default function ModuleForm() {
                     placeholder="Enter Your Module Name"
                     name="name"
                     onChange={handleInputChange}
+                    value={mData?.name}
                   />
                 </FormControl>
                 <FormMessage />

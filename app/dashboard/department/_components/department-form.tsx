@@ -1,4 +1,5 @@
 'use client';
+
 import * as React from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -7,121 +8,257 @@ import { Button } from '@/components/ui/button';
 import {
   Form,
   FormControl,
-  FormField,
   FormItem,
   FormLabel,
   FormMessage
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from '@/components/ui/select';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from '@/components/ui/table';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import {
+  addEditDepartment,
+  fetchSingleDepartment,
+  updateDepartmentData
+} from '@/redux/slices/departmentSlice';
+import { useRouter, useSearchParams } from 'next/navigation';
+import PageContainer from '@/components/layout/page-container';
+import { fetchModuleList } from '@/redux/slices/moduleSlice';
 
 const formSchema = z.object({
   name: z.string().min(2, {
     message: 'Name must be at least 2 characters.'
-  }),
-  country: z.string({
-    required_error: 'Please select a country.'
-  }),
-  email: z.string().email({
-    message: 'Please enter a valid email address.'
-  }),
-  company: z.string().min(1, {
-    message: 'Company name is required.'
-  }),
-  gender: z.enum(['male', 'female', 'other'], {
-    required_error: 'Please select a gender.'
   })
 });
 
+interface ModulePermission {
+  id: string;
+  name: string;
+  add: boolean;
+  view: boolean;
+  edit: boolean;
+  delete: boolean;
+  download: boolean;
+}
+
 export default function DepartmentForm() {
+  const dispatch = useAppDispatch();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const entityId = searchParams.get('id');
+
+  const {
+    singelDepartmentState: { loading: dLoading, data: dData = {} }
+  } = useAppSelector((state) => state.department);
+  const {
+    moduleListState: { loading: mLoading, data: mData = {} }
+  } = useAppSelector((state) => state.module);
+
+  const [modulePermissions, setModulePermissions] = React.useState<
+    ModulePermission[]
+  >([]);
+
+  console.log('The All Module List value is:', mData);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: '',
-      country: '',
-      email: '',
-      company: '',
-      gender: undefined
+      name: ''
     }
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-  }
+  React.useEffect(() => {
+    if (entityId) {
+      dispatch(fetchSingleDepartment(entityId));
+    }
+    dispatch(fetchModuleList()).then((result) => {
+      console.log('FORM page result value is:', result);
+      const modulePermissionsList = result.payload;
+      const permissions = modulePermissionsList.map((module: any) => ({
+        id: module._id,
+        name: module.name,
+        add: module.permission?.add || false,
+        view: module.permission?.view || false,
+        edit: module.permission?.edit || false,
+        delete: module.permission?.delete || false,
+        download: module.permission?.download || false
+      }));
+      setModulePermissions(permissions);
+    });
+  }, [dispatch, entityId]);
+
+  React.useEffect(() => {
+    if (dData) {
+      const { name, modulePermissionsList = [] } = dData;
+
+      form.setValue('name', name || '');
+
+      const permissions = modulePermissionsList.map((module: any) => ({
+        id: module.id,
+        name: module.name,
+        add: module.add,
+        view: module.view,
+        edit: module.edit,
+        delete: module.delete,
+        download: module.download
+      }));
+      setModulePermissions(permissions);
+    }
+  }, [dispatch, dData, form]);
+
+  console.log(
+    'The modulePermission for creating new Department value is:',
+    modulePermissions
+  );
+
+  const handlePermissionChange = (
+    id: string,
+    permission: keyof Omit<ModulePermission, 'id' | 'name'>,
+    value: boolean
+  ) => {
+    // Update the local state for UI rendering
+    setModulePermissions((prev) =>
+      prev.map((module) =>
+        module.id === id ? { ...module, [permission]: value } : module
+      )
+    );
+
+    // Dispatch the update to Redux slice
+    dispatch(
+      updateDepartmentData({
+        modulePermissionsList: modulePermissions.map((module) =>
+          module.id === id ? { ...module, [permission]: value } : module
+        )
+      })
+    );
+  };
+
+  const handleInputChange = (e: any) => {
+    const { name, value, type, checked, files } = e.target;
+
+    dispatch(
+      updateDepartmentData({
+        [name]:
+          type === 'files'
+            ? files[0]
+            : type === 'checkbox'
+            ? checked
+            : type === 'number'
+            ? Number(value)
+            : value
+      })
+    );
+  };
+
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
+    const payload = {
+      name: values.name,
+      modulePermissions: modulePermissions.map((module) => ({
+        moduleId: module.id,
+        view: module.view,
+        add: module.add,
+        edit: module.edit,
+        delete: module.delete,
+        download: module.download
+      }))
+    };
+
+    console.log('Payload:', payload);
+    // updateDepartmentData(payload);
+    dispatch(addEditDepartment(entityId || null))
+      .then((response) => {
+        if (response.payload.success) {
+          router.push('/dashboard/department');
+        }
+      })
+      .catch((err) => console.error('Error:', err));
+  };
 
   return (
-    <Card className="mx-auto w-full">
-      <CardHeader>
-        <CardTitle className="text-left text-2xl font-bold">
-          Department Information
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-1">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Enter Your Department Name" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-            {/* <FormField
-              control={form.control}
-              name="gender"
-              render={({ field }) => (
-                <FormItem className="space-y-3">
-                  <FormLabel>Gender</FormLabel>
+    <PageContainer scrollable>
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader>
+          <CardTitle className="text-left text-2xl font-bold">
+            {`${entityId ? `Edit` : `Add`} Department Information`}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-1">
+                <FormItem>
+                  <FormLabel>Name</FormLabel>
                   <FormControl>
-                    <RadioGroup
-                      onValueChange={field.onChange}
-                      value={field.value}
-                      className="flex space-x-4"
-                    >
-                      <FormItem className="flex items-center space-x-2">
-                        <FormControl>
-                          <RadioGroupItem value="male" />
-                        </FormControl>
-                        <FormLabel className="font-normal">Male</FormLabel>
-                      </FormItem>
-                      <FormItem className="flex items-center space-x-2">
-                        <FormControl>
-                          <RadioGroupItem value="female" />
-                        </FormControl>
-                        <FormLabel className="font-normal">Female</FormLabel>
-                      </FormItem>
-                      <FormItem className="flex items-center space-x-2">
-                        <FormControl>
-                          <RadioGroupItem value="other" />
-                        </FormControl>
-                        <FormLabel className="font-normal">Other</FormLabel>
-                      </FormItem>
-                    </RadioGroup>
+                    <Input
+                      placeholder="Enter Department Name"
+                      name="name"
+                      onChange={handleInputChange}
+                      value={dData?.name}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
-              )}
-            /> */}
-            <Button type="submit">Submit</Button>
-          </form>
-        </Form>
-      </CardContent>
-    </Card>
+              </div>
+
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Module Name</TableHead>
+                    <TableHead className="text-center">Add</TableHead>
+                    <TableHead className="text-center">View</TableHead>
+                    <TableHead className="text-center">Edit</TableHead>
+                    <TableHead className="text-center">Delete</TableHead>
+                    <TableHead className="text-center">Download</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {modulePermissions.map((module) => (
+                    <TableRow key={module.id}>
+                      {/* Module Name */}
+                      <TableCell>{module.name}</TableCell>
+
+                      {/* Permissions checkboxes */}
+                      {['add', 'view', 'edit', 'delete', 'download'].map(
+                        (permission) => (
+                          <TableCell key={permission} className="text-center">
+                            <input
+                              type="checkbox"
+                              // Ensure it's a boolean for 'checked'
+                              checked={Boolean(
+                                module[permission as keyof ModulePermission]
+                              )}
+                              onChange={(e) =>
+                                handlePermissionChange(
+                                  module.id,
+                                  permission as
+                                    | 'add'
+                                    | 'view'
+                                    | 'edit'
+                                    | 'delete'
+                                    | 'download', // Explicit type assertion
+                                  e.target.checked
+                                )
+                              }
+                            />
+                          </TableCell>
+                        )
+                      )}
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+
+              <Button type="submit">Submit</Button>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
+    </PageContainer>
   );
 }

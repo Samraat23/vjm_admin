@@ -36,6 +36,7 @@ export const fetchModuleList = createAsyncThunk<any, { page?: number; pageSize?:
         console.log("The module fetch response is:", response);
         if (response?.success) {
             dispatch(fetchModuleListSuccess({ data: response.allModuleList, totalCount: response.totalCount }));
+            return response?.allModuleList;
         } else {
             throw new Error("No status or Invalid Response");
         }
@@ -65,13 +66,15 @@ export const addEditModule = createAsyncThunk<any, string | null, { state: RootS
 
             // formData.append('data', JSON.stringify(reqData));
 
+            console.log("Data value is in moduleslice:", data)
+
             let response;
             if (!entityId) {
                 response = await fetchApi('/module/create', {
                     method: 'POST', body: data
                 })
             } else {
-                response = await fetchApi('/module/update', {
+                response = await fetchApi(`/module/update/${entityId}`, {
                     method: "PUT",
                     body: data
                 })
@@ -80,6 +83,7 @@ export const addEditModule = createAsyncThunk<any, string | null, { state: RootS
             if (response?.success) {
                 dispatch(addEditModuleSuccess());
                 dispatch(fetchModuleList());
+                return response;
             } else {
                 const errorMsg = response?.data?.message ?? "Something Went Wrong!!";
                 dispatch(addEditModuleFailure(errorMsg));
@@ -90,6 +94,23 @@ export const addEditModule = createAsyncThunk<any, string | null, { state: RootS
         } catch (error: any) {
             const errorMsg = error?.message ?? "Something Went Wrong!!";
             dispatch(addEditModuleFailure(errorMsg));
+            return rejectWithValue(errorMsg);
+        }
+    }
+)
+
+
+export const getSingleModule = createAsyncThunk<any, string | void, { state: RootState }>(
+    "module/getsinglemodule", async (entityId, { dispatch, rejectWithValue, getState }) => {
+        try {
+            dispatch(fetchSingleModuleStart());
+            const response = await fetchApi(`/module/${entityId}`, { method: 'GET' });
+            console.log("the single Response value is:", response);
+            dispatch(fetchSingleModuleSuccess(response.module));
+            return response;
+        } catch (error: any) {
+            let errorMsg = error?.message || "Something Went Wrong";
+            dispatch(fetchSingleModuleFailure(errorMsg));
             return rejectWithValue(errorMsg);
         }
     }
@@ -133,10 +154,23 @@ const moduleSlice = createSlice({
             state.singleModuleState.loading = false;
             state.singleModuleState.error = action.payload
 
+        },
+        fetchSingleModuleStart(state) {
+            state.singleModuleState.loading = true;
+            state.singleModuleState.error = null;
+        },
+        fetchSingleModuleSuccess(state, action) {
+            state.singleModuleState.loading = false;
+            state.singleModuleState.data = action.payload;
+            state.singleModuleState.error = null;
+        },
+        fetchSingleModuleFailure(state, action) {
+            state.singleModuleState.loading = false;
+            state.singleModuleState.error = action.payload;
         }
     }
 })
 
-export const { fetchModuleListStart, fetchModuleListSuccess, fetchModuleListFailure, setModuleData, updateModuleData, addEditModuleStart, addEditModuleSuccess, addEditModuleFailure } = moduleSlice.actions;
+export const { fetchModuleListStart, fetchModuleListSuccess, fetchModuleListFailure, setModuleData, updateModuleData, addEditModuleStart, addEditModuleSuccess, addEditModuleFailure, fetchSingleModuleStart, fetchSingleModuleSuccess, fetchSingleModuleFailure } = moduleSlice.actions;
 
 export default moduleSlice.reducer;
