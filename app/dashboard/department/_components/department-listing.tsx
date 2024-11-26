@@ -6,7 +6,11 @@ import { Heading } from '@/components/ui/heading';
 import { Separator } from '@/components/ui/separator';
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
-import { fetchDepartmentList, IDepartment } from '@/redux/slices/departmentSlice';
+import {
+  fetchDepartmentList,
+  IDepartment,
+  setDepartmentData
+} from '@/redux/slices/departmentSlice';
 import { useAppSelector, useAppDispatch } from '@/redux/hooks';
 import DepartmentTable from './department-table';
 
@@ -29,6 +33,7 @@ export default function DepartmentListingPage({}: TEmployeeListingPage) {
 
   useEffect(() => {
     dispatch(fetchDepartmentList());
+    dispatch(setDepartmentData(null));
   }, [dispatch]); // Ensure this is run only once when the component mounts
 
   // You can safely assume `dData` is populated now

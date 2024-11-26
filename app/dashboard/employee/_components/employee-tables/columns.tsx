@@ -3,7 +3,14 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Employee } from '@/constants/data';
 import { ColumnDef } from '@tanstack/react-table';
 import { CellAction } from './cell-action';
-import { IEmployee } from '@/redux/slices/employeeSlice';
+import {
+  addEditEmployee,
+  IEmployee,
+  updateEmployeeData
+} from '@/redux/slices/employeeSlice';
+import { useAppDispatch } from '@/redux/hooks';
+import { toast } from 'sonner';
+import { Switch } from '@/components/ui/switch';
 
 export const columns: ColumnDef<IEmployee>[] = [
   {
@@ -39,15 +46,66 @@ export const columns: ColumnDef<IEmployee>[] = [
   },
   {
     accessorKey: 'role',
-    header: 'ROLE'
+    header: 'ROLE',
+    cell: ({ row }) => {
+      const role = row.original.role;
+      return (
+        <>
+          {role === 'admin'
+            ? 'Admin'
+            : role === 'employee'
+            ? 'Employee'
+            : 'Unknown'}
+        </>
+      );
+    }
   },
   {
     accessorKey: 'permissionType',
-    header: 'PERMISSION TYPE'
+    header: 'PERMISSION TYPE',
+    cell: ({ row }) => {
+      const permissionType = row.original.permissionType;
+      return (
+        <>
+          {permissionType === 'default'
+            ? 'Default'
+            : permissionType === 'custom'
+            ? 'Custom'
+            : 'Not Set'}
+        </>
+      );
+    }
   },
   {
-    accessorKey: 'status',
-    header: 'STATUS'
+    accessorKey: 'active',
+    header: 'ACTIVE',
+    cell: ({ row }) => {
+      const dispatch = useAppDispatch();
+      const handleToggle = async (checked: boolean) => {
+        const updatedData = { ...row.original, active: checked };
+        try {
+          dispatch(updateEmployeeData(updatedData));
+
+          const result = await dispatch(
+            addEditEmployee(row.original._id || null)
+          ).unwrap();
+
+          console.log('Updated Active Status:', result);
+          toast.success('Status Updated Successfully!');
+        } catch (error: any) {
+          console.error('Error updating active status:', error);
+          toast.error('Failed to Update Status');
+        }
+      };
+
+      return (
+        <Switch
+          checked={row.original.active}
+          onCheckedChange={handleToggle}
+          aria-label="Toggle Active Status"
+        />
+      );
+    }
   },
   {
     header: 'ACTIONS',

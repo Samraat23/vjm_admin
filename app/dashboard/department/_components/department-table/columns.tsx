@@ -4,6 +4,13 @@ import { Employee } from '@/constants/data';
 import { ColumnDef } from '@tanstack/react-table';
 import { CellAction } from './cell-action';
 import { IEmployee } from '@/redux/slices/employeeSlice';
+import { useAppDispatch } from '@/redux/hooks';
+import { toast } from 'sonner';
+import { Switch } from '@/components/ui/switch';
+import {
+  addEditDepartment,
+  updateDepartmentData
+} from '@/redux/slices/departmentSlice';
 
 export const columns: ColumnDef<IEmployee>[] = [
   {
@@ -30,12 +37,37 @@ export const columns: ColumnDef<IEmployee>[] = [
     header: 'NAME'
   },
   {
-    accessorKey: 'status',
-    header: 'STATUS'
+    accessorKey: 'active',
+    header: 'ACTIVE',
+    cell: ({ row }) => {
+      const dispatch = useAppDispatch();
+      const handleToggle = async (checked: boolean) => {
+        const updatedData = { ...row.original, active: checked };
+        try {
+          dispatch(updateDepartmentData(updatedData));
+          const result = await dispatch(
+            addEditDepartment(row.original._id || null)
+          ).unwrap();
+          toast.success('Status Updated Successfully!');
+        } catch (error: any) {
+          toast.error('Failed To Update Status');
+        }
+      };
+      return (
+        <Switch
+          checked={row.original.active}
+          onCheckedChange={handleToggle}
+          aria-label="Toggle Active Status"
+        />
+      );
+    }
   },
   {
     accessorKey: 'createdBy',
-    header: 'CREATED BY'
+    header: 'CREATED BY',
+    cell: ({ row }) => {
+      return <>{row.original.createdBy?.name}</>;
+    }
   },
   {
     header: 'ACTIONS',

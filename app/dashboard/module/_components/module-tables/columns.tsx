@@ -3,6 +3,10 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { ColumnDef } from '@tanstack/react-table';
 import { CellAction } from './cell-action';
 import { IEmployee } from '@/redux/slices/employeeSlice';
+import { Switch } from '@/components/ui/switch';
+import { toast } from 'sonner';
+import { addEditModule, updateModuleData } from '@/redux/slices/moduleSlice';
+import { useAppDispatch } from '@/redux/hooks';
 
 export const columns: ColumnDef<IEmployee>[] = [
   {
@@ -26,11 +30,37 @@ export const columns: ColumnDef<IEmployee>[] = [
   },
   {
     accessorKey: 'name',
-    header: 'Name'
+    header: 'NAME'
   },
   {
     accessorKey: 'active',
-    header: 'Active'
+    header: 'ACTIVE',
+    cell: ({ row }) => {
+      const dispatch = useAppDispatch();
+      const handleToggle = async (checked: boolean) => {
+        const updatedData = { ...row.original, active: checked };
+        try {
+          dispatch(updateModuleData(updatedData));
+          const result = await dispatch(
+            addEditModule(row.original._id || null)
+          ).unwrap();
+
+          console.log('Updated Active Status:', result);
+          toast.success('Status updated successfully!');
+        } catch (error) {
+          console.error('Error updating active status:', error);
+          toast.error('Failed to update status.');
+        }
+      };
+
+      return (
+        <Switch
+          checked={row.original.active}
+          onCheckedChange={handleToggle} // Call handleToggle on change
+          aria-label="Toggle Active Status"
+        />
+      );
+    }
   },
   {
     header: 'ACTIONS',
