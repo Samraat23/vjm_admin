@@ -38,13 +38,13 @@ export const columns: ColumnDef<IEmployee>[] = [
     cell: ({ row }) => {
       const dispatch = useAppDispatch();
       const handleToggle = async (checked: boolean) => {
-        const updatedData = { ...row.original, active: checked }; 
+        const updatedData = { ...row.original, active: checked };
         try {
-          dispatch(updateModuleData(updatedData)); 
+          dispatch(updateModuleData(updatedData));
           const result = await dispatch(
-            addEditModule(row.original._id || null) 
+            addEditModule(row.original._id || null)
           ).unwrap();
-  
+
           console.log('Updated Active Status:', result);
           toast.success('Status updated successfully!');
         } catch (error) {
@@ -52,7 +52,7 @@ export const columns: ColumnDef<IEmployee>[] = [
           toast.error('Failed to update status.');
         }
       };
-  
+
       return (
         <Switch
           checked={row.original.active}
@@ -60,8 +60,8 @@ export const columns: ColumnDef<IEmployee>[] = [
           aria-label="Toggle Active Status"
         />
       );
-    },
-  },  
+    }
+  },
   {
     header: 'ACTIONS',
     id: 'actions',

@@ -1,20 +1,20 @@
 type BaseState<T> = {
-    loading: boolean | null,
-    error: any,
-    data?: T
-}
+  loading: boolean | null;
+  error: any;
+  data?: T;
+};
 
 type PaginationState<T> = BaseState<T> & {
-    pagination: {
-        page: number,
-        pageSize: number,
-        totalCount: number,
-    }
-}
+  pagination: {
+    page: number;
+    pageSize: number;
+    totalCount: number;
+  };
+};
 
 type BaseModel = {
-    active?: boolean;
-    _id?: string;
-    createdAt?: string;
-    updatedAt?: string;
-}
+  active?: boolean;
+  _id?: string;
+  createdAt?: string;
+  updatedAt?: string;
+};

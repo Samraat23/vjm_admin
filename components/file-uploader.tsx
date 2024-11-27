@@ -151,7 +151,7 @@ export function FileUploader(props: FileUploaderProps) {
         toast.promise(onUpload(updatedFiles), {
           loading: `Uploading ${target}...`,
           success: () => {
-            setFiles([]);
+            // setFiles([]);
             return `${target} uploaded`;
           },
           error: `Failed to upload ${target}`

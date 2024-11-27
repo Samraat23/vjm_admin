@@ -25,6 +25,7 @@ interface CustomDropdownProps<TFieldValues extends FieldValues> {
   type?: string;
   className?: string;
   errorMsg?: string;
+  loading?: boolean;
   onChange?: (e: { name: string; value: string; type: string }) => void;
 }
 
@@ -37,7 +38,8 @@ const CustomDropdown = <TFieldValues extends FieldValues>({
   data,
   className,
   errorMsg,
-  onChange
+  onChange,
+  loading = false
 }: CustomDropdownProps<TFieldValues>) => {
   return (
     <FormField
@@ -49,6 +51,7 @@ const CustomDropdown = <TFieldValues extends FieldValues>({
           <Select
             onValueChange={(selectedValue) => {
               field.onChange(selectedValue); // Update the form state
+              loading;
               if (onChange) {
                 onChange({
                   name,
@@ -69,8 +72,8 @@ const CustomDropdown = <TFieldValues extends FieldValues>({
               {data &&
                 Array.isArray(data) &&
                 data.map((item, index) => (
-                  <SelectItem value={item} key={index}>
-                    {item}
+                  <SelectItem value={item?._id} key={index}>
+                    {item?.name}
                   </SelectItem>
                 ))}
             </SelectContent>

@@ -26,7 +26,8 @@ import PageContainer from '@/components/layout/page-container';
 import {
   updateEmployeeData,
   setEmployeeData,
-  IEmployee
+  IEmployee,
+  addEditEmployee
 } from '@/redux/slices/employeeSlice';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import CustomTextField from '@/utils/CustomTextField';
@@ -34,6 +35,9 @@ import { FileUploader } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CusomDropdown';
 import CustomRadioSelector from '@/utils/CustomRadioSelector';
 import { handleReduxResponse } from '@/utils/HandleReduxResponse';
+import { useEffect } from 'react';
+import { fetchDepartmentList } from '@/redux/slices/departmentSlice';
+import { useParams, useSearchParams } from 'next/navigation';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -51,7 +55,29 @@ const formSchema = z.object({
   bio: z.string().min(10, {
     message: 'Please enter a valid bio'
   }),
-  // profile: z.object().min(1, {
+  countryCode: z.string().min(2, {
+    message: 'Please enter a valid Country Code'
+  }),
+  password: z
+    .string()
+    .min(8, 'Password must be at least 8 characters')
+    .refine(
+      (data) => /[a-z]/.test(data),
+      'Password must contain at least one lowercase letter'
+    )
+    .refine(
+      (data) => /[A-Z]/.test(data),
+      'Password must contain at least one uppercase letter'
+    )
+    .refine(
+      (data) => /[0-9]/.test(data),
+      'Password must contain at least one number'
+    )
+    .refine(
+      (data) => /[!@#$%^&*(),.?":{}|<>]/.test(data),
+      'Password must contain at least one special character'
+    ),
+  // image: z.array(z.instanceof(File)).min(1, {
   //   message: 'Please add Profile pic'
   // }),
   permissionType: z.enum(['default', 'custom'], {
@@ -63,11 +89,21 @@ const formSchema = z.object({
 });
 
 export default function EmployeeForm() {
+  const params = useSearchParams();
+  const entityId = params.get('id');
   const dispatch = useAppDispatch();
   const {
     singleEmployeeState: { loading, data: eData = [] }
   } = useAppSelector((state) => state.employee);
+  const {
+    departmentListState: {
+      loading: departmentListLoading,
+      data: departmentData = [],
+      pagination: { totalCount }
+    }
+  } = useAppSelector((state) => state.department);
   const [files, setFiles] = React.useState<File[]>([]);
+  console.log(files, 'this is usestate file');
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -75,8 +111,9 @@ export default function EmployeeForm() {
       department: '',
       email: '',
       phone: '',
-      // profile: '',
       bio: '',
+      countryCode: '',
+      password: '',
       permissionType: 'default',
       role: 'employee'
     }
@@ -109,13 +146,21 @@ export default function EmployeeForm() {
 
   // Handle File Change
 
-  const handleFileUpload = async (files: File[]) => {
-    dispatch(updateEmployeeData({ ['profile']: files }));
-  };
+  // const handleFileUpload = async (files: File[]) => {
+  // };
+  useEffect(() => {
+    if (files.length > 0) {
+      dispatch(updateEmployeeData({ image: files }));
+    }
+  }, [files]);
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+  function onSubmit() {
+    dispatch(addEditEmployee(entityId));
   }
+
+  useEffect(() => {
+    dispatch(fetchDepartmentList());
+  }, [dispatch]);
 
   return (
     <PageContainer scrollable>
@@ -143,7 +188,8 @@ export default function EmployeeForm() {
                   control={form.control}
                   label="Department"
                   name="department"
-                  data={['HR', 'Development', 'Marketing', 'Sales']}
+                  loading={departmentListLoading ?? false}
+                  data={departmentData}
                   placeholder="Select a Department"
                   onChange={handleDropdownChange}
                 />
@@ -166,12 +212,32 @@ export default function EmployeeForm() {
                   type="tel"
                 />
 
+                <CustomTextField
+                  name="countryCode"
+                  control={form.control}
+                  label="Country Code"
+                  placeholder="Enter your Country Code"
+                  onChange={handleInputChange}
+                />
+
+                <CustomTextField
+                  name="password"
+                  control={form.control}
+                  label="Password"
+                  placeholder="Enter your Password"
+                  onChange={handleInputChange}
+                  type="password"
+                />
+
                 {/* Permission Type Select */}
                 <CustomDropdown
                   control={form.control}
                   label="Permission Type"
                   name="permissionType"
-                  data={['Default', 'Custom', 'Viewer']}
+                  data={[
+                    { name: 'Default', _id: 'default' },
+                    { name: 'Custom', _id: 'custom' }
+                  ]}
                   placeholder="Select a Permission Type"
                   onChange={handleDropdownChange}
                 />
@@ -204,10 +270,10 @@ export default function EmployeeForm() {
                 <FileUploader
                   value={files}
                   onValueChange={setFiles}
-                  onUpload={handleFileUpload}
+                  // onUpload={handleFileUpload}
                   accept={{ 'image/*': [] }}
                   // maxFiles={2}
-                  maxSize={1024 * 1024 * 5}
+                  maxSize={1024 * 1024 * 2}
                   // multiple
                 />
               </FormItem>
