@@ -27,8 +27,6 @@ export default function ModuleListingPage({}: TModuleListingPage) {
     }
   } = useAppSelector((state) => state.module);
 
-  console.log("The moudle data value is:", mData);
-
   useEffect(() => {
     dispatch(fetchModuleList());
     dispatch(setModuleData(null));

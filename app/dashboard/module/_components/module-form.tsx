@@ -36,7 +36,6 @@ export default function ModuleForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const entitiyId = searchParams.get('id');
-  console.log('entitiyId' + entitiyId);
   const {
     singleModuleState: { loading, data: mData = [] as IModule }
   } = useAppSelector((state) => state.module);
@@ -48,7 +47,6 @@ export default function ModuleForm() {
     }
   });
 
-  console.log('The module data is:', mData, loading);
 
   React.useEffect(() => {
     if (entitiyId) {
@@ -76,8 +74,6 @@ export default function ModuleForm() {
   const handleSubmit = async () => {
     try {
       const result = await dispatch(addEditModule(entitiyId)).unwrap(); // Attempt to unwrap the result
-      console.log('Result value is:', result);
-
       if (!result?.error) {
         router.push('/dashboard/module');
         toast.success(result?.message);

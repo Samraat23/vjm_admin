@@ -52,13 +52,24 @@ export function DataTable<TData, TValue>({
     'limit',
     parseAsInteger
       .withOptions({ shallow: false, history: 'push' })
-      .withDefault(10)
+      .withDefault(5)
+  );
+
+  console.log(
+    'columns data totalItems pageSzieOptions',
+    columns,
+    data,
+    totalItems,
+    pageSizeOptions
   );
 
   const paginationState = {
     pageIndex: currentPage - 1, // zero-based index for React Table
     pageSize: pageSize
   };
+
+  console.log('The currentPage and pageSize value is:', currentPage, pageSize);
+  console.log('The paginationState value is:', paginationState);
 
   const pageCount = Math.ceil(totalItems / pageSize);
 
@@ -71,7 +82,6 @@ export function DataTable<TData, TValue>({
       typeof updaterOrValue === 'function'
         ? updaterOrValue(paginationState)
         : updaterOrValue;
-
     setCurrentPage(pagination.pageIndex + 1); // converting zero-based index to one-based
     setPageSize(pagination.pageSize);
   };
@@ -80,9 +90,7 @@ export function DataTable<TData, TValue>({
     data,
     columns,
     pageCount: pageCount,
-    state: {
-      pagination: paginationState
-    },
+    state: { pagination: paginationState },
     onPaginationChange: handlePaginationChange,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),

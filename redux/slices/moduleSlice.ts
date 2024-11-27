@@ -33,7 +33,6 @@ export const fetchModuleList = createAsyncThunk<any, { page?: number; pageSize?:
     try {
         dispatch(fetchModuleListStart());
         const response = await fetchApi("/module/all", { method: "GET" });
-        console.log("The module fetch response is:", response);
         if (response?.success) {
             dispatch(fetchModuleListSuccess({ data: response.allModuleList, totalCount: response.totalCount }));
             return response?.allModuleList;
@@ -65,9 +64,6 @@ export const addEditModule = createAsyncThunk<any, string | null, { state: RootS
             // }
 
             // formData.append('data', JSON.stringify(reqData));
-
-            console.log("Data value is in moduleslice:", data)
-
             let response;
             if (!entityId) {
                 response = await fetchApi('/module/create', {
@@ -105,7 +101,6 @@ export const getSingleModule = createAsyncThunk<any, string | void, { state: Roo
         try {
             dispatch(fetchSingleModuleStart());
             const response = await fetchApi(`/module/${entityId}`, { method: 'GET' });
-            console.log("the single Response value is:", response);
             dispatch(fetchSingleModuleSuccess(response.module));
             return response;
         } catch (error: any) {

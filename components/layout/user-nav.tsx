@@ -18,7 +18,6 @@ export function UserNav() {
   const { data: session } = useSession();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  console.log('The User_Nav.tsx session value is:', session);
   const handleLogout = () => {
     signOut({ callbackUrl: '/', redirect: true });
   };

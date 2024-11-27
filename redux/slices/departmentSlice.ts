@@ -5,6 +5,12 @@ import { fetchApi } from "@/services/utlis/fetchApi";
 export type IDepartment = BaseModel & {
     name?: string;
     modulePermissionsList?: ModulePermission[],
+    contentPermissions?: ContentPermission;
+}
+export type ContentPermission = {
+    app?: boolean,
+    web?: boolean,
+    seo?: boolean,
 }
 
 export type ModulePermission = {
@@ -27,7 +33,7 @@ const initialState = {
         }
     } as PaginationState<IDepartment[]>,
     singelDepartmentState: {
-        data: { name: '', modulePermissionsList: [] },
+        data: { name: '', modulePermissionsList: [], contentPermissions: {} as ContentPermission },
         loading: null,
         error: null,
         modulePermissions: []
@@ -37,10 +43,10 @@ const initialState = {
 export const fetchDepartmentList = createAsyncThunk<any, { page?: number, pageSize?: number } | void, { state: RootState }>(
     'department/fetchDepartmentList', async (input, { dispatch, rejectWithValue, getState }) => {
         try {
+            const { page, pageSize } = input || {};
+            console.log("THe page and pageSize value in the departmentslice is:", page, pageSize)
             dispatch(fetchDepartmentListStart());
-            const response = await fetchApi("/department/all", { method: "GET" });
-            console.log("The response value of department is:", response);
-
+            const response = await fetchApi(`/department/all?page=${page}&limit=${pageSize}`, { method: "GET" });
             if (response?.success) {
                 dispatch(fetchDepartmentListSuccess({ data: response.allDepartmentList, totalCount: response.totalDepartment }))
             } else {
@@ -62,8 +68,6 @@ export const addEditDepartment = createAsyncThunk<any, string | null, { state: R
         if (!data) {
             return rejectWithValue("Please Provide Details");
         }
-
-        console.log("The value of the data is:", data);
         let response;
         if (!entityId) {
             response = await fetchApi('/department/create', { method: "POST", body: data })
@@ -92,7 +96,6 @@ export const fetchSingleDepartment = createAsyncThunk<any, string | null, { stat
     try {
         dispatch(fetchSingleDepartmentStart());
         const response = await fetchApi(`/department/get/${entityId}`, { method: "GET" });
-        console.log("the fetchsingledepartment slice value is:", response.departmentData);
         if (response?.success) {
             dispatch(fetchSingleDepartmentSuccess(response.departmentData));
             return response;
@@ -118,7 +121,6 @@ const departmentSlice = createSlice({
             state.departmentListState.error = null;
         },
         fetchDepartmentListSuccess(state, action) {
-            console.log("The action Department payload is:", action.payload);
             state.departmentListState.loading = false;
             const { data, totalCount } = action.payload;
             state.departmentListState.data = data;
@@ -135,7 +137,6 @@ const departmentSlice = createSlice({
         },
         updateDepartmentData(state, action) {
             const oldData = state.singelDepartmentState.data;
-            console.log("The Olddata value is:", oldData, action.payload)
             state.singelDepartmentState.data = { ...oldData, ...action.payload }
         },
         addEditDepartmentStart(state) {

@@ -57,8 +57,6 @@ export function middleware(request: NextRequest) {
   const token = request.cookies.get("next-auth.session-token")?.value ||
     request.cookies.get("__Secure-next-auth.session-token")?.value || "";
 
-  // console.log("Middleware token value:", token);
-
   // Redirect authenticated users away from public paths to the dashboard
   if (isPublicPath && token) {
     return NextResponse.redirect(new URL("/dashboard/overview", request.nextUrl));

@@ -25,12 +25,17 @@ import {
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import {
   addEditDepartment,
+  ContentPermission,
   fetchSingleDepartment,
+  IDepartment,
   updateDepartmentData
 } from '@/redux/slices/departmentSlice';
 import { useRouter, useSearchParams } from 'next/navigation';
 import PageContainer from '@/components/layout/page-container';
 import { fetchModuleList } from '@/redux/slices/moduleSlice';
+import CustomTextField from '@/utils/CustomTextField';
+import CustomDropdown from '@/utils/CusomDropdown';
+import { Checkbox } from '@/components/ui/checkbox';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -53,6 +58,7 @@ export default function DepartmentForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const entityId = searchParams.get('id');
+  const contentPermissionTypes = ['app', 'web', 'seo'];
 
   const {
     singelDepartmentState: { loading: dLoading, data: dData = {} }
@@ -64,6 +70,12 @@ export default function DepartmentForm() {
   const [modulePermissions, setModulePermissions] = React.useState<
     ModulePermission[]
   >([]);
+  const [contentPermissions, setContentPermissions] =
+    React.useState<ContentPermission>({
+      app: false,
+      web: false,
+      seo: false
+    });
 
   console.log('The All Module List value is:', mData);
   const form = useForm<z.infer<typeof formSchema>>({
@@ -78,7 +90,6 @@ export default function DepartmentForm() {
       dispatch(fetchSingleDepartment(entityId));
     }
     dispatch(fetchModuleList()).then((result) => {
-      console.log('FORM page result value is:', result);
       const modulePermissionsList = result.payload;
       const permissions = modulePermissionsList.map((module: any) => ({
         id: module._id,
@@ -94,10 +105,15 @@ export default function DepartmentForm() {
   }, [dispatch, entityId]);
 
   React.useEffect(() => {
-    if (dData) {
-      const { name, modulePermissionsList = [] } = dData;
+    if (dData && entityId) {
+      const {
+        name,
+        modulePermissionsList = [],
+        contentPermissions = {}
+      } = dData;
 
       form.setValue('name', name || '');
+      // form.setValue('contentPermission', validContentPermission);
 
       const permissions = modulePermissionsList.map((module: any) => ({
         id: module.id,
@@ -109,13 +125,35 @@ export default function DepartmentForm() {
         download: module.download
       }));
       setModulePermissions(permissions);
+      setContentPermissions(contentPermissions);
     }
   }, [dispatch, dData, form]);
 
+  console.log('The dData value is:', dData);
   console.log(
     'The modulePermission for creating new Department value is:',
     modulePermissions
   );
+  const handleContentPermissionChange = (type: keyof ContentPermission) => {
+    console.log('Selected type:', type);
+
+    setContentPermissions((prev) => {
+      const updatedPermissions = {
+        ...prev,
+        [type]: !prev[type] // Toggle the selected permission
+      };
+
+      // Log the updated state immediately within the state update
+      console.log('Updated content Permissions:', updatedPermissions);
+      dispatch(
+        updateDepartmentData({
+          contentPermissions: updatedPermissions
+        })
+      );
+
+      return updatedPermissions;
+    });
+  };
 
   const handlePermissionChange = (
     id: string,
@@ -192,18 +230,34 @@ export default function DepartmentForm() {
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-1">
-                <FormItem>
-                  <FormLabel>Name</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder="Enter Department Name"
-                      name="name"
-                      onChange={handleInputChange}
-                      value={dData?.name}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
+                <CustomTextField
+                  name="name"
+                  control={form.control}
+                  label="Name"
+                  placeholder="Enter Your Department Name"
+                  value={(dData as IDepartment)?.name}
+                  onChange={handleInputChange}
+                />
+                {/* Map through contentPermissionTypes */}
+                <FormLabel>Content Permission</FormLabel>
+                <div className="flex items-center space-x-6">
+                  {contentPermissionTypes.map((type: string) => (
+                    <div key={type} className="flex items-center space-x-2">
+                      <FormLabel>{type.toUpperCase()}</FormLabel>
+                      <input
+                        type="checkbox"
+                        checked={
+                          contentPermissions[type as keyof ContentPermission]
+                        } // Properly reference type
+                        onChange={() =>
+                          handleContentPermissionChange(
+                            type as keyof ContentPermission
+                          )
+                        } // Cast to correct type
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <Table>

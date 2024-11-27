@@ -51,7 +51,6 @@ export default function UserAuthForm() {
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
-    console.log('The Name value is:', name, value);
     setFormValues({ ...formValues, [name]: value });
   };
 
@@ -63,16 +62,12 @@ export default function UserAuthForm() {
         // const result = await dispatch(
         //   loginEmployee({ email: data.email, password: data.password })
         // );
-
-        console.log('The formValues is:', formValues);
         const result = await signIn('credentials', {
           redirect: false,
           email: formValues.email,
           password: formValues.password,
           callbackUrl
         });
-        console.log('The Result Value is:', result);
-
         if (!result?.error) {
           router.push(callbackUrl);
           toast.success('Signed In Successfully!');

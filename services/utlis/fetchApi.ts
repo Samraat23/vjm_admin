@@ -43,8 +43,6 @@ export function createApiInstance(options: ApiInstanceOptions) {
         return response.json() as Promise<T>;
     };
 }
-
-console.log("process.env", process.env.NEXT_PUBLIC_APP_API_URL, process.env.NEXTAUTH_URL);
 export const fetchApi = createApiInstance({
     baseURL: `${process.env.NEXT_PUBLIC_APP_API_URL}/api/V1`,
     //headers: { "X-API-Key": "key" },

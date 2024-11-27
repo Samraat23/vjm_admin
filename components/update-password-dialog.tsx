@@ -19,10 +19,8 @@ export default function PasswordUpdateDialog({ open, onClose }: any) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Password update submitted');
   };
 
-  console.log('The Open value is', open);
   return (
     <Dialog open={open} onOpenChange={onClose}>
       {/* <DialogTrigger asChild>

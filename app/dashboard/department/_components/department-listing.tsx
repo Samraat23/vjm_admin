@@ -1,20 +1,27 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import PageContainer from '@/components/layout/page-container';
 import { buttonVariants } from '@/components/ui/button';
 import { Heading } from '@/components/ui/heading';
 import { Separator } from '@/components/ui/separator';
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
-import { fetchDepartmentList, IDepartment, setDepartmentData } from '@/redux/slices/departmentSlice';
+import {
+  fetchDepartmentList,
+  IDepartment,
+  setDepartmentData
+} from '@/redux/slices/departmentSlice';
 import { useAppSelector, useAppDispatch } from '@/redux/hooks';
 import DepartmentTable from './department-table';
+import { useSearchParams } from 'next/navigation';
 
-type TEmployeeListingPage = {};
-
-export default function DepartmentListingPage({}: TEmployeeListingPage) {
+export default function DepartmentListingPage() {
   const dispatch = useAppDispatch();
+  const searchParams = useSearchParams();
+  const page = parseInt(searchParams.get('page') ?? '1', 10);
+  const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
 
+  // Redux state for department data
   const {
     departmentListState: {
       loading,
@@ -23,23 +30,17 @@ export default function DepartmentListingPage({}: TEmployeeListingPage) {
     }
   } = useAppSelector((state) => state.department);
 
-  console.log('The Loading value is:', loading);
-  console.log('Fetched Department:', dData);
-  console.log('Total Count:', totalCount);
-
   useEffect(() => {
-    dispatch(fetchDepartmentList());
-    dispatch(setDepartmentData(null))
-  }, [dispatch]); // Ensure this is run only once when the component mounts
-
-  // You can safely assume `dData` is populated now
-  const department: IDepartment[] = dData;
+    // Fetch data whenever page or pageSize changes
+    dispatch(fetchDepartmentList({ page, pageSize }));
+    dispatch(setDepartmentData(null));
+  }, [page, pageSize]);
 
   return (
     <PageContainer scrollable>
       <div className="space-y-4">
         <div className="flex items-start justify-between">
-          <Heading title={`Deparment (${totalCount})`} description="" />
+          <Heading title={`Department (${totalCount})`} description="" />
           <Link
             href={'/dashboard/department/add'}
             className={buttonVariants({ variant: 'default' })}
@@ -48,7 +49,7 @@ export default function DepartmentListingPage({}: TEmployeeListingPage) {
           </Link>
         </div>
         <Separator />
-        <DepartmentTable data={department} totalData={totalCount} />
+        <DepartmentTable data={dData} totalData={totalCount} />
       </div>
     </PageContainer>
   );

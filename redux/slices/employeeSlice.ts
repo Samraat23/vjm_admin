@@ -55,19 +55,12 @@ export const fetchEmployeeList = createAsyncThunk<
     { state: RootState }
 >("employee/fetchEmployeeList", async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-        console.log("Test1");
         dispatch(fetchEmployeeStart());
         const response = await fetchApi("/employee/all", { method: "GET" });
-        console.log("Test2");
-
-        console.log("Response", response);
-        console.log("Test3");
-
         // Check if the API response is valid and has the expected data
         if (response?.success) {
-            console.log("Test4");
-
             dispatch(fetchEmployeeListSuccess({ data: response.allEmployees, totalCount: response.totalCount }));
+            return response;
         } else {
             // Handle response with no status or an error
             throw new Error("No status or invalid response");
@@ -145,7 +138,6 @@ const employeeSlice = createSlice({
             state.employeeListState.error = null;
         },
         fetchEmployeeListSuccess(state, action) {
-            console.log("action payload", action.payload);
             state.employeeListState.loading = false;
             const { data, totalCount } = action.payload;
             state.employeeListState.data = data;

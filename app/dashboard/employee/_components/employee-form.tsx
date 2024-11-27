@@ -82,8 +82,6 @@ export default function EmployeeForm() {
     }
   });
 
-  console.log('The employee Data is:', eData, loading);
-
   // Handle Input Change
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
@@ -104,7 +102,6 @@ export default function EmployeeForm() {
   // Handle Dropdown Change
   const handleDropdownChange = (e: any) => {
     const { name, value } = e;
-    console.log(e);
     dispatch(
       updateEmployeeData({ [name]: value }) // .then(handleReduxResponse());
     );

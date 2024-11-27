@@ -10,6 +10,7 @@ import {
   useDepartmentTableFilters
 } from './use-department-table-filters';
 import { IDepartment } from '@/redux/slices/departmentSlice';
+import { useSearchParams } from 'next/navigation';
 
 export default function DepartmentTable({
   data,
@@ -28,6 +29,8 @@ export default function DepartmentTable({
     setSearchQuery
   } = useDepartmentTableFilters();
 
+
+  console.log("Data and totalData in Department Table", data, totalData)
   return (
     <div className="space-y-4 ">
       <div className="flex flex-wrap items-center gap-4">

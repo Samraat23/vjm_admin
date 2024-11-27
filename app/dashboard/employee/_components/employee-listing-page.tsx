@@ -23,10 +23,6 @@ export default function EmployeeListingPage({}: TEmployeeListingPage) {
     }
   } = useAppSelector((state) => state.employee);
 
-  console.log('The Loading value is:', loading);
-  console.log('Fetched Employees:', eData);
-  console.log('Total Count:', totalCount);
-
   useEffect(() => {
     dispatch(fetchEmployeeList());
   }, [dispatch]); // Ensure this is run only once when the component mounts
