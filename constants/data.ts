@@ -169,4 +169,17 @@ export const navItems: NavItem[] = [
       }
     ]
   },
+  {
+    title: `Course`,
+    url: `#`,
+    icon: 'product',
+    isActive: true,
+    items: [
+      {
+        title: 'List',
+        url: '/dashboard/courses/list',
+        icon: 'userPen'
+      }
+    ]
+  }
 ];
