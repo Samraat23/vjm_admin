@@ -58,8 +58,9 @@ export const fetchEmployeeList = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       console.log('Test1');
+      const {page, pageSize} = input || {};
       dispatch(fetchEmployeeStart());
-      const response = await fetchApi('/employee/all', { method: 'GET' });
+      const response = await fetchApi(`/employee/all?page=${page}&limit=${pageSize}`, { method: 'GET' });
       console.log('Test2');
 
       console.log('Response', response);
@@ -105,6 +106,8 @@ export const addEditEmployee = createAsyncThunk<
       return rejectWithValue('Please Provide Details');
     }
 
+    console.log("The Data value is:", data);
+
     let formData = new FormData();
 
     const reqData: any = {
@@ -120,6 +123,8 @@ export const addEditEmployee = createAsyncThunk<
       permissionType: data.permissionType
     };
 
+    console.log("The req.Data value is:", reqData);
+
     formData.append('name', reqData.name);
     formData.append('email', reqData.email);
     formData.append('phone', reqData.phone);
@@ -130,6 +135,7 @@ export const addEditEmployee = createAsyncThunk<
     formData.append('bio', reqData.bio);
     formData.append('permissionType', reqData.permissionType);
     reqData.image.forEach((file: File) => {
+      console.log("The file value is:", file);
       formData.append('image', file);
     });
 
@@ -137,7 +143,7 @@ export const addEditEmployee = createAsyncThunk<
     if (!entityId) {
       response = await fetchApi('/employee/create', {
         method: 'POST',
-        body: reqData
+        body: formData
       });
     } else {
       response = await fetchApi('/employee/update', {

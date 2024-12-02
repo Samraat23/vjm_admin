@@ -107,11 +107,15 @@ export function FileUploader(props: FileUploaderProps) {
     ...dropzoneProps
   } = props;
 
+
+  console.log("The props value is:", props);
   const [files, setFiles] = useControllableState({
     prop: valueProp,
     onChange: onValueChange
   });
 
+
+  console.log("The File value is:", files);
   const onDrop = React.useCallback(
     (acceptedFiles: File[], rejectedFiles: FileRejection[]) => {
       if (!multiple && maxFiles === 1 && acceptedFiles.length > 1) {

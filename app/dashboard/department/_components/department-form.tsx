@@ -36,6 +36,7 @@ import { fetchModuleList } from '@/redux/slices/moduleSlice';
 import CustomTextField from '@/utils/CustomTextField';
 import CustomDropdown from '@/utils/CusomDropdown';
 import { Checkbox } from '@/components/ui/checkbox';
+import { toast } from 'sonner';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -88,21 +89,22 @@ export default function DepartmentForm() {
   React.useEffect(() => {
     if (entityId) {
       dispatch(fetchSingleDepartment(entityId));
+    } else {
+      dispatch(fetchModuleList()).then((result) => {
+        const modulePermissionsList = result.payload;
+        const permissions = modulePermissionsList.map((module: any) => ({
+          id: module._id,
+          name: module.name,
+          add: module.permission?.add || false,
+          view: module.permission?.view || false,
+          edit: module.permission?.edit || false,
+          delete: module.permission?.delete || false,
+          download: module.permission?.download || false
+        }));
+        setModulePermissions(permissions);
+      });
     }
-    dispatch(fetchModuleList()).then((result) => {
-      const modulePermissionsList = result.payload;
-      const permissions = modulePermissionsList.map((module: any) => ({
-        id: module._id,
-        name: module.name,
-        add: module.permission?.add || false,
-        view: module.permission?.view || false,
-        edit: module.permission?.edit || false,
-        delete: module.permission?.delete || false,
-        download: module.permission?.download || false
-      }));
-      setModulePermissions(permissions);
-    });
-  }, [dispatch, entityId]);
+  }, [entityId]);
 
   React.useEffect(() => {
     if (dData && entityId) {
@@ -129,22 +131,14 @@ export default function DepartmentForm() {
     }
   }, [dispatch, dData, form]);
 
-  console.log('The dData value is:', dData);
-  console.log(
-    'The modulePermission for creating new Department value is:',
-    modulePermissions
-  );
   const handleContentPermissionChange = (type: keyof ContentPermission) => {
     console.log('Selected type:', type);
 
     setContentPermissions((prev) => {
       const updatedPermissions = {
         ...prev,
-        [type]: !prev[type] // Toggle the selected permission
+        [type]: !prev[type]
       };
-
-      // Log the updated state immediately within the state update
-      console.log('Updated content Permissions:', updatedPermissions);
       dispatch(
         updateDepartmentData({
           contentPermissions: updatedPermissions
@@ -179,7 +173,6 @@ export default function DepartmentForm() {
 
   const handleInputChange = (e: any) => {
     const { name, value, type, checked, files } = e.target;
-
     dispatch(
       updateDepartmentData({
         [name]:
@@ -206,13 +199,12 @@ export default function DepartmentForm() {
         download: module.download
       }))
     };
-
-    console.log('Payload:', payload);
     // updateDepartmentData(payload);
     dispatch(addEditDepartment(entityId || null))
       .then((response) => {
         if (response.payload.success) {
           router.push('/dashboard/department');
+          toast.success(response.payload.message);
         }
       })
       .catch((err) => console.error('Error:', err));
@@ -244,7 +236,7 @@ export default function DepartmentForm() {
                   {contentPermissionTypes.map((type: string) => (
                     <div key={type} className="flex items-center space-x-2">
                       <FormLabel>{type.toUpperCase()}</FormLabel>
-                      <input
+                      {/* <input
                         type="checkbox"
                         checked={
                           contentPermissions[type as keyof ContentPermission]
@@ -254,6 +246,17 @@ export default function DepartmentForm() {
                             type as keyof ContentPermission
                           )
                         } // Cast to correct type
+                      /> */}
+                      <Checkbox
+                        checked={
+                          contentPermissions[type as keyof ContentPermission]
+                        } // Properly reference type
+                        onCheckedChange={
+                          () =>
+                            handleContentPermissionChange(
+                              type as keyof ContentPermission
+                            ) // Pass correct type
+                        }
                       />
                     </div>
                   ))}
@@ -281,13 +284,11 @@ export default function DepartmentForm() {
                       {['add', 'view', 'edit', 'delete', 'download'].map(
                         (permission) => (
                           <TableCell key={permission} className="text-center">
-                            <input
-                              type="checkbox"
-                              // Ensure it's a boolean for 'checked'
+                            <Checkbox
                               checked={Boolean(
                                 module[permission as keyof ModulePermission]
                               )}
-                              onChange={(e) =>
+                              onCheckedChange={(checked: boolean) =>
                                 handlePermissionChange(
                                   module.id,
                                   permission as
@@ -295,8 +296,8 @@ export default function DepartmentForm() {
                                     | 'view'
                                     | 'edit'
                                     | 'delete'
-                                    | 'download', // Explicit type assertion
-                                  e.target.checked
+                                    | 'download',
+                                  checked
                                 )
                               }
                             />

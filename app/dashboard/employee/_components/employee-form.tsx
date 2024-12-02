@@ -58,25 +58,23 @@ const formSchema = z.object({
   countryCode: z.string().min(2, {
     message: 'Please enter a valid Country Code'
   }),
-  password: z
-    .string()
-    .min(8, 'Password must be at least 8 characters')
-    .refine(
-      (data) => /[a-z]/.test(data),
-      'Password must contain at least one lowercase letter'
-    )
-    .refine(
-      (data) => /[A-Z]/.test(data),
-      'Password must contain at least one uppercase letter'
-    )
-    .refine(
-      (data) => /[0-9]/.test(data),
-      'Password must contain at least one number'
-    )
-    .refine(
-      (data) => /[!@#$%^&*(),.?":{}|<>]/.test(data),
-      'Password must contain at least one special character'
-    ),
+  password: z.string().min(8, 'Password must be at least 8 characters'),
+    // .refine(
+    //   (data) => /[a-z]/.test(data),
+    //   'Password must contain at least one lowercase letter'
+    // )
+    // .refine(
+    //   (data) => /[A-Z]/.test(data),
+    //   'Password must contain at least one uppercase letter'
+    // )
+    // .refine(
+    //   (data) => /[0-9]/.test(data),
+    //   'Password must contain at least one number'
+    // )
+    // .refine(
+    //   (data) => /[!@#$%^&*(),.?":{}|<>]/.test(data),
+    //   'Password must contain at least one special character'
+    // ),
   // image: z.array(z.instanceof(File)).min(1, {
   //   message: 'Please add Profile pic'
   // }),
@@ -119,9 +117,13 @@ export default function EmployeeForm() {
     }
   });
 
+
+  console.log("The Employee Data value is:", eData);
   // Handle Input Change
   const handleInputChange = (e: any) => {
+    console.log("The handleInputChagne is Called:", e)
     const { name, value, type, files, checked } = e.target;
+
     dispatch(
       updateEmployeeData({
         [name]:
@@ -159,8 +161,8 @@ export default function EmployeeForm() {
   }
 
   useEffect(() => {
-    dispatch(fetchDepartmentList());
-  }, [dispatch]);
+    dispatch(fetchDepartmentList({page: 1, pageSize: 1000}));
+  }, []);
 
   return (
     <PageContainer scrollable>
@@ -270,7 +272,7 @@ export default function EmployeeForm() {
                 <FileUploader
                   value={files}
                   onValueChange={setFiles}
-                  // onUpload={handleFileUpload}
+                  // onUpload={handleInputChange}
                   accept={{ 'image/*': [] }}
                   // maxFiles={2}
                   maxSize={1024 * 1024 * 2}

@@ -1,4 +1,6 @@
-type Headers = { [key: string]: string };
+interface Headers {
+    [key: string]: string;
+}
 
 interface FetchOptions {
     method?: string;
@@ -16,14 +18,20 @@ export function createApiInstance(options: ApiInstanceOptions) {
         const { baseURL, headers: defaultHeaders } = options;
         const { method = "GET", headers = {}, body } = fetchOptions;
 
+        // If body is an instance of FormData, don't stringify it
         let finalBody = body;
         if (!(body instanceof FormData)) {
             finalBody = JSON.stringify(body);
         }
 
+        // For file upload (FormData), don't set 'Content-Type' header manually
+        const finalHeaders = body instanceof FormData 
+            ? { ...defaultHeaders, ...headers } 
+            : { ...defaultHeaders, ...headers, 'Content-Type': 'application/json' };
+
         const response = await fetch(`${baseURL}${endpoint}`, {
             method,
-            headers: { ...defaultHeaders, ...headers, 'Content-Type': 'application/json' },
+            headers: finalHeaders,
             body: finalBody,
         });
 
@@ -43,7 +51,8 @@ export function createApiInstance(options: ApiInstanceOptions) {
         return response.json() as Promise<T>;
     };
 }
+
 export const fetchApi = createApiInstance({
     baseURL: `${process.env.NEXT_PUBLIC_APP_API_URL}/api/V1`,
-    //headers: { "X-API-Key": "key" },
+    // Optionally add default headers here
 });

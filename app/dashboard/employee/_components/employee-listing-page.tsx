@@ -9,11 +9,15 @@ import Link from 'next/link';
 import EmployeeTable from './employee-tables';
 import { fetchEmployeeList, IEmployee } from '@/redux/slices/employeeSlice';
 import { useAppSelector, useAppDispatch } from '@/redux/hooks';
+import { useSearchParams } from 'next/navigation';
 
 type TEmployeeListingPage = {};
 
 export default function EmployeeListingPage({}: TEmployeeListingPage) {
   const dispatch = useAppDispatch();
+  const searchParams = useSearchParams();
+  const page = parseInt(searchParams.get("page") ?? '1', 10);
+  const pageSize = parseInt(searchParams.get("limit") ?? '5', 10);
 
   const {
     employeeListState: {
@@ -24,8 +28,8 @@ export default function EmployeeListingPage({}: TEmployeeListingPage) {
   } = useAppSelector((state) => state.employee);
 
   useEffect(() => {
-    dispatch(fetchEmployeeList());
-  }, [dispatch]); // Ensure this is run only once when the component mounts
+    dispatch(fetchEmployeeList({page , pageSize}));
+  }, [page, pageSize]); // Ensure this is run only once when the component mounts
 
   // You can safely assume `eData` is populated now
   const employee: IEmployee[] = eData;
