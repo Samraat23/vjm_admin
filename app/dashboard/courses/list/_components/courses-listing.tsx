@@ -1,16 +1,21 @@
-'use clent';
+'use client';
 
 import PageContainer from '@/components/layout/page-container';
 import { buttonVariants } from '@/components/ui/button';
 import { Heading } from '@/components/ui/heading';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
-import { useAppSelector } from '@/redux/hooks';
-import { Plus } from 'lucide-react';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import {
+  DropdownMenu,
+  DropdownMenuItem,
+  DropdownMenuContent,
+  DropdownMenuTrigger
+} from '@/components/ui/dropdown-menu';
 import Link from 'next/link';
+import { Plus } from 'lucide-react';
 
-export default function courseListingPage() {
-  // } = useAppSelector((state) => state.courses)
+export default function CourseListingPage() {
   return (
     <PageContainer>
       <div className="space-y-4">
