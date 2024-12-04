@@ -1,84 +1,72 @@
 'use client';
-
 import PageContainer from '@/components/layout/page-container';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FormLabel, FormItem, FormMessage } from '@/components/ui/form';
-import { useForm, FormProvider } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle
+} from '@/components/ui/card';
+import { Form } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger
-} from '@/components/ui/popover';
-import {
-  Command,
-  CommandGroup,
-  CommandItem,
-  CommandList,
-  CommandEmpty
-} from '@/components/ui/command';
-import { Check, ChevronsUpDown } from 'lucide-react';
+  addEditCourse,
+  ICourse,
+  updateCourseData
+} from '@/redux/slices/courseSlice';
+import CustomTextField from '@/utils/CustomTextField';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useSearchParams } from 'next/navigation';
+import React from 'react';
+import { useForm } from 'react-hook-form';
 
-const languages = [
-  { label: 'English', value: 'en' },
-  { label: 'Hindi', value: 'hn' }
-] as const;
-
-const FormSchema = z.object({
-  search: z.string().optional(),
-  language: z.string({
-    required_error: 'Please select a language.'
-  }),
-  tabs: z.string().default('seo') // Set default value for the tabs
-});
-
-const MediaFormSchema = z.object({
-  text: z.string().min(1, 'Text is required'),
-  image: z
-    .instanceof(FileList)
-    .refine((files) => files.length === 1, 'Please upload an image file'),
-  audio: z
-    .instanceof(FileList)
-    .refine((files) => files.length === 1, 'Please upload an audio file')
-});
-
-export default function CourseForm() {
-  const formMethods = useForm({
-    resolver: zodResolver(FormSchema),
-    defaultValues: {
-      search: '',
-      language: '',
-      tabs: 'seo' // Set default tab as 'seo'
-    }
-  });
-
-  const mediaFormMethods = useForm({
-    resolver: zodResolver(MediaFormSchema),
-    defaultValues: {
-      text: '',
-      image: undefined,
-      audio: undefined
-    }
-  });
-
-  const { handleSubmit, setValue, watch } = formMethods;
+export default function Courseform() {
+  const params = useSearchParams();
+  const entityId = params.get('id');
+  const dispatch = useAppDispatch();
   const {
-    handleSubmit: handleMediaSubmit,
-    formState: { errors: mediaErrors }
-  } = mediaFormMethods;
+    singleCourseState: { loading, data: eData = [] }
+  } = useAppSelector((state) => state.course);
+  const [files, setFiles] = React.useState<File[]>([]);
 
-  const selectedTab = watch('tabs');
+  const form = useForm({
+    defaultValues: {
+      web_eng_title: '',
+      web_eng_text: '',
+      web_eng_img: '',
+      web_eng_audio: '',
+      web_hin_title: '',
+      web_hin_text: '',
+      web_hin_img: '',
+      web_hin_audio: ''
+    }
+  });
 
-  const onSubmit = (data: any) => {
-    console.log('Course Form Submitted:', data);
+  const handleInputChange = (e: any) => {
+    const { name, value, type, files, checked } = e.target;
+
+    dispatch(
+      updateCourseData({
+        [name]:
+          type === 'file'
+            ? files?.[0]
+            : type === 'checkbox'
+            ? checked
+            : type === 'number'
+            ? Number(value)
+            : value
+      })
+    );
   };
 
-  const onMediaSubmit = (data: any) => {
-    console.log('Media Form Submitted:', data);
-  };
+  function onSubmit() {
+    dispatch(addEditCourse(entityId));
+  }
 
   return (
     <PageContainer scrollable>
@@ -89,152 +77,177 @@ export default function CourseForm() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <FormProvider {...formMethods}>
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-              <div className="grid gap-6 md:grid-cols-1">
-                <FormLabel>Content Permission</FormLabel>
-                <div className="flex items-center space-x-2">
-                  <Tabs
-                    defaultValue="seo"
-                    value={selectedTab}
-                    onValueChange={(value) => setValue('tabs', value)}
-                    className="mt-4 w-full"
-                  >
-                    <TabsList className="flex w-full space-x-2">
-                      <TabsTrigger
-                        value="web"
-                        className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                      >
-                        WEB
-                      </TabsTrigger>
-                      <TabsTrigger
-                        value="app"
-                        className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                      >
-                        APP
-                      </TabsTrigger>
-                      <TabsTrigger
-                        value="seo"
-                        className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                      >
-                        SEO
-                      </TabsTrigger>
-                    </TabsList>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+              <div className="flex items-center space-x-2">
+                <Tabs defaultValue="web" className="mt-4 w-full">
+                  <TabsList className="flex w-full space-x-2">
+                    <TabsTrigger
+                      value="web"
+                      className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                    >
+                      WEB
+                    </TabsTrigger>
+                    <TabsTrigger
+                      value="app"
+                      className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                    >
+                      APP
+                    </TabsTrigger>
+                    <TabsTrigger
+                      value="seo"
+                      className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                    >
+                      SEO
+                    </TabsTrigger>
+                  </TabsList>
 
-                    <TabsContent value="seo">
-                      <p className="text-sm">No dropdown available for SEO.</p>
-                    </TabsContent>
-                  </Tabs>
-                </div>
+                  {/* Web Tab Content */}
+                  <TabsContent value="web">
+                    <Card>
+                      <Tabs defaultValue="English" className="mt-4 w-full">
+                        <TabsList className="flex w-full space-x-2">
+                          <TabsTrigger
+                            value="English"
+                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                          >
+                            English
+                          </TabsTrigger>
+                          <TabsTrigger
+                            value="Hindi"
+                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                          >
+                            Hindi
+                          </TabsTrigger>
+                        </TabsList>
 
-                {/* Conditionally render the language selector based on selected tab */}
-                {selectedTab !== 'seo' && (
-                  <FormItem>
-                    <FormLabel>Language:</FormLabel>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <Button
-                          variant="outline"
-                          role="combobox"
-                          className="w-full justify-between"
-                        >
-                          {watch('language')
-                            ? languages.find(
-                                (language) =>
-                                  language.value === watch('language')
-                              )?.label
-                            : 'Select language'}
-                          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-full p-0">
-                        <Command>
-                          <CommandList>
-                            <CommandEmpty>No language found.</CommandEmpty>
-                            <CommandGroup>
-                              {languages.map((language) => (
-                                <CommandItem
-                                  value={language.label}
-                                  key={language.value}
-                                  onSelect={() =>
-                                    setValue('language', language.value)
-                                  }
-                                >
-                                  {language.label}
-                                  <Check
-                                    className={`ml-auto ${
-                                      language.value === watch('language')
-                                        ? 'opacity-100'
-                                        : 'opacity-0'
-                                    }`}
-                                  />
-                                </CommandItem>
-                              ))}
-                            </CommandGroup>
-                          </CommandList>
-                        </Command>
-                      </PopoverContent>
-                    </Popover>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                        {/* English Content */}
+                        <TabsContent value="English">
+                          <CardHeader>
+                            <CardTitle>WEB-English</CardTitle>
+                            <CardDescription>
+                              Welcome to Web English Course
+                            </CardDescription>
+                          </CardHeader>
+                          <CardContent className="space-y-2">
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Title</Label>
+                              <Input
+                                id="name"
+                                defaultValue="Web English Title"
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="username">Text</Label>
+                              <Input
+                                id="username"
+                                defaultValue="Web English Text"
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="web-engish-picture">Images</Label>
+                              <Input
+                                id="web-english-picture"
+                                type="file"
+                                accept="image/*"
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="audio">Audio</Label>
+                              <Input id="audio" type="file" accept="audio/*" />
+                            </div>
+                          </CardContent>
+                          <CardFooter>
+                            <Button>Save changes</Button>
+                          </CardFooter>
+                        </TabsContent>
+
+                        {/* Hindi Content */}
+                        <TabsContent value="Hindi">
+                          <CardHeader>
+                            <CardTitle>WEB-Hindi</CardTitle>
+                            <CardDescription>
+                              Welcome to Web Hindi Course
+                            </CardDescription>
+                          </CardHeader>
+                          <CardContent className="space-y-2">
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Title</Label>
+                              <Input id="name" defaultValue="Web Hindi Title" />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="username">Text</Label>
+                              <Input
+                                id="username"
+                                defaultValue="Web Hindi Text"
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="picture">Images</Label>
+                              <Input
+                                id="picture"
+                                type="file"
+                                accept="image/*"
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="picture">Audio</Label>
+                              <Input
+                                id="picture"
+                                type="file"
+                                accept="audio/*"
+                              />
+                            </div>
+                          </CardContent>
+                          <CardFooter>
+                            <Button>Save changes</Button>
+                          </CardFooter>
+                        </TabsContent>
+                      </Tabs>
+                    </Card>
+                  </TabsContent>
+
+                  {/* App Tab Content */}
+                  <TabsContent value="app">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Password</CardTitle>
+                        <CardDescription>
+                          Change your password here. After saving, you'll be
+                          logged out.
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent className="space-y-2">
+                        <div className="space-y-1">
+                          <Label htmlFor="current">Current password</Label>
+                          <Input id="current" type="password" />
+                        </div>
+                        <div className="space-y-1">
+                          <Label htmlFor="new">New password</Label>
+                          <Input id="new" type="password" />
+                        </div>
+                      </CardContent>
+                      <CardFooter>
+                        <Button>Save password</Button>
+                      </CardFooter>
+                    </Card>
+                  </TabsContent>
+
+                  {/* SEO Tab Content */}
+                  <TabsContent value="seo">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>SEO</CardTitle>
+                        <CardDescription>
+                          Optimize your content here to improve visibility.
+                        </CardDescription>
+                      </CardHeader>
+                    </Card>
+                  </TabsContent>
+                </Tabs>
               </div>
-
-              {selectedTab !== 'seo' && (
-                <FormProvider {...mediaFormMethods}>
-                  <form
-                    onSubmit={handleMediaSubmit(onMediaSubmit)}
-                    className="space-y-8"
-                  >
-                    {/* Text Input */}
-                    <FormItem>
-                      <FormLabel>Text</FormLabel>
-                      <input
-                        type="text"
-                        {...mediaFormMethods.register('text')}
-                        className="input-class w-full rounded-md border px-4 py-2"
-                      />
-                      {mediaErrors.text && (
-                        <FormMessage>{mediaErrors.text.message}</FormMessage>
-                      )}
-                    </FormItem>
-
-                    {/* Image Upload */}
-                    <FormItem>
-                      <FormLabel>Upload Image</FormLabel>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        {...mediaFormMethods.register('image')}
-                        className="input-class w-full rounded-md border px-4 py-2"
-                      />
-                      {mediaErrors.image && (
-                        <FormMessage>{mediaErrors.image.message}</FormMessage>
-                      )}
-                    </FormItem>
-
-                    {/* Audio Upload */}
-                    <FormItem>
-                      <FormLabel>Upload Audio</FormLabel>
-                      <input
-                        type="file"
-                        accept="audio/*"
-                        {...mediaFormMethods.register('audio')}
-                        className="input-class w-full rounded-md border px-4 py-2"
-                      />
-                      {mediaErrors.audio && (
-                        <FormMessage>{mediaErrors.audio.message}</FormMessage>
-                      )}
-                    </FormItem>
-
-                    <Button type="submit" className="mt-6 w-full">
-                      Submit
-                    </Button>
-                  </form>
-                </FormProvider>
-              )}
             </form>
-          </FormProvider>
+          </Form>
         </CardContent>
       </Card>
     </PageContainer>
