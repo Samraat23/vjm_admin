@@ -14,8 +14,16 @@ import {
 } from '@/components/ui/dropdown-menu';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
+import CourseTables from './course-table/course-table-index';
 
 export default function CourseListingPage() {
+  const dData = {
+    name: 'Vikash',
+    active: true,
+    createdBy: 'SuperAdmin'
+  };
+  const tottalCount = 5;
+
   return (
     <PageContainer>
       <div className="space-y-4">
@@ -29,6 +37,7 @@ export default function CourseListingPage() {
           </Link>
         </div>
         <Separator />
+        <CourseTables />
       </div>
     </PageContainer>
   );
