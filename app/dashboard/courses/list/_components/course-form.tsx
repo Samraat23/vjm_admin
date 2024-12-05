@@ -1,4 +1,5 @@
 'use client';
+import { FileUploader } from '@/components/file-uploader';
 import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import {
@@ -9,7 +10,7 @@ import {
   CardHeader,
   CardTitle
 } from '@/components/ui/card';
-import { Form } from '@/components/ui/form';
+import { Form, FormItem, FormLabel } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -37,13 +38,13 @@ export default function Courseform() {
   const form = useForm({
     defaultValues: {
       web_eng_title: '',
-      web_eng_text: '',
-      web_eng_img: '',
-      web_eng_audio: '',
-      web_hin_title: '',
-      web_hin_text: '',
-      web_hin_img: '',
-      web_hin_audio: ''
+      web_eng_text: ''
+      // web_eng_img: '',
+      // web_eng_audio: '',
+      // web_hin_title: '',
+      // web_hin_text: '',
+      // web_hin_img: '',
+      // web_hin_audio: ''
     }
   });
 
@@ -129,36 +130,58 @@ export default function Courseform() {
                               Welcome to Web English Course
                             </CardDescription>
                           </CardHeader>
+
+                          {/* English Form */}
                           <CardContent className="space-y-2">
                             <div className="space-y-1">
                               <Label htmlFor="name">Title</Label>
                               <Input
-                                id="name"
-                                defaultValue="Web English Title"
+                                name="web_eng_title"
+                                placeholder="Enter your Title"
+                                aria-controls={form.control}
+                                value={(eData as ICourse)?.web_eng_title}
+                                onChange={handleInputChange}
                               />
                             </div>
                             <div className="space-y-1">
                               <Label htmlFor="username">Text</Label>
                               <Input
-                                id="username"
-                                defaultValue="Web English Text"
+                                name="web_eng_text"
+                                placeholder="Enter Your Text"
+                                aria-controls={form.control}
+                                value={(eData as ICourse)?.web_eng_text}
+                                onChange={handleInputChange}
                               />
                             </div>
+
                             <div className="space-y-1">
-                              <Label htmlFor="web-engish-picture">Images</Label>
+                              {/* <Label htmlFor="web-engish-picture">Images</Label>
                               <Input
                                 id="web-english-picture"
                                 type="file"
                                 accept="image/*"
-                              />
+                              /> */}
+
+                              <FormItem className="space-y-3">
+                                <FormLabel>Profile</FormLabel>
+                                <FileUploader
+                                  value={files}
+                                  onChange={handleInputChange}
+                                  onValueChange={setFiles}
+                                  accept={{ 'image/*': [] }}
+                                  maxSize={1024 * 1024 * 2}
+                                />
+                              </FormItem>
                             </div>
-                            <div className="space-y-1">
+
+                            {/* <div className="space-y-1">
                               <Label htmlFor="audio">Audio</Label>
-                              <Input id="audio" type="file" accept="audio/*" />
-                            </div>
+                              <Input type="file" accept="audio/*" />
+                            </div> */}
                           </CardContent>
+
                           <CardFooter>
-                            <Button>Save changes</Button>
+                            <Button type="submit">Save changes</Button>
                           </CardFooter>
                         </TabsContent>
 

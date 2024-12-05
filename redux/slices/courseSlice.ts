@@ -1,3 +1,4 @@
+'use client';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { RootState } from '../store';
 import { fetchApi } from '@/services/utlis/fetchApi';
@@ -95,28 +96,32 @@ export const addEditCourse = createAsyncThunk<
 
     const reqData: any = {
       web_eng_title: data.web_eng_title,
-      web_eng_text: data.web_eng_text,
-      web_eng_img: data.web_eng_img,
-      web_eng_audio: data.web_eng_audio,
-      web_hin_title: data.web_hin_title,
-      web_hin_text: data.web_hin_text,
-      web_hin_img: data.web_hin_img,
-      web_hin_audio: data.web_hin_audio
+      web_eng_text: data.web_eng_text
+      // web_eng_img: data.web_eng_img,
+      // web_eng_audio: data.web_eng_audio,
+      // web_hin_title: data.web_hin_title,
+      // web_hin_text: data.web_hin_text,
+      // web_hin_img: data.web_hin_img,
+      // web_hin_audio: data.web_hin_audio
     };
 
-    console.log('The req.Data value is :', reqData);
+    console.log('The req.Data value is :', reqData.web_eng_title);
 
     formData.append('web_eng_title', reqData.web_eng_title);
-    formData.append('web_eng_text', reqData.web_eng_text);
-    formData.append('web_eng_audio', reqData.web_eng_audio);
-    formData.append('web_hin_title', reqData.web_hin_title);
-    formData.append('web_hin_text', reqData.web_hin_text);
-    formData.append('web_hin_img', reqData.web_hin_img);
-    formData.append('web_hin_audio', reqData.web_hin_audio);
+    console.log('This is web english title', formData);
 
-    reqData.web_eng_img.forEach((file: File) => {
-      formData.append('web_eng_img', file);
-    });
+    formData.append('web_eng_text', reqData.web_eng_text);
+    // formData.append('web_eng_audio', reqData.web_eng_audio);
+    // formData.append('web_hin_title', reqData.web_hin_title);
+    // formData.append('web_hin_text', reqData.web_hin_text);
+    // formData.append('web_hin_img', reqData.web_hin_img);
+    // formData.append('web_hin_audio', reqData.web_hin_audio);
+
+    // reqData.web_eng_img.forEach((file: File) => {
+    //   formData.append('web_eng_img', file);
+    // });
+
+    console.log('This is formData Boyd', formData);
 
     let response;
     if (!entityId) {
@@ -130,6 +135,7 @@ export const addEditCourse = createAsyncThunk<
         body: formData
       });
     }
+    console.log('This is a response', response);
 
     if (response?.success) {
       dispatch(addEditCourseSuccess());
