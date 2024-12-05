@@ -5,8 +5,17 @@ import {
 } from './use-course-table-filters';
 import { DataTableFilterBox } from '@/components/ui/table/data-table-filter-box';
 import { DataTableResetFilter } from '@/components/ui/table/data-table-reset-filter';
+import { ICourse } from '@/redux/slices/courseSlice';
+import { DataTable } from '@/components/ui/table/data-table';
+import { columns } from './course-columns';
 
-export default function CourseTables() {
+export default function CourseTables({
+  data,
+  totalData
+}: {
+  data: ICourse[];
+  totalData: number;
+}) {
   const {
     genderFilter,
     setGenderFilter,
@@ -39,6 +48,7 @@ export default function CourseTables() {
           onReset={resetFilters}
         />
       </div>
+      <DataTable columns={columns} data={data} totalItems={totalData} />
     </div>
   );
 }

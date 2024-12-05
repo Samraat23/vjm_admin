@@ -40,23 +40,24 @@ const initialState = {
 
 export const fetchCourseList = createAsyncThunk<
   any,
-  { page?: number; pageSie?: number; department?: string } | void,
+  { page?: number; pageSize?: number; department?: string } | void,
   { state: RootState }
 >(
   'course/fetchCourseList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       console.log('tex1');
-      const { page, pageSie } = input || {};
+      const { page, pageSize } = input || {};
       dispatch(fetchCourseStart());
       const response = await fetchApi(`/courses`, { method: 'GET' });
-      console.log('Test ##3');
+      // console.log('Test ##3', response);
 
       if (response?.success) {
+        console.log('test #4', response);
         dispatch(
           fetchCourseListSuccess({
-            data: response.allCourse
-            // totalCount:response.totalCount
+            data: response.course,
+            totalCount: response.totalCount
           })
         );
       } else {
