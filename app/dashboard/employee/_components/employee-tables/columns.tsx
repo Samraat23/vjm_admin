@@ -80,26 +80,26 @@ export const columns: ColumnDef<IEmployee>[] = [
     accessorKey: 'active',
     header: 'ACTIVE',
     cell: ({ row }) => {
-      const dispatch = useAppDispatch();
-      const handleToggle = async (checked: boolean) => {
-        const updatedData = { ...row.original, active: checked };
-        try {
-          dispatch(updateEmployeeData(updatedData));
+      // const dispatch = useAppDispatch();
+      // const handleToggle = async (checked: boolean) => {
+      //   const updatedData = { ...row.original, active: checked };
+      //   try {
+      //     dispatch(updateEmployeeData(updatedData));
 
-          const result = await dispatch(
-            addEditEmployee(row.original._id || null)
-          ).unwrap();
-          toast.success('Status Updated Successfully!');
-        } catch (error: any) {
-          console.error('Error updating active status:', error);
-          toast.error('Failed to Update Status');
-        }
-      };
+      //     const result = await dispatch(
+      //       addEditEmployee(row.original._id || null)
+      //     ).unwrap();
+      //     toast.success('Status Updated Successfully!');
+      //   } catch (error: any) {
+      //     console.error('Error updating active status:', error);
+      //     toast.error('Failed to Update Status');
+      //   }
+      // };
 
       return (
         <Switch
           checked={row.original.active}
-          onCheckedChange={handleToggle}
+          // onCheckedChange={handleToggle}
           aria-label="Toggle Active Status"
         />
       );
