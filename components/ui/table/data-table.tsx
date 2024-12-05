@@ -55,21 +55,10 @@ export function DataTable<TData, TValue>({
       .withDefault(5)
   );
 
-  console.log(
-    'columns data totalItems pageSzieOptions',
-    columns,
-    data,
-    totalItems,
-    pageSizeOptions
-  );
-
   const paginationState = {
     pageIndex: currentPage - 1, // zero-based index for React Table
     pageSize: pageSize
   };
-
-  console.log('The currentPage and pageSize value is:', currentPage, pageSize);
-  console.log('The paginationState value is:', paginationState);
 
   const pageCount = Math.ceil(totalItems / pageSize);
 

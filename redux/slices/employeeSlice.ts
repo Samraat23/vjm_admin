@@ -1,6 +1,8 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { RootState } from '../store';
 import { fetchApi } from '@/services/utlis/fetchApi';
+import { IDepartment, ModulePermission } from './departmentSlice';
+import { IModule } from './moduleSlice';
 
 export type IEmployee = BaseModel & {
   _id?: string;
@@ -8,7 +10,7 @@ export type IEmployee = BaseModel & {
   phone?: string;
   countryCode?: string;
   email?: string;
-  department?: string;
+  department?: string | IDepartment;
   image?: File[];
   password?: string;
   role?: string;
@@ -19,7 +21,14 @@ export type IEmployee = BaseModel & {
   last_login?: Date;
   createdBy?: IEmployee;
   // permissions,
+  modulePermissionList?: ModulePermission[];
 };
+
+export type ICurrentModulePermission = BaseModel & {
+  permission: ModulePermission,
+  employeeId: IEmployee,
+  moduleId: IModule,
+}
 
 const initialState = {
   employeeListState: {
@@ -46,7 +55,12 @@ const initialState = {
     data: null,
     loading: null,
     error: null
-  } as BaseState<IEmployee | null>
+  } as BaseState<IEmployee | null>,
+  currentModulePermissionState: {
+    data: null,
+    loading: null,
+    error: null,
+  } as BaseState<ICurrentModulePermission | null>
 };
 
 export const fetchEmployeeList = createAsyncThunk<
@@ -57,18 +71,13 @@ export const fetchEmployeeList = createAsyncThunk<
   'employee/fetchEmployeeList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      console.log('Test1');
-      const {page, pageSize} = input || {};
+      const { page, pageSize } = input || {};
       dispatch(fetchEmployeeStart());
       const response = await fetchApi(`/employee/all?page=${page}&limit=${pageSize}`, { method: 'GET' });
-      console.log('Test2');
 
-      console.log('Response', response);
-      console.log('Test3');
 
       // Check if the API response is valid and has the expected data
       if (response?.success) {
-        console.log('Test4');
 
         dispatch(
           fetchEmployeeListSuccess({
@@ -106,8 +115,6 @@ export const addEditEmployee = createAsyncThunk<
       return rejectWithValue('Please Provide Details');
     }
 
-    console.log("The Data value is:", data);
-
     let formData = new FormData();
 
     const reqData: any = {
@@ -117,13 +124,12 @@ export const addEditEmployee = createAsyncThunk<
       countryCode: data.countryCode,
       image: data.image,
       password: data.password,
-      department: data.department,
+      department: typeof data?.department === 'object' && data?.department !== null ? data.department?._id : data.department,
       role: data.role,
       bio: data.bio,
-      permissionType: data.permissionType
+      permissionType: data.permissionType,
+      modulePermissionsList: data.permissionType === "custom" ? JSON.stringify(data.modulePermissionList) : undefined,
     };
-
-    console.log("The req.Data value is:", reqData);
 
     formData.append('name', reqData.name);
     formData.append('email', reqData.email);
@@ -134,10 +140,9 @@ export const addEditEmployee = createAsyncThunk<
     formData.append('role', reqData.role);
     formData.append('bio', reqData.bio);
     formData.append('permissionType', reqData.permissionType);
-    reqData.image.forEach((file: File) => {
-      console.log("The file value is:", file);
-      formData.append('image', file);
-    });
+    if (reqData.permissionType === "custom" && reqData.modulePermissionList) {
+      formData.append('modulePermissionList', reqData.modulePermissionList);
+    }
 
     let response;
     if (!entityId) {
@@ -146,7 +151,7 @@ export const addEditEmployee = createAsyncThunk<
         body: formData
       });
     } else {
-      response = await fetchApi('/employee/update', {
+      response = await fetchApi(`/employee/update/${entityId}`, {
         method: 'PUT',
         body: formData
       });
@@ -155,6 +160,7 @@ export const addEditEmployee = createAsyncThunk<
     if (response?.success) {
       dispatch(addEditEmployeeSuccess());
       dispatch(fetchEmployeeList());
+      return response;
     } else {
       const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
       dispatch(addEditEmployeeFailure(errorMsg));
@@ -167,6 +173,43 @@ export const addEditEmployee = createAsyncThunk<
   }
 });
 
+
+export const fetchSingleEmployee = createAsyncThunk<any, string | null, { state: RootState }>('employee/getsingleemployee', async (entityId, { dispatch, rejectWithValue, getState }) => {
+  try {
+    dispatch(fetchSingleEmployeeStart());
+    const response = await fetchApi(`/employee/get/${entityId}`, { method: 'GET' });
+
+    if (response?.success) {
+      response.employee.departmentId = response.employee.department._id;
+      dispatch(fetchSingleEmployeeSuccess(response.employee));
+      return response;
+    } else {
+      let errorMsg = response?.data?.message || "Something Went Wrong";
+      dispatch(fetchSingleEmployeeFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+
+  } catch (error: any) {
+    let errorMsg = error?.message || "Something Went Wrong";
+    dispatch(fetchSingleEmployeeFailure(errorMsg));
+    return rejectWithValue(errorMsg);
+  }
+})
+
+export const fetchCurrentModulePermission = createAsyncThunk<any, string | null, { state: RootState }>('employee/modulepermission', async (entityId, { dispatch, rejectWithValue, getState }) => {
+  try {
+    dispatch(fetchModulePermissionStart());
+    const response = await fetchApi(`/employee/permission/${entityId}`, { method: 'GET' });
+    dispatch(fetchModulePermissionSuccess(response));
+    return response;
+  } catch (error: any) {
+    let errorMsg = error.message || "Something Went Wrong";
+    dispatch(fetchModulePermissionFailure(errorMsg));
+    return rejectWithValue(errorMsg);
+
+  }
+})
+
 const employeeSlice = createSlice({
   name: 'employee',
   initialState,
@@ -176,7 +219,6 @@ const employeeSlice = createSlice({
       state.employeeListState.error = null;
     },
     fetchEmployeeListSuccess(state, action) {
-      console.log('action payload', action.payload);
       state.employeeListState.loading = false;
       const { data, totalCount } = action.payload;
       state.employeeListState.data = data;
@@ -205,6 +247,33 @@ const employeeSlice = createSlice({
     addEditEmployeeFailure(state, action) {
       state.singleEmployeeState.loading = false;
       state.singleEmployeeState.error = action.payload;
+    },
+    fetchSingleEmployeeStart(state) {
+      state.singleEmployeeState.loading = true;
+      state.singleEmployeeState.error = null;
+    },
+    fetchSingleEmployeeSuccess(state, action) {
+      state.singleEmployeeState.loading = false;
+      state.singleEmployeeState.data = action.payload;
+      state.singleEmployeeState.error = null;
+    },
+    fetchSingleEmployeeFailure(state, action) {
+      state.singleEmployeeState.loading = false;
+      state.singleEmployeeState.error = action.payload;
+    },
+    fetchModulePermissionStart(state) {
+      state.currentModulePermissionState.loading = true;
+      state.currentModulePermissionState.error = null;
+    },
+    fetchModulePermissionSuccess(state, action) {
+      state.currentModulePermissionState.loading = false;
+      const {employeePermission, success, message} = action.payload;
+      state.currentModulePermissionState.data = employeePermission ;
+      state.currentModulePermissionState.error = null;
+    },
+    fetchModulePermissionFailure(state, action) {
+      state.currentModulePermissionState.loading = false;
+      state.currentModulePermissionState.error = action.payload;
     }
   }
 });
@@ -217,7 +286,13 @@ export const {
   addEditEmployeeSuccess,
   addEditEmployeeFailure,
   setEmployeeData,
-  updateEmployeeData
+  updateEmployeeData,
+  fetchSingleEmployeeStart,
+  fetchSingleEmployeeSuccess,
+  fetchSingleEmployeeFailure,
+  fetchModulePermissionStart,
+  fetchModulePermissionSuccess,
+  fetchModulePermissionFailure
 } = employeeSlice.actions;
 
 export default employeeSlice.reducer;

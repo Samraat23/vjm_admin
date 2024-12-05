@@ -44,8 +44,6 @@ export const columns: ColumnDef<IEmployee>[] = [
           const result = await dispatch(
             addEditModule(row.original._id || null)
           ).unwrap();
-
-          console.log('Updated Active Status:', result);
           toast.success('Status updated successfully!');
         } catch (error) {
           console.error('Error updating active status:', error);

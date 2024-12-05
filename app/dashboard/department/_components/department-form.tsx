@@ -62,7 +62,7 @@ export default function DepartmentForm() {
   const contentPermissionTypes = ['app', 'web', 'seo'];
 
   const {
-    singelDepartmentState: { loading: dLoading, data: dData = {} }
+    singleDepartmentState: { loading: dLoading, data: dData = {} }
   } = useAppSelector((state) => state.department);
   const {
     moduleListState: { loading: mLoading, data: mData = {} }
@@ -77,8 +77,6 @@ export default function DepartmentForm() {
       web: false,
       seo: false
     });
-
-  console.log('The All Module List value is:', mData);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -132,8 +130,6 @@ export default function DepartmentForm() {
   }, [dispatch, dData, form]);
 
   const handleContentPermissionChange = (type: keyof ContentPermission) => {
-    console.log('Selected type:', type);
-
     setContentPermissions((prev) => {
       const updatedPermissions = {
         ...prev,
