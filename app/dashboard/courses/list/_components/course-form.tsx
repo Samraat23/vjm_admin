@@ -163,7 +163,7 @@ export default function Courseform() {
                               /> */}
 
                               <FormItem className="space-y-3">
-                                <FormLabel>Profile</FormLabel>
+                                <FormLabel>Image</FormLabel>
                                 <FileUploader
                                   value={files}
                                   onChange={handleInputChange}
@@ -174,10 +174,18 @@ export default function Courseform() {
                               </FormItem>
                             </div>
 
-                            {/* <div className="space-y-1">
-                              <Label htmlFor="audio">Audio</Label>
-                              <Input type="file" accept="audio/*" />
-                            </div> */}
+                            <div className="space-y-1">
+                              <FormItem className="space-y-3">
+                                <FormLabel>Audio</FormLabel>
+                                <FileUploader
+                                  value={files}
+                                  onChange={handleInputChange}
+                                  onValueChange={setFiles}
+                                  accept={{ 'audio/*': [] }}
+                                  maxSize={1024 * 1024 * 2}
+                                />
+                              </FormItem>
+                            </div>
                           </CardContent>
 
                           <CardFooter>
