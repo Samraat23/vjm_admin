@@ -24,7 +24,6 @@ export const authOptions: NextAuthOptions = {
                     if (!response.success) {
                         return null;
                     }
-
                     // Return the employee object from the API response
                     const employee = response.employee;
                     return {

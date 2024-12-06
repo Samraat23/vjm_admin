@@ -4,6 +4,7 @@ import React from "react";
 import EmployeeListingPage from "./_components/employee-listing-page";
 import { getCurrentEmployee } from "@/services/utlis/getCurrentEmployee";
 import { getCurrentModulePermission } from "@/services/utlis/getCurrentModulePermission";
+import EmployeeNotAllwoed from "@/components/not-allowed";
 
 type PageProps = {
   searchParams: SearchParams;
@@ -21,11 +22,12 @@ export default async function Page({ searchParams }: PageProps) {
   if (!currentEmp) {
     return <div>No employee found. Please log in.</div>; // Handle missing employee case
   }
+
   const currentModulePermission = await getCurrentModulePermission(moduleId);
 
   if (!currentModulePermission) {
-    return <div>No employee found. Please log in. </div>
+    return <EmployeeNotAllwoed />
   }
 
-  return <EmployeeListingPage currentEmp={currentEmp} empPermissions={currentModulePermission.employeePermission} />;
+  return <EmployeeListingPage currentEmp={currentEmp} empPermissions={currentModulePermission} />;
 }

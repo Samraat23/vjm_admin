@@ -144,40 +144,53 @@ export const navItems: NavItem[] = [
     isActive: false,
     items: [] // No child items
   },
+  // {
+  //   title: `Modules`,
+  //   url: '/dashboard/module',
+  //   icon: 'page',
+  //   isActive: false,
+  //   items: [] // No child items
+  // },
+  // {
+  //   title: 'Roles & Permissions',
+  //   url: '#', // Placeholder as there is no direct link for the parent
+  //   icon: 'billing',
+  //   isActive: true,
+  //   items: [
+  //     {
+  //       title: 'Roles',
+  //       url: '/dashboard/roles',
+  //       icon: 'userPen'
+  //     },
+  //     {
+  //       title: 'Permissions',
+  //       url: '/dashboard/permissions',
+  //       icon: 'userPen'
+  //     }
+  //   ]
+  // },
   {
-    title: `Modules`,
-    url: '/dashboard/module',
-    icon: 'page',
+    title: `Course`,
+    url: `#`,
+    icon: 'kanban',
     isActive: false,
-    items: [] // No child items
-  },
-  {
-    title: 'Roles & Permissions',
-    url: '#', // Placeholder as there is no direct link for the parent
-    icon: 'billing',
-    isActive: true,
     items: [
       {
-        title: 'Roles',
-        url: '/dashboard/roles',
-        icon: 'userPen'
-      },
-      {
-        title: 'Permissions',
-        url: '/dashboard/permissions',
+        title: 'List',
+        url: '/dashboard/courses/list',
         icon: 'userPen'
       }
     ]
   },
   {
-    title: `Course`,
+    title: `Event`,
     url: `#`,
-    icon: 'product',
-    isActive: true,
+    icon: 'sun',
+    isActive: false,
     items: [
       {
         title: 'List',
-        url: '/dashboard/courses/list',
+        url: '/dashboard/events/list',
         icon: 'userPen'
       }
     ]

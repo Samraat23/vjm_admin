@@ -14,8 +14,15 @@ import {
 import { useAppSelector, useAppDispatch } from '@/redux/hooks';
 import DepartmentTable from './department-table';
 import { useSearchParams } from 'next/navigation';
+import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
+import EmployeeNotAllwoed from '@/components/not-allowed';
 
-export default function DepartmentListingPage() {
+
+type TDepartmentListingPage = {
+  currentEmp: TCurrentEmployee,
+  empPermissions: TCurrentEmployeePermission,
+}
+export default function DepartmentListingPage({ currentEmp, empPermissions }: TDepartmentListingPage) {
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
   const page = parseInt(searchParams.get('page') ?? '1', 10);
@@ -36,8 +43,13 @@ export default function DepartmentListingPage() {
     dispatch(setDepartmentData(null));
   }, [page, pageSize]);
 
-  return (
-    <PageContainer scrollable>
+  if (empPermissions?.permission?.view === false) {
+    return (
+      <EmployeeNotAllwoed cardTitle={"Access Denied"} cardDescription={"You do not have permission to view this page"} cardContent={"If you believe this is an error, please contact your administrator or support team."}/>
+    );
+  } else {
+    return (
+      <PageContainer scrollable>
       <div className="space-y-4">
         <div className="flex items-start justify-between">
           <Heading title={`Department (${totalCount})`} description="" />
@@ -52,5 +64,6 @@ export default function DepartmentListingPage() {
         <DepartmentTable data={dData} totalData={totalCount} />
       </div>
     </PageContainer>
-  );
+    );
+  }
 }

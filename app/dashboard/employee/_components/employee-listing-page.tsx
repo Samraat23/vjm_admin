@@ -15,23 +15,7 @@ import { IModule } from '@/redux/slices/moduleSlice';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import EmployeeNotAllwoed from '@/components/not-allowed';
-
-
-type TCurrentEmployee = {
-  name?: string | null,
-  email?: string | null,
-  image?: string | null,
-  id?: string | null,
-  role?: string | null,
-  permissionType?: string | null,
-  accessToken?: string | null,
-}
-
-type TCurrentEmployeePermission = {
-  permission: ModulePermission,
-  employeeId: IEmployee
-  moduleId: IModule,
-}
+import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 
 
 type TEmployeeListingPage = {
@@ -55,9 +39,6 @@ export default function EmployeeListingPage({ currentEmp, empPermissions }: TEmp
   } = useAppSelector((state) => state.employee);
 
 
-
-  console.log("The emp permission value is:", empPermissions);
-
   // UseEffect To fetch the Employee Permission
   // useEffect(() => {
   //   dispatch(fetchCurrentModulePermission(moduleId));
@@ -73,12 +54,10 @@ export default function EmployeeListingPage({ currentEmp, empPermissions }: TEmp
 
 
   if (empPermissions?.permission?.view === false) {
-    console.log("if called");
     return (
       <EmployeeNotAllwoed cardTitle={"Access Denied"} cardDescription={"You do not have permission to view this page"} cardContent={"If you believe this is an error, please contact your administrator or support team."}/>
     );
   } else {
-    console.log("else called")
     return (
       <PageContainer scrollable>
         <div className="space-y-4">

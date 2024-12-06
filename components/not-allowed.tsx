@@ -3,11 +3,12 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 
 
 type TEmployeeNotAllowedProps = {
-    cardTitle: string | null;
-    cardDescription: string | null;
-    cardContent: string | null;
+    cardTitle?: string | null;
+    cardDescription?: string | null;
+    cardContent?: string | null;
 }
-export default function EmployeeNotAllwoed({ cardTitle, cardDescription, cardContent }: TEmployeeNotAllowedProps) {
+export default function EmployeeNotAllwoed({ cardTitle = "Access Denied", cardDescription = "You do not have permission to view this page", cardContent = "If you believe this is an error, please contact your administrator or support team." }: TEmployeeNotAllowedProps) {
+    const isServer = process.env.IS_SERVER_FLAG ? true : false;
     return (
         <>
             <div className="flex items-center justify-center h-screen">
@@ -39,14 +40,14 @@ export default function EmployeeNotAllwoed({ cardTitle, cardDescription, cardCon
                         <p className="text-gray-500">
                             {cardContent}</p>
                     </CardContent>
-                    <CardFooter className='text-center justify-center'>
+                    {!isServer ? <CardFooter className='text-center justify-center'>
                         <Button
                             onClick={() => window.history.back()}
                             className="px-4 py-2 text-white rounded hover:bg-stone-600 transition"
                         >
                             Go Back
                         </Button>
-                    </CardFooter>
+                    </CardFooter> : <></>}
                 </Card>
             </div>
         </>

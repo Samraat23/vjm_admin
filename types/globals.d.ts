@@ -1,3 +1,7 @@
+import { ModulePermission } from "@/redux/slices/departmentSlice"
+import { IEmployee } from "@/redux/slices/employeeSlice"
+import { IModule } from "@/redux/slices/moduleSlice"
+
 type BaseState<T> = {
     loading: boolean | null,
     error: any,
@@ -17,4 +21,21 @@ type BaseModel = {
     _id?: string;
     createdAt?: string;
     updatedAt?: string;
+}
+
+
+type TCurrentEmployee = {
+    name?: string | null,
+    email?: string | null,
+    image?: string | null,
+    id?: string | null,
+    role?: string | null,
+    permissionType?: string | null,
+    accessToken?: string | null,
+}
+
+type TCurrentEmployeePermission = {
+    permission: ModulePermission,
+    employeeId: IEmployee
+    moduleId: IModule,
 }

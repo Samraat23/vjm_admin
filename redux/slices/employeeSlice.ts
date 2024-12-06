@@ -3,6 +3,7 @@ import { RootState } from '../store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { IDepartment, ModulePermission } from './departmentSlice';
 import { IModule } from './moduleSlice';
+import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 
 export type IEmployee = BaseModel & {
   _id?: string;
@@ -115,8 +116,8 @@ export const addEditEmployee = createAsyncThunk<
       return rejectWithValue('Please Provide Details');
     }
 
-    let formData = new FormData();
-
+    const formData = new FormData();
+    // Prepare the request data, omitting undefined fields dynamically
     const reqData: any = {
       name: data.name,
       email: data.email,
@@ -124,25 +125,26 @@ export const addEditEmployee = createAsyncThunk<
       countryCode: data.countryCode,
       image: data.image,
       password: data.password,
-      department: typeof data?.department === 'object' && data?.department !== null ? data.department?._id : data.department,
+      department:
+        typeof data?.department === 'object' && data?.department !== null
+          ? data.department?._id
+          : data.department,
       role: data.role,
       bio: data.bio,
       permissionType: data.permissionType,
-      modulePermissionsList: data.permissionType === "custom" ? JSON.stringify(data.modulePermissionList) : undefined,
+      active: data.active,
+      modulePermissionsList:
+        data.permissionType === 'custom'
+          ? JSON.stringify(data.modulePermissionList)
+          : undefined,
     };
 
-    formData.append('name', reqData.name);
-    formData.append('email', reqData.email);
-    formData.append('phone', reqData.phone);
-    formData.append('countryCode', reqData.countryCode);
-    formData.append('password', reqData.password);
-    formData.append('department', reqData.department);
-    formData.append('role', reqData.role);
-    formData.append('bio', reqData.bio);
-    formData.append('permissionType', reqData.permissionType);
-    if (reqData.permissionType === "custom" && reqData.modulePermissionList) {
-      formData.append('modulePermissionList', reqData.modulePermissionList);
-    }
+    // Append only defined fields to FormData
+    Object.entries(reqData).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) {
+        formData.append(key, value as string | Blob);
+      }
+    });
 
     let response;
     if (!entityId) {
@@ -267,8 +269,8 @@ const employeeSlice = createSlice({
     },
     fetchModulePermissionSuccess(state, action) {
       state.currentModulePermissionState.loading = false;
-      const {employeePermission, success, message} = action.payload;
-      state.currentModulePermissionState.data = employeePermission ;
+      const { employeePermission, success, message } = action.payload;
+      state.currentModulePermissionState.data = employeePermission;
       state.currentModulePermissionState.error = null;
     },
     fetchModulePermissionFailure(state, action) {
