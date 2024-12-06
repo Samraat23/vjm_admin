@@ -38,6 +38,8 @@ export default function EmployeeTable({
     setSearchQuery
   } = useEmployeeTableFilters();
 
+  const dispatch = useAppDispatch();
+  
   const columns: ColumnDef<IEmployee>[] = [
     {
       id: 'select',
@@ -106,7 +108,6 @@ export default function EmployeeTable({
       accessorKey: 'active',
       header: 'ACTIVE',
       cell: ({ row }) => {
-        const dispatch = useAppDispatch();
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
