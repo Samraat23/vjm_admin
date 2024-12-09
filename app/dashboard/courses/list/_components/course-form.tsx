@@ -66,6 +66,8 @@ export default function Courseform() {
   };
 
   function onSubmit() {
+    console.log('This is a EntityId', entityId);
+
     dispatch(addEditCourse(entityId));
   }
 
@@ -138,7 +140,7 @@ export default function Courseform() {
                               <Input
                                 name="web_eng_title"
                                 placeholder="Enter your Title"
-                                aria-controls={form.control}
+                                // aria-controls={form.control}
                                 value={(eData as ICourse)?.web_eng_title}
                                 onChange={handleInputChange}
                               />
@@ -148,7 +150,7 @@ export default function Courseform() {
                               <Input
                                 name="web_eng_text"
                                 placeholder="Enter Your Text"
-                                aria-controls={form.control}
+                                // aria-controls={form.control}
                                 value={(eData as ICourse)?.web_eng_text}
                                 onChange={handleInputChange}
                               />
