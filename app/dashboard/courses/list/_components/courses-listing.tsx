@@ -40,7 +40,6 @@ export default function CourseListingPage({}: TCourseListPage) {
     dispatch(fetchCourseList({ page, pageSize }));
   }, [page, pageSize]);
 
-  console.log('The course data value is:', eData);
   const course: ICourse[] = eData;
 
   return (

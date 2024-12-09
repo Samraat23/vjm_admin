@@ -2,6 +2,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { RootState } from '../store';
 import { fetchApi } from '@/services/utlis/fetchApi';
+import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 
 export type ICourse = BaseModel & {
   _id?: string;
@@ -54,7 +55,6 @@ export const fetchCourseList = createAsyncThunk<
       // console.log('Test ##3', response);
 
       if (response?.success) {
-        console.log('test #4', response);
         dispatch(
           fetchCourseListSuccess({
             data: response.course,
@@ -90,8 +90,6 @@ export const addEditCourse = createAsyncThunk<
       return rejectWithValue('Please Provide Details');
     }
 
-    console.log('The Data value is:', data);
-
     let formData = new FormData();
 
     const reqData: any = {
@@ -104,11 +102,7 @@ export const addEditCourse = createAsyncThunk<
       // web_hin_img: data.web_hin_img,
       // web_hin_audio: data.web_hin_audio
     };
-
-    console.log('The req.Data value is :', reqData.web_eng_title);
-
     formData.append('web_eng_title', reqData.web_eng_title);
-    console.log('This is web english title', formData);
 
     formData.append('web_eng_text', reqData.web_eng_text);
     // formData.append('web_eng_audio', reqData.web_eng_audio);
@@ -120,8 +114,6 @@ export const addEditCourse = createAsyncThunk<
     // reqData.web_eng_img.forEach((file: File) => {
     //   formData.append('web_eng_img', file);
     // });
-
-    console.log('This is formData Boyd', formData);
 
     let response;
     if (!entityId) {
@@ -135,7 +127,6 @@ export const addEditCourse = createAsyncThunk<
         body: formData
       });
     }
-    console.log('This is a response', response);
 
     if (response?.success) {
       dispatch(addEditCourseSuccess());

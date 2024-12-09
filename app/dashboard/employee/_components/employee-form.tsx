@@ -27,7 +27,8 @@ import {
   updateEmployeeData,
   setEmployeeData,
   IEmployee,
-  addEditEmployee
+  addEditEmployee,
+  fetchSingleEmployee
 } from '@/redux/slices/employeeSlice';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import CustomTextField from '@/utils/CustomTextField';
@@ -36,8 +37,12 @@ import CustomDropdown from '@/utils/CusomDropdown';
 import CustomRadioSelector from '@/utils/CustomRadioSelector';
 import { handleReduxResponse } from '@/utils/HandleReduxResponse';
 import { useEffect } from 'react';
-import { fetchDepartmentList } from '@/redux/slices/departmentSlice';
-import { useParams, useSearchParams } from 'next/navigation';
+import { fetchDepartmentList, IDepartment, ModulePermission } from '@/redux/slices/departmentSlice';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Checkbox } from '@/components/ui/checkbox';
+import { fetchModuleList } from '@/redux/slices/moduleSlice';
+import { toast } from 'sonner';
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -59,22 +64,22 @@ const formSchema = z.object({
     message: 'Please enter a valid Country Code'
   }),
   password: z.string().min(8, 'Password must be at least 8 characters'),
-    // .refine(
-    //   (data) => /[a-z]/.test(data),
-    //   'Password must contain at least one lowercase letter'
-    // )
-    // .refine(
-    //   (data) => /[A-Z]/.test(data),
-    //   'Password must contain at least one uppercase letter'
-    // )
-    // .refine(
-    //   (data) => /[0-9]/.test(data),
-    //   'Password must contain at least one number'
-    // )
-    // .refine(
-    //   (data) => /[!@#$%^&*(),.?":{}|<>]/.test(data),
-    //   'Password must contain at least one special character'
-    // ),
+  // .refine(
+  //   (data) => /[a-z]/.test(data),
+  //   'Password must contain at least one lowercase letter'
+  // )
+  // .refine(
+  //   (data) => /[A-Z]/.test(data),
+  //   'Password must contain at least one uppercase letter'
+  // )
+  // .refine(
+  //   (data) => /[0-9]/.test(data),
+  //   'Password must contain at least one number'
+  // )
+  // .refine(
+  //   (data) => /[!@#$%^&*(),.?":{}|<>]/.test(data),
+  //   'Password must contain at least one special character'
+  // ),
   // image: z.array(z.instanceof(File)).min(1, {
   //   message: 'Please add Profile pic'
   // }),
@@ -90,8 +95,9 @@ export default function EmployeeForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
   const dispatch = useAppDispatch();
+  const router = useRouter();
   const {
-    singleEmployeeState: { loading, data: eData = [] }
+    singleEmployeeState: { loading, data: eData }
   } = useAppSelector((state) => state.employee);
   const {
     departmentListState: {
@@ -100,10 +106,12 @@ export default function EmployeeForm() {
       pagination: { totalCount }
     }
   } = useAppSelector((state) => state.department);
+  const { moduleListState: { loading: mLoading, data: mData = {} } } = useAppSelector((state) => state.module);
   const [files, setFiles] = React.useState<File[]>([]);
-  console.log(files, 'this is usestate file');
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const [modulePermissions, setModulePermissions] = React.useState<ModulePermission[]>([]);
+
+  const form = useForm<IEmployee>({
+    // resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
       department: '',
@@ -118,10 +126,55 @@ export default function EmployeeForm() {
   });
 
 
-  console.log("The Employee Data value is:", eData);
+  React.useEffect(() => {
+    if (entityId) {
+      dispatch(fetchSingleEmployee(entityId));
+    } else {
+      dispatch(fetchModuleList()).then((result) => {
+        const modulePermissionsList = result.payload;
+        const permissions = modulePermissionsList.map((module: any) => ({
+          id: module._id,
+          name: module.name,
+          add: module.permission?.add || false,
+          view: module.permission?.view || false,
+          edit: module.permission?.edit || false,
+          delete: module.permission?.delete || false,
+          download: module.permission?.download || false
+        }));
+        setModulePermissions(permissions);
+      });
+    }
+  }, [entityId]);
+
+  React.useEffect(() => {
+    if (eData && entityId) {
+      const modulePermissionsList = (eData as IEmployee)?.modulePermissionList;
+      // const {name, email, phone, countryCode, password, bio , role , permissionType} = eData;
+      form.setValue('email', (eData as IEmployee)?.email || '');
+      form.setValue('name', (eData as IEmployee)?.name || '');
+      form.setValue('phone', (eData as IEmployee)?.phone || '');
+      form.setValue('department', ((eData as IEmployee)?.department as IDepartment)?._id || '');
+      form.setValue('countryCode', (eData as IEmployee)?.countryCode || '');
+      form.setValue('password', (eData as IEmployee)?.password || '');
+      form.setValue('bio', (eData as IEmployee)?.bio || '');
+      form.setValue('permissionType', (eData as IEmployee)?.permissionType ?? '');
+      form.setValue('role', (eData as IEmployee)?.role || '');
+
+      const permissions = modulePermissionsList?.map((module: any) => ({
+        id: module.id,
+        name: module.name,
+        add: module.add,
+        view: module.view,
+        edit: module.edit,
+        delete: module.delete,
+        download: module.download,
+      })) || [];
+      setModulePermissions(permissions);
+    }
+  }, [eData, entityId, form])
+
   // Handle Input Change
   const handleInputChange = (e: any) => {
-    console.log("The handleInputChagne is Called:", e)
     const { name, value, type, files, checked } = e.target;
 
     dispatch(
@@ -130,13 +183,36 @@ export default function EmployeeForm() {
           type === 'file'
             ? files?.[0]
             : type === 'checkbox'
-            ? checked
-            : type === 'number'
-            ? Number(value)
-            : value
+              ? checked
+              : type === 'number'
+                ? Number(value)
+                : value
       })
     );
   };
+
+  const handlePermissionChange = (
+    id: string,
+    permission: keyof Omit<ModulePermission, 'id' | 'name'>,
+    value: boolean
+  ) => {
+    // Update the local state for UI rendering
+    setModulePermissions((prev) =>
+      prev.map((module: any) =>
+        module.id === id ? { ...module, [permission]: value } : module
+      )
+    );
+
+    // Dispatch the update to Redux slice
+    dispatch(
+      updateEmployeeData({
+        modulePermissionList: modulePermissions.map((module: any) =>
+          module.id === id ? { ...module, [permission]: value } : module
+        )
+      })
+    );
+  };
+
 
   // Handle Dropdown Change
   const handleDropdownChange = (e: any) => {
@@ -151,18 +227,26 @@ export default function EmployeeForm() {
   // const handleFileUpload = async (files: File[]) => {
   // };
   useEffect(() => {
-    if (files.length > 0) {
+    if (files && files?.length > 0) {
       dispatch(updateEmployeeData({ image: files }));
     }
   }, [files]);
 
   function onSubmit() {
-    dispatch(addEditEmployee(entityId));
+    dispatch(addEditEmployee(entityId || null))
+      .then((response) => {
+        if (response.payload.success) {
+          router.push('/dashboard/employee');
+          toast.success(response.payload.message);
+        }
+      })
+      .catch((err: any) => toast.error('Error:', err));
   }
 
   useEffect(() => {
-    dispatch(fetchDepartmentList({page: 1, pageSize: 1000}));
-  }, []);
+    dispatch(fetchDepartmentList({ page: 1, pageSize: 1000 }));
+    dispatch(fetchModuleList({page: 1, pageSize: 500}))
+  }, [dispatch]);
 
   return (
     <PageContainer scrollable>
@@ -190,17 +274,21 @@ export default function EmployeeForm() {
                   control={form.control}
                   label="Department"
                   name="department"
+                  placeholder="Select a Department"
+                  value={form.getValues('department')} // Use the value from the form state
+                  defaultValue={form.getValues('department') || ''} // Set the default value if available
                   loading={departmentListLoading ?? false}
                   data={departmentData}
-                  placeholder="Select a Department"
                   onChange={handleDropdownChange}
                 />
+
 
                 <CustomTextField
                   name="email"
                   control={form.control}
                   label="Email"
                   placeholder="Enter your email"
+                  value={(eData as IEmployee)?.email}
                   onChange={handleInputChange}
                   type="email"
                 />
@@ -209,6 +297,7 @@ export default function EmployeeForm() {
                   name="phone"
                   control={form.control}
                   label="Phone"
+                  value={(eData as IEmployee)?.phone}
                   placeholder="Enter your phone"
                   onChange={handleInputChange}
                   type="tel"
@@ -218,6 +307,7 @@ export default function EmployeeForm() {
                   name="countryCode"
                   control={form.control}
                   label="Country Code"
+                  value={(eData as IEmployee)?.countryCode}
                   placeholder="Enter your Country Code"
                   onChange={handleInputChange}
                 />
@@ -227,6 +317,7 @@ export default function EmployeeForm() {
                   control={form.control}
                   label="Password"
                   placeholder="Enter your Password"
+                  value={(eData as IEmployee)?.password}
                   onChange={handleInputChange}
                   type="password"
                 />
@@ -236,11 +327,12 @@ export default function EmployeeForm() {
                   control={form.control}
                   label="Permission Type"
                   name="permissionType"
+                  placeholder="Select a Permission Type"
+                  defaultValue="default"
                   data={[
                     { name: 'Default', _id: 'default' },
                     { name: 'Custom', _id: 'custom' }
                   ]}
-                  placeholder="Select a Permission Type"
                   onChange={handleDropdownChange}
                 />
 
@@ -258,12 +350,61 @@ export default function EmployeeForm() {
                 />
               </div>
 
+              {
+                (eData as IEmployee)?.permissionType === "custom" ? <>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Module Name</TableHead>
+                        <TableHead className="text-center">Add</TableHead>
+                        <TableHead className="text-center">View</TableHead>
+                        <TableHead className="text-center">Edit</TableHead>
+                        <TableHead className="text-center">Delete</TableHead>
+                        <TableHead className="text-center">Download</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {modulePermissions.map((module) => (
+                        <TableRow key={module.id}>
+                          {/* Module Name */}
+                          <TableCell>{module.name}</TableCell>
+
+                          {/* Permissions checkboxes */}
+                          {['add', 'view', 'edit', 'delete', 'download'].map(
+                            (permission) => (
+                              <TableCell key={permission} className="text-center">
+                                <Checkbox
+                                  checked={Boolean(
+                                    module[permission as keyof ModulePermission]
+                                  )}
+                                  onCheckedChange={(checked: boolean) =>
+                                    handlePermissionChange(
+                                      module.id,
+                                      permission as
+                                      | 'add'
+                                      | 'view'
+                                      | 'edit'
+                                      | 'delete'
+                                      | 'download',
+                                      checked
+                                    )
+                                  }
+                                />
+                              </TableCell>
+                            )
+                          )}
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table></> : ''
+              }
               <CustomTextField
                 label="Bio"
                 name="bio"
                 control={form.control}
                 placeholder="Enter a brief bio"
                 onChange={handleInputChange}
+                value={(eData as IEmployee)?.bio}
                 multiple={true}
               />
 
@@ -276,7 +417,7 @@ export default function EmployeeForm() {
                   accept={{ 'image/*': [] }}
                   // maxFiles={2}
                   maxSize={1024 * 1024 * 2}
-                  // multiple
+                // multiple
                 />
               </FormItem>
 

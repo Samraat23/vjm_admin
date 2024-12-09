@@ -27,7 +27,7 @@ export default function OverViewPage() {
             {/* <Button>Download</Button> */}
           </div>
         </div>
-        <Tabs defaultValue="overview" className="space-y-4">
+        {/* <Tabs defaultValue="overview" className="space-y-4">
           <TabsList>
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
@@ -163,7 +163,8 @@ export default function OverViewPage() {
               </div>
             </div>
           </TabsContent>
-        </Tabs>
+        </Tabs> */}
+        
       </div>
     </PageContainer>
   );

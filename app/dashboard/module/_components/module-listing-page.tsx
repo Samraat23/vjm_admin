@@ -30,9 +30,9 @@ export default function ModuleListingPage({}: TModuleListingPage) {
   useEffect(() => {
     dispatch(fetchModuleList());
     dispatch(setModuleData(null));
-  }, [dispatch]);
+  }, []);
 
-  const module: IModule[] = mData;
+  const moduleData: IModule[] = mData;
   return (
     <PageContainer scrollable>
       <div className="space-y-4">
@@ -46,7 +46,7 @@ export default function ModuleListingPage({}: TModuleListingPage) {
           </Link>
         </div>
         <Separator />
-        <ModuleTable data={module} totalData={totalCount} />
+        <ModuleTable data={moduleData} totalData={totalCount} />
       </div>
     </PageContainer>
   );

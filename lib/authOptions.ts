@@ -2,7 +2,6 @@ import { fetchApi } from "@/services/utlis/fetchApi";
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 
-
 export const authOptions: NextAuthOptions = {
     providers: [
         CredentialsProvider({
@@ -25,16 +24,17 @@ export const authOptions: NextAuthOptions = {
                     if (!response.success) {
                         return null;
                     }
-
+                    // Return the employee object from the API response
                     const employee = response.employee;
                     return {
-                        id: (employee._id as string),
-                        email: employee.email,
+                        id: employee._id,
                         name: employee.name,
-                        role: employee.role,
+                        email: employee.email,
                         image: employee.image,
+                        role: employee.role,
+                        permissionType: employee.permissionType,
+                        accessToken: employee.token, 
                     };
-
                 } catch (error) {
                     return null;
                 }
@@ -43,27 +43,32 @@ export const authOptions: NextAuthOptions = {
         })
     ],
     callbacks: {
-        session: ({ session, token }) => {
+        async jwt({ token, user }) {
+                if (user) {
+                    return {
+                        ...token,
+                        id: user.id,
+                        role: user.role,
+                        accessToken: user.accessToken,
+                        permissionType: user.permissionType,
+                    };
+                }
+                return token;
+    
+        },
+        async session({ session, token }) {
             return {
                 ...session,
-                employee: {
-                    ...session.user,
-                    id: token.id,
-                    role: token.role,
+                user: {
+                  ...session.user,
+                  id: token.id,
+                  role: token.role,
+                  permissionType: token.permissionType,
+                  accessToken: token.accessToken, 
                 },
-            };
+              };
         },
-        jwt: ({ token, user }) => {
-            if (user) {
-                const u = user as unknown as any;
-                return {
-                    ...token,
-                    id: u.id,
-                    role: u.role,
-                };
-            }
-            return token;
-        },
+
     },
     pages: {
         signIn: "/",

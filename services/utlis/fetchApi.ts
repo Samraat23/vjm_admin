@@ -1,3 +1,5 @@
+import { getCurrentEmployee } from "./getCurrentEmployee";
+
 interface Headers {
     [key: string]: string;
 }
@@ -24,11 +26,18 @@ export function createApiInstance(options: ApiInstanceOptions) {
             finalBody = JSON.stringify(body);
         }
 
-        // For file upload (FormData), don't set 'Content-Type' header manually
-        const finalHeaders = body instanceof FormData 
-            ? { ...defaultHeaders, ...headers } 
-            : { ...defaultHeaders, ...headers, 'Content-Type': 'application/json' };
+        // Fetch the authorization token
+        const employee = await getCurrentEmployee();
+        const authHeader: Headers = employee?.accessToken
+            ? { Authorization: `Bearer ${employee.accessToken}` }
+            : {};
 
+        // Merge headers
+        const finalHeaders = body instanceof FormData
+            ? { ...defaultHeaders, ...headers, ...authHeader }
+            : { ...defaultHeaders, ...headers, ...authHeader, 'Content-Type': 'application/json' };
+
+        // Make the API request
         const response = await fetch(`${baseURL}${endpoint}`, {
             method,
             headers: finalHeaders,
@@ -43,7 +52,7 @@ export function createApiInstance(options: ApiInstanceOptions) {
                     errorMsg = errorData.message;
                 }
             } catch (err) {
-                //ignore
+                // Ignore JSON parsing errors
             }
             throw new Error(errorMsg);
         }
@@ -54,5 +63,4 @@ export function createApiInstance(options: ApiInstanceOptions) {
 
 export const fetchApi = createApiInstance({
     baseURL: `${process.env.NEXT_PUBLIC_APP_API_URL}/api/V1`,
-    // Optionally add default headers here
 });

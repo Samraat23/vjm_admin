@@ -3,6 +3,7 @@ import { RootState } from '../store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 
 export type IDepartment = BaseModel & {
+  _id?: string;
   name?: string;
   modulePermissionsList?: ModulePermission[],
   contentPermissions?: ContentPermission;
@@ -32,7 +33,7 @@ const initialState = {
       totalCount: 0,
     }
   } as PaginationState<IDepartment[]>,
-  singelDepartmentState: {
+  singleDepartmentState: {
     data: { name: '', modulePermissionsList: [], contentPermissions: {} as ContentPermission },
     loading: null,
     error: null,
@@ -44,7 +45,6 @@ export const fetchDepartmentList = createAsyncThunk<any, { page?: number, pageSi
   'department/fetchDepartmentList', async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       const { page, pageSize } = input || {};
-      console.log("THe page and pageSize value in the departmentslice is:", page, pageSize)
       dispatch(fetchDepartmentListStart());
       const response = await fetchApi(`/department/all?page=${page}&limit=${pageSize}`, { method: "GET" });
       if (response?.success) {
@@ -70,7 +70,7 @@ export const addEditDepartment = createAsyncThunk<
     try {
       const {
         department: {
-          singelDepartmentState: { data }
+          singleDepartmentState: { data }
         }
       } = getState();
 
@@ -149,36 +149,36 @@ const departmentSlice = createSlice({
     },
     // For HandleInput Change
     setDepartmentData(state, action) {
-      state.singelDepartmentState.data = action.payload;
+      state.singleDepartmentState.data = action.payload;
     },
     updateDepartmentData(state, action) {
-      const oldData = state.singelDepartmentState.data;
-      state.singelDepartmentState.data = { ...oldData, ...action.payload }
+      const oldData = state.singleDepartmentState.data;
+      state.singleDepartmentState.data = { ...oldData, ...action.payload }
     },
     addEditDepartmentStart(state) {
-      state.singelDepartmentState.loading = true;
-      state.singelDepartmentState.error = null;
+      state.singleDepartmentState.loading = true;
+      state.singleDepartmentState.error = null;
     },
     addEditDepartmentSuccess(state) {
-      state.singelDepartmentState.loading = false;
-      state.singelDepartmentState.error = null;
+      state.singleDepartmentState.loading = false;
+      state.singleDepartmentState.error = null;
     },
     addEditDepartmentFailure(state, action) {
-      state.singelDepartmentState.loading = false;
-      state.singelDepartmentState.error = action.payload;
+      state.singleDepartmentState.loading = false;
+      state.singleDepartmentState.error = action.payload;
     },
     fetchSingleDepartmentStart(state) {
-      state.singelDepartmentState.loading = true;
-      state.singelDepartmentState.error = null;
+      state.singleDepartmentState.loading = true;
+      state.singleDepartmentState.error = null;
     },
     fetchSingleDepartmentSuccess(state, action) {
-      state.singelDepartmentState.loading = false;
-      state.singelDepartmentState.data = action.payload;
-      state.singelDepartmentState.error = null;
+      state.singleDepartmentState.loading = false;
+      state.singleDepartmentState.data = action.payload;
+      state.singleDepartmentState.error = null;
     },
     fetchSingleDepartmentFailure(state, action) {
-      state.singelDepartmentState.loading = false;
-      state.singelDepartmentState.error = action.payload;
+      state.singleDepartmentState.loading = false;
+      state.singleDepartmentState.error = action.payload;
     },
   }
 })

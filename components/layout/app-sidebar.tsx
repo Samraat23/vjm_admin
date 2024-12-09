@@ -55,9 +55,9 @@ import { UserNav } from './user-nav';
 import { Button } from '../ui/button';
 
 export const company = {
-  name: 'Admin Dashboard',
+  name: 'VJM BACKEND',
   logo: GalleryVerticalEnd,
-  plan: 'Enterprise'
+  plan: 'Admin Panel'
 };
 
 export default function AppSidebar({
@@ -151,7 +151,7 @@ export default function AppSidebar({
             </SidebarMenu>
           </SidebarGroup>
         </SidebarContent>
-        <SidebarFooter>
+        {/* <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>
               <DropdownMenu>
@@ -217,14 +217,14 @@ export default function AppSidebar({
                       <BadgeCheck />
                       Account
                     </DropdownMenuItem>
-                    {/* <DropdownMenuItem>
+                    <DropdownMenuItem>
                       <CreditCard />
                       Billing
                     </DropdownMenuItem>
                     <DropdownMenuItem>
                       <Bell />
                       Notifications
-                    </DropdownMenuItem> */}
+                    </DropdownMenuItem>
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem>
@@ -235,7 +235,7 @@ export default function AppSidebar({
               </DropdownMenu>
             </SidebarMenuItem>
           </SidebarMenu>
-        </SidebarFooter>
+        </SidebarFooter> */}
         <SidebarRail />
       </Sidebar>
       <SidebarInset>

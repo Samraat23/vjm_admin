@@ -4,7 +4,7 @@ import {
   FormItem,
   FormLabel,
   FormControl,
-  FormMessage
+  FormMessage,
 } from '@/components/ui/form';
 import { FieldValues, FieldPath, Control } from 'react-hook-form';
 import {
@@ -12,16 +12,17 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue
+  SelectValue,
 } from '@/components/ui/select';
 
 interface CustomDropdownProps<TFieldValues extends FieldValues> {
   name: FieldPath<TFieldValues>;
   control: Control<TFieldValues>;
   label: string;
-  placeholder?: string;
-  value?: string;
-  data?: any[];
+  placeholder?: string; // Placeholder for the dropdown
+  value?: string; // Current value of the dropdown
+  defaultValue?: string; // Default value for the dropdown
+  data?: any[]; // Data for dropdown options
   type?: string;
   className?: string;
   errorMsg?: string;
@@ -35,11 +36,12 @@ const CustomDropdown = <TFieldValues extends FieldValues>({
   value,
   label,
   placeholder = '',
+  defaultValue,
   data,
   className,
   errorMsg,
   onChange,
-  loading = false
+  loading = false,
 }: CustomDropdownProps<TFieldValues>) => {
   return (
     <FormField
@@ -51,31 +53,32 @@ const CustomDropdown = <TFieldValues extends FieldValues>({
           <Select
             onValueChange={(selectedValue) => {
               field.onChange(selectedValue); // Update the form state
-              loading;
               if (onChange) {
                 onChange({
                   name,
                   value: selectedValue,
-                  type: 'select'
+                  type: 'select',
                 });
               }
             }}
-            value={value || field.value || undefined}
+            value={value || field.value || defaultValue || undefined} // Prioritize props, then form state, then defaultValue
           >
             <FormControl>
               <SelectTrigger>
-                <SelectValue placeholder={placeholder} />
+                <SelectValue placeholder={placeholder || 'Select an option'} />
               </SelectTrigger>
             </FormControl>
-
             <SelectContent>
-              {data &&
-                Array.isArray(data) &&
-                data.map((item, index) => (
-                  <SelectItem value={item?._id} key={index}>
-                    {item?.name}
-                  </SelectItem>
-                ))}
+              {placeholder && (
+                <SelectItem value="" disabled>
+                  {placeholder} {/* Display placeholder as a disabled option */}
+                </SelectItem>
+              )}
+              {data && Array.isArray(data) && data.map((item) => (
+                <SelectItem value={item._id} key={item._id}>
+                  {item.name}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
           {errorMsg && <FormMessage>{errorMsg}</FormMessage>}
