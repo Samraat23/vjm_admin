@@ -52,8 +52,17 @@ export default function EventForm() {
     }
   });
 
+  const handleDropdownChange = (e: any) => {
+    const { name, value } = e;
+    console.log('This is handle down value', value);
+    dispatch(
+      updateEventData({ [name]: value }) // .then(handleReduxResponse());
+    );
+  };
+
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
+    console.log(`${name} : ${value}`);
 
     dispatch(
       updateEventData({
@@ -73,7 +82,7 @@ export default function EventForm() {
     dispatch(addEditEvent(entityId || null))
       .then((response) => {
         if (response.payload.success) {
-          router.push('/deshbord/events');
+          router.push('/dashboard/events');
           toast.success(response.payload.message);
         }
       })
@@ -109,8 +118,11 @@ export default function EventForm() {
                   value={form.getValues('eventType')}
                   defaultValue={form.getValues('eventType') || ''}
                   loading={eventListLoading ?? false}
-                  data={eventData}
-                  onChange={handleInputChange}
+                  data={[
+                    { name: 'Online', _id: 'online' },
+                    { name: 'Offline', _id: 'offline' }
+                  ]}
+                  onChange={handleDropdownChange}
                 />
                 <CustomDateField
                   control={form.control}
@@ -125,6 +137,8 @@ export default function EventForm() {
                   label="End-Date"
                   name="end_Date"
                   placeholder="Select end date"
+                  value={(eData as IEvent)?.end_Date}
+                  onChange={handleInputChange}
                   minDate="2023-01-01"
                   maxDate="2024-12-31"
                 />

@@ -103,6 +103,8 @@ export const addEditEvent = createAsyncThunk<
 
     dispatch(addEditEventStart());
 
+    console.log('Ths is a Data', data);
+
     if (!data) {
       return rejectWithValue('Please Provide Details');
     }
@@ -117,11 +119,15 @@ export const addEditEvent = createAsyncThunk<
       isPaid: data.isPaid,
       image: data.image
     };
+    console.log(`this is dataOf Requre ${reqData}`);
 
     Object.entries(reqData).forEach(([Key, value]) => {
+      console.log(`this is keyor Value ${Key} : ${value}`);
       if (value !== undefined && value !== null) {
+        console.log(`yuio Tue`);
         formData.append(Key, value as string | Blob);
       }
+      console.log('jjjj');
     });
 
     let response;
