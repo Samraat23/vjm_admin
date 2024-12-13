@@ -1,7 +1,138 @@
+import { FileUploader } from '@/components/file-uploader';
+import PageContainer from '@/components/layout/page-container';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Form, FormItem, FormLabel } from '@/components/ui/form';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import {
+  addEditEvent,
+  IEvent,
+  updateEventData
+} from '@/redux/slices/eventSlice';
+import CustomDropdown from '@/utils/CusomDropdown';
+import CustomTextField from '@/utils/CustomTextField';
+import { useRouter, useSearchParams } from 'next/navigation';
 import React from 'react';
+import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
 
-const EventForm = () => {
-  return <h1>Hello</h1>;
-};
+export default function EventForm() {
+  const params = useSearchParams();
+  const entityId = params.get('id');
+  const dispatch = useAppDispatch();
+  const router = useRouter();
 
-export default EventForm;
+  const {
+    singleEventState: { loading, data: eData }
+  } = useAppSelector((state) => state.event);
+
+  const {
+    eventListState: {
+      loading: eventListLoading,
+      data: eventData = [],
+      pagination: { totalCount }
+    }
+  } = useAppSelector((state) => state.event);
+
+  const {
+    moduleListState: { loading: mLoading, data: mData = {} }
+  } = useAppSelector((state) => state.module);
+  const [files, setFiles] = React.useState<File[]>([]);
+
+  const form = useForm<IEvent>({
+    defaultValues: {
+      title: '',
+      shortdescription: '',
+      eventType: '',
+      start_Date: '',
+      end_Date: ''
+    }
+  });
+
+  const handleInputChange = (e: any) => {
+    const { name, value, type, files, checked } = e.target;
+
+    dispatch(
+      updateEventData({
+        [name]:
+          type === 'file'
+            ? files?.[0]
+            : type === 'checkbox'
+            ? checked
+            : type === 'number'
+            ? Number(value)
+            : value
+      })
+    );
+  };
+
+  function onSubmit() {
+    dispatch(addEditEvent(entityId || null))
+      .then((response) => {
+        if (response.payload.success) {
+          router.push('/deshbord/events');
+          toast.success(response.payload.message);
+        }
+      })
+      .catch((err: any) => toast.error('Error:', err));
+  }
+
+  return (
+    <PageContainer scrollable>
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader>
+          <CardTitle className="text-left text-2xl font-bold">
+            Event Infomation
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <CustomTextField
+                  name="title"
+                  control={form.control}
+                  label="Event Title"
+                  placeholder="Enter your Event Name"
+                  value={(eData as IEvent)?.title}
+                  onChange={handleInputChange}
+                />
+
+                <CustomDropdown
+                  control={form.control}
+                  label="Event Type"
+                  name="eventType"
+                  placeholder="Select a Type of Event"
+                  value={form.getValues('eventType')}
+                  defaultValue={form.getValues('eventType') || ''}
+                  loading={eventListLoading ?? false}
+                  data={eventData}
+                  onChange={handleInputChange}
+                />
+              </div>
+              <CustomTextField
+                name="shortdescription"
+                control={form.control}
+                label="Short Description"
+                value={(eData as IEvent)?.shortdescription}
+                onChange={handleInputChange}
+                multiple={true}
+              />
+              <FormItem className="space-y-3">
+                <FormLabel>Image</FormLabel>
+                <FileUploader
+                  value={files}
+                  onValueChange={setFiles}
+                  accept={{ 'image/*': [] }}
+                  maxSize={1024 * 1024 * 2}
+                />
+              </FormItem>
+
+              <Button type="submit">Submit</Button>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
+    </PageContainer>
+  );
+}

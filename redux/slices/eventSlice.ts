@@ -10,9 +10,9 @@ export type IEvent = BaseModel & {
   status?: string;
   shortdescription?: string;
   eventType?: string;
-  start_Date?: Date;
-  end_Date?: Date;
-  createdAt?: Date;
+  start_Date?: string;
+  end_Date?: string;
+  createdAt?: string;
   isPaid?: Boolean;
   image?: File[];
 };
@@ -199,6 +199,7 @@ export const {
   fetchEventStart,
   fetchEventListSuccess,
   fetchEventFailure,
+  updateEventData,
   addEditEventFailure,
   addEditEventStart,
   addEditEventSuccess
