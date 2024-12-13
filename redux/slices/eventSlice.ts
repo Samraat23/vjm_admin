@@ -115,6 +115,7 @@ export const addEditEvent = createAsyncThunk<
       title: data.title,
       shortdescription: data.shortdescription,
       start_Date: data.start_Date,
+      eventType: data.eventType,
       end_Date: data.end_Date,
       isPaid: data.isPaid,
       image: data.image
