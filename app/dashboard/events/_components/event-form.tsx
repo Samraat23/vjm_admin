@@ -4,6 +4,7 @@ import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormItem, FormLabel } from '@/components/ui/form';
+import { Switch } from '@/components/ui/switch';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import {
   addEditEvent,
@@ -11,7 +12,6 @@ import {
   updateEventData
 } from '@/redux/slices/eventSlice';
 import CustomDropdown from '@/utils/CusomDropdown';
-import DateRangePicker from '@/utils/CustomDataRangePicker';
 import CustomDateField from '@/utils/CustomDateField';
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
