@@ -15,6 +15,7 @@ export type IEvent = BaseModel & {
   createdAt?: string;
   isPaid?: Boolean;
   image?: File[];
+  eventSchedule?: string;
 };
 
 export type IEventUser = BaseModel & {
@@ -118,6 +119,7 @@ export const addEditEvent = createAsyncThunk<
       eventType: data.eventType,
       end_Date: data.end_Date,
       isPaid: data.isPaid,
+      eventSchedule: data.eventSchedule,
       image: data.image
     };
     console.log(`this is dataOf Requre ${reqData}`);

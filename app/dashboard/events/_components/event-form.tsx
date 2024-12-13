@@ -12,6 +12,7 @@ import {
   updateEventData
 } from '@/redux/slices/eventSlice';
 import CustomDropdown from '@/utils/CusomDropdown';
+import { DatePickerWithRange } from '@/utils/CustomDataRangePicker';
 import CustomDateField from '@/utils/CustomDateField';
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -48,7 +49,8 @@ export default function EventForm() {
       shortdescription: '',
       eventType: '',
       start_Date: '',
-      end_Date: ''
+      end_Date: '',
+      eventSchedule: ''
     }
   });
 
@@ -124,32 +126,29 @@ export default function EventForm() {
                   ]}
                   onChange={handleDropdownChange}
                 />
-                <CustomDateField
+                <CustomDropdown
                   control={form.control}
-                  label="Start-Date"
-                  name="start_Date"
-                  placeholder="Select Start Date"
-                  value={(eData as IEvent)?.start_Date}
-                  onChange={handleInputChange}
-                />
-                <CustomDateField
-                  control={form.control}
-                  label="End-Date"
-                  name="end_Date"
-                  placeholder="Select end date"
-                  value={(eData as IEvent)?.end_Date}
-                  onChange={handleInputChange}
-                  minDate="2023-01-01"
-                  maxDate="2024-12-31"
+                  label="Event Schedule"
+                  name="eventSchedule"
+                  placeholder="Select Schedule"
+                  loading={eventListLoading ?? false}
+                  data={[
+                    { name: 'Months', _id: 'months' },
+                    { name: 'Year', _id: 'year' },
+                    { name: 'Date', _id: 'date' }
+                  ]}
+                  onChange={handleDropdownChange}
                 />
               </div>
-              {/* <DateRangePicker 
-                  startDateName="start_Date"
-                  endDateName="end_Date"
-                  control={form.control}
-                  label="Select Date Range"
-                  onChange={handleInputChange}
-              /> */}
+              <DatePickerWithRange
+                defaultRange={{
+                  from: new Date(2022, 1, 1),
+                  to: new Date(2023, 1, 10)
+                }}
+                minDate={new Date(2023, 0, 1)}
+                maxDate={new Date(2023, 11, 31)}
+                onDateChange={(range) => console.log('Selected Range:', range)}
+              />
               <CustomTextField
                 name="shortdescription"
                 control={form.control}
