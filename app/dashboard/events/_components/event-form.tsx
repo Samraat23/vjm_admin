@@ -14,6 +14,7 @@ import {
 import CustomDropdown from '@/utils/CusomDropdown';
 import { DatePickerWithRange } from '@/utils/CustomDataRangePicker';
 import CustomDateField from '@/utils/CustomDateField';
+import CustomRadioSelector from '@/utils/CustomRadioSelector';
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React from 'react';
@@ -50,7 +51,8 @@ export default function EventForm() {
       eventType: '',
       start_Date: '',
       end_Date: '',
-      eventSchedule: ''
+      eventSchedule: '',
+      isPaid: ''
     }
   });
 
@@ -139,8 +141,20 @@ export default function EventForm() {
                   ]}
                   onChange={handleDropdownChange}
                 />
+
+                <CustomRadioSelector
+                  name="isPaid"
+                  control={form.control}
+                  // value = {'admin'}
+                  label="Paid/Free"
+                  options={[
+                    { value: 'free', label: 'Free' },
+                    { value: 'paid', label: 'Paid' }
+                  ]}
+                  onChange={handleDropdownChange}
+                />
               </div>
-              <DatePickerWithRange
+              {/* <DatePickerWithRange
                 defaultRange={{
                   from: new Date(2022, 1, 1),
                   to: new Date(2023, 1, 10)
@@ -148,7 +162,7 @@ export default function EventForm() {
                 minDate={new Date(2023, 0, 1)}
                 maxDate={new Date(2023, 11, 31)}
                 onDateChange={(range) => console.log('Selected Range:', range)}
-              />
+              /> */}
               <CustomTextField
                 name="shortdescription"
                 control={form.control}

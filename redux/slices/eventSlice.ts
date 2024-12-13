@@ -13,7 +13,7 @@ export type IEvent = BaseModel & {
   start_Date?: string;
   end_Date?: string;
   createdAt?: string;
-  isPaid?: Boolean;
+  isPaid?: string;
   image?: File[];
   eventSchedule?: string;
 };
