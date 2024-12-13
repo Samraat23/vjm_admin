@@ -49,7 +49,7 @@ const EventlistingPage = ({}: TEventListingPage) => {
           </Link>
         </div>
         <Separator />
-        <EventTableIndex />
+        <EventTableIndex data={eData} totalData={totalCount} />
       </div>
     </PageContainer>
   );

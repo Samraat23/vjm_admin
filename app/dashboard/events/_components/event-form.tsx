@@ -1,7 +1,7 @@
 import React from 'react';
 
 const EventForm = () => {
-  return <div>LOL</div>;
+  return <h1>Hello</h1>;
 };
 
 export default EventForm;

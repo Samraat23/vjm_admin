@@ -67,8 +67,10 @@ export const fetchEventList = createAsyncThunk<
       const { page, pageSize } = input || {};
       dispatch(fetchEventStart());
       const response = await fetchApi(`/events/all`, { method: 'GET' });
+      console.log(`this is a RS`, response);
 
       if (response?.success) {
+        console.log('True lo');
         dispatch(
           fetchEventListSuccess({
             data: response.event,
@@ -76,6 +78,7 @@ export const fetchEventList = createAsyncThunk<
           })
         );
       } else {
+        console.log('false lol');
         throw new Error('No status or invalid response');
       }
     } catch (error: any) {
