@@ -190,7 +190,7 @@ export const navItems: NavItem[] = [
     items: [
       {
         title: 'List',
-        url: '/dashboard/events/list',
+        url: '/dashboard/events',
         icon: 'userPen'
       }
     ]
