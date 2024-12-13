@@ -1,3 +1,4 @@
+'use client';
 import { FileUploader } from '@/components/file-uploader';
 import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
@@ -10,6 +11,8 @@ import {
   updateEventData
 } from '@/redux/slices/eventSlice';
 import CustomDropdown from '@/utils/CusomDropdown';
+import DateRangePicker from '@/utils/CustomDataRangePicker';
+import CustomDateField from '@/utils/CustomDateField';
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React from 'react';
@@ -109,7 +112,30 @@ export default function EventForm() {
                   data={eventData}
                   onChange={handleInputChange}
                 />
+                <CustomDateField
+                  control={form.control}
+                  label="Start-Date"
+                  name="start_Date"
+                  placeholder="Select Start Date"
+                  value={(eData as IEvent)?.start_Date}
+                  onChange={handleInputChange}
+                />
+                <CustomDateField
+                  control={form.control}
+                  label="End-Date"
+                  name="end_Date"
+                  placeholder="Select end date"
+                  minDate="2023-01-01"
+                  maxDate="2024-12-31"
+                />
               </div>
+              {/* <DateRangePicker 
+                  startDateName="start_Date"
+                  endDateName="end_Date"
+                  control={form.control}
+                  label="Select Date Range"
+                  onChange={handleInputChange}
+              /> */}
               <CustomTextField
                 name="shortdescription"
                 control={form.control}
