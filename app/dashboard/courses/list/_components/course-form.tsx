@@ -33,6 +33,7 @@ export default function Courseform() {
   const {
     singleCourseState: { loading, data: eData = [] }
   } = useAppSelector((state) => state.course);
+  const [imageFiles, setImageFiles] = React.useState<File[]>([]);
   const [files, setFiles] = React.useState<File[]>([]);
 
   const form = useForm({
@@ -167,9 +168,9 @@ export default function Courseform() {
                               <FormItem className="space-y-3">
                                 <FormLabel>Image</FormLabel>
                                 <FileUploader
-                                  value={files}
+                                  value={imageFiles}
                                   onChange={handleInputChange}
-                                  onValueChange={setFiles}
+                                  onValueChange={setImageFiles}
                                   accept={{ 'image/*': [] }}
                                   maxSize={1024 * 1024 * 2}
                                 />

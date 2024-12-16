@@ -17,7 +17,7 @@ import CustomDateField from '@/utils/CustomDateField';
 import CustomRadioSelector from '@/utils/CustomRadioSelector';
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
@@ -87,11 +87,25 @@ export default function EventForm() {
       .then((response) => {
         if (response.payload.success) {
           router.push('/dashboard/events');
-          toast.success(response.payload.message);
+          toast.success('Successfully....');
         }
       })
       .catch((err: any) => toast.error('Error:', err));
   }
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files) {
+      // Convert FileList to an array and update state
+      setFiles(Array.from(event.target.files));
+    }
+  };
+
+  useEffect(() => {
+    console.log(`this is a Files ${files} or files ${files.length}`);
+    if (files && files?.length > 0) {
+      dispatch(updateEventData({ image: files }));
+    }
+  }, [files, dispatch]);
 
   return (
     <PageContainer scrollable>
@@ -174,9 +188,11 @@ export default function EventForm() {
               <FormItem className="space-y-3">
                 <FormLabel>Image</FormLabel>
                 <FileUploader
-                  value={files}
+                  // value={files}
                   onValueChange={setFiles}
+                  onChange={handleFileChange}
                   accept={{ 'image/*': [] }}
+                  multiple
                   maxSize={1024 * 1024 * 2}
                 />
               </FormItem>
