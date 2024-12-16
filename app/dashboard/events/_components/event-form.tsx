@@ -4,7 +4,6 @@ import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormItem, FormLabel } from '@/components/ui/form';
-import { Switch } from '@/components/ui/switch';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import {
   addEditEvent,
@@ -12,7 +11,6 @@ import {
   updateEventData
 } from '@/redux/slices/eventSlice';
 import CustomDropdown from '@/utils/CusomDropdown';
-import { DatePickerWithRange } from '@/utils/CustomDataRangePicker';
 import CustomDateField from '@/utils/CustomDateField';
 import CustomRadioSelector from '@/utils/CustomRadioSelector';
 import CustomTextField from '@/utils/CustomTextField';
@@ -39,10 +37,8 @@ export default function EventForm() {
     }
   } = useAppSelector((state) => state.event);
 
-  const {
-    moduleListState: { loading: mLoading, data: mData = {} }
-  } = useAppSelector((state) => state.module);
-  const [files, setFiles] = React.useState<File[]>([]);
+  const [bannerFiles, setBannerFiles] = React.useState<File[]>([]);
+  const [contentFiles, setContentFiles] = React.useState<File[]>([]);
 
   const form = useForm<IEvent>({
     defaultValues: {
@@ -58,16 +54,11 @@ export default function EventForm() {
 
   const handleDropdownChange = (e: any) => {
     const { name, value } = e;
-    console.log('This is handle down value', value);
-    dispatch(
-      updateEventData({ [name]: value }) // .then(handleReduxResponse());
-    );
+    dispatch(updateEventData({ [name]: value }));
   };
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-    console.log(`${name} : ${value}`);
-
     dispatch(
       updateEventData({
         [name]:
@@ -87,32 +78,30 @@ export default function EventForm() {
       .then((response) => {
         if (response.payload.success) {
           router.push('/dashboard/events');
-          toast.success('Successfully....');
+          toast.success('Successfully saved.');
         }
       })
       .catch((err: any) => toast.error('Error:', err));
   }
 
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files) {
-      // Convert FileList to an array and update state
-      setFiles(Array.from(event.target.files));
+  useEffect(() => {
+    if (bannerFiles.length > 0) {
+      dispatch(updateEventData({ image: bannerFiles }));
     }
-  };
+  }, [bannerFiles, dispatch]);
 
   useEffect(() => {
-    console.log(`this is a Files ${files} or files ${files.length}`);
-    if (files && files?.length > 0) {
-      dispatch(updateEventData({ image: files }));
+    if (contentFiles.length > 0) {
+      dispatch(updateEventData({ contentImages: contentFiles }));
     }
-  }, [files, dispatch]);
+  }, [contentFiles, dispatch]);
 
   return (
     <PageContainer scrollable>
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Event Infomation
+            Event Information
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -142,6 +131,7 @@ export default function EventForm() {
                   ]}
                   onChange={handleDropdownChange}
                 />
+
                 <CustomDropdown
                   control={form.control}
                   label="Event Schedule"
@@ -159,7 +149,6 @@ export default function EventForm() {
                 <CustomRadioSelector
                   name="isPaid"
                   control={form.control}
-                  // value = {'admin'}
                   label="Paid/Free"
                   options={[
                     { value: 'free', label: 'Free' },
@@ -167,33 +156,42 @@ export default function EventForm() {
                   ]}
                   onChange={handleDropdownChange}
                 />
+
+                <CustomDateField
+                  label="Date"
+                  name="start_Date"
+                  value={(eData as IEvent)?.start_Date}
+                  onChange={handleInputChange}
+                  control={form.control}
+                />
               </div>
-              {/* <DatePickerWithRange
-                defaultRange={{
-                  from: new Date(2022, 1, 1),
-                  to: new Date(2023, 1, 10)
-                }}
-                minDate={new Date(2023, 0, 1)}
-                maxDate={new Date(2023, 11, 31)}
-                onDateChange={(range) => console.log('Selected Range:', range)}
-              /> */}
+
               <CustomTextField
                 name="shortdescription"
                 control={form.control}
                 label="Short Description"
                 value={(eData as IEvent)?.shortdescription}
                 onChange={handleInputChange}
-                multiple={true}
               />
+
+              {/* Banner Image Upload */}
               <FormItem className="space-y-3">
-                <FormLabel>Image</FormLabel>
+                <FormLabel>Banner Image</FormLabel>
                 <FileUploader
-                  // value={files}
-                  onValueChange={setFiles}
-                  onChange={handleFileChange}
+                  onValueChange={setBannerFiles}
                   accept={{ 'image/*': [] }}
-                  multiple
-                  maxSize={1024 * 1024 * 2}
+                  maxSize={1024 * 1024 * 2} // 2MB
+                />
+              </FormItem>
+
+              {/* Content Images Upload */}
+              <FormItem className="space-y-3">
+                <FormLabel>Content Images</FormLabel>
+                <FileUploader
+                  onValueChange={setContentFiles}
+                  accept={{ 'image/*': [] }}
+                  multiple={true}
+                  maxSize={1024 * 1024 * 2} // 2MB
                 />
               </FormItem>
 
