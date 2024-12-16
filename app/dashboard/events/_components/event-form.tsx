@@ -79,6 +79,11 @@ export default function EventForm() {
         if (response.payload.success) {
           router.push('/dashboard/events');
           toast.success('Successfully saved.');
+
+          // Reset the form after successful submission
+          form.reset();
+          setBannerFiles([]);
+          setContentFiles([]);
         }
       })
       .catch((err: any) => toast.error('Error:', err));
@@ -113,7 +118,6 @@ export default function EventForm() {
                   control={form.control}
                   label="Event Title"
                   placeholder="Enter your Event Name"
-                  value={(eData as IEvent)?.title}
                   onChange={handleInputChange}
                 />
 
@@ -170,7 +174,6 @@ export default function EventForm() {
                 name="shortdescription"
                 control={form.control}
                 label="Short Description"
-                value={(eData as IEvent)?.shortdescription}
                 onChange={handleInputChange}
               />
 
