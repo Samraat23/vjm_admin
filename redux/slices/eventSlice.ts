@@ -124,12 +124,18 @@ export const addEditEvent = createAsyncThunk<
 
     console.log(`this is data Requre ${reqData}`);
 
+    // Iterate through reqData and append each key-value pair to formData
     Object.entries(reqData).forEach(([key, value]) => {
-      console.log(`this is keyor Value ${key} : ${value}`);
-
       if (value !== undefined && value !== null) {
-        console.log(`${key} or ${value}`);
-        formData.append(key, value as string | Blob);
+        if (key === 'image' && Array.isArray(value)) {
+          // If the key is 'image' and the value is an array, append each file
+          value.forEach((file: File) => {
+            formData.append(`banner_image`, file); // Use indexed keys if multiple images
+          });
+        } else {
+          // Append other values as strings
+          formData.append(key, value as string | Blob);
+        }
       }
     });
 

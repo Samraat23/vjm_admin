@@ -93,7 +93,7 @@ export default function EventForm() {
     if (bannerFiles.length > 0) {
       dispatch(updateEventData({ image: bannerFiles }));
     }
-  }, [bannerFiles, dispatch]);
+  }, [bannerFiles]);
 
   useEffect(() => {
     if (contentFiles.length > 0) {
