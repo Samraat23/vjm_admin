@@ -68,10 +68,8 @@ export const fetchEventList = createAsyncThunk<
       const { page, pageSize } = input || {};
       dispatch(fetchEventStart());
       const response = await fetchApi(`/events/all`, { method: 'GET' });
-      console.log(`this is a RS`, response);
 
       if (response?.success) {
-        console.log('True lo');
         dispatch(
           fetchEventListSuccess({
             data: response.event,
@@ -104,9 +102,10 @@ export const addEditEvent = createAsyncThunk<
 
     dispatch(addEditEventStart());
 
-    console.log('Ths is a Data', data);
+    console.log('Ths is the Data', data);
 
     if (!data) {
+      console.log(`!data reject`);
       return rejectWithValue('Please Provide Details');
     }
 
@@ -122,15 +121,16 @@ export const addEditEvent = createAsyncThunk<
       eventSchedule: data.eventSchedule,
       image: data.image
     };
-    console.log(`this is dataOf Requre ${reqData}`);
 
-    Object.entries(reqData).forEach(([Key, value]) => {
-      console.log(`this is keyor Value ${Key} : ${value}`);
+    console.log(`this is data Requre ${reqData}`);
+
+    Object.entries(reqData).forEach(([key, value]) => {
+      console.log(`this is keyor Value ${key} : ${value}`);
+
       if (value !== undefined && value !== null) {
-        console.log(`yuio Tue`);
-        formData.append(Key, value as string | Blob);
+        console.log(`${key} or ${value}`);
+        formData.append(key, value as string | Blob);
       }
-      console.log('jjjj');
     });
 
     let response;
