@@ -49,7 +49,8 @@ export default function EventForm() {
       end_Date: '',
       eventSchedule: '',
       isPaid: ''
-    }
+    },
+    mode: 'onBlur'
   });
 
   const handleDropdownChange = (e: any) => {
