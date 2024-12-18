@@ -44,7 +44,7 @@ export const fetchWallpaperList = createAsyncThunk<
     try {
       const { page, pageSize } = input || {};
       dispatch(fetchWallpaperStart());
-      const response = await fetchApi(`/wallpaper`, { method: 'GET' });
+      const response = await fetchApi(`/wallpapers`, { method: 'GET' });
 
       if (response?.success) {
         dispatch(
@@ -86,7 +86,9 @@ export const addEditWallpaper = createAsyncThunk<
 
       let formData = new FormData();
 
-      const reqData: any = {};
+      const reqData: any = {
+        payment_type: data.payment_type
+      };
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
@@ -179,7 +181,8 @@ export const {
   updateWallpaperData,
   addEditWallpaperFailure,
   addEditWallpaperStart,
-  addEditWallpaperSuccess
+  addEditWallpaperSuccess,
+  setWallpaperData
 } = wallpaperSlice.actions;
 
 export default wallpaperSlice.reducer;

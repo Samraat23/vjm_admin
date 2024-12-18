@@ -144,6 +144,13 @@ export const navItems: NavItem[] = [
     isActive: false,
     items: [] // No child items
   },
+  {
+    title: 'Wallpaper',
+    url: '/dashboard/wallpaper',
+    icon: 'media',
+    isActive: false,
+    items: [] // No child items
+  },
   // {
   //   title: `Modules`,
   //   url: '/dashboard/module',
