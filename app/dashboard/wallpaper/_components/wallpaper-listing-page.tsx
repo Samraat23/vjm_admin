@@ -13,6 +13,7 @@ import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
+import WallpaperTable from './wallpaper-tables';
 
 export default function WallpaperListingPage() {
   const dispatch = useAppDispatch();
@@ -49,6 +50,7 @@ export default function WallpaperListingPage() {
           </Link>
         </div>
         <Separator />
+        <WallpaperTable data={dData} totalData={totalCount} />
       </div>
     </PageContainer>
   );
