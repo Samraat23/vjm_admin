@@ -8,13 +8,13 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { IEvent } from '@/redux/slices/eventSlice';
+import { IWallpaper } from '@/redux/slices/wallpaperSlice';
 import { Edit, MoreHorizontal, Trash } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: IEvent;
+  data: IWallpaper;
 }
 
 export const CellAction: React.FC<CellActionProps> = ({ data }) => {
@@ -43,7 +43,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuLabel>Actions</DropdownMenuLabel>
           <DropdownMenuItem
             onClick={() =>
-              router.push(`/dashboard/wallpapers/edit?id=${data._id}`)
+              router.push(`/dashboard/wallpaper/edit?id=${data._id}`)
             }
           >
             <Edit className="mr-2 h-4 w-4" /> Update

@@ -1,7 +1,8 @@
 import React from 'react';
+import WallpaperViewPage from '../_components/wallpaper-view-page';
 
 const Page = () => {
-  return <div></div>;
+  return <WallpaperViewPage />;
 };
 
 export default Page;

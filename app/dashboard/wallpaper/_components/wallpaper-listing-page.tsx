@@ -43,7 +43,7 @@ export default function WallpaperListingPage() {
             description="Life Imagination"
           />
           <Link
-            href={'/deshboard/wallpaper/add'}
+            href={'/dashboard/wallpaper/add'}
             className={buttonVariants({ variant: 'default' })}
           >
             <Plus className="mr-2 h-4 w-4" /> Add New

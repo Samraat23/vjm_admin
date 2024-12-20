@@ -45,11 +45,12 @@ export const fetchWallpaperList = createAsyncThunk<
       const { page, pageSize } = input || {};
       dispatch(fetchWallpaperStart());
       const response = await fetchApi(`/wallpapers`, { method: 'GET' });
+      console.log('Respose data', response);
 
       if (response?.success) {
         dispatch(
           fetchWallpaperListSuccess({
-            data: response.wallpaper,
+            data: response.wallpapers,
             totalCount: response.totalCount
           })
         );
@@ -81,29 +82,45 @@ export const addEditWallpaper = createAsyncThunk<
       dispatch(addEditWallpaperStart());
 
       if (!data) {
-        return rejectWithValue('Please Provide Details');
+        return rejectWithValue('Please provide all required details.');
       }
 
       let formData = new FormData();
 
+      // Add regular fields
       const reqData: any = {
-        payment_type: data.payment_type
+        payment_type: data.payment_type,
+        category: data.category
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
-          if (key === 'image' && Array.isArray(value)) {
-            value.forEach((file: File) => {
-              formData.append(`thumbnail_image`, file);
-            });
-          } else {
-            formData.append(key, value as string | Blob);
-          }
+          formData.append(key, value as string | Blob);
         }
       });
 
-      let response;
+      // Add thumbnail_image (single file)
+      if (data.thumbnail_image && Array.isArray(data.thumbnail_image)) {
+        data.thumbnail_image.forEach((file) => {
+          formData.append('thumbnail_image', file);
+        });
+      }
 
+      // Add files (multiple files)
+      if (data.files && Array.isArray(data.files)) {
+        data.files.forEach((fileField: FileField) => {
+          if (fileField.file) {
+            formData.append('files', fileField.file);
+          }
+        });
+      }
+
+      // Debugging the FormData
+      // for (const [key, value] of formData.entries()) {
+      //   console.log(key, value);
+      // }
+
+      let response;
       if (!entityId) {
         response = await fetchApi('/wallpaper/create', {
           method: 'POST',
@@ -121,13 +138,43 @@ export const addEditWallpaper = createAsyncThunk<
         dispatch(fetchWallpaperList());
         return response;
       } else {
-        const errorMsg = response?.data?.message ?? 'Something went wrong!!';
+        const errorMsg = response?.data?.message ?? 'Something went wrong!';
         dispatch(addEditWallpaperFailure(errorMsg));
         return rejectWithValue(errorMsg);
       }
     } catch (error: any) {
-      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      const errorMsg = error?.message ?? 'Something went wrong!';
       dispatch(addEditWallpaperFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const fetchSingleWallpaper = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'wallpaper/getsingleeallpaper',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      dispatch(fetchSingleWallpaperStart());
+      const response = await fetchApi(`/wallpaper/${entityId}`, {
+        method: 'GET'
+      });
+
+      if (response?.success) {
+        response.wallpaper = response.wallpaper._id;
+        dispatch(fetchSingleWallpaperSuccess(response.wallpaper));
+        return response;
+      } else {
+        let errorMsg = response?.data?.message || 'Something Went Wrong';
+        dispatch(fetchSingleWallpaperFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      let errorMsg = error?.message || 'Something Went Wrong';
+      dispatch(fetchSingleWallpaperFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
@@ -170,6 +217,19 @@ const wallpaperSlice = createSlice({
     addEditWallpaperFailure(state, action) {
       state.singleWallpaperState.loading = false;
       state.singleWallpaperState.error = action.payload;
+    },
+    fetchSingleWallpaperStart(state) {
+      state.singleWallpaperState.loading = true;
+      state.singleWallpaperState.error = null;
+    },
+    fetchSingleWallpaperSuccess(state, action) {
+      state.singleWallpaperState.loading = false;
+      state.singleWallpaperState.data = action.payload;
+      state.singleWallpaperState.error = null;
+    },
+    fetchSingleWallpaperFailure(state, action) {
+      state.singleWallpaperState.loading = false;
+      state.singleWallpaperState.error = null;
     }
   }
 });
@@ -182,7 +242,10 @@ export const {
   addEditWallpaperFailure,
   addEditWallpaperStart,
   addEditWallpaperSuccess,
-  setWallpaperData
+  setWallpaperData,
+  fetchSingleWallpaperFailure,
+  fetchSingleWallpaperStart,
+  fetchSingleWallpaperSuccess
 } = wallpaperSlice.actions;
 
 export default wallpaperSlice.reducer;
