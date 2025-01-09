@@ -194,5 +194,23 @@ export const navItems: NavItem[] = [
         icon: 'userPen'
       }
     ]
+  },
+  {
+    title: `Wisdom`,
+    url: `#`,
+    icon: 'moon',
+    isActive: false,
+    items: [
+      {
+        title: 'Category',
+        url: '/dashboard/wisdom/category',
+        icon: 'userPen'
+      },
+      {
+        title: 'List',
+        url: '/dashboard/wisdom/list',
+        icon: 'userPen'
+      }
+    ]
   }
 ];

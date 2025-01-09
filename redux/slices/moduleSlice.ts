@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { RootState } from '../store';
 import { fetchApi } from '@/services/utlis/fetchApi';
+import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 
 export type IModule = BaseModel & {
   name?: string;

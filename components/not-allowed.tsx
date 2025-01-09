@@ -7,7 +7,7 @@ type TEmployeeNotAllowedProps = {
     cardDescription?: string | null;
     cardContent?: string | null;
 }
-export default function EmployeeNotAllwoed({ cardTitle = "Access Denied", cardDescription = "You do not have permission to view this page", cardContent = "If you believe this is an error, please contact your administrator or support team." }: TEmployeeNotAllowedProps) {
+export default function EmployeeNotAllowed({ cardTitle = "Access Denied", cardDescription = "You do not have permission to view this page", cardContent = "If you believe this is an error, please contact your administrator or support team." }: TEmployeeNotAllowedProps) {
     const isServer = process.env.IS_SERVER_FLAG ? true : false;
     return (
         <>

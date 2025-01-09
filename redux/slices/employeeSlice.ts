@@ -7,22 +7,21 @@ import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 
 export type IEmployee = BaseModel & {
   _id?: string;
-  name?: string;
-  phone?: string;
-  countryCode?: string;
-  email?: string;
-  department?: string | IDepartment;
   image?: File[];
-  password?: string;
-  role?: string;
-  isVerified?: Boolean;
-  bio?: string;
-  status?: Boolean;
-  permissionType?: string;
+  email: string;
+  name: string;
+  phone: string;
+  department: IDepartment;
+  departmentId: string;
+  countryCode: string;
+  password: string;
+  bio: string;
+  permissionType: string;
+  role: string;
+  modulePermissionList: ModulePermission[];
   last_login?: Date;
-  createdBy?: IEmployee;
-  // permissions,
-  modulePermissionList?: ModulePermission[];
+  createdBy?: string;
+  status?: Boolean;
 };
 
 export type ICurrentModulePermission = BaseModel & {

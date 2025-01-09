@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { RootState } from '../store';
 import { fetchApi } from '@/services/utlis/fetchApi';
+import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 
 export type IDepartment = BaseModel & {
   _id?: string;
@@ -15,6 +16,8 @@ export type ContentPermission = {
 }
 
 export type ModulePermission = {
+  id: string;
+  name: string;
   add?: boolean;
   view?: boolean;
   edit?: boolean;

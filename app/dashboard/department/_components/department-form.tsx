@@ -220,7 +220,7 @@ export default function DepartmentForm() {
               <div className="grid grid-cols-1 gap-6 md:grid-cols-1">
                 <CustomTextField
                   name="name"
-                  control={form.control}
+                  // control={form.control}
                   label="Name"
                   placeholder="Enter Your Department Name"
                   value={(dData as IDepartment)?.name}

@@ -114,7 +114,8 @@ export default function EmployeeForm() {
     // resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
-      department: '',
+      department: {},
+      departmentId: '',
       email: '',
       phone: '',
       bio: '',
@@ -149,29 +150,35 @@ export default function EmployeeForm() {
   React.useEffect(() => {
     if (eData && entityId) {
       const modulePermissionsList = (eData as IEmployee)?.modulePermissionList;
-      // const {name, email, phone, countryCode, password, bio , role , permissionType} = eData;
-      form.setValue('email', (eData as IEmployee)?.email || '');
-      form.setValue('name', (eData as IEmployee)?.name || '');
-      form.setValue('phone', (eData as IEmployee)?.phone || '');
-      form.setValue('department', ((eData as IEmployee)?.department as IDepartment)?._id || '');
-      form.setValue('countryCode', (eData as IEmployee)?.countryCode || '');
-      form.setValue('password', (eData as IEmployee)?.password || '');
-      form.setValue('bio', (eData as IEmployee)?.bio || '');
-      form.setValue('permissionType', (eData as IEmployee)?.permissionType ?? '');
-      form.setValue('role', (eData as IEmployee)?.role || '');
 
-      const permissions = modulePermissionsList?.map((module: any) => ({
-        id: module.id,
-        name: module.name,
-        add: module.add,
-        view: module.view,
-        edit: module.edit,
-        delete: module.delete,
-        download: module.download,
-      })) || [];
+      form.setValue('email', (eData as IEmployee)?.email || '');
+      form.setValue('name', eData.name || '');
+      form.setValue('phone', eData.phone || '');
+      form.setValue('department', (eData as IEmployee)?.department);
+      form.setValue(
+        'departmentId',
+        ((eData as IEmployee)?.departmentId || '')
+      );
+      form.setValue('countryCode', eData.countryCode || '');
+      form.setValue('password', eData.password || '');
+      form.setValue('bio', eData.bio || '');
+      form.setValue('permissionType', eData.permissionType ?? 'default');
+      form.setValue('role', eData.role || 'employee');
+
+      const permissions =
+        modulePermissionsList?.map((module: ModulePermission) => ({
+          id: module.id,
+          name: module.name,
+          add: module.add,
+          view: module.view,
+          edit: module.edit,
+          delete: module.delete,
+          download: module.download
+        })) || [];
       setModulePermissions(permissions);
     }
-  }, [eData, entityId, form])
+  }, [eData, entityId, form]);
+
 
   // Handle Input Change
   const handleInputChange = (e: any) => {
@@ -245,9 +252,10 @@ export default function EmployeeForm() {
 
   useEffect(() => {
     dispatch(fetchDepartmentList({ page: 1, pageSize: 1000 }));
-    dispatch(fetchModuleList({page: 1, pageSize: 500}))
+    dispatch(fetchModuleList({ page: 1, pageSize: 500 }))
   }, [dispatch]);
 
+  console.log("The eData value is:", eData)
   return (
     <PageContainer scrollable>
       <Card className="mx-auto mb-16 w-full">
@@ -275,8 +283,8 @@ export default function EmployeeForm() {
                   label="Department"
                   name="department"
                   placeholder="Select a Department"
-                  value={form.getValues('department')} // Use the value from the form state
-                  defaultValue={form.getValues('department') || ''} // Set the default value if available
+                  value={form.getValues('department') as string} // Use the value from the form state
+                  defaultValue={form.getValues('department') || ''}
                   loading={departmentListLoading ?? false}
                   data={departmentData}
                   onChange={handleDropdownChange}

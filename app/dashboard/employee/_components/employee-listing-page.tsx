@@ -16,6 +16,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
+import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
 
 
 type TEmployeeListingPage = {
@@ -53,9 +54,11 @@ export default function EmployeeListingPage({ currentEmp, empPermissions }: TEmp
   const employee: IEmployee[] = eData;
 
 
+  console.log("The Emp Permission Value is:", empPermissions)
+
   if (empPermissions?.permission?.view === false) {
     return (
-      <EmployeeNotAllwoed cardTitle={"Access Denied"} cardDescription={"You do not have permission to view this page"} cardContent={"If you believe this is an error, please contact your administrator or support team."}/>
+      <EmployeeNotAllwoed cardTitle={"Access Denied"} cardDescription={"You do not have permission to view this page"} cardContent={"If you believe this is an error, please contact your administrator or support team."} />
     );
   } else {
     return (
@@ -69,27 +72,8 @@ export default function EmployeeListingPage({ currentEmp, empPermissions }: TEmp
             >
               <Plus className="mr-2 h-4 w-4" /> Add New
             </Link> :
-              <>
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button>
-                      <Plus className='mr-2 h-4 w-4' /> Add New
-                    </Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>Permission Denied</AlertDialogTitle>
-
-                    </AlertDialogHeader>
-                    <AlertDialogDescription>
-                      You do not have permission to add new employee. Please contact the administrator for access.
-                    </AlertDialogDescription>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Close</AlertDialogCancel>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-              </>}
+              <EmployeeNotAllowedToAdd />
+            }
           </div>
           <Separator />
           <EmployeeTable data={employee} totalData={totalCount} />
@@ -97,6 +81,4 @@ export default function EmployeeListingPage({ currentEmp, empPermissions }: TEmp
       </PageContainer>
     );
   }
-
-
 }

@@ -94,7 +94,7 @@ export default function DepartmentTable({
       accessorKey: 'createdBy',
       header: 'CREATED BY',
       cell: ({ row }) => {
-        return <>{row.original.createdBy?.name}</>;
+        return <>{row.original.createdBy?.name || ''}</>;
       }
     },
     {
