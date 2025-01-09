@@ -3,6 +3,8 @@ import employeeReducer from './slices/employeeSlice';
 import departmentReducer from './slices/departmentSlice';
 import moduleReducer from './slices/moduleSlice';
 import courseReducer from './slices/courseSlice';
+import eventReducer from './slices/eventSlice';
+import wallpaperReducer from './slices/wallpaperSlice';
 import wisdomReducer from './slices/wisdomSlice';
 
 export const makeStore = () => {
@@ -12,6 +14,8 @@ export const makeStore = () => {
       department: departmentReducer,
       module: moduleReducer,
       course: courseReducer,
+      event: eventReducer,
+      wallpaper: wallpaperReducer,
       wisdom: wisdomReducer,
     }
   });

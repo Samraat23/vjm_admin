@@ -33,6 +33,7 @@ export default function Courseform() {
   const {
     singleCourseState: { loading, data: eData = [] }
   } = useAppSelector((state) => state.course);
+  const [imageFiles, setImageFiles] = React.useState<File[]>([]);
   const [files, setFiles] = React.useState<File[]>([]);
 
   const form = useForm({
@@ -66,6 +67,8 @@ export default function Courseform() {
   };
 
   function onSubmit() {
+    console.log('This is a EntityId', entityId);
+
     dispatch(addEditCourse(entityId));
   }
 
@@ -138,7 +141,7 @@ export default function Courseform() {
                               <Input
                                 name="web_eng_title"
                                 placeholder="Enter your Title"
-                                aria-controls={form.control}
+                                // aria-controls={form.control}
                                 value={(eData as ICourse)?.web_eng_title}
                                 onChange={handleInputChange}
                               />
@@ -148,7 +151,7 @@ export default function Courseform() {
                               <Input
                                 name="web_eng_text"
                                 placeholder="Enter Your Text"
-                                aria-controls={form.control}
+                                // aria-controls={form.control}
                                 value={(eData as ICourse)?.web_eng_text}
                                 onChange={handleInputChange}
                               />
@@ -165,9 +168,9 @@ export default function Courseform() {
                               <FormItem className="space-y-3">
                                 <FormLabel>Image</FormLabel>
                                 <FileUploader
-                                  value={files}
+                                  value={imageFiles}
                                   onChange={handleInputChange}
-                                  onValueChange={setFiles}
+                                  onValueChange={setImageFiles}
                                   accept={{ 'image/*': [] }}
                                   maxSize={1024 * 1024 * 2}
                                 />
