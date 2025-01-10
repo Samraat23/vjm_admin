@@ -16,6 +16,7 @@ interface CustomTextFieldProps {
   type?: string;
   multiple?: boolean;
   className?: string;
+  required?: boolean;
   errorMsg?: string;
   onChange?: (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -30,12 +31,13 @@ const CustomTextField = ({
   placeholder = '',
   type = 'text',
   className,
+  required = false,
   errorMsg,
   onChange
 }: CustomTextFieldProps) => {
   return (
     <FormItem>
-      <FormLabel>{label}</FormLabel>
+      <FormLabel>{label}{"    "}{required && <span className="text-red-600">*</span>}</FormLabel>
       <FormControl>
         {multiple ? (
           <Textarea

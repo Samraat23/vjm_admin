@@ -219,5 +219,12 @@ export const navItems: NavItem[] = [
         icon: 'userPen'
       }
     ]
-  }
+  },
+  {
+    title: 'Tags',
+    url: '/dashboard/tags',
+    icon: 'settings',
+    isActive: false,
+    items: [] // No child items
+  },
 ];

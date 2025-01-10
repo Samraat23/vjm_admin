@@ -1,5 +1,5 @@
 'use client';
-import { FileUploader } from '@/components/file-uploader';
+import { FileCard, FileUploader } from '@/components/file-uploader';
 import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import {
@@ -22,6 +22,10 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
+import ReactQuill from 'react-quill';
+import { ReactQuillModuels } from '@/utils/ReactQuillModules';
+import 'react-quill/dist/quill.snow.css';
+
 
 export default function CategoryForm() {
     const params = useSearchParams();
@@ -30,7 +34,6 @@ export default function CategoryForm() {
     const router = useRouter();
     const { singleWisdomCategoryState: { loading, data: cData = [] } } = useAppSelector((state) => state.wisdom)
     const [files, setFiles] = React.useState<File[]>([]);
-
     const [bannerImage, setBannerImage] = React.useState<File | null>(null);
     const [logoImage, setLogoImage] = React.useState<File | null>(null);
     const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
@@ -65,7 +68,6 @@ export default function CategoryForm() {
     }, [(cData as IWisdomCategory)?.name]);
 
 
-    console.log("The form slug value  is:", form.getValues('slug'))
     useEffect(() => {
         if (entityId) {
             dispatch(fetchSingleWisdomCategory(entityId))
@@ -101,6 +103,23 @@ export default function CategoryForm() {
 
     const handleSubmit = () => {
         console.log("The handleSubmit Button is Called");
+        const requiredFields: (keyof IWisdomCategory)[] = ["name", "slug"];
+
+        const missingFields = requiredFields.filter(
+            (field) => !(cData as IWisdomCategory)?.[field]
+        );
+
+        if (missingFields.length > 0) {
+            const fieldLabels: { [key in keyof IWisdomCategory]?: string } = {
+                name: "Name",
+                slug: "Slug",
+            };
+
+            const missingFieldLabels = missingFields.map((field) => fieldLabels[field] || field);
+            toast.error(`Please fill the required fields: ${missingFieldLabels.join(", ")}`);
+            return;
+        }
+
         try {
             dispatch(addEditWisdomCategory(entityId || null)).then((response: any) => {
                 console.log("The response value is:", response)
@@ -117,6 +136,9 @@ export default function CategoryForm() {
             );
         }
     }
+
+    console.log("The bannerImage type value is:", typeof (cData as IWisdomCategory)?.banner_image === "string")
+
     return (
         <PageContainer scrollable>
             <Card className="mx-auto mb-16 w-full">
@@ -166,11 +188,13 @@ export default function CategoryForm() {
                                                             name="name"
                                                             // control={form.control}
                                                             label="Name"
+                                                            required={true}
                                                             placeholder="Enter your Wisdom Category Name"
                                                             value={(cData as IWisdomCategory)?.name}
                                                             onChange={handleInputChange}
                                                         />
                                                         <CustomTextField
+                                                            required={true}
                                                             name="slug"
                                                             // control={form.control}
                                                             label="Slug"
@@ -217,14 +241,20 @@ export default function CategoryForm() {
                                                             <FileUploader
                                                                 value={bannerImage ? [bannerImage] : []}
                                                                 onValueChange={(newFiles: any) => {
-                                                                    console.log("The newFiles value is:", newFiles);
-                                                                    // Ensure proper handling of the files, and set state accordingly
                                                                     setBannerImage(newFiles[0] || null);
                                                                     handleInputChange({ target: { name: 'banner_image', type: "file", files: newFiles } });
                                                                 }}
                                                                 accept={{ 'image/*': [] }}
-                                                                maxSize={1024 * 1024 * 2} // 2MB max size
-                                                            />
+                                                                maxSize={1024 * 1024 * 2}
+                                                            /> <>
+                                                                {typeof (cData as IWisdomCategory)?.banner_image === "string" && (<>
+                                                                    <div className="max-h-48 space-y-4">
+                                                                        <FileCard
+                                                                            existingImageURL={(cData as IWisdomCategory)?.banner_image }
+                                                                        />
+                                                                    </div>
+                                                                </>)}
+                                                            </>
                                                         </FormItem>
                                                         <FormItem className="space-y-3">
                                                             <FormLabel>Logo Image</FormLabel>
@@ -240,6 +270,15 @@ export default function CategoryForm() {
                                                                 maxSize={1024 * 1024 * 2}
                                                             // multiple
                                                             />
+                                                             <>
+                                                                {typeof (cData as IWisdomCategory)?.logo_image === "string" && (<>
+                                                                    <div className="max-h-48 space-y-4">
+                                                                        <FileCard
+                                                                            existingImageURL={(cData as IWisdomCategory)?.logo_image }
+                                                                        />
+                                                                    </div>
+                                                                </>)}
+                                                            </>
                                                         </FormItem>
                                                         <FormItem className="space-y-3">
                                                             <FormLabel>Thumbnail Image</FormLabel>
@@ -255,6 +294,15 @@ export default function CategoryForm() {
                                                                 maxSize={1024 * 1024 * 2}
                                                             // multiple
                                                             />
+                                                             <>
+                                                                {typeof (cData as IWisdomCategory)?.thumbnail_image === "string" && (<>
+                                                                    <div className="max-h-48 space-y-4">
+                                                                        <FileCard
+                                                                            existingImageURL={(cData as IWisdomCategory)?.thumbnail_image }
+                                                                        />
+                                                                    </div>
+                                                                </>)}
+                                                            </>
                                                         </FormItem>
                                                         {/* </div> */}
                                                     </form>
@@ -331,18 +379,10 @@ export default function CategoryForm() {
                                                             />
                                                         </div>
                                                         <div className="space-y-1">
-                                                            <Label htmlFor="username">Descripton</Label>
-                                                            <Input
-                                                                name="web.description.en"
-                                                                placeholder="Enter Your Description"
-                                                                // aria-controls={form.control}
-                                                                value={(cData as IWisdomCategory)?.web?.description?.en}
-                                                                onChange={handleInputChange}
-                                                            />
+                                                            <Label htmlFor="web.description.en">Descripton</Label>
+                                                            <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomCategory)?.web?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.en", value: value, type: "text" } })} />
                                                         </div>
                                                     </CardContent>
-
-
                                                 </TabsContent>
 
                                                 {/* Hindi Content */}
@@ -380,14 +420,8 @@ export default function CategoryForm() {
                                                             />
                                                         </div>
                                                         <div className="space-y-1">
-                                                            <Label htmlFor="username">Descripton</Label>
-                                                            <Input
-                                                                name="web.description.hi"
-                                                                placeholder="Enter Your Description"
-                                                                // aria-controls={form.control}
-                                                                value={(cData as IWisdomCategory)?.web?.description?.hi}
-                                                                onChange={handleInputChange}
-                                                            />
+                                                            <Label htmlFor="web.description.hi">Descripton</Label>
+                                                            <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomCategory)?.web?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.hi", value: value, type: "text" } })} />
                                                         </div>
                                                     </CardContent>
 
@@ -467,13 +501,8 @@ export default function CategoryForm() {
                                                             />
                                                         </div>
                                                         <div className="space-y-1">
-                                                            <Label htmlFor="username">Descripton</Label>
-                                                            <Input
-                                                                name="app.description.en"
-                                                                placeholder="Enter Your Description"
-                                                                value={(cData as IWisdomCategory)?.app?.description?.en}
-                                                                onChange={handleInputChange}
-                                                            />
+                                                            <Label htmlFor="app.description.en">Descripton</Label>
+                                                            <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomCategory)?.app?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.en", value: value, type: "text" } })} />
                                                         </div>
                                                     </CardContent>
 
@@ -513,13 +542,8 @@ export default function CategoryForm() {
                                                             />
                                                         </div>
                                                         <div className="space-y-1">
-                                                            <Label htmlFor="username">Descripton</Label>
-                                                            <Input
-                                                                name="app.description.hi"
-                                                                placeholder="Enter Your Description"
-                                                                value={(cData as IWisdomCategory)?.app?.description?.hi}
-                                                                onChange={handleInputChange}
-                                                            />
+                                                            <Label htmlFor="app.description.hi">Descripton</Label>
+                                                            <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomCategory)?.app?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.hi", value: value, type: "text" } })} />
                                                         </div>
                                                     </CardContent>
 
