@@ -7,13 +7,13 @@ import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 export type ICourse = BaseModel & {
   _id?: string;
   web_eng_title?: string;
-  web_hin_title?: string;
   web_eng_text?: string;
-  web_hin_text?: string;
   web_eng_img?: File[];
+  web_eng_audio?: File[];
+  web_hin_title?: string;
+  web_hin_text?: string;
   web_hin_img?: File[];
-  web_hin_audio?: string;
-  web_eng_audio?: string;
+  web_hin_audio?: File[];
   createdBy?: ICourse;
 };
 
@@ -94,17 +94,19 @@ export const addEditCourse = createAsyncThunk<
 
     const reqData: any = {
       web_eng_title: data.web_eng_title,
-      web_eng_text: data.web_eng_text
-      // web_eng_img: data.web_eng_img,
-      // web_eng_audio: data.web_eng_audio,
-      // web_hin_title: data.web_hin_title,
-      // web_hin_text: data.web_hin_text,
-      // web_hin_img: data.web_hin_img,
-      // web_hin_audio: data.web_hin_audio
+      web_eng_text: data.web_eng_text,
+      web_eng_img: data.web_eng_img,
+      web_eng_audio: data.web_eng_audio,
+      web_hin_title: data.web_hin_title,
+      web_hin_text: data.web_hin_text,
+      web_hin_img: data.web_hin_img,
+      web_hin_audio: data.web_hin_audio
     };
-    formData.append('web_eng_title', reqData.web_eng_title);
 
-    formData.append('web_eng_text', reqData.web_eng_text);
+    console.log('this is a request data', reqData);
+    // formData.append('web_eng_title', reqData.web_eng_title);
+
+    // formData.append('web_eng_text', reqData.web_eng_text);
     // formData.append('web_eng_audio', reqData.web_eng_audio);
     // formData.append('web_hin_title', reqData.web_hin_title);
     // formData.append('web_hin_text', reqData.web_hin_text);
@@ -114,6 +116,29 @@ export const addEditCourse = createAsyncThunk<
     // reqData.web_eng_img.forEach((file: File) => {
     //   formData.append('web_eng_img', file);
     // });
+
+    // Append only defined fields to FormData
+    Object.entries(reqData).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) {
+        if (key === 'web_eng_img' && Array.isArray(value)) {
+          // If the key is 'image' and the value is an array, append each file
+          value.forEach((file: File) => {
+            console.log('The if value is:', value, key);
+            formData.append(`web_eng_img`, file); // Use indexed keys if multiple images
+          });
+        } else if (key === 'web_eng_audio' && Array.isArray(value)) {
+          console.log('The else if value is:', value, key);
+          value.forEach((file: File) => {
+            formData.append(`web_eng_audio`, file); // Use indexed keys if multiple images
+          });
+        } else {
+          // Append other values as strings
+          console.log('The else value is:', value, key);
+
+          formData.append(key, value as string | Blob);
+        }
+      }
+    });
 
     let response;
     if (!entityId) {
@@ -131,6 +156,7 @@ export const addEditCourse = createAsyncThunk<
     if (response?.success) {
       dispatch(addEditCourseSuccess());
       dispatch(fetchCourseList());
+      return response;
     } else {
       const errorMsg = response?.data?.message ?? 'Something Wrong!!';
       dispatch(addEditCourseFailure(errorMsg));
