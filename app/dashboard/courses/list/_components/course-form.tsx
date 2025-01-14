@@ -22,28 +22,30 @@ import {
 } from '@/redux/slices/courseSlice';
 import CustomTextField from '@/utils/CustomTextField';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useSearchParams } from 'next/navigation';
-import React from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
 
 export default function Courseform() {
   const params = useSearchParams();
   const entityId = params.get('id');
+  const router = useRouter();
   const dispatch = useAppDispatch();
   const {
     singleCourseState: { loading, data: eData = [] }
   } = useAppSelector((state) => state.course);
+  const [audioFiles, setAudioFiles] = React.useState<File[]>([]);
   const [imageFiles, setImageFiles] = React.useState<File[]>([]);
-  const [files, setFiles] = React.useState<File[]>([]);
 
-  const form = useForm({
+  const form = useForm<ICourse>({
     defaultValues: {
       web_eng_title: '',
-      web_eng_text: ''
+      web_eng_text: '',
       // web_eng_img: '',
       // web_eng_audio: '',
-      // web_hin_title: '',
-      // web_hin_text: '',
+      web_hin_title: '',
+      web_hin_text: ''
       // web_hin_img: '',
       // web_hin_audio: ''
     }
@@ -51,7 +53,7 @@ export default function Courseform() {
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-
+    console.log('state 1 : ', e.target.value);
     dispatch(
       updateCourseData({
         [name]:
@@ -67,10 +69,33 @@ export default function Courseform() {
   };
 
   function onSubmit() {
-    console.log('This is a EntityId', entityId);
+    console.log('start');
+    dispatch(addEditCourse(entityId || null))
+      .then((response) => {
+        console.log('start 2', response);
+        if (response.payload.success) {
+          console.log('start 3');
+          router.push('/dashboard/courses/list');
+          toast.success(response.payload.message);
 
-    dispatch(addEditCourse(entityId));
+          form.reset();
+          setImageFiles([]);
+          setAudioFiles([]);
+        }
+      })
+      .catch((err: any) => toast.error('Error:', err));
+    console.log('start 4');
   }
+
+  useEffect(() => {
+    if (imageFiles?.length > 0) {
+      dispatch(updateCourseData({ web_eng_img: imageFiles }));
+    }
+
+    if (audioFiles?.length > 0) {
+      dispatch(updateCourseData({ web_eng_audio: audioFiles }));
+    }
+  }, [imageFiles, audioFiles, dispatch]);
 
   return (
     <PageContainer scrollable>
@@ -81,6 +106,7 @@ export default function Courseform() {
           </CardTitle>
         </CardHeader>
         <CardContent>
+          {/* Form  */}
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <div className="flex items-center space-x-2">
@@ -137,39 +163,28 @@ export default function Courseform() {
                           {/* English Form */}
                           <CardContent className="space-y-2">
                             <div className="space-y-1">
-                              <Label htmlFor="name">Title</Label>
-                              <Input
+                              {/* <Label htmlFor="name">Title</Label> */}
+                              <CustomTextField
                                 name="web_eng_title"
-                                placeholder="Enter your Title"
-                                // aria-controls={form.control}
-                                value={(eData as ICourse)?.web_eng_title}
+                                label="Title"
+                                placeholder="Enter your name"
                                 onChange={handleInputChange}
                               />
                             </div>
                             <div className="space-y-1">
-                              <Label htmlFor="username">Text</Label>
-                              <Input
+                              {/* <Label htmlFor="username">Text</Label> */}
+                              <CustomTextField
                                 name="web_eng_text"
                                 placeholder="Enter Your Text"
-                                // aria-controls={form.control}
-                                value={(eData as ICourse)?.web_eng_text}
+                                label="Text"
                                 onChange={handleInputChange}
                               />
                             </div>
 
                             <div className="space-y-1">
-                              {/* <Label htmlFor="web-engish-picture">Images</Label>
-                              <Input
-                                id="web-english-picture"
-                                type="file"
-                                accept="image/*"
-                              /> */}
-
                               <FormItem className="space-y-3">
                                 <FormLabel>Image</FormLabel>
                                 <FileUploader
-                                  value={imageFiles}
-                                  onChange={handleInputChange}
                                   onValueChange={setImageFiles}
                                   accept={{ 'image/*': [] }}
                                   maxSize={1024 * 1024 * 2}
@@ -181,9 +196,7 @@ export default function Courseform() {
                               <FormItem className="space-y-3">
                                 <FormLabel>Audio</FormLabel>
                                 <FileUploader
-                                  value={files}
-                                  onChange={handleInputChange}
-                                  onValueChange={setFiles}
+                                  onValueChange={setAudioFiles}
                                   accept={{ 'audio/*': [] }}
                                   maxSize={1024 * 1024 * 2}
                                 />
@@ -244,38 +257,182 @@ export default function Courseform() {
                   {/* App Tab Content */}
                   <TabsContent value="app">
                     <Card>
-                      <CardHeader>
-                        <CardTitle>Password</CardTitle>
-                        <CardDescription>
-                          Change your password here. After saving, you'll be
-                          logged out.
-                        </CardDescription>
-                      </CardHeader>
-                      <CardContent className="space-y-2">
-                        <div className="space-y-1">
-                          <Label htmlFor="current">Current password</Label>
-                          <Input id="current" type="password" />
-                        </div>
-                        <div className="space-y-1">
-                          <Label htmlFor="new">New password</Label>
-                          <Input id="new" type="password" />
-                        </div>
-                      </CardContent>
-                      <CardFooter>
-                        <Button>Save password</Button>
-                      </CardFooter>
+                      <Tabs defaultValue="English" className="mt-4 w-full">
+                        <TabsList className="flex w-full space-x-2">
+                          <TabsTrigger
+                            value="English"
+                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                          >
+                            English
+                          </TabsTrigger>
+                          <TabsTrigger
+                            value="Hindi"
+                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                          >
+                            Hindi
+                          </TabsTrigger>
+                        </TabsList>
+
+                        {/* English Content */}
+                        <TabsContent value="English">
+                          <CardHeader>
+                            <CardTitle>APP-English</CardTitle>
+                            <CardDescription>
+                              Welcome to APP English Course
+                            </CardDescription>
+                          </CardHeader>
+
+                          {/* English Form */}
+                          <CardContent className="space-y-2">
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Title</Label>
+                              <Input placeholder="Enter your Title" />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="username">Text</Label>
+                              <Input placeholder="Enter Your Text" />
+                            </div>
+
+                            <div className="space-y-1">
+                              {/* <Label htmlFor="web-engish-picture">Images</Label>
+                              <Input
+                                id="web-english-picture"
+                                type="file"
+                                accept="image/*"
+                              /> */}
+
+                              <FormItem className="space-y-3">
+                                <FormLabel>Image</FormLabel>
+                                <FileUploader
+                                  onChange={handleInputChange}
+                                  accept={{ 'image/*': [] }}
+                                  maxSize={1024 * 1024 * 2}
+                                />
+                              </FormItem>
+                            </div>
+
+                            <div className="space-y-1">
+                              <FormItem className="space-y-3">
+                                <FormLabel>Audio</FormLabel>
+                                <FileUploader
+                                  onChange={handleInputChange}
+                                  accept={{ 'audio/*': [] }}
+                                  maxSize={1024 * 1024 * 2}
+                                />
+                              </FormItem>
+                            </div>
+                          </CardContent>
+
+                          <CardFooter>
+                            <Button type="submit">Save changes</Button>
+                          </CardFooter>
+                        </TabsContent>
+
+                        {/* Hindi Content */}
+                        <TabsContent value="Hindi">
+                          <CardHeader>
+                            <CardTitle>APP-Hindi</CardTitle>
+                            <CardDescription>
+                              Welcome to APP Hindi Course
+                            </CardDescription>
+                          </CardHeader>
+                          <CardContent className="space-y-2">
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Title</Label>
+                              <Input id="name" defaultValue="App Hindi Title" />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="username">Text</Label>
+                              <Input
+                                id="username"
+                                defaultValue="App Hindi Text"
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="picture">Images</Label>
+                              <Input
+                                id="picture"
+                                type="file"
+                                accept="image/*"
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="picture">Audio</Label>
+                              <Input
+                                id="picture"
+                                type="file"
+                                accept="audio/*"
+                              />
+                            </div>
+                          </CardContent>
+                          <CardFooter>
+                            <Button>Save changes</Button>
+                          </CardFooter>
+                        </TabsContent>
+                      </Tabs>
                     </Card>
                   </TabsContent>
 
                   {/* SEO Tab Content */}
                   <TabsContent value="seo">
-                    <Card>
+                    <Card className="mx-auto mb-16 w-full">
+                      {/* Heading */}
                       <CardHeader>
-                        <CardTitle>SEO</CardTitle>
-                        <CardDescription>
-                          Optimize your content here to improve visibility.
-                        </CardDescription>
+                        <CardTitle className="text-left text-lg font-bold">
+                          GENERAL & SEO DETAILS
+                        </CardTitle>
                       </CardHeader>
+
+                      <CardContent>
+                        {/* Form  */}
+                        <CustomTextField
+                          name="name"
+                          label="Name"
+                          required={true}
+                          placeholder="Enter your Course Name"
+                        />
+
+                        <CustomTextField
+                          name="slug"
+                          label="Slug"
+                          required={true}
+                          placeholder="Enter your Slug"
+                        />
+
+                        <CustomTextField
+                          name="sequence"
+                          label="Sequence"
+                          placeholder="Enter your Sequence"
+                        />
+
+                        <CustomTextField
+                          name="metaTitle"
+                          label="Meta Title"
+                          placeholder="Enter your Meta Title"
+                        />
+
+                        <CustomTextField
+                          name="metaDescription"
+                          label="Meta Description"
+                          placeholder="Enter your Description"
+                        />
+                        <CustomTextField
+                          name="metaKeyword"
+                          label="Meta Keywords"
+                          placeholder="Enter your Keywords"
+                        />
+
+                        <FormItem className="space-y-3">
+                          <FormLabel>Banner Image</FormLabel>
+                          <FileUploader
+                            accept={{ 'image/*': [] }}
+                            maxSize={1024 * 1024 * 2}
+                          />
+                        </FormItem>
+                      </CardContent>
+                      <CardFooter>
+                        <Button>Save</Button>
+                      </CardFooter>
                     </Card>
                   </TabsContent>
                 </Tabs>
