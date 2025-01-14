@@ -33,7 +33,7 @@ import {
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import CustomTextField from '@/utils/CustomTextField';
 import { FileUploader } from '@/components/file-uploader';
-import CustomDropdown from '@/utils/CusomDropdown';
+import CustomDropdown from '@/utils/CustomDropdown';
 import CustomRadioSelector from '@/utils/CustomRadioSelector';
 import { handleReduxResponse } from '@/utils/HandleReduxResponse';
 import { useEffect } from 'react';

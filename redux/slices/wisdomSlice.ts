@@ -2,6 +2,8 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { RootState } from '../store';
 import { fetchApi } from '@/services/utlis/fetchApi';
+import { setNestedProperty } from '@/utils/SetNestedProperty';
+import { ITag } from './tagsSlice';
 
 export type IWisdomCategory = BaseModel & {
     name?: string;
@@ -45,20 +47,186 @@ export type IWisdomCategory = BaseModel & {
     };
 };
 
-function setNestedProperty(obj: any, path: string, value: any) {
-    const keys = path.split('.');
-    let current = obj;
+export type IGeneralPrayerContentType = {
+    app?: boolean,
+    web?: boolean,
+    seo?: boolean,
+  }
 
-    for (let i = 0; i < keys.length - 1; i++) {
-        const key = keys[i];
-        if (!current[key]) {
-            current[key] = {};
-        }
-        current = current[key];
-    }
-
-    current[keys[keys.length - 1]] = value;
+export type IWisdom = BaseModel & {
+    name?: string;
+    slug?: string;
+    tags?: ITag;
+    category?: IWisdomCategory;
+    prefered_language?: "hi" | "en";
+    content_type?: "general" | "prayer" | "quotes" | "jaago";
+    prefered_content_type?: "article" | "audio" | "video";
+    general_prayer_content_type?: {
+        article: boolean;
+        audio: boolean;
+        video: boolean;
+    };
+    google_speech?: boolean;
+    general_prayer_content?: {
+        article?: {
+            banner_image?: string;
+            thumbnail_image?: string;
+        };
+        video?: {
+            banner_image?: string;
+            thumbnail_image?: string;
+            video_link?: string;
+        };
+        audio?: {
+            banner_image?: string;
+            thumbnail_image?: string;
+            audiofile?: string;
+        };
+    };
+    jaago_content?: {
+        banner_image?: string;
+        thumbnail_image?: string;
+        jaago_link?: string;
+    };
+    metaTitle?: string;
+    metaDescription?: string;
+    metaKeyword?: string;
+    sequence?: number;
+    banner_image?: string;
+    logo_image?: string;
+    thumbnail_image?: string;
+    web?: {
+        general_prayer_article?: {
+            title: {
+                en?: string;
+                hi?: string;
+            };
+            description?: {
+                en?: string;
+                hi?: string;
+            };
+            shortDescription?: {
+                en?: string;
+                hi?: string;
+            };
+        };
+        general_prayer_video?: {
+            title: {
+                en?: string;
+                hi?: string;
+            };
+            description?: {
+                en?: string;
+                hi?: string;
+            };
+            shortDescription?: {
+                en?: string;
+                hi?: string;
+            };
+        };
+        general_prayer_audio?: {
+            title: {
+                en?: string;
+                hi?: string;
+            };
+            description?: {
+                en?: string;
+                hi?: string;
+            };
+            shortDescription?: {
+                en?: string;
+                hi?: string;
+            };
+        };
+        quotes?: {
+            by?: {
+                en?: string;
+                hi?: string;
+            };
+            quote?: {
+                en?: string;
+                hi?: string;
+            };
+        };
+        jaagoo?: {
+            title?: {
+                en?: string;
+                hi?: string;
+            };
+            description?: {
+                en?: string;
+                hi?: string;
+            };
+        };
+        active?: boolean;
+    };
+    app?: {
+        gereral_prayer_article?: {
+            title: {
+                en?: string;
+                hi?: string;
+            };
+            description?: {
+                en?: string;
+                hi?: string;
+            };
+            shortDescription?: {
+                en?: string;
+                hi?: string;
+            };
+        };
+        general_prayer_video?: {
+            title: {
+                en?: string;
+                hi?: string;
+            };
+            description?: {
+                en?: string;
+                hi?: string;
+            };
+            shortDescription?: {
+                en?: string;
+                hi?: string;
+            };
+        };
+        general_prayer_audio?: {
+            title: {
+                en?: string;
+                hi?: string;
+            };
+            description?: {
+                en?: string;
+                hi?: string;
+            };
+            shortDescription?: {
+                en?: string;
+                hi?: string;
+            };
+        };
+        quotes?: {
+            by?: {
+                en?: string;
+                hi?: string;
+            };
+            quote?: {
+                en?: string;
+                hi?: string;
+            };
+        };
+        jaagoo?: {
+            title?: {
+                en?: string;
+                hi?: string;
+            };
+            description?: {
+                en?: string;
+                hi?: string;
+            };
+        };
+        active?: boolean;
+    };
 }
+
 
 const initialState = {
     wisdomCategoryList: {
@@ -80,7 +248,22 @@ const initialState = {
         data: null,
         loading: null,
         error: null
-    } as BaseState<IWisdomCategory | null>
+    } as BaseState<IWisdomCategory | null>,
+    wisdomList: {
+        data: [],
+        loading: false,
+        error: null,
+        pagination: {
+            page: 1,
+            pageSize: 10,
+            totalCount: 0
+        }
+    } as PaginationState<IWisdom[]>,
+    singleWisdomListState: {
+        data: null,
+        loading: null,
+        error: null
+    } as BaseState<IWisdom | null>,
 };
 
 export const fetchWisdomCategoryList = createAsyncThunk<
@@ -262,8 +445,6 @@ const wisdomSlice = createSlice({
             state.singleWisdomCategoryState.loading = false;
             state.singleWisdomCategoryState.error = action.payload;
         },
-
-
         addEditWisdomCategoryStart(state) {
             state.singleWisdomCategoryState.loading = true;
             state.singleWisdomCategoryState.error = null;
@@ -291,13 +472,37 @@ const wisdomSlice = createSlice({
             console.log('keyFirst: ', keyFirst);
 
             if (keyFirst.includes('.')) {
-                const propertiesArr = keyFirst.split('.');
                 const newData = { ...oldData };
 
                 setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
                 state.singleWisdomCategoryState.data = newData;
             } else {
                 state.singleWisdomCategoryState.data = {
+                    ...oldData,
+                    ...action.payload
+                };
+            }
+        },
+        setWisdomListData(state, action) {
+            state.singleWisdomListState.data = action.payload;
+        },
+        updateWisdomListData(state, action) {
+            console.log(
+                'The updateWisdomListData is called and action.payload value is:',
+                action.payload,
+                Object.keys(action.payload)
+            );
+
+            const oldData = state.singleWisdomListState.data;
+            const keyFirst = Object.keys(action.payload)[0];
+
+            if (keyFirst.includes('.')) {
+                const newData = { ...oldData };
+
+                setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+                state.singleWisdomListState.data = newData;
+            } else {
+                state.singleWisdomListState.data = {
                     ...oldData,
                     ...action.payload
                 };
@@ -318,6 +523,8 @@ export const {
     fetchSingleWisdomCategoryStart,
     fetchSingleWisdomCategorySuccess,
     fetchSingleWisdomCategoryFailure,
-    fetchWisdomCategoryLoading
+    fetchWisdomCategoryLoading,
+    setWisdomListData,
+    updateWisdomListData
 } = wisdomSlice.actions;
 export default wisdomSlice.reducer;

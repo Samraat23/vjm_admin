@@ -214,10 +214,59 @@ export const navItems: NavItem[] = [
         icon: 'userPen'
       },
       {
-        title: 'List',
+        title: 'List (Wisdom)',
         url: '/dashboard/wisdom/list',
         icon: 'userPen'
-      }
+      },
+      {
+        title: 'Podcast',
+        url: '/dashboard/wisdom/podcast',
+        icon: 'userPen',
+        items: [
+          {
+            title: 'Album',
+            url: '/dashboard/wisdom/podcast/album',
+            icon: 'userPen'
+          },
+          {
+            title: 'List',
+            url: '/dashboard/wisdom/podcast/list',
+            icon: 'userPen'
+          },
+          {
+            title: 'Page Details',
+            url: '/dashboard/wisdom/podcast/page',
+            icon: 'userPen'
+          }
+        ]
+      },
+      {
+        title: 'Other Pages',
+        url: '/dashboard/wisdom/other',
+        icon: 'userPen',
+        items: [
+          {
+            title: 'Prayers',
+            url: '/dashboard/wisdom/podcast/prayers',
+            icon: 'userPen'
+          },
+          {
+            title: 'Wisdom Page',
+            url: '/dashboard/wisdom/podcast/wisdompage',
+            icon: 'userPen'
+          },
+          {
+            title: 'Wisdom Details Page',
+            url: '/dashboard/wisdom/podcast/wisdomdetails',
+            icon: 'userPen'
+          },
+          {
+            title: 'Wisdom Category Details',
+            url: '/dashboard/wisdom/podcast/categorypage',
+            icon: 'userPen'
+          }
+        ]
+      },
     ]
   },
   {

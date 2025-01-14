@@ -17,7 +17,7 @@ import {
 
 interface CustomDropdownProps<TFieldValues extends FieldValues> {
   name: FieldPath<TFieldValues>;
-  control: Control<TFieldValues>;
+  control?: Control<TFieldValues>;
   label: string;
   placeholder?: string; // Placeholder for the dropdown
   value?: string; // Current value of the dropdown

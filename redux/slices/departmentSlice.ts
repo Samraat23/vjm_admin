@@ -9,6 +9,7 @@ export type IDepartment = BaseModel & {
   modulePermissionsList?: ModulePermission[],
   contentPermissions?: ContentPermission;
 }
+
 export type ContentPermission = {
   app?: boolean,
   web?: boolean,
