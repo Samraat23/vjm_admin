@@ -6,6 +6,7 @@ import courseReducer from './slices/courseSlice';
 import eventReducer from './slices/eventSlice';
 import wallpaperReducer from './slices/wallpaperSlice';
 import wisdomReducer from './slices/wisdomSlice';
+import tagsReducer from "./slices/tagsSlice";
 
 export const makeStore = () => {
   return configureStore({
@@ -17,6 +18,7 @@ export const makeStore = () => {
       event: eventReducer,
       wallpaper: wallpaperReducer,
       wisdom: wisdomReducer,
+      tags: tagsReducer,
     }
   });
 };

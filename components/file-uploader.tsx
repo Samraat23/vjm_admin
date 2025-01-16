@@ -248,7 +248,7 @@ export function FileUploader(props: FileUploaderProps) {
           </div>
         )}
       </Dropzone>
-      {files?.length  ? (
+      {files?.length ? (
         <ScrollArea className="h-fit w-full px-3">
           <div className="max-h-48 space-y-4">
             {files?.map((file, index) => (
@@ -261,11 +261,11 @@ export function FileUploader(props: FileUploaderProps) {
             ))}
           </div>
           {existingImageURL && (
-              <div className="max-h-48 space-y-4">
-                <FileCard
-                  existingImageURL={existingImageURL}
-                />
-              </div>
+            <div className="max-h-48 space-y-4">
+              <FileCard
+                existingImageURL={existingImageURL}
+              />
+            </div>
           )}
         </ScrollArea>
       ) : null}
@@ -328,4 +328,42 @@ export function FileCard({ file, progress, onRemove, existingImageURL }: FileCar
 
 function isFileWithPreview(file: File): file is File & { preview: string } {
   return 'preview' in file && typeof file.preview === 'string';
+}
+
+// File Card To Preview the Edit or Uploaded Images With URL
+interface FileViewCardProps {
+  onRemove?: () => void;
+  existingImageURL?: string;
+}
+
+export function FileViewCard({ onRemove, existingImageURL }: FileViewCardProps) {
+  console.log("The exisitngImage URL in the FileUploader is:", existingImageURL);
+  console.log("The FileCard Props value is:", existingImageURL)
+  return (
+    <div className="relative flex items-center space-x-4">
+      <div className="flex flex-1 space-x-4">
+        {existingImageURL && (
+          <Image
+            src={existingImageURL}
+            alt="Existing image"
+            width={48}
+            height={48}
+            loading="lazy"
+            className="aspect-square shrink-0 rounded-md object-cover"
+          />)}
+      </div>
+      <div className="flex items-center gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          className="size-7"
+          onClick={onRemove}
+        >
+          <CrossIcon className="size-4" aria-hidden="true" />
+          <span className="sr-only">Remove file</span>
+        </Button>
+      </div>
+    </div>
+  );
 }

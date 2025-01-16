@@ -10,7 +10,7 @@ import {
   IEvent,
   updateEventData
 } from '@/redux/slices/eventSlice';
-import CustomDropdown from '@/utils/CusomDropdown';
+import CustomDropdown from '@/utils/CustomDropdown';
 import CustomDateField from '@/utils/CustomDateField';
 import CustomRadioSelector from '@/utils/CustomRadioSelector';
 import CustomTextField from '@/utils/CustomTextField';

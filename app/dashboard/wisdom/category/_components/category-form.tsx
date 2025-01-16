@@ -1,5 +1,5 @@
 'use client';
-import { FileCard, FileUploader } from '@/components/file-uploader';
+import { FileCard, FileUploader, FileViewCard } from '@/components/file-uploader';
 import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import {
@@ -249,9 +249,7 @@ export default function CategoryForm() {
                                                             /> <>
                                                                 {typeof (cData as IWisdomCategory)?.banner_image === "string" && (<>
                                                                     <div className="max-h-48 space-y-4">
-                                                                        <FileCard
-                                                                            existingImageURL={(cData as IWisdomCategory)?.banner_image }
-                                                                        />
+                                                                        <FileViewCard existingImageURL={(cData as IWisdomCategory)?.banner_image} />
                                                                     </div>
                                                                 </>)}
                                                             </>
@@ -273,7 +271,7 @@ export default function CategoryForm() {
                                                              <>
                                                                 {typeof (cData as IWisdomCategory)?.logo_image === "string" && (<>
                                                                     <div className="max-h-48 space-y-4">
-                                                                        <FileCard
+                                                                        <FileViewCard
                                                                             existingImageURL={(cData as IWisdomCategory)?.logo_image }
                                                                         />
                                                                     </div>

@@ -34,7 +34,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import PageContainer from '@/components/layout/page-container';
 import { fetchModuleList } from '@/redux/slices/moduleSlice';
 import CustomTextField from '@/utils/CustomTextField';
-import CustomDropdown from '@/utils/CusomDropdown';
+import CustomDropdown from '@/utils/CustomDropdown';
 import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
 

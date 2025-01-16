@@ -103,3 +103,11 @@
     @apply bg-background text-foreground;
   }
 }
+
+
+.scrollable-container {
+  overflow-x: auto; /* Enable horizontal scrolling */
+  max-width: 100%;  /* Constrain the table width */
+  border: 1px solid #ddd; /* Optional styling */
+}
+
