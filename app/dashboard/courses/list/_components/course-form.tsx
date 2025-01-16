@@ -35,8 +35,10 @@ export default function Courseform() {
   const {
     singleCourseState: { loading, data: eData = [] }
   } = useAppSelector((state) => state.course);
-  const [audioFiles, setAudioFiles] = React.useState<File[]>([]);
-  const [imageFiles, setImageFiles] = React.useState<File[]>([]);
+  const [webEngAudioFiles, setWebEngAudioFiles] = React.useState<File[]>([]);
+  const [webEngImageFiles, setWebEngImageFiles] = React.useState<File[]>([]);
+  const [webHinAudioFiles, setWebHinAudioFiles] = React.useState<File[]>([]);
+  const [webHinImageFiles, setWebHinImageFiles] = React.useState<File[]>([]);
 
   const form = useForm<ICourse>({
     defaultValues: {
@@ -79,8 +81,10 @@ export default function Courseform() {
           toast.success(response.payload.message);
 
           form.reset();
-          setImageFiles([]);
-          setAudioFiles([]);
+          setWebEngImageFiles([]);
+          setWebEngAudioFiles([]);
+          setWebHinImageFiles([]);
+          setWebHinAudioFiles([]);
         }
       })
       .catch((err: any) => toast.error('Error:', err));
@@ -88,14 +92,28 @@ export default function Courseform() {
   }
 
   useEffect(() => {
-    if (imageFiles?.length > 0) {
-      dispatch(updateCourseData({ web_eng_img: imageFiles }));
+    if (webEngImageFiles?.length > 0) {
+      dispatch(updateCourseData({ web_eng_img: webEngImageFiles }));
     }
 
-    if (audioFiles?.length > 0) {
-      dispatch(updateCourseData({ web_eng_audio: audioFiles }));
+    if (webEngAudioFiles?.length > 0) {
+      dispatch(updateCourseData({ web_eng_audio: webEngAudioFiles }));
     }
-  }, [imageFiles, audioFiles, dispatch]);
+
+    if (webHinImageFiles?.length > 0) {
+      dispatch(updateCourseData({ web_hin_img: webHinImageFiles }));
+    }
+
+    if (webHinAudioFiles?.length > 0) {
+      dispatch(updateCourseData({ web_hin_audio: webHinAudioFiles }));
+    }
+  }, [
+    webEngImageFiles,
+    webEngAudioFiles,
+    webHinAudioFiles,
+    webHinImageFiles,
+    dispatch
+  ]);
 
   return (
     <PageContainer scrollable>
@@ -185,7 +203,7 @@ export default function Courseform() {
                               <FormItem className="space-y-3">
                                 <FormLabel>Image</FormLabel>
                                 <FileUploader
-                                  onValueChange={setImageFiles}
+                                  onValueChange={setWebEngImageFiles}
                                   accept={{ 'image/*': [] }}
                                   maxSize={1024 * 1024 * 2}
                                 />
@@ -196,7 +214,7 @@ export default function Courseform() {
                               <FormItem className="space-y-3">
                                 <FormLabel>Audio</FormLabel>
                                 <FileUploader
-                                  onValueChange={setAudioFiles}
+                                  onValueChange={setWebEngAudioFiles}
                                   accept={{ 'audio/*': [] }}
                                   maxSize={1024 * 1024 * 2}
                                 />
@@ -219,30 +237,37 @@ export default function Courseform() {
                           </CardHeader>
                           <CardContent className="space-y-2">
                             <div className="space-y-1">
-                              <Label htmlFor="name">Title</Label>
-                              <Input id="name" defaultValue="Web Hindi Title" />
-                            </div>
-                            <div className="space-y-1">
-                              <Label htmlFor="username">Text</Label>
-                              <Input
-                                id="username"
-                                defaultValue="Web Hindi Text"
+                              {/* <Label htmlFor="name">Title</Label> */}
+                              <CustomTextField
+                                name="web_hin_title"
+                                placeholder="Enter Your Title"
+                                label="Title"
+                                onChange={handleInputChange}
                               />
                             </div>
                             <div className="space-y-1">
-                              <Label htmlFor="picture">Images</Label>
-                              <Input
-                                id="picture"
-                                type="file"
-                                accept="image/*"
+                              {/* <Label htmlFor="username">Text</Label> */}
+                              <CustomTextField
+                                name="web_hin_text"
+                                placeholder="Enter Your Text"
+                                label="Text"
+                                onChange={handleInputChange}
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="picture">Image</Label>
+                              <FileUploader
+                                onValueChange={setWebHinImageFiles}
+                                accept={{ 'image/*': [] }}
+                                maxSize={1024 * 1024 * 2}
                               />
                             </div>
                             <div className="space-y-1">
                               <Label htmlFor="picture">Audio</Label>
-                              <Input
-                                id="picture"
-                                type="file"
-                                accept="audio/*"
+                              <FileUploader
+                                onValueChange={setWebHinAudioFiles}
+                                accept={{ 'audio/*': [] }}
+                                maxSize={1024 * 1024 * 2}
                               />
                             </div>
                           </CardContent>

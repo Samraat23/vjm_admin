@@ -131,6 +131,16 @@ export const addEditCourse = createAsyncThunk<
           value.forEach((file: File) => {
             formData.append(`web_eng_audio`, file); // Use indexed keys if multiple images
           });
+        } else if (key === 'web_hin_audio' && Array.isArray(value)) {
+          console.log('The else if value is:', value, key);
+          value.forEach((file: File) => {
+            formData.append(`web_hin_audio`, file); // Use indexed keys if multiple images
+          });
+        } else if (key === 'web_hin_audio' && Array.isArray(value)) {
+          console.log('The else if value is:', value, key);
+          value.forEach((file: File) => {
+            formData.append(`web_hin_audio`, file); // Use indexed keys if multiple images
+          });
         } else {
           // Append other values as strings
           console.log('The else value is:', value, key);
