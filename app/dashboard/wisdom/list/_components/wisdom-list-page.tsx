@@ -12,7 +12,7 @@ import { useSearchParams } from 'next/navigation';
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
-import { fetchWisdomCategoryList, IWisdomCategory, setWisdomCategoryData } from '@/redux/slices/wisdomSlice';
+import { fetchWisdomCategoryList, fetchWisdomList, IWisdom, IWisdomCategory, setWisdomCategoryData, setWisdomListData } from '@/redux/slices/wisdomSlice';
 import { toast } from 'sonner';
 import * as XLSX from "xlsx";
 import WisdomListTable from './list-tables';
@@ -36,12 +36,14 @@ export default function WisdomListPage({ currentEmp, empPermissions }: TEmployee
   const moduleId = '673f04ecd8f4b9fe9a44598a';
 
   const {
-    wisdomCategoryList: {
-      loading: wisdomCategoryLoading,
-      data: cData = [],
+    wisdomList: {
+      loading: wisdomListLoading,
+      data: wisdomData = [],
       pagination: { totalCount }
     }
   } = useAppSelector((state) => state.wisdom);
+
+
 
 
   // UseEffect To fetch the Employee Permission
@@ -50,12 +52,12 @@ export default function WisdomListPage({ currentEmp, empPermissions }: TEmployee
   // }, [])
 
   useEffect(() => {
-    dispatch(fetchWisdomCategoryList({ page, pageSize }));
-    dispatch(setWisdomCategoryData(null));
+    dispatch(fetchWisdomList({ page, pageSize }));
+    dispatch(setWisdomListData(null));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const wisdomCategory: IWisdomCategory[] = cData;
+  const wisdomList: IWisdom[] = wisdomData;
 
 
   const handleSearch = () => {
@@ -64,6 +66,8 @@ export default function WisdomListPage({ currentEmp, empPermissions }: TEmployee
     }
     dispatch(fetchWisdomCategoryList({ page, pageSize, keyword, field, active }));
   }
+
+  console.log("The wisdomList Data value is:", wisdomData)
 
   const handleExport = async () => {
     console.log("The Handle Export Button is Clicked");
@@ -147,7 +151,7 @@ export default function WisdomListPage({ currentEmp, empPermissions }: TEmployee
 
           </div>
           <Separator />
-          <WisdomListTable data={wisdomCategory} totalData={totalCount} handleSearch={handleSearch} handleExport={handleExport} />
+          <WisdomListTable data={wisdomList} totalData={totalCount} handleSearch={handleSearch} handleExport={handleExport} />
         </div>
       </PageContainer>
     );

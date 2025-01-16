@@ -4,6 +4,7 @@ import { RootState } from '../store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
 import { ITag } from './tagsSlice';
+import { processNestedFields } from '@/utils/UploadNestedFiles';
 
 export type IWisdomCategory = BaseModel & {
     name?: string;
@@ -47,25 +48,20 @@ export type IWisdomCategory = BaseModel & {
     };
 };
 
-export type IGeneralPrayerContentType = {
-    app?: boolean,
-    web?: boolean,
-    seo?: boolean,
-  }
-
 export type IWisdom = BaseModel & {
-    name?: string;
+    title?: string;
+    shortDescription?: string,
     slug?: string;
     tags?: ITag;
-    category?: IWisdomCategory;
+    categories?: IWisdomCategory;
     prefered_language?: "hi" | "en";
     content_type?: "general" | "prayer" | "quotes" | "jaago";
-    prefered_content_type?: "article" | "audio" | "video";
     general_prayer_content_type?: {
         article: boolean;
         audio: boolean;
         video: boolean;
     };
+    prefered_content_type?: "article" | "audio" | "video";
     google_speech?: boolean;
     general_prayer_content?: {
         article?: {
@@ -148,12 +144,12 @@ export type IWisdom = BaseModel & {
                 hi?: string;
             };
         };
-        jaagoo?: {
+        jaago?: {
             title?: {
                 en?: string;
                 hi?: string;
             };
-            description?: {
+            shortDescription?: {
                 en?: string;
                 hi?: string;
             };
@@ -161,7 +157,7 @@ export type IWisdom = BaseModel & {
         active?: boolean;
     };
     app?: {
-        gereral_prayer_article?: {
+        general_prayer_article?: {
             title: {
                 en?: string;
                 hi?: string;
@@ -213,12 +209,12 @@ export type IWisdom = BaseModel & {
                 hi?: string;
             };
         };
-        jaagoo?: {
+        jaago?: {
             title?: {
                 en?: string;
                 hi?: string;
             };
-            description?: {
+            shortDescription?: {
                 en?: string;
                 hi?: string;
             };
@@ -226,7 +222,6 @@ export type IWisdom = BaseModel & {
         active?: boolean;
     };
 }
-
 
 const initialState = {
     wisdomCategoryList: {
@@ -266,6 +261,8 @@ const initialState = {
     } as BaseState<IWisdom | null>,
 };
 
+
+// Wisdom Category Section
 export const fetchWisdomCategoryList = createAsyncThunk<
     any,
     { page?: number; pageSize?: number; keyword?: string; field?: string; active?: string; exportData?: boolean } | void,
@@ -292,7 +289,7 @@ export const fetchWisdomCategoryList = createAsyncThunk<
                     dispatch(
                         fetchWisdomCategoryListSuccess({
                             data: response.wisdomCategoryList,
-                            totalCount: response.totalWisodmCategory,
+                            totalCount: response.totalWisdomCategory,
                         })
                     );
                 } else {
@@ -335,6 +332,8 @@ export const addEditWisdomCategory = createAsyncThunk<
             name: data.name,
             slug: data.slug,
             metaTitle: data.metaTitle,
+            sequence: data.sequence,
+            metaKeyword: data.metaKeyword,
             metaDescription: data.metaDescription,
             web: data.web ? JSON.stringify(data.web) : undefined,
             app: data.app ? JSON.stringify(data.app) : undefined,
@@ -371,12 +370,12 @@ export const addEditWisdomCategory = createAsyncThunk<
             return response;
         } else {
             const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
-            dispatch(addEditWisdomCategoryFailer(errorMsg));
+            dispatch(addEditWisdomCategoryFailure(errorMsg));
             return rejectWithValue(errorMsg);
         }
     } catch (error: any) {
         const errorMsg = error?.message ?? 'Something Went Wrong!!';
-        dispatch(addEditWisdomCategoryFailer(errorMsg));
+        dispatch(addEditWisdomCategoryFailure(errorMsg));
         return rejectWithValue(errorMsg);
     }
 });
@@ -408,6 +407,177 @@ export const fetchSingleWisdomCategory = createAsyncThunk<
         }
     }
 );
+
+// Wisdom List Section 
+export const addEditWisdomList = createAsyncThunk<
+    any,
+    string | null,
+    { state: RootState }
+>('wisdom/addList', async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+        const {
+            wisdom: {
+                singleWisdomListState: { data }
+            }
+        } = getState();
+
+
+        dispatch(addEditWisdomListStart());
+
+        if (!data) {
+            return rejectWithValue('Please Provide Details');
+        }
+
+
+        // Process nested fields for general_prayer_content and jaago_content
+        let updatedGeneralPrayerContent = {}
+        if (data.general_prayer_content) {
+            updatedGeneralPrayerContent = await processNestedFields(data.general_prayer_content || {});
+
+        }
+        let updatedJaagoContent = {}
+        if (data.jaago_content) {
+            updatedJaagoContent = await processNestedFields(data.jaago_content || {});
+        }
+
+
+        const formData = new FormData();
+        const reqData: any = {
+            title: data.title,
+            shortDescription: data.shortDescription,
+            slug: data.slug,
+            tags: data.tags,
+            categories: data.categories,
+            prefered_language: data.prefered_language,
+            content_type: data.content_type,
+            general_prayer_content_type: data.general_prayer_content_type ? JSON.stringify(data.general_prayer_content_type) : undefined,
+            prefered_content_type: data.prefered_content_type,
+            google_speech: data.google_speech,
+            general_prayer_content: updatedGeneralPrayerContent ? JSON.stringify(updatedGeneralPrayerContent) : undefined,
+            jaago_content: updatedJaagoContent ? JSON.stringify(updatedJaagoContent) : undefined,
+            metaTitle: data.metaTitle,
+            metaDescription: data.metaDescription,
+            metaKeyword: data.metaKeyword,
+            web: data.web ? JSON.stringify(data.web) : undefined,
+            app: data.app ? JSON.stringify(data.app) : undefined,
+            // logo_image: data.logo_image,
+            banner_image: data.banner_image,
+            active: data.active,
+            thumbnail_image: data.thumbnail_image,
+        };
+
+        Object.entries(reqData).forEach(([key, value]) => {
+            if (value !== undefined && value !== null) {
+                formData.append(key, value as string | Blob);
+            }
+        });
+
+        console.log('The data value is in the add Edit List State is:', data);
+
+        let response;
+        if (!entityId) {
+            response = await fetchApi('/wisdom/list/create', {
+                method: 'POST',
+                body: formData
+            });
+        } else {
+            response = await fetchApi(`/wisdom/list/update/${entityId}`, {
+                method: 'PUT',
+                body: formData
+            });
+        }
+
+        if (response?.success) {
+            dispatch(addEditWisdomListSuccess());
+            // dispatch(fetchWisdomCategoryList());
+            return response;
+        } else {
+            const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
+            dispatch(addEditWisdomListFailure(errorMsg));
+            return rejectWithValue(errorMsg);
+        }
+    } catch (error: any) {
+        const errorMsg = error?.message ?? 'Something Went Wrong!!';
+        dispatch(addEditWisdomListFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+    }
+});
+
+export const fetchWisdomList = createAsyncThunk<
+    any,
+    { page?: number; pageSize?: number; keyword?: string; field?: string; active?: string; exportData?: boolean } | void,
+    { state: RootState }
+>(
+    'wisdom/fetchWisdomList',
+    async (input, { dispatch, rejectWithValue, getState }) => {
+        try {
+            const { page, pageSize, keyword, field, active, exportData } = input || {};
+
+            console.log("The Slice Input Value is:", input);
+
+
+
+            dispatch(fetchWisdomListStart());
+            const response = await fetchApi(
+                `/wisdom/list/all?page=${page}&limit=${pageSize}&field=${field || ""}&text=${keyword || ""}&active=${active || ""}&exportData=${exportData || false}`,
+                { method: 'GET' }
+            );
+
+            console.log("The API response Value is:", response);
+            if (response?.success) {
+                if (!input?.exportData) {
+                    dispatch(
+                        fetchWisdomListSuccess({
+                            data: response.wisdomList,
+                            totalCount: response.totalWisdomList,
+                        })
+                    );
+                } else {
+                    dispatch(fetchWisdomCategoryLoading(false));
+                }
+
+                // Always return the response data
+                return response;
+            } else {
+                throw new Error('No status or invalid response');
+            }
+        } catch (error: any) {
+            const errorMsg = error?.message ?? 'Something Went Wrong!!';
+            dispatch(fetchWisdomListFailure(errorMsg));
+            return rejectWithValue(errorMsg);
+        }
+    }
+);
+
+export const fetchSingleWisdomList = createAsyncThunk<
+    any,
+    string | null,
+    { state: RootState }
+>(
+    'category/getSingleWisdomList',
+    async (entityId, { dispatch, rejectWithValue, getState }) => {
+        try {
+            dispatch(fetchSingleWisdomCategoryStart());
+            const response = await fetchApi(`/wisdom/list/get/${entityId}`, {
+                method: 'GET'
+            });
+            if (response?.success) {
+                dispatch(fetchSingleWisdomListSuccess(response.listData));
+                return response;
+            } else {
+                let errorMsg = response?.data?.message || 'Something Went Wrong';
+                dispatch(fetchSingleWisdomListFailure(errorMsg));
+                return rejectWithValue(errorMsg);
+            }
+        } catch (error: any) {
+            let errorMsg = error?.message || 'Something Went Wrong';
+            dispatch(fetchSingleWisdomListFailure(errorMsg));
+            return rejectWithValue(errorMsg);
+        }
+    }
+);
+
+
 
 const wisdomSlice = createSlice({
     name: 'wisdom',
@@ -453,7 +623,7 @@ const wisdomSlice = createSlice({
             state.singleWisdomCategoryState.loading = false;
             state.singleWisdomCategoryState.error = null;
         },
-        addEditWisdomCategoryFailer(state, action) {
+        addEditWisdomCategoryFailure(state, action) {
             state.singleWisdomCategoryState.loading = false;
             state.singleWisdomCategoryState.error = action.payload;
         },
@@ -487,18 +657,11 @@ const wisdomSlice = createSlice({
             state.singleWisdomListState.data = action.payload;
         },
         updateWisdomListData(state, action) {
-            console.log(
-                'The updateWisdomListData is called and action.payload value is:',
-                action.payload,
-                Object.keys(action.payload)
-            );
-
             const oldData = state.singleWisdomListState.data;
             const keyFirst = Object.keys(action.payload)[0];
 
             if (keyFirst.includes('.')) {
                 const newData = { ...oldData };
-
                 setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
                 state.singleWisdomListState.data = newData;
             } else {
@@ -507,7 +670,48 @@ const wisdomSlice = createSlice({
                     ...action.payload
                 };
             }
-        }
+        },
+        addEditWisdomListStart(state) {
+            state.singleWisdomListState.loading = true;
+            state.singleWisdomListState.error = null;
+        },
+        addEditWisdomListSuccess(state) {
+            state.singleWisdomListState.loading = false;
+            state.singleWisdomListState.error = null;
+        },
+        addEditWisdomListFailure(state, action) {
+            state.singleWisdomListState.loading = false;
+            state.singleWisdomListState.error = action.payload;
+        },
+        fetchWisdomListStart(state) {
+            state.wisdomList.loading = true;
+            state.wisdomList.error = null;
+        },
+        fetchWisdomListSuccess(state, action) {
+            state.wisdomList.loading = false;
+            const { data, totalCount } = action.payload;
+            console.log('The data and Total Count value is:', data, totalCount);
+            state.wisdomList.data = data;
+            state.wisdomList.pagination.totalCount = totalCount;
+            state.wisdomList.error = null;
+        },
+        fetchWisdomListFailure(state, action) {
+            state.wisdomList.loading = false;
+            state.wisdomList.error = action.payload;
+        },
+        fetchSingleWisdomListStart(state) {
+            state.singleWisdomListState.loading = true;
+            state.singleWisdomListState.error = null;
+        },
+        fetchSingleWisdomListSuccess(state, action) {
+            state.singleWisdomListState.loading = false;
+            state.singleWisdomListState.data = action.payload;
+            state.singleWisdomListState.error = null;
+        },
+        fetchSingleWisdomListFailure(state, action) {
+            state.singleWisdomListState.loading = false;
+            state.singleWisdomListState.error = action.payload;
+        },
     }
 });
 
@@ -517,7 +721,7 @@ export const {
     fetchWisdomCategoryListFailure,
     addEditWisdomCategoryStart,
     addEditWisdomCategorySuccess,
-    addEditWisdomCategoryFailer,
+    addEditWisdomCategoryFailure,
     setWisdomCategoryData,
     updateWisdomCategoryData,
     fetchSingleWisdomCategoryStart,
@@ -525,6 +729,16 @@ export const {
     fetchSingleWisdomCategoryFailure,
     fetchWisdomCategoryLoading,
     setWisdomListData,
-    updateWisdomListData
+    updateWisdomListData,
+    addEditWisdomListStart,
+    addEditWisdomListSuccess,
+    addEditWisdomListFailure,
+    fetchWisdomListStart,
+    fetchWisdomListSuccess,
+    fetchWisdomListFailure,
+    fetchSingleWisdomListStart,
+    fetchSingleWisdomListSuccess,
+    fetchSingleWisdomListFailure,
+
 } = wisdomSlice.actions;
 export default wisdomSlice.reducer;

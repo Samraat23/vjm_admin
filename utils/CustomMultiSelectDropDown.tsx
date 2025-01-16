@@ -1,95 +1,111 @@
-import React from 'react';
+import React, { useMemo, useState } from "react";
 import {
   FormField,
   FormItem,
   FormLabel,
   FormControl,
   FormMessage,
-} from '@/components/ui/form';
-import { FieldValues, FieldPath, Control } from 'react-hook-form';
+} from "@/components/ui/form";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
+} from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+import { CheckIcon } from "lucide-react";
 
-interface CustomDropdownProps<TFieldValues extends FieldValues> {
-  name: FieldPath<TFieldValues>;
-  control?: Control<TFieldValues>;
+interface DropdownOption {
   label: string;
-  placeholder?: string; // Placeholder for the dropdown
-  value?: string[]; // Current value of the dropdown (array for multi-selection)
-  defaultValue?: string[]; // Default value for the dropdown
-  data?: any[]; // Data for dropdown options
-  type?: string;
-  className?: string;
-  errorMsg?: string;
-  loading?: boolean;
-  onChange?: (e: { name: string; value: string[]; type: string }) => void;
+  value: string;
 }
 
-const CustomMultiSelectDropDown = <TFieldValues extends FieldValues>({
-  name,
-  control,
-  value = [],
+interface CustomMultiSelectDropDownProps {
+  label: string;
+  name: string;
+  placeholder: string;
+  value: string | null;
+  data: DropdownOption[];
+  onChange: (selectedValues: string) => void;
+  errorMsg?: string;
+  className?: string;
+}
+
+const CustomMultiSelectDropDown: React.FC<CustomMultiSelectDropDownProps> = ({
   label,
-  placeholder = '',
-  defaultValue = [],
+  name,
+  placeholder,
+  value,
   data,
-  className,
-  errorMsg,
   onChange,
-  loading = false,
-}: CustomDropdownProps<TFieldValues>) => {
+  errorMsg,
+  className,
+}) => {
+  const [open, setOpen] = useState(false);
+
+  const selectedValuesSet = useMemo(() => {
+    if (!value) return new Set<string>();
+    return new Set(value.split(","));
+  }, [value]);
+
+  const handleSelect = (val: string) => {
+    const newSet = new Set(selectedValuesSet);
+    if (newSet.has(val)) {
+      newSet.delete(val);
+    } else {
+      newSet.add(val);
+    }
+    onChange(Array.from(newSet).join(","));
+  };
+
   return (
     <FormField
-      control={control}
       name={name}
-      render={({ field }) => (
+      render={() => (
         <FormItem className={className}>
           <FormLabel>{label}</FormLabel>
           <Select
-            multiple // Enable multi-selection
-            onValueChange={(selectedValues) => {
-              field.onChange(selectedValues); // Update the form state
-              if (onChange) {
-                onChange({
-                  name,
-                  value: selectedValues,
-                  type: 'select',
-                });
-              }
-            }}
-            value={value.length > 0 ? value : field.value || defaultValue} // Prioritize props, then form state, then defaultValue
+            open={open}
+            onOpenChange={setOpen}
+            onValueChange={(selectedValue) => handleSelect(selectedValue)} // Handle value changes here
           >
             <FormControl>
-              <SelectTrigger>
-                <SelectValue
-                  placeholder={placeholder || 'Select options'}
-                  renderValue={(selected) =>
-                    selected && Array.isArray(selected)
-                      ? selected
-                          .map((id) => {
-                            const item = data?.find((obj) => obj._id === id);
-                            return item ? item.name : null;
-                          })
-                          .filter(Boolean)
-                          .join(', ')
-                      : placeholder
-                  }
-                />
+              <SelectTrigger className="border-dashed">
+                <SelectValue placeholder={placeholder || "Select options"}>
+                  {selectedValuesSet.size > 0
+                    ? Array.from(selectedValuesSet)
+                        .map(
+                          (selectedValue) =>
+                            data.find((option) => option.value === selectedValue)
+                              ?.label
+                        )
+                        .join(", ")
+                    : placeholder || "Select options"}
+                </SelectValue>
               </SelectTrigger>
             </FormControl>
             <SelectContent>
-              {data &&
-                Array.isArray(data) &&
-                data.map((item) => (
-                  <SelectItem value={item._id} key={item._id}>
-                    {item.name}
-                  </SelectItem>
-                ))}
+              {data.map((option) => (
+                <SelectItem
+                  key={option.value}
+                  value={option.value}
+                  className="flex items-center"
+                >
+                  <div
+                    className={cn(
+                      "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border border-primary",
+                      selectedValuesSet.has(option.value)
+                        ? "bg-primary text-primary-foreground"
+                        : "opacity-50 [&_svg]:invisible"
+                    )}
+                  >
+                    <CheckIcon className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <span>{option.label}</span>
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
           {errorMsg && <FormMessage>{errorMsg}</FormMessage>}

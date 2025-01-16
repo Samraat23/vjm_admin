@@ -8,13 +8,13 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { IWisdomCategory } from '@/redux/slices/wisdomSlice';
+import { IWisdom, } from '@/redux/slices/wisdomSlice';
 import { Edit, MoreHorizontal, Trash } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: IWisdomCategory;
+  data: IWisdom;
 }
 
 export const CellAction: React.FC<CellActionProps> = ({ data }) => {

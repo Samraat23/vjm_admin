@@ -1,5 +1,5 @@
 import { DataTable } from '@/components/ui/table/data-table';
-import { addEditWisdomCategory, IWisdomCategory, updateWisdomCategoryData } from '@/redux/slices/wisdomSlice';
+import { addEditWisdomCategory, IWisdom, IWisdomCategory, updateWisdomCategoryData } from '@/redux/slices/wisdomSlice';
 import { ColumnDef } from '@tanstack/react-table';
 import { useAppDispatch } from '@/redux/hooks';
 import { Checkbox } from '@radix-ui/react-checkbox';
@@ -19,7 +19,7 @@ export default function WisdomListTable({
     handleSearch,
     handleExport
 }: {
-    data: IWisdomCategory[];
+    data: IWisdom[];
     totalData: number;
     handleSearch: any;
     handleExport: any;
@@ -38,7 +38,7 @@ export default function WisdomListTable({
         setSearchQuery
     } = useListTableFilters();
 
-    const columns: ColumnDef<IWisdomCategory>[] = [
+    const columns: ColumnDef<IWisdom>[] = [
         // {
         //     id: 'select',
         //     header: ({ table }) => (
@@ -59,14 +59,19 @@ export default function WisdomListTable({
         //     enableHiding: false
         // },
         {
-            accessorKey: 'name',
-            header: 'NAME',
+            accessorKey: 'title',
+            header: 'Title',
             size: 500,
             maxSize: 700
         },
         {
             accessorKey: 'slug',
             header: 'Slug',
+            size: 300
+        },
+        {
+            accessorKey: 'shortDescription',
+            header: 'Short Description',
             size: 300
         },
         {

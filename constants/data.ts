@@ -252,7 +252,7 @@ export const navItems: NavItem[] = [
           },
           {
             title: 'Wisdom Page',
-            url: '/dashboard/wisdom/podcast/wisdompage',
+            url: '/dashboard/wisdom/other/wisdompage',
             icon: 'userPen'
           },
           {
