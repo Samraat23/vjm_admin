@@ -247,7 +247,7 @@ export const navItems: NavItem[] = [
         items: [
           {
             title: 'Prayers',
-            url: '/dashboard/wisdom/podcast/prayers',
+            url: '/dashboard/wisdom/other/prayerpage',
             icon: 'userPen'
           },
           {
@@ -257,16 +257,16 @@ export const navItems: NavItem[] = [
           },
           {
             title: 'Wisdom Details Page',
-            url: '/dashboard/wisdom/podcast/wisdomdetails',
+            url: '/dashboard/wisdom/other/wisdomdetails',
             icon: 'userPen'
           },
           {
             title: 'Wisdom Category Details',
-            url: '/dashboard/wisdom/podcast/categorypage',
+            url: '/dashboard/wisdom/other/categorypage',
             icon: 'userPen'
           }
         ]
-      },
+      }
     ]
   },
   {
@@ -275,5 +275,5 @@ export const navItems: NavItem[] = [
     icon: 'settings',
     isActive: false,
     items: [] // No child items
-  },
+  }
 ];
