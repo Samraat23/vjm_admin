@@ -44,6 +44,7 @@ export const processNestedFields = async (content: any): Promise<any> => {
         }
     }
 
+    console.log("The final Result value is:", result);
     return result;
 };
 

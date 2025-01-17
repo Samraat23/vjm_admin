@@ -415,7 +415,7 @@ export const addEditWisdomList = createAsyncThunk<
     { state: RootState }
 >('wisdom/addList', async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
-        const {
+        const { 
             wisdom: {
                 singleWisdomListState: { data }
             }
@@ -433,7 +433,6 @@ export const addEditWisdomList = createAsyncThunk<
         let updatedGeneralPrayerContent = {}
         if (data.general_prayer_content) {
             updatedGeneralPrayerContent = await processNestedFields(data.general_prayer_content || {});
-
         }
         let updatedJaagoContent = {}
         if (data.jaago_content) {

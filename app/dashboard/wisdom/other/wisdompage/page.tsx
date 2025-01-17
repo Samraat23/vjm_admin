@@ -176,73 +176,6 @@ export default function Page() {
                                                         value={(cData as IWisdomConfigPage)?.metaKeyword || ''}
                                                         onChange={handleInputChange}
                                                     />
-
-                                                    <FormItem className="space-y-3">
-                                                        <FormLabel>Desktop Banner Image</FormLabel>
-                                                        <FileUploader
-                                                            value={deskBannerImage ? [deskBannerImage] : []}
-                                                            onValueChange={(newFiles: any) => {
-                                                                setDeskBannerImage(newFiles[0] || null);
-                                                                handleInputChange({ target: { name: 'desk_banner_image', type: "file", files: newFiles } });
-                                                            }}
-                                                            accept={{ 'image/*': [] }}
-                                                            maxSize={1024 * 1024 * 2}
-                                                        /> <>
-                                                            {typeof (cData as IWisdomConfigPage)?.desk_banner_image === "string" && (<>
-                                                                <div className="max-h-48 space-y-4">
-                                                                    <FileViewCard existingImageURL={(cData as IWisdomConfigPage)?.desk_banner_image} />
-                                                                </div>
-                                                            </>)}
-                                                        </>
-                                                    </FormItem>
-                                                    <FormItem className="space-y-3">
-                                                        <FormLabel>Mobile Banner Image (Web)</FormLabel>
-                                                        <FileUploader
-                                                            value={mobBannerImage ? [mobBannerImage] : []}
-                                                            onValueChange={(newFiles: any) => {
-                                                                setMobBannerImage(newFiles[0] || null);
-                                                                handleInputChange({ target: { name: 'mob_banner_image', type: 'file', files: newFiles } });
-                                                            }}
-                                                            // onUpload={handleInputChange}
-                                                            accept={{ 'image/*': [] }}
-                                                            // maxFiles={2}
-                                                            maxSize={1024 * 1024 * 2}
-                                                        // multiple
-                                                        />
-                                                        <>
-                                                            {typeof (cData as IWisdomConfigPage)?.mob_banner_image === "string" && (<>
-                                                                <div className="max-h-48 space-y-4">
-                                                                    <FileViewCard
-                                                                        existingImageURL={(cData as IWisdomConfigPage)?.mob_banner_image}
-                                                                    />
-                                                                </div>
-                                                            </>)}
-                                                        </>
-                                                    </FormItem>
-                                                    <FormItem className="space-y-3">
-                                                        <FormLabel>Application Banner Image</FormLabel>
-                                                        <FileUploader
-                                                            value={appBannerImage ? [appBannerImage] : []}
-                                                            onValueChange={(newFiles: any) => {
-                                                                setAppBannerImage(newFiles[0] || null);
-                                                                handleInputChange({ target: { name: 'app_banner_image', type: "file", files: newFiles } });
-                                                            }}
-                                                            // onUpload={handleInputChange}
-                                                            accept={{ 'image/*': [] }}
-                                                            // maxFiles={2}
-                                                            maxSize={1024 * 1024 * 2}
-                                                        // multiple
-                                                        />
-                                                        <>
-                                                            {typeof (cData as IWisdomConfigPage)?.app_banner_image === "string" && (<>
-                                                                <div className="max-h-48 space-y-4">
-                                                                    <FileCard
-                                                                        existingImageURL={(cData as IWisdomConfigPage)?.app_banner_image}
-                                                                    />
-                                                                </div>
-                                                            </>)}
-                                                        </>
-                                                    </FormItem>
                                                     {/* </div> */}
                                                 </form>
                                             </CardContent>
@@ -254,6 +187,52 @@ export default function Page() {
                                             <CardHeader className='flex justify-center gap-5 flex-row items-center'>
                                                 <CardTitle>WISDOM PAGE CONFIG DESKTOP AND MOBILE (WEBSITE)</CardTitle>
                                             </CardHeader>
+
+                                            <div className='p-6 pt-0 space-y-2 '>
+                                                <FormItem className="space-y-3">
+                                                    <FormLabel>Desktop Banner Image</FormLabel>
+                                                    <FileUploader
+                                                        value={deskBannerImage ? [deskBannerImage] : []}
+                                                        onValueChange={(newFiles: any) => {
+                                                            setDeskBannerImage(newFiles[0] || null);
+                                                            handleInputChange({ target: { name: 'web.web_images.desk_banner_image', type: "file", files: newFiles } });
+                                                        }}
+                                                        accept={{ 'image/*': [] }}
+                                                        maxSize={1024 * 1024 * 2}
+                                                    /> <>
+                                                        {typeof (cData as IWisdomConfigPage)?.web?.web_images?.desk_banner_image === "string" && (<>
+                                                            <div className="max-h-48 space-y-4">
+                                                                <FileViewCard existingImageURL={(cData as IWisdomConfigPage)?.web?.web_images?.desk_banner_image} />
+                                                            </div>
+                                                        </>)}
+                                                    </>
+                                                </FormItem>
+                                                <FormItem className="space-y-3">
+                                                    <FormLabel>Mobile Banner Image (Web)</FormLabel>
+                                                    <FileUploader
+                                                        value={mobBannerImage ? [mobBannerImage] : []}
+                                                        onValueChange={(newFiles: any) => {
+                                                            setMobBannerImage(newFiles[0] || null);
+                                                            handleInputChange({ target: { name: 'web.web_images.mob_banner_image', type: 'file', files: newFiles } });
+                                                        }}
+                                                        // onUpload={handleInputChange}
+                                                        accept={{ 'image/*': [] }}
+                                                        // maxFiles={2}
+                                                        maxSize={1024 * 1024 * 2}
+                                                    // multiple
+                                                    />
+                                                    <>
+                                                        {typeof (cData as IWisdomConfigPage)?.web?.web_images?.mob_banner_image === "string" && (<>
+                                                            <div className="max-h-48 space-y-4">
+                                                                <FileViewCard
+                                                                    existingImageURL={(cData as IWisdomConfigPage)?.web?.web_images.mob_banner_image}
+                                                                />
+                                                            </div>
+                                                        </>)}
+                                                    </>
+                                                </FormItem>
+                                            </div>
+
                                             <Tabs defaultValue="English" className="mt-4 w-full">
                                                 <TabsList className="flex w-full space-x-2 p-0">
                                                     <TabsTrigger
@@ -373,6 +352,33 @@ export default function Page() {
                                             <CardHeader className='flex justify-center gap-5 flex-row items-center'>
                                                 <CardTitle className=''>WISDOM PAGE CONFIG APPLICATION</CardTitle>
                                             </CardHeader>
+
+                                            <div className='p-6 pt-0 space-y-2 '>
+                                                <FormItem className="space-y-3">
+                                                    <FormLabel>Application Banner Image</FormLabel>
+                                                    <FileUploader
+                                                        value={appBannerImage ? [appBannerImage] : []}
+                                                        onValueChange={(newFiles: any) => {
+                                                            setAppBannerImage(newFiles[0] || null);
+                                                            handleInputChange({ target: { name: 'app.app_images.app_banner_image', type: "file", files: newFiles } });
+                                                        }}
+                                                        // onUpload={handleInputChange}
+                                                        accept={{ 'image/*': [] }}
+                                                        // maxFiles={2}
+                                                        maxSize={1024 * 1024 * 2}
+                                                    // multiple
+                                                    />
+                                                    <>
+                                                        {typeof (cData as IWisdomConfigPage)?.app?.app_images?.app_banner_image === "string" && (<>
+                                                            <div className="max-h-48 space-y-4">
+                                                                <FileCard
+                                                                    existingImageURL={(cData as IWisdomConfigPage)?.app?.app_images?.app_banner_image}
+                                                                />
+                                                            </div>
+                                                        </>)}
+                                                    </>
+                                                </FormItem>
+                                            </div>
                                             <Tabs defaultValue="English" className="mt-4 w-full">
                                                 <TabsList className="flex w-full space-x-2 p-0">
                                                     <TabsTrigger

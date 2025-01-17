@@ -1,18 +1,21 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { RootState } from '../store';
 import { fetchApi } from '@/services/utlis/fetchApi';
-
+import cloneDeep from 'lodash/cloneDeep';
 import { BaseState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
+import { processNestedFields } from '@/utils/UploadNestedFiles';
 // Define the type for the Wisdom Config Page schema
 export type IWisdomConfigPage = {
     metaTitle?: string;
     metaDescription?: string;
     metaKeyword?: string;
-    desk_banner_image?: string;
-    mob_banner_image?: string;
-    app_banner_image?: string;
+
     web?: {
+        web_images: {
+            desk_banner_image?: string;
+            mob_banner_image?: string;
+        },
         desk: {
             title: {
                 en: string,
@@ -35,6 +38,9 @@ export type IWisdomConfigPage = {
         };
     };
     app?: {
+        app_images: {
+            app_banner_image?: string;
+        }
         title: {
             en: string,
             hi: string,
@@ -71,24 +77,40 @@ export const addEditWisdomConfigPage = createAsyncThunk<
         if (!data) {
             return rejectWithValue('Please Provide Details');
         }
+        // Create a deep clone of data to avoid mutating the original object
+        const clonedData = cloneDeep(data);
+
+        let updatedWebContent = {};
+        if (clonedData.web?.web_images) {
+            updatedWebContent = await processNestedFields(clonedData.web.web_images || {});
+            console.log("The updatedWebContent Value is:", updatedWebContent);
+            clonedData.web.web_images = updatedWebContent; // Update cloned data
+        }
+
+        let updatedAppContent = {};
+        if (clonedData.app?.app_images) {
+            updatedAppContent = await processNestedFields(clonedData.app.app_images || {});
+            console.log("The updatedAppContent Value is:", updatedWebContent);
+            clonedData.app.app_images = updatedAppContent; // Update cloned data
+        }
 
         const formData = new FormData();
         const reqData: any = {
-            metaTitle: data.metaTitle,
-            metaDescription: data.metaDescription,
-            metaKeyword: data.metaKeyword,
-            web: data.web ? JSON.stringify(data.web) : undefined,
-            app: data.app ? JSON.stringify(data.app) : undefined,
-            desk_banner_image: data.desk_banner_image,
-            mob_banner_image: data.mob_banner_image,
-            app_banner_image: data.app_banner_image,
+            metaTitle: clonedData.metaTitle,
+            metaDescription: clonedData.metaDescription,
+            metaKeyword: clonedData.metaKeyword,
+            web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
+            app: clonedData.app ? JSON.stringify(clonedData.app) : undefined,
         };
-        // Append only defined fields to FormData
+
+
         Object.entries(reqData).forEach(([key, value]) => {
             if (value !== undefined && value !== null) {
                 formData.append(key, value as string | Blob);
             }
         });
+
+        console.log('The data value is in the add Edit List State is:', data);
 
         let response = await fetchApi('/config/createorupdatewisdompage', {
             method: 'POST',
