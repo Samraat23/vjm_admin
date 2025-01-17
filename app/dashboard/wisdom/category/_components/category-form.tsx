@@ -232,7 +232,7 @@ export default function CategoryForm() {
                                                             // control={form.control}
                                                             label="Meta keywords"
                                                             placeholder="Enter your Meta Keywords"
-                                                            value={(cData as IWisdomCategory)?.metaKeyword}
+                                                            value={(cData as IWisdomCategory)?.metaKeywords || ''}
                                                             onChange={handleInputChange}
                                                         />
 

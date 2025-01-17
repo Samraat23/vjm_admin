@@ -101,7 +101,7 @@ export default function WisdomCategoryListPage({ currentEmp, empPermissions }: T
             Sequence: sequence,
             MetaTitle: row?.metaTitle,
             MetaDescription: row?.metaDescription,
-            MetaKeyword: row?.metaKeyword,
+            MetaKeyword: row?.metaKeywords,
             Created_At: createdAt,
             Updated_At: updatedAt,
           };

@@ -105,7 +105,7 @@ export default function WisdomListPage({ currentEmp, empPermissions }: TEmployee
             Sequence: sequence,
             MetaTitle: row?.metaTitle,
             MetaDescription: row?.metaDescription,
-            MetaKeyword: row?.metaKeyword,
+            MetaKeyword: row?.metaKeywords,
             Created_At: createdAt,
             Updated_At: updatedAt,
           };

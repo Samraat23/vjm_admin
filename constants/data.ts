@@ -235,7 +235,7 @@ export const navItems: NavItem[] = [
           },
           {
             title: 'Page Details',
-            url: '/dashboard/wisdom/podcast/page',
+            url: '/dashboard/wisdom/podcast/pagedetail',
             icon: 'userPen'
           }
         ]

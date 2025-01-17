@@ -594,7 +594,7 @@ export default function ListForm() {
                                                             // control={form.control}
                                                             label="Meta keywords"
                                                             placeholder="Enter your Meta Keywords"
-                                                            value={(wData as IWisdom)?.metaKeyword}
+                                                            value={(wData as IWisdom)?.metaKeywords || ''}
                                                             onChange={handleInputChange}
                                                         />
 

@@ -11,7 +11,7 @@ export type IWisdomCategory = BaseModel & {
     slug?: string;
     metaTitle?: string;
     metaDescription?: string;
-    metaKeyword?: string;
+    metaKeywords?: string;
     sequence?: number;
     banner_image?: File[];
     logo_image?: File[];
@@ -86,7 +86,7 @@ export type IWisdom = BaseModel & {
     };
     metaTitle?: string;
     metaDescription?: string;
-    metaKeyword?: string;
+    metaKeywords?: string;
     sequence?: number;
     banner_image?: string;
     logo_image?: string;
@@ -223,6 +223,52 @@ export type IWisdom = BaseModel & {
     };
 }
 
+export type IWisdomPodcastAlbum = BaseModel & {
+    title?: string;
+    shortDescription?: string;
+    active?: boolean;
+    categories?: IWisdomCategory;
+    tags?: ITag;
+    slug?: string;
+    metaTitle?: string;
+    metaDescription?: string;
+    metaKeywords?: string;
+    sequence?: number;
+    desk_banner_image?: File[];
+    mob_banner_image?: File[];
+    thumbnail_image?: File[];
+    web?: {
+        title: {
+            en?: string;
+            hi?: string;
+        };
+        description: {
+            en?: string;
+            hi?: string;
+        };
+        shortDescription: {
+            en?: string;
+            hi?: string;
+        };
+        active: boolean;
+    };
+    app?: {
+        title: {
+            en?: string;
+            hi?: string;
+        };
+        description: {
+            en?: string;
+            hi?: string;
+        };
+        shortDescription: {
+            en?: string;
+            hi?: string;
+        };
+        active: boolean;
+    };
+}
+
 const initialState = {
     wisdomCategoryList: {
         data: [],
@@ -259,6 +305,21 @@ const initialState = {
         loading: null,
         error: null
     } as BaseState<IWisdom | null>,
+    wisdomPodcastAlbumList: {
+        data: [],
+        loading: false,
+        error: null,
+        pagination: {
+            page: 1,
+            pageSize: 10,
+            totalCount: 0
+        }
+    } as PaginationState<IWisdomPodcastAlbum[]>,
+    singleWisdomPodastAlbumState: {
+        data: null,
+        loading: null,
+        error: null
+    } as BaseState<IWisdomPodcastAlbum | null>,
 };
 
 
@@ -333,7 +394,7 @@ export const addEditWisdomCategory = createAsyncThunk<
             slug: data.slug,
             metaTitle: data.metaTitle,
             sequence: data.sequence,
-            metaKeyword: data.metaKeyword,
+            metaKeyword: data.metaKeywords,
             metaDescription: data.metaDescription,
             web: data.web ? JSON.stringify(data.web) : undefined,
             app: data.app ? JSON.stringify(data.app) : undefined,
@@ -415,7 +476,7 @@ export const addEditWisdomList = createAsyncThunk<
     { state: RootState }
 >('wisdom/addList', async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
-        const { 
+        const {
             wisdom: {
                 singleWisdomListState: { data }
             }
@@ -456,7 +517,7 @@ export const addEditWisdomList = createAsyncThunk<
             jaago_content: updatedJaagoContent ? JSON.stringify(updatedJaagoContent) : undefined,
             metaTitle: data.metaTitle,
             metaDescription: data.metaDescription,
-            metaKeyword: data.metaKeyword,
+            metaKeyword: data.metaKeywords,
             web: data.web ? JSON.stringify(data.web) : undefined,
             app: data.app ? JSON.stringify(data.app) : undefined,
             // logo_image: data.logo_image,
@@ -576,6 +637,155 @@ export const fetchSingleWisdomList = createAsyncThunk<
     }
 );
 
+
+// Wisdom Podcast Album List
+
+// Wisdom Podcast Album List Section
+export const fetchWisdomPodcastAlbumList = createAsyncThunk<
+    any,
+    { page?: number; pageSize?: number; keyword?: string; field?: string; active?: string; exportData?: boolean } | void,
+    { state: RootState }
+>(
+    'wisdom/fetchWisdomPodcastAlbumList',
+    async (input, { dispatch, rejectWithValue, getState }) => {
+        try {
+            const { page, pageSize, keyword, field, active, exportData } = input || {};
+
+            console.log("The Slice Input Value is:", input);
+
+            dispatch(fetchWisdomPodcastAlbumListStart());
+            const response = await fetchApi(
+                `/wisdom/podcast/album/all?page=${page}&limit=${pageSize}&field=${field || ""}&text=${keyword || ""}&active=${active || ""}&exportData=${exportData || false}`,
+                { method: 'GET' }
+            );
+
+            console.log("The API response Value is:", response);
+            if (response?.success) {
+                if (!input?.exportData) {
+                    dispatch(
+                        fetchWisdomPodcastAlbumListSuccess({
+                            data: response.wisdomPodcastAlbumList,
+                            totalCount: response.totalWisdomPodcastAlbum,
+                        })
+                    );
+                } else {
+                    dispatch(fetchWisdomCategoryLoading(false));
+                }
+
+                // Always return the response data
+                return response;
+            } else {
+                throw new Error('No status or invalid response');
+            }
+        } catch (error: any) {
+            const errorMsg = error?.message ?? 'Something Went Wrong!!';
+            dispatch(fetchWisdomPodcastAlbumListFailure(errorMsg));
+            return rejectWithValue(errorMsg);
+        }
+    }
+);
+
+export const addEditWisdomPodcastAlbumList = createAsyncThunk<
+    any,
+    string | null,
+    { state: RootState }
+>('wisdom/addWisdomPodcastAlbum', async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+        const {
+            wisdom: {
+                singleWisdomPodastAlbumState: { data }
+            }
+        } = getState();
+
+        dispatch(addEditWisdomPodcastAlbumStart());
+
+        if (!data) {
+            return rejectWithValue('Please Provide Details');
+        }
+
+        const formData = new FormData();
+        const reqData: any = {
+            title: data.title,
+            slug: data.slug,
+            tags: data.tags,
+            categories: data.categories,
+            shortDescription: data.shortDescription,
+            metaTitle: data.metaTitle,
+            sequence: data.sequence,
+            metaKeywords: data.metaKeywords,
+            metaDescription: data.metaDescription,
+            web: data.web ? JSON.stringify(data.web) : undefined,
+            app: data.app ? JSON.stringify(data.app) : undefined,
+            desk_banner_image: data.desk_banner_image,
+            mob_banner_image: data.mob_banner_image,
+            active: data.active,
+            thumbnail_image: data.thumbnail_image,
+        };
+
+        Object.entries(reqData).forEach(([key, value]) => {
+            if (value !== undefined && value !== null) {
+                formData.append(key, value as string | Blob);
+            }
+        });
+
+        console.log('The data value is in the add Edit Category State is:', data);
+
+        let response;
+        if (!entityId) {
+            response = await fetchApi('/wisdom/podcast/album/create', {
+                method: 'POST',
+                body: formData
+            });
+        } else {
+            response = await fetchApi(`/wisdom/podcast/album/update/${entityId}`, {
+                method: 'PUT',
+                body: formData
+            });
+        }
+
+        if (response?.success) {
+            dispatch(addEditWisdomPodcastAlbumSuccess());
+            dispatch(fetchWisdomPodcastAlbumList());
+            return response;
+        } else {
+            const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
+            dispatch(addEditWisdomPodcastAlbumFailure(errorMsg));
+            return rejectWithValue(errorMsg);
+        }
+    } catch (error: any) {
+        const errorMsg = error?.message ?? 'Something Went Wrong!!';
+        dispatch(addEditWisdomPodcastAlbumFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+    }
+});
+
+export const fetchSingleWisdomPodcastAlbum = createAsyncThunk<
+    any,
+    string | null,
+    { state: RootState }
+>(
+    'category/getsinglePodcastAlbum',
+    async (entityId, { dispatch, rejectWithValue, getState }) => {
+        try {
+            dispatch(fetchSingleWisdomPodcastAlbumStart());
+            const response = await fetchApi(`/wisdom/podcast/album/get/${entityId}`, {
+                method: 'GET'
+            });
+            if (response?.success) {
+                dispatch(fetchSingleWisdomPodcastAlbumSuccess(response.wisdomPodcastAlbumData));
+                return response;
+            } else {
+                let errorMsg = response?.data?.message || 'Something Went Wrong';
+                dispatch(fetchSingleWisdomPodcastAlbumFailure(errorMsg));
+                return rejectWithValue(errorMsg);
+            }
+        } catch (error: any) {
+            let errorMsg = error?.message || 'Something Went Wrong';
+            dispatch(fetchSingleWisdomPodcastAlbumFailure(errorMsg));
+            return rejectWithValue(errorMsg);
+        }
+    }
+);
 
 
 const wisdomSlice = createSlice({
@@ -711,6 +921,73 @@ const wisdomSlice = createSlice({
             state.singleWisdomListState.loading = false;
             state.singleWisdomListState.error = action.payload;
         },
+        fetchWisdomPodcastAlbumListStart(state) {
+            state.wisdomPodcastAlbumList.loading = true;
+            state.wisdomPodcastAlbumList.error = null;
+        },
+        fetchWisdomPodcastAlbumListSuccess(state, action) {
+            state.wisdomPodcastAlbumList.loading = false;
+            const { data, totalCount } = action.payload;
+            console.log('The data and Total Count value is:', data, totalCount);
+            state.wisdomPodcastAlbumList.data = data;
+            state.wisdomPodcastAlbumList.pagination.totalCount = totalCount;
+            state.wisdomPodcastAlbumList.error = null;
+        },
+        fetchWisdomPodcastAlbumListFailure(state, action) {
+            state.wisdomPodcastAlbumList.loading = false;
+            state.wisdomPodcastAlbumList.error = action.payload;
+        },
+        fetchSingleWisdomPodcastAlbumStart(state) {
+            state.singleWisdomPodastAlbumState.loading = true;
+            state.singleWisdomPodastAlbumState.error = null;
+        },
+        fetchSingleWisdomPodcastAlbumSuccess(state, action) {
+            state.singleWisdomPodastAlbumState.loading = false;
+            state.singleWisdomPodastAlbumState.data = action.payload;
+            state.singleWisdomPodastAlbumState.error = null;
+        },
+        fetchSingleWisdomPodcastAlbumFailure(state, action) {
+            state.singleWisdomPodastAlbumState.loading = false;
+            state.singleWisdomPodastAlbumState.error = action.payload;
+        },
+        addEditWisdomPodcastAlbumStart(state) {
+            state.singleWisdomPodastAlbumState.loading = true;
+            state.singleWisdomPodastAlbumState.error = null;
+        },
+        addEditWisdomPodcastAlbumSuccess(state) {
+            state.singleWisdomPodastAlbumState.loading = false;
+            state.singleWisdomPodastAlbumState.error = null;
+        },
+        addEditWisdomPodcastAlbumFailure(state, action) {
+            state.singleWisdomPodastAlbumState.loading = false;
+            state.singleWisdomPodastAlbumState.error = action.payload;
+        },
+        setWisdomPodcastAlbumData(state, action) {
+            state.singleWisdomPodastAlbumState.data = action.payload;
+        },
+        updateWisdomPodcastAlbumData(state, action) {
+            console.log(
+                'The action.payload value is:',
+                action.payload,
+                Object.keys(action.payload)
+            );
+
+            const oldData = state.singleWisdomPodastAlbumState.data;
+            const keyFirst = Object.keys(action.payload)[0];
+            console.log('keyFirst: ', keyFirst);
+
+            if (keyFirst.includes('.')) {
+                const newData = { ...oldData };
+
+                setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+                state.singleWisdomPodastAlbumState.data = newData;
+            } else {
+                state.singleWisdomPodastAlbumState.data = {
+                    ...oldData,
+                    ...action.payload
+                };
+            }
+        },
     }
 });
 
@@ -738,6 +1015,16 @@ export const {
     fetchSingleWisdomListStart,
     fetchSingleWisdomListSuccess,
     fetchSingleWisdomListFailure,
-
+    fetchWisdomPodcastAlbumListStart,
+    fetchWisdomPodcastAlbumListSuccess,
+    fetchWisdomPodcastAlbumListFailure,
+    fetchSingleWisdomPodcastAlbumStart,
+    fetchSingleWisdomPodcastAlbumSuccess,
+    fetchSingleWisdomPodcastAlbumFailure,
+    addEditWisdomPodcastAlbumStart,
+    addEditWisdomPodcastAlbumSuccess,
+    addEditWisdomPodcastAlbumFailure,
+    setWisdomPodcastAlbumData,
+    updateWisdomPodcastAlbumData
 } = wisdomSlice.actions;
 export default wisdomSlice.reducer;

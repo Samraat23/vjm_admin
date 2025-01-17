@@ -82,7 +82,7 @@ export default function Page() {
             const fieldLabels: { [key in keyof IWisdomConfigPage]?: string } = {
                 metaTitle: "metaTitle",
                 metaDescription: "metaDescription",
-                metaKeyword: "metaKeyword"
+                metaKeyword: "metaKeywords"
             };
 
             const missingFieldLabels = missingFields.map((field) => fieldLabels[field] || field);
