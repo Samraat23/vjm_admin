@@ -18,12 +18,12 @@ export default function TagsTable({
     data,
     totalData,
     handleSearch,
-    handleExport
+    // handleExport
 }: {
     data: ITag[];
     totalData: number;
     handleSearch: any;
-    handleExport: any;
+    // handleExport: any;
 }) {
 
     const dispatch = useAppDispatch();

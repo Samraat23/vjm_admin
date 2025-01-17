@@ -135,7 +135,9 @@ export default function WisdomListPage({ currentEmp, empPermissions }: TEmployee
           <div className="flex items-start justify-between">
             <Heading title={`Wisdom List (${totalCount})`} description="" />
             <div className='flex gap-5'>
-              <Button variant="default" onClick={handleExport}>
+              <Button variant="default"
+              onClick={handleExport}
+              >
                 Export All
               </Button>
               {empPermissions.permission.add ? <Link
@@ -151,7 +153,7 @@ export default function WisdomListPage({ currentEmp, empPermissions }: TEmployee
 
           </div>
           <Separator />
-          <WisdomListTable data={wisdomList} totalData={totalCount} handleSearch={handleSearch} handleExport={handleExport} />
+          <WisdomListTable data={wisdomList} totalData={totalCount} handleSearch={handleSearch} />
         </div>
       </PageContainer>
     );

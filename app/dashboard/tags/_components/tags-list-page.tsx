@@ -124,7 +124,9 @@ export default function TagsListPage({ currentEmp, empPermissions }: TEmployeeLi
           <div className="flex items-start justify-between">
             <Heading title={`Tags List (${totalCount})`} description="" />
             <div className='flex gap-5'>
-              <Button variant="default" onClick={handleExport}>
+              <Button variant="default"
+                onClick={handleExport}
+              >
                 Export All
               </Button>
               {empPermissions.permission.add ? <Link
@@ -140,7 +142,7 @@ export default function TagsListPage({ currentEmp, empPermissions }: TEmployeeLi
 
           </div>
           <Separator />
-          <TagsTable data={tags} totalData={totalCount} handleSearch={handleSearch} handleExport={handleExport} />
+          <TagsTable data={tags} totalData={totalCount} handleSearch={handleSearch} />
         </div>
       </PageContainer>
     );

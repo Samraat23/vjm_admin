@@ -22,7 +22,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import ReactQuill from 'react-quill';
+import dynamic from 'next/dynamic';
+const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 import { ReactQuillModuels } from '@/utils/ReactQuillModules';
 import 'react-quill/dist/quill.snow.css';
 

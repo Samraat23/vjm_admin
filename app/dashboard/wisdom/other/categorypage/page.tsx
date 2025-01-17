@@ -25,7 +25,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import ReactQuill from 'react-quill';
+import dynamic from 'next/dynamic';
+const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 import { ReactQuillModuels } from '@/utils/ReactQuillModules';
 import 'react-quill/dist/quill.snow.css';
 import {
@@ -35,7 +36,7 @@ import {
   updateWisdomConfigCategory
 } from '@/redux/slices/configSlice';
 
-export default function Page() {
+const Page = () => {
   const params = useSearchParams();
   const entityId = params.get('id');
   const dispatch = useAppDispatch();
@@ -73,10 +74,10 @@ export default function Page() {
           type === 'file'
             ? files[0]
             : type === 'checkbox'
-            ? checked
-            : type === 'number'
-            ? Number(value)
-            : value
+              ? checked
+              : type === 'number'
+                ? Number(value)
+                : value
       })
     );
   };
@@ -234,17 +235,17 @@ export default function Page() {
                           <>
                             {typeof (cData as ICategoryConfigPage)?.web
                               ?.web_images?.desk_banner_image === 'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileViewCard
-                                    existingImageURL={
-                                      (cData as ICategoryConfigPage)?.web
-                                        ?.web_images?.desk_banner_image
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
+                                <>
+                                  <div className="max-h-48 space-y-4">
+                                    <FileViewCard
+                                      existingImageURL={
+                                        (cData as ICategoryConfigPage)?.web
+                                          ?.web_images?.desk_banner_image
+                                      }
+                                    />
+                                  </div>
+                                </>
+                              )}
                           </>
                         </FormItem>
                         <FormItem className="space-y-3">
@@ -265,22 +266,22 @@ export default function Page() {
                             accept={{ 'image/*': [] }}
                             // maxFiles={2}
                             maxSize={1024 * 1024 * 2}
-                            // multiple
+                          // multiple
                           />
                           <>
                             {typeof (cData as ICategoryConfigPage)?.web
                               ?.web_images?.mob_banner_image === 'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileViewCard
-                                    existingImageURL={
-                                      (cData as ICategoryConfigPage)?.web
-                                        ?.web_images.mob_banner_image
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
+                                <>
+                                  <div className="max-h-48 space-y-4">
+                                    <FileViewCard
+                                      existingImageURL={
+                                        (cData as ICategoryConfigPage)?.web
+                                          ?.web_images.mob_banner_image
+                                      }
+                                    />
+                                  </div>
+                                </>
+                              )}
                           </>
                         </FormItem>
                       </div>
@@ -497,22 +498,22 @@ export default function Page() {
                             accept={{ 'image/*': [] }}
                             // maxFiles={2}
                             maxSize={1024 * 1024 * 2}
-                            // multiple
+                          // multiple
                           />
                           <>
                             {typeof (cData as ICategoryConfigPage)?.app
                               ?.app_images?.app_banner_image === 'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileCard
-                                    existingImageURL={
-                                      (cData as ICategoryConfigPage)?.app
-                                        ?.app_images?.app_banner_image
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
+                                <>
+                                  <div className="max-h-48 space-y-4">
+                                    <FileCard
+                                      existingImageURL={
+                                        (cData as ICategoryConfigPage)?.app
+                                          ?.app_images?.app_banner_image
+                                      }
+                                    />
+                                  </div>
+                                </>
+                              )}
                           </>
                         </FormItem>
                       </div>
@@ -642,3 +643,5 @@ export default function Page() {
     </PageContainer>
   );
 }
+
+export default Page;

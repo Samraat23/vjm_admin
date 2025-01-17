@@ -17,12 +17,10 @@ export default function WisdomCategoryTable({
     data,
     totalData,
     handleSearch,
-    handleExport
 }: {
     data: IWisdomCategory[];
     totalData: number;
     handleSearch: any;
-    handleExport: any;
 }) {
 
     const dispatch = useAppDispatch();

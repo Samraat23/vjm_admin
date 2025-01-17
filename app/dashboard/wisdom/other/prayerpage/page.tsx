@@ -21,11 +21,11 @@ import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import CustomTextField from '@/utils/CustomTextField';
-import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import ReactQuill from 'react-quill';
+import dynamic from 'next/dynamic';
+const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 import { ReactQuillModuels } from '@/utils/ReactQuillModules';
 import 'react-quill/dist/quill.snow.css';
 import {
@@ -34,12 +34,8 @@ import {
   IPrayerConfigPage,
   updateWisdomConfigPrayer
 } from '@/redux/slices/configSlice';
-
-export default function Page() {
-  const params = useSearchParams();
-  const entityId = params.get('id');
+const Page = () => {
   const dispatch = useAppDispatch();
-  const router = useRouter();
   const {
     wisdomPrayerConfigState: { loading, data: cData = [] }
   } = useAppSelector((state) => state.config);
@@ -73,10 +69,10 @@ export default function Page() {
           type === 'file'
             ? files[0]
             : type === 'checkbox'
-            ? checked
-            : type === 'number'
-            ? Number(value)
-            : value
+              ? checked
+              : type === 'number'
+                ? Number(value)
+                : value
       })
     );
   };
@@ -234,17 +230,17 @@ export default function Page() {
                           <>
                             {typeof (cData as IPrayerConfigPage)?.web
                               ?.web_images?.desk_banner_image === 'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileViewCard
-                                    existingImageURL={
-                                      (cData as IPrayerConfigPage)?.web
-                                        ?.web_images?.desk_banner_image
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
+                                <>
+                                  <div className="max-h-48 space-y-4">
+                                    <FileViewCard
+                                      existingImageURL={
+                                        (cData as IPrayerConfigPage)?.web
+                                          ?.web_images?.desk_banner_image
+                                      }
+                                    />
+                                  </div>
+                                </>
+                              )}
                           </>
                         </FormItem>
                         <FormItem className="space-y-3">
@@ -265,22 +261,22 @@ export default function Page() {
                             accept={{ 'image/*': [] }}
                             // maxFiles={2}
                             maxSize={1024 * 1024 * 2}
-                            // multiple
+                          // multiple
                           />
                           <>
                             {typeof (cData as IPrayerConfigPage)?.web
                               ?.web_images?.mob_banner_image === 'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileViewCard
-                                    existingImageURL={
-                                      (cData as IPrayerConfigPage)?.web
-                                        ?.web_images.mob_banner_image
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
+                                <>
+                                  <div className="max-h-48 space-y-4">
+                                    <FileViewCard
+                                      existingImageURL={
+                                        (cData as IPrayerConfigPage)?.web
+                                          ?.web_images.mob_banner_image
+                                      }
+                                    />
+                                  </div>
+                                </>
+                              )}
                           </>
                         </FormItem>
                       </div>
@@ -497,22 +493,22 @@ export default function Page() {
                             accept={{ 'image/*': [] }}
                             // maxFiles={2}
                             maxSize={1024 * 1024 * 2}
-                            // multiple
+                          // multiple
                           />
                           <>
                             {typeof (cData as IPrayerConfigPage)?.app
                               ?.app_images?.app_banner_image === 'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileCard
-                                    existingImageURL={
-                                      (cData as IPrayerConfigPage)?.app
-                                        ?.app_images?.app_banner_image
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
+                                <>
+                                  <div className="max-h-48 space-y-4">
+                                    <FileCard
+                                      existingImageURL={
+                                        (cData as IPrayerConfigPage)?.app
+                                          ?.app_images?.app_banner_image
+                                      }
+                                    />
+                                  </div>
+                                </>
+                              )}
                           </>
                         </FormItem>
                       </div>
@@ -642,3 +638,5 @@ export default function Page() {
     </PageContainer>
   );
 }
+
+export default Page;

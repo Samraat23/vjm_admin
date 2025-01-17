@@ -17,12 +17,10 @@ export default function WisdomPodcastAlbumListTable({
     data,
     totalData,
     handleSearch,
-    handleExport
 }: {
     data: IWisdomPodcastAlbum[];
     totalData: number;
     handleSearch: any;
-    handleExport: any;
 }) {
 
     const dispatch = useAppDispatch();

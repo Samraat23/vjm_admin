@@ -131,7 +131,9 @@ export default function WisdomPodcastAlbumListPage({ currentEmp, empPermissions 
           <div className="flex items-start justify-between">
             <Heading title={`Wisdom Podcast Album List (${totalCount})`} description="" />
             <div className='flex gap-5'>
-              <Button variant="default" onClick={handleExport}>
+              <Button variant="default"
+                onClick={handleExport}
+              >
                 Export All
               </Button>
               {empPermissions.permission.add ? <Link
@@ -147,7 +149,7 @@ export default function WisdomPodcastAlbumListPage({ currentEmp, empPermissions 
 
           </div>
           <Separator />
-          <WisdomPodcastAlbumListTable data={wisdomPodcastAlbumList} totalData={totalCount} handleSearch={handleSearch} handleExport={handleExport} />
+          <WisdomPodcastAlbumListTable data={wisdomPodcastAlbumList} totalData={totalCount} handleSearch={handleSearch} />
         </div>
       </PageContainer>
     );

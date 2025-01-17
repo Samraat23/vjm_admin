@@ -17,12 +17,12 @@ export default function WisdomListTable({
     data,
     totalData,
     handleSearch,
-    handleExport
+    // handleExport
 }: {
     data: IWisdom[];
     totalData: number;
     handleSearch: any;
-    handleExport: any;
+    // handleExport: any;
 }) {
 
     const dispatch = useAppDispatch();
