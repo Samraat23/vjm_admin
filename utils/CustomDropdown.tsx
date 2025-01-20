@@ -76,7 +76,7 @@ const CustomDropdown = <TFieldValues extends FieldValues>({
               )}
               {data && Array.isArray(data) && data.map((item) => (
                 <SelectItem value={item._id} key={item._id}>
-                  {item.name}
+                  {item.name || item.title}
                 </SelectItem>
               ))}
             </SelectContent>

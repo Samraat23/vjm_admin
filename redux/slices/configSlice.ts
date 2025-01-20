@@ -96,6 +96,7 @@ export type IPrayerConfigPage = {
     };
   };
 };
+
 export type IDetailsConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
@@ -187,6 +188,54 @@ export type ICategoryConfigPage = {
   };
 };
 
+
+
+export type IWisdomPodcastConfigPage = {
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeyword?: string;
+
+  web?: {
+    web_images: {
+      desk_banner_image?: string;
+      mob_banner_image?: string;
+    };
+    desk: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+    };
+    mob: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  app?: {
+    app_images: {
+      app_banner_image?: string;
+    };
+    title: {
+      en: string;
+      hi: string;
+    };
+    description: {
+      en: string;
+      hi: string;
+    };
+  };
+};
+
 const initialState = {
   wisdomPageConfigState: {
     data: null,
@@ -207,7 +256,12 @@ const initialState = {
     data: null,
     loading: null,
     error: null
-  } as BaseState<ICategoryConfigPage | null>
+  } as BaseState<ICategoryConfigPage | null>,
+  wisdomPodcastPageConfigState: {
+    data: null,
+    loading: null,
+    error: null,
+  } as BaseState<IWisdomPodcastConfigPage | null>
 };
 
 export const addEditWisdomConfigPage = createAsyncThunk<
@@ -644,6 +698,117 @@ export const fetchWisdomConfigCategory = createAsyncThunk<
   }
 );
 
+
+
+// Wisdom Podcast Config Page
+export const addEditWisdomPodcastConfigPage = createAsyncThunk<
+  any,
+  null,
+  { state: RootState }
+>(
+  'config/wisdompodcastconfigpage',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const {
+        config: {
+          wisdomPodcastPageConfigState: { data }
+        }
+      } = getState();
+
+      dispatch(addEditWisdomPodcastConfigPageStart());
+
+      if (!data) {
+        return rejectWithValue('Please Provide Details');
+      }
+      // Create a deep clone of data to avoid mutating the original object
+      const clonedData = cloneDeep(data);
+
+      let updatedWebContent = {};
+      if (clonedData.web?.web_images) {
+        updatedWebContent = await processNestedFields(
+          clonedData.web.web_images || {}
+        );
+        console.log('The updatedWebContent Value is:', updatedWebContent);
+        clonedData.web.web_images = updatedWebContent; 
+      }
+
+      let updatedAppContent = {};
+      if (clonedData.app?.app_images) {
+        updatedAppContent = await processNestedFields(
+          clonedData.app.app_images || {}
+        );
+        console.log('The updatedAppContent Value is:', updatedWebContent);
+        clonedData.app.app_images = updatedAppContent; 
+      }
+
+      const formData = new FormData();
+      const reqData: any = {
+        metaTitle: clonedData.metaTitle,
+        metaDescription: clonedData.metaDescription,
+        metaKeyword: clonedData.metaKeyword,
+        web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
+        app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
+      };
+
+      Object.entries(reqData).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          formData.append(key, value as string | Blob);
+        }
+      });
+
+      console.log('The data value is in the add Edit List State is:', data);
+
+      let response = await fetchApi('/config/createorupdatewisdompodcastconfig', {
+        method: 'POST',
+        body: formData
+      });
+      if (response?.success) {
+        dispatch(addEditWisdomPodcastConfigPageSuccess());
+        dispatch(setWisdomPodcastConfigPage(null));
+        dispatch(fetchWisdomPodcastConfigPage(null));
+        return response;
+      } else {
+        const errorMsg = response?.data?.message ?? 'Something Went Wrong1!!';
+        dispatch(addEditWisdomPodcastConfigPageSuccess(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(addEditWisdomPodcastConfigPageFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const fetchWisdomPodcastConfigPage = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'wisdom/wisdompodastconfigpage',
+  async (input, { dispatch, rejectWithValue, getState }) => {
+    try {
+      dispatch(fetchWisdomPodcastConfigPageStart());
+      const response = await fetchApi(`/config/getwisdompodcastconfig`, {
+        method: 'GET'
+      });
+      if (response?.success) {
+        dispatch(fetchWisdomPodcastConfigPageSuccess(response?.wisdomPodcastPageData));
+        return response;
+      } else {
+        let errorMsg = response?.data?.message || 'Something Went Wrong';
+        dispatch(fetchWisdomPodcastConfigPageFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      let errorMsg = error?.message || 'Something Went Wrong';
+      dispatch(fetchWisdomPodcastConfigPageFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+
 const configSlice = createSlice({
   name: 'config',
   initialState,
@@ -813,7 +978,49 @@ const configSlice = createSlice({
     addEditWisdomConfigCategoryFailure(state, action) {
       state.wisdomCategoryConfigState.loading = false;
       state.wisdomCategoryConfigState.error = action.payload;
-    }
+    },
+
+    // Wisdom Podcast Page 
+    fetchWisdomPodcastConfigPageStart(state) {
+      state.wisdomPodcastPageConfigState.loading = true;
+      state.wisdomPodcastPageConfigState.error = null;
+    },
+    fetchWisdomPodcastConfigPageSuccess(state, action) {
+      state.wisdomPodcastPageConfigState.loading = false;
+      state.wisdomPodcastPageConfigState.data = action.payload;
+      state.wisdomPodcastPageConfigState.error = null;
+    },
+    fetchWisdomPodcastConfigPageFailure(state, action) {
+      state.wisdomPodcastPageConfigState.loading = false;
+      state.wisdomPodcastPageConfigState.error = action.payload;
+    },
+    setWisdomPodcastConfigPage(state, action) {
+      state.wisdomPodcastPageConfigState.data = action.payload;
+    },
+    updateWisdomPodcastConfigPage(state, action) {
+      const oldData = state.wisdomPodcastPageConfigState.data;
+      const keyFirst = Object.keys(action.payload)[0];
+
+      if (keyFirst.includes('.')) {
+        const newData = { ...oldData };
+        setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+        state.wisdomPodcastPageConfigState.data = newData;
+      } else {
+        state.wisdomPodcastPageConfigState.data = { ...oldData, ...action.payload };
+      }
+    },
+    addEditWisdomPodcastConfigPageStart(state) {
+      state.wisdomPodcastPageConfigState.loading = true;
+      state.wisdomPodcastPageConfigState.error = null;
+    },
+    addEditWisdomPodcastConfigPageSuccess(state) {
+      state.wisdomPodcastPageConfigState.loading = false;
+      state.wisdomPodcastPageConfigState.error = null;
+    },
+    addEditWisdomPodcastConfigPageFailure(state, action) {
+      state.wisdomPodcastPageConfigState.loading = false;
+      state.wisdomPodcastPageConfigState.error = action.payload;
+    },
   }
 });
 
@@ -830,6 +1037,9 @@ export const {
   addEditWisdomConfigCategoryStart,
   addEditWisdomConfigCategorySuccess,
   addEditWisdomConfigCategoryFailure,
+  addEditWisdomPodcastConfigPageStart,
+  addEditWisdomPodcastConfigPageSuccess,
+  addEditWisdomPodcastConfigPageFailure,
   fetchWisdomConfigPageStart,
   fetchWisdomConfigPageSuccess,
   fetchWisdomConfigPageFailure,
@@ -842,14 +1052,19 @@ export const {
   fetchWisdomConfigPrayerFailure,
   fetchWisdomConfigPrayerStart,
   fetchWisdomConfigPrayerSuccess,
+  fetchWisdomPodcastConfigPageStart,
+  fetchWisdomPodcastConfigPageSuccess,
+  fetchWisdomPodcastConfigPageFailure,
   setWisdomConfigPage,
   setWisdomConfigPrayer,
   setWisdomConfigDetails,
   setWisdomConfigCategory,
+  setWisdomPodcastConfigPage,
   updateWisdomConfigPage,
   updateWisdomConfigPrayer,
   updateWisdomConfigDetails,
-  updateWisdomConfigCategory
+  updateWisdomConfigCategory,
+  updateWisdomPodcastConfigPage,
 } = configSlice.actions;
 
 export default configSlice.reducer;

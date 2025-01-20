@@ -1,0 +1,464 @@
+'use client';
+import { FileCard, FileUploader, FileViewCard } from '@/components/file-uploader';
+import PageContainer from '@/components/layout/page-container';
+import { Button } from '@/components/ui/button';
+import {
+    Card,
+    CardContent,
+    CardFooter,
+    CardHeader,
+    CardTitle
+} from '@/components/ui/card';
+import { Form, FormItem, FormLabel } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import CustomTextField from '@/utils/CustomTextField';
+import { useRouter, useSearchParams } from 'next/navigation';
+import React, { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
+import dynamic from 'next/dynamic';
+const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+import { ReactQuillModuels } from '@/utils/ReactQuillModules';
+import 'react-quill/dist/quill.snow.css';
+import { addEditWisdomConfigPage, addEditWisdomPodcastConfigPage, fetchWisdomConfigPage, fetchWisdomPodcastConfigPage, IWisdomPodcastConfigPage, updateWisdomConfigPage, updateWisdomPodcastConfigPage } from '@/redux/slices/configSlice';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
+const Page = () => {
+    const params = useSearchParams();
+    const dispatch = useAppDispatch();
+    const { wisdomPodcastPageConfigState: { data: cData = [] } } = useAppSelector((state) => state.config)
+    const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(null);
+    const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
+    const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
+
+
+
+    useEffect(() => {
+        dispatch(fetchWisdomPodcastConfigPage(null))
+    }, [])
+    console.log("The cData value is:", cData);
+    const form = useForm({
+        defaultValues: {
+            name: "",
+            slug: "",
+            metaTitle: "",
+            metaDescription: "",
+            metaKeyword: "",
+            bannerImage: "",
+            logoImage: "",
+        }
+    });
+
+    const handleInputChange = (e: any) => {
+        const { name, value, type, files, checked } = e.target;
+        dispatch(
+            updateWisdomPodcastConfigPage({
+                [name]:
+                    type === 'file'
+                        ? files[0]
+                        : type === 'checkbox'
+                            ? checked
+                            : type === 'number'
+                                ? Number(value)
+                                : value
+            })
+        );
+    };
+
+    const handleSubmit = () => {
+        const requiredFields: (keyof IWisdomPodcastConfigPage)[] = ["metaTitle", "metaDescription", "metaKeyword"];
+
+        const missingFields = requiredFields.filter(
+            (field) => !(cData as IWisdomPodcastConfigPage)?.[field]
+        );
+
+        if (missingFields.length > 0) {
+            const fieldLabels: { [key in keyof IWisdomPodcastConfigPage]?: string } = {
+                metaTitle: "metaTitle",
+                metaDescription: "metaDescription",
+                metaKeyword: "metaKeywords"
+            };
+
+            const missingFieldLabels = missingFields.map((field) => fieldLabels[field] || field);
+            toast.error(`Please fill the required fields: ${missingFieldLabels.join(", ")}`);
+            return;
+        }
+
+        try {
+            dispatch(addEditWisdomPodcastConfigPage(null)).then((response: any) => {
+                if (!response?.error) {
+                    toast.success(response?.payload?.message);
+                } else {
+                    toast.error(response.payload)
+                }
+            })
+        } catch (error) {
+            toast.error(
+                "Something Went Wrong"
+            );
+        }
+    }
+
+    console.log("The bannerImage type value is:", cData)
+
+    return (
+        <PageContainer scrollable>
+            <Card className="mx-auto mb-16 w-full">
+                <CardHeader>
+                    <CardTitle className="text-left text-2xl font-bold">
+                        Wisdom Podcast Config Page
+                    </CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <Form {...form}>
+                        <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-8">
+                            <div className="flex items-center space-x-2">
+                                <Tabs defaultValue="seo" className="mt-4 w-full">
+                                    <TabsList className="flex w-full space-x-1 p-0">
+                                        <TabsTrigger
+                                            value="seo"
+                                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                        >
+                                            GENERAL & SEO
+                                        </TabsTrigger>
+                                        <TabsTrigger
+                                            value="web"
+                                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                        >
+                                            WEB
+                                        </TabsTrigger>
+                                        <TabsTrigger
+                                            value="app"
+                                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                        >
+                                            APP
+                                        </TabsTrigger>
+                                    </TabsList>
+
+                                    <TabsContent value="seo">
+                                        <Card className="mx-auto mb-16 w-full">
+                                            <CardHeader>
+                                                <CardTitle className="text-left text-lg font-bold">
+                                                    GENERAL & SEO DETAILS
+                                                </CardTitle>
+                                            </CardHeader>
+                                            <CardContent>
+                                                <form className="space-y-8">
+                                                    {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
+
+                                                    <CustomTextField
+                                                        name="metaTitle"
+                                                        // control={form.control}
+                                                        label="Meta Title"
+                                                        placeholder="Enter your Meta Title"
+                                                        value={(cData as IWisdomPodcastConfigPage)?.metaTitle}
+                                                        onChange={handleInputChange}
+                                                    />
+                                                    <CustomTextField
+                                                        name="metaDescription"
+                                                        // control={form.control}
+                                                        label="Meta Description"
+                                                        placeholder="Enter your Meta Description"
+                                                        value={(cData as IWisdomPodcastConfigPage)?.metaDescription}
+                                                        onChange={handleInputChange}
+                                                    />
+                                                    <CustomTextField
+                                                        name="metaKeyword"
+                                                        // control={form.control}
+                                                        label="Meta keywords"
+                                                        placeholder="Enter your Meta Keywords"
+                                                        value={(cData as IWisdomPodcastConfigPage)?.metaKeyword || ''}
+                                                        onChange={handleInputChange}
+                                                    />
+                                                    {/* </div> */}
+                                                </form>
+                                            </CardContent>
+                                        </Card>
+                                    </TabsContent>
+
+                                    {/* Web Tab Content */}
+                                    <TabsContent value="web">
+                                        <Card>
+                                            <CardHeader className='flex justify-center gap-5 flex-row items-center'>
+                                                <CardTitle>WISDOM PODCAST PAGE CONFIG DESKTOP AND MOBILE (WEBSITE)</CardTitle>
+                                            </CardHeader>
+
+                                            <div className='p-6 pt-0 space-y-2 '>
+                                                <FormItem className="space-y-3">
+                                                    <FormLabel>Desktop Banner Image</FormLabel>
+                                                    <FileUploader
+                                                        value={deskBannerImage ? [deskBannerImage] : []}
+                                                        onValueChange={(newFiles: any) => {
+                                                            setDeskBannerImage(newFiles[0] || null);
+                                                            handleInputChange({ target: { name: 'web.web_images.desk_banner_image', type: "file", files: newFiles } });
+                                                        }}
+                                                        accept={{ 'image/*': [] }}
+                                                        maxSize={1024 * 1024 * 2}
+                                                    /> <>
+                                                        {typeof (cData as IWisdomPodcastConfigPage)?.web?.web_images?.desk_banner_image === "string" && (<>
+                                                            <div className="max-h-48 space-y-4">
+                                                                <FileViewCard existingImageURL={(cData as IWisdomPodcastConfigPage)?.web?.web_images?.desk_banner_image} />
+                                                            </div>
+                                                        </>)}
+                                                    </>
+                                                </FormItem>
+                                                <FormItem className="space-y-3">
+                                                    <FormLabel>Mobile Banner Image (Web)</FormLabel>
+                                                    <FileUploader
+                                                        value={mobBannerImage ? [mobBannerImage] : []}
+                                                        onValueChange={(newFiles: any) => {
+                                                            setMobBannerImage(newFiles[0] || null);
+                                                            handleInputChange({ target: { name: 'web.web_images.mob_banner_image', type: 'file', files: newFiles } });
+                                                        }}
+                                                        // onUpload={handleInputChange}
+                                                        accept={{ 'image/*': [] }}
+                                                        // maxFiles={2}
+                                                        maxSize={1024 * 1024 * 2}
+                                                    // multiple
+                                                    />
+                                                    <>
+                                                        {typeof (cData as IWisdomPodcastConfigPage)?.web?.web_images?.mob_banner_image === "string" && (<>
+                                                            <div className="max-h-48 space-y-4">
+                                                                <FileViewCard
+                                                                    existingImageURL={(cData as IWisdomPodcastConfigPage)?.web?.web_images.mob_banner_image}
+                                                                />
+                                                            </div>
+                                                        </>)}
+                                                    </>
+                                                </FormItem>
+                                            </div>
+
+                                            <Tabs defaultValue="English" className="mt-4 w-full">
+                                                <TabsList className="flex w-full space-x-2 p-0">
+                                                    <TabsTrigger
+                                                        value="English"
+                                                        className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                                    >
+                                                        English
+                                                    </TabsTrigger>
+                                                    <TabsTrigger
+                                                        value="Hindi"
+                                                        className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                                    >
+                                                        Hindi
+                                                    </TabsTrigger>
+                                                </TabsList>
+
+                                                <TabsContent value="English">
+                                                    <div>
+                                                        <CardHeader className='flex justify-between flex-row items-center'>
+                                                            <CardTitle>DESKTOP-WEB-ENGLISH</CardTitle>
+                                                        </CardHeader>
+
+                                                        <CardContent className="space-y-2">
+
+                                                            <div className="space-y-1">
+                                                                <Label htmlFor="web.desk.title.en">Title</Label>
+                                                                <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomPodcastConfigPage)?.web?.desk?.title?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.desk.title.en", value: value, type: "text" } })} />
+                                                            </div>
+                                                            <div className="space-y-1">
+                                                                <Label htmlFor="name">Description</Label>
+                                                                <Input
+                                                                    name="web.desk.description.en"
+                                                                    placeholder="Enter your Description"
+                                                                    value={(cData as IWisdomPodcastConfigPage)?.web?.desk?.description?.en}
+                                                                    onChange={handleInputChange}
+                                                                />
+                                                            </div>
+                                                        </CardContent>
+
+                                                        <CardHeader className='flex justify-between flex-row items-center'>
+                                                            <CardTitle>MOBILE-WEB-ENGLISH</CardTitle>
+                                                        </CardHeader>
+
+                                                        <CardContent className="space-y-2">
+
+                                                            <div className="space-y-1">
+                                                                <Label htmlFor="web.mob.title.en">Title</Label>
+                                                                <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomPodcastConfigPage)?.web?.mob?.title?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.mob.title.en", value: value, type: "text" } })} />
+                                                            </div>
+                                                            <div className="space-y-1">
+                                                                <Label htmlFor="name">Description</Label>
+                                                                <Input
+                                                                    name="web.mob.description.en"
+                                                                    placeholder="Enter your Title"
+                                                                    value={(cData as IWisdomPodcastConfigPage)?.web?.mob?.description?.en}
+                                                                    onChange={handleInputChange}
+                                                                />
+                                                            </div>
+                                                        </CardContent>
+                                                    </div>
+
+                                                </TabsContent>
+
+                                                {/* Hindi Content */}
+                                                <TabsContent value="Hindi">
+                                                    <div>
+                                                        <CardHeader className='flex justify-between flex-row items-center'>
+                                                            <CardTitle>DESKTOP-WEB-HINDI</CardTitle>
+                                                        </CardHeader>
+
+                                                        <CardContent className="space-y-2">
+
+                                                            <div className="space-y-1">
+                                                                <Label htmlFor="web.desk.title.hi">Title</Label>
+                                                                <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomPodcastConfigPage)?.web?.desk?.title?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.desk.title.hi", value: value, type: "text" } })} />
+                                                            </div>
+                                                            <div className="space-y-1">
+                                                                <Label htmlFor="name">Description</Label>
+                                                                <Input
+                                                                    name="web.desk.description.hi"
+                                                                    placeholder="Enter your Description"
+                                                                    value={(cData as IWisdomPodcastConfigPage)?.web?.desk?.description?.hi || ''}
+                                                                    onChange={handleInputChange}
+                                                                />
+                                                            </div>
+                                                        </CardContent>
+
+                                                        <CardHeader className='flex justify-between flex-row items-center'>
+                                                            <CardTitle>MOBILE-WEB-HINDI</CardTitle>
+                                                        </CardHeader>
+
+                                                        <CardContent className="space-y-2">
+
+                                                            <div className="space-y-1">
+                                                                <Label htmlFor="web.mob.title.hi">Title</Label>
+                                                                <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomPodcastConfigPage)?.web?.mob?.title?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.mob.title.hi", value: value, type: "text" } })} />
+                                                            </div>
+                                                            <div className="space-y-1">
+                                                                <Label htmlFor="name">Description</Label>
+                                                                <Input
+                                                                    name="web.mob.description.hi"
+                                                                    placeholder="Enter your Title"
+                                                                    value={(cData as IWisdomPodcastConfigPage)?.web?.mob?.description?.hi}
+                                                                    onChange={handleInputChange}
+                                                                />
+                                                            </div>
+                                                        </CardContent>
+                                                    </div>
+                                                </TabsContent>
+                                            </Tabs>
+                                        </Card>
+                                    </TabsContent>
+
+                                    {/* App Tab Content */}
+                                    <TabsContent value="app">
+                                        <Card>
+                                            <CardHeader className='flex justify-center gap-5 flex-row items-center'>
+                                                <CardTitle className=''>WISDOM PODCAST PAGE CONFIG APPLICATION</CardTitle>
+                                            </CardHeader>
+
+                                            <div className='p-6 pt-0 space-y-2 '>
+                                                <FormItem className="space-y-3">
+                                                    <FormLabel>Application Banner Image</FormLabel>
+                                                    <FileUploader
+                                                        value={appBannerImage ? [appBannerImage] : []}
+                                                        onValueChange={(newFiles: any) => {
+                                                            setAppBannerImage(newFiles[0] || null);
+                                                            handleInputChange({ target: { name: 'app.app_images.app_banner_image', type: "file", files: newFiles } });
+                                                        }}
+                                                        // onUpload={handleInputChange}
+                                                        accept={{ 'image/*': [] }}
+                                                        // maxFiles={2}
+                                                        maxSize={1024 * 1024 * 2}
+                                                    // multiple
+                                                    />
+                                                    <>
+                                                        {typeof (cData as IWisdomPodcastConfigPage)?.app?.app_images?.app_banner_image === "string" && (<>
+                                                            <div className="max-h-48 space-y-4">
+                                                                <FileCard
+                                                                    existingImageURL={(cData as IWisdomPodcastConfigPage)?.app?.app_images?.app_banner_image}
+                                                                />
+                                                            </div>
+                                                        </>)}
+                                                    </>
+                                                </FormItem>
+                                            </div>
+                                            <Tabs defaultValue="English" className="mt-4 w-full">
+                                                <TabsList className="flex w-full space-x-2 p-0">
+                                                    <TabsTrigger
+                                                        value="English"
+                                                        className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                                    >
+                                                        English
+                                                    </TabsTrigger>
+                                                    <TabsTrigger
+                                                        value="Hindi"
+                                                        className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                                    >
+                                                        Hindi
+                                                    </TabsTrigger>
+                                                </TabsList>
+
+                                                {/* English Content */}
+                                                <TabsContent value="English">
+                                                    <div>
+                                                        <CardHeader className='flex justify-between flex-row items-center'>
+                                                            <CardTitle>APPLICATION-ENGLISH</CardTitle>
+                                                        </CardHeader>
+
+                                                        <CardContent className="space-y-2">
+
+                                                            <div className="space-y-1">
+                                                                <Label htmlFor="app.title.en">Title</Label>
+                                                                <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomPodcastConfigPage)?.app?.title?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.title.en", value: value, type: "text" } })} />
+                                                            </div>
+                                                            <div className="space-y-1">
+                                                                <Label htmlFor="name">Description</Label>
+                                                                <Input
+                                                                    name="app.description.en"
+                                                                    placeholder="Enter your Title"
+                                                                    value={(cData as IWisdomPodcastConfigPage)?.app?.description?.en || ""}
+                                                                    onChange={handleInputChange}
+                                                                />
+                                                            </div>
+                                                        </CardContent>
+                                                    </div>
+
+
+                                                </TabsContent>
+
+                                                {/* Hindi Content */}
+                                                <TabsContent value="Hindi">
+                                                    <div>
+                                                        <CardHeader className='flex justify-between flex-row items-center'>
+                                                            <CardTitle>APPLICATION-HINDI</CardTitle>
+                                                        </CardHeader>
+
+                                                        <CardContent className="space-y-2">
+
+                                                            <div className="space-y-1">
+                                                                <Label htmlFor="app.title.hi">Title</Label>
+                                                                <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomPodcastConfigPage)?.app?.title?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.title.hi", value: value, type: "text" } })} />
+                                                            </div>
+                                                            <div className="space-y-1">
+                                                                <Label htmlFor="name">Description</Label>
+                                                                <Input
+                                                                    name="app.description.hi"
+                                                                    placeholder="Enter your Title"
+                                                                    value={(cData as IWisdomPodcastConfigPage)?.app?.description?.hi || ''}
+                                                                    onChange={handleInputChange}
+                                                                />
+                                                            </div>
+                                                        </CardContent>
+                                                    </div>
+                                                </TabsContent>
+                                            </Tabs>
+                                        </Card>
+                                    </TabsContent>
+                                </Tabs>
+                            </div>
+                        </form>
+                    </Form>
+                </CardContent>
+                <CardFooter style={{ display: "flex", justifyContent: "center", marginBottom: "1rem" }}>
+                    <Button type="submit" onClick={() => handleSubmit()}>Submit</Button>
+                </CardFooter>
+            </Card>
+        </PageContainer>
+    );
+}
+
+export default Page;

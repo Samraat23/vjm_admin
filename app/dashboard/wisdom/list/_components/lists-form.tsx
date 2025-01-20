@@ -295,8 +295,8 @@ export default function ListForm() {
                                                             onChange={(value) => handleInputChange({ target: { name: "categories", value: value.value } })}
                                                         />
 
-                                                        {/* <CustomMultiSelectDropDown 
-                                                        label="Categories"
+                                                        {/* <CustomMultiSelectDropDown
+                                                            label="Categories"
                                                             name="multiSelect"
                                                             placeholder="Choose your options"
                                                             value="1" // Example of selected values
