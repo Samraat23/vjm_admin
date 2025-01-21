@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import {
   FormField,
   FormItem,
@@ -26,9 +26,9 @@ interface CustomMultiSelectDropDownProps {
   label: string;
   name: string;
   placeholder: string;
-  value: string | null;
-  data: DropdownOption[];
-  onChange: (selectedValues: string) => void;
+  value: string[]; // Array to handle multiple selections
+  onChange: (selectedValues: string[]) => void; // Callback for selected values
+  fetchOptions: (query: string) => Promise<DropdownOption[]>; // Fetch options based on input query
   errorMsg?: string;
   className?: string;
 }
@@ -38,16 +38,36 @@ const CustomMultiSelectDropDown: React.FC<CustomMultiSelectDropDownProps> = ({
   name,
   placeholder,
   value,
-  data,
   onChange,
+  fetchOptions,
   errorMsg,
   className,
 }) => {
   const [open, setOpen] = useState(false);
+  const [options, setOptions] = useState<DropdownOption[]>([]); // Dropdown options
+  const [searchQuery, setSearchQuery] = useState(""); // Query for search
+
+  // Fetch options from API based on the search query
+  useEffect(() => {
+    if (searchQuery.trim() === "") {
+      setOptions([]);
+      return;
+    }
+
+    const fetchDropdownOptions = async () => {
+      try {
+        const fetchedOptions = await fetchOptions(searchQuery);
+        setOptions(fetchedOptions);
+      } catch (error) {
+        console.error("Error fetching options:", error);
+      }
+    };
+
+    fetchDropdownOptions();
+  }, [searchQuery, fetchOptions]);
 
   const selectedValuesSet = useMemo(() => {
-    if (!value) return new Set<string>();
-    return new Set(value.split(","));
+    return new Set(value);
   }, [value]);
 
   const handleSelect = (val: string) => {
@@ -57,7 +77,7 @@ const CustomMultiSelectDropDown: React.FC<CustomMultiSelectDropDownProps> = ({
     } else {
       newSet.add(val);
     }
-    onChange(Array.from(newSet).join(","));
+    onChange(Array.from(newSet)); // Convert back to array and pass to parent
   };
 
   return (
@@ -69,25 +89,21 @@ const CustomMultiSelectDropDown: React.FC<CustomMultiSelectDropDownProps> = ({
           <Select
             open={open}
             onOpenChange={setOpen}
-            onValueChange={(selectedValue) => handleSelect(selectedValue)} // Handle value changes here
+            onValueChange={(selectedValue) => handleSelect(selectedValue)}
           >
             <FormControl>
               <SelectTrigger className="border-dashed">
-                <SelectValue placeholder={placeholder || "Select options"}>
-                  {selectedValuesSet.size > 0
-                    ? Array.from(selectedValuesSet)
-                        .map(
-                          (selectedValue) =>
-                            data.find((option) => option.value === selectedValue)
-                              ?.label
-                        )
-                        .join(", ")
-                    : placeholder || "Select options"}
-                </SelectValue>
+                <input
+                  type="text"
+                  placeholder={placeholder || "Search..."}
+                  className="w-full p-2 border-none outline-none"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)} // Update search query
+                />
               </SelectTrigger>
             </FormControl>
             <SelectContent>
-              {data.map((option) => (
+              {options.map((option) => (
                 <SelectItem
                   key={option.value}
                   value={option.value}

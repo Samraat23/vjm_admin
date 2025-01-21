@@ -23,6 +23,7 @@ import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import dynamic from 'next/dynamic';
+import ReactSelect from "react-select";
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 import { ReactQuillModuels } from '@/utils/ReactQuillModules';
 import 'react-quill/dist/quill.snow.css';
@@ -30,6 +31,7 @@ import CustomDropdown from '@/utils/CustomDropdown';
 import { Checkbox } from '@/components/ui/checkbox';
 import { fetchTagList } from '@/redux/slices/tagsSlice';
 import CustomMultiSelectDropDown from '@/utils/CustomMultiSelectDropDown';
+import { debounce } from 'lodash';
 
 
 export default function ListForm() {
@@ -65,6 +67,31 @@ export default function ListForm() {
     const [jaagoThumbnailImage, setJaagoThumbnailImage] = React.useState<File | null>(null);
 
 
+
+
+    // Code for the Multiple Selection on Search
+    const [categoryQuery, setCategoryQuery] = React.useState<string | null>("");
+
+    // Debounced function for searching usernames
+    const debouncedSearchUserName = React.useCallback(
+        debounce((query) => {
+            if (query) {
+                dispatch(fetchWisdomCategoryList({ field: "name", keyword: query })); // Dispatch username search
+            }
+        }, 800),
+        [dispatch]
+    );
+
+    // Handle search input change for username
+    const handleSearchCategory = (inputValue: string) => {
+        setCategoryQuery(inputValue); // Update username query state
+        debouncedSearchUserName(inputValue); // Trigger debounced search for usernames
+    };
+
+
+    console.log("The Category List value is:", categoryList)
+
+
     const categoryListData = [
         { value: "1", label: "Category 1" },
         { value: "2", label: "Category 2" },
@@ -72,15 +99,19 @@ export default function ListForm() {
     ];
 
     const [selectedCategories, setSelectedCategories] = React.useState<string | null>("");
-    console.log("The files value is:", files);
 
+    const fetchOptionsFromAPI = async (query: string) => {
+        // Simulate an API call
+        return [
+            { label: `Result 1 for ${query}`, value: "1" },
+            { label: `Result 2 for ${query}`, value: "2" },
+            { label: `Result 3 for ${query}`, value: "3" },
+        ];
+    };
 
     console.log("The selectedCategories value is:", selectedCategories);
 
     const contentSubType = ['article', 'video', 'audio'];
-
-
-    console.log("The wisdom List data value is:", wData);
 
     // useEffect for Fetching the Dropdown data
     useEffect(() => {
@@ -100,8 +131,6 @@ export default function ListForm() {
             logoImage: "",
         }
     });
-
-    console.log("The cData value is:", cData);
 
 
     useEffect(() => {
@@ -125,7 +154,6 @@ export default function ListForm() {
 
     const handleInputChange = (e: any) => {
         const { name, value, type, files, checked } = e.target;
-        console.log("The handleInput Change is Called:", name, value, checked)
         dispatch(
             updateWisdomListData({
                 [name]:
@@ -152,7 +180,6 @@ export default function ListForm() {
     // }
 
     const handleSubmit = () => {
-        console.log("The handleSubmit Button is Called");
         const requiredFields: (keyof IWisdom)[] = ["title", "slug", "content_type"];
 
         const missingFields = requiredFields.filter(
@@ -173,9 +200,8 @@ export default function ListForm() {
 
         try {
             dispatch(addEditWisdomList(entityId || null)).then((response: any) => {
-                console.log("The response value is:", response)
                 if (!response?.error) {
-                    // router.push('/dashboard/wisdom/list');
+                    router.push('/dashboard/wisdom/list');
                     toast.success(response?.payload?.message);
                 } else {
                     toast.error(response.payload)
@@ -188,7 +214,6 @@ export default function ListForm() {
         }
     }
 
-    console.log("The bannerImage type value is:", typeof (wData as IWisdom)?.banner_image === "string")
     const languageData = [
         { _id: 'hi', name: "Hindi" },
         { _id: 'en', name: "English" }
@@ -299,14 +324,41 @@ export default function ListForm() {
                                                             label="Categories"
                                                             name="multiSelect"
                                                             placeholder="Choose your options"
-                                                            value="1" // Example of selected values
+                                                            value={selectedCategories} // Example of selected values
                                                             data={[
                                                                 { label: "Option 1", value: "1" },
                                                                 { label: "Option 2", value: "2" },
                                                                 { label: "Option 3", value: "3" },
                                                             ]}
-                                                            onChange={(selectedValues) => console.log(selectedValues)}
+                                                            onChange={(selectedValues) => setSelectedCategories(selectedValues) }
                                                         /> */}
+
+                                                        {/* <CustomMultiSelectDropDown
+                                                            label="Categories"
+                                                            name="categories"
+                                                            placeholder="Type to search..."
+                                                            value={selectedCategories}
+                                                            onChange={setSelectedCategories}
+                                                            fetchOptions={fetchOptionsFromAPI}
+                                                        /> */}
+
+                                                        {/* <ReactSelect
+                                                            options={categoryQuery ? categoryList : []} // Show options only when searchQuery is not empty
+                                                            isMulti
+                                                            getOptionLabel={(options) => options['name']}
+                                                            getOptionValue={(options) => options['_id']}
+                                                            placeholder="User Name"
+                                                            onInputChange={handleSearchCategory} // Trigger search on input change
+                                                            onChange={(e) =>
+                                                                handleSelectChange({
+                                                                    value: e,
+                                                                    name: 'username'
+                                                                })
+                                                            }
+                                                            value={userName.map((name) => ({ name }))} // Maintain selected values
+                                                        /> */}
+
+
                                                         <CustomDropdown
                                                             // control={form.control}
                                                             label="Prefer Language"
@@ -482,6 +534,10 @@ export default function ListForm() {
                                                                 </div>}
                                                                 {(wData as IWisdom)?.general_prayer_content_type?.article &&
                                                                     <div className="space-y-1">
+                                                                        <div className="space-y-3">
+                                                                            <Label htmlFor="general_prayer_content.article.article_content">Article Content</Label>
+                                                                            <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.general_prayer_content?.article?.article_content || ""} onChange={(value) => handleInputChange({ target: { name: "general_prayer_content.article.article_content", value: value, type: "text" } })} />
+                                                                        </div>
                                                                         <FormItem className="space-y-3">
                                                                             <FormLabel>Article Banner Image</FormLabel>
                                                                             <FileUploader
@@ -709,20 +765,19 @@ export default function ListForm() {
                                                 </TabsList>
 
                                                 <TabsContent value="English">
-                                                    {/* if contentType is Prayer/General Article is Checked */}
+                                                    {/* if contentType is Prayer/General  */}
                                                     <>
-                                                        {(((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && (wData as IWisdom)?.general_prayer_content_type?.article) && <> <CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type General/Prayer and Article is Checked</h1>
+                                                        {((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && <> <CardHeader className='flex justify-between flex-row items-center'>
+                                                            <h1>CONTENT TYPE {(wData as IWisdom)?.content_type?.toUpperCase()} IS CHECKED</h1>
                                                             <CardTitle>WEB-ENGLISH</CardTitle>
                                                         </CardHeader>
-
                                                             <CardContent className="space-y-2">
                                                                 <div className="space-y-1">
                                                                     <Label htmlFor="name">Title</Label>
                                                                     <Input
-                                                                        name="web.general_prayer_article.title.en"
+                                                                        name="web.general_prayer.title.en"
                                                                         placeholder="Enter your Title"
-                                                                        value={(wData as IWisdom)?.web?.general_prayer_article?.title?.en || ''}
+                                                                        value={(wData as IWisdom)?.web?.general_prayer?.title?.en || ''}
                                                                         onChange={handleInputChange}
                                                                     />
                                                                 </div>
@@ -730,92 +785,25 @@ export default function ListForm() {
                                                                 <div className="space-y-1">
                                                                     <Label htmlFor="name">Short Description</Label>
                                                                     <Input
-                                                                        name="web.general_prayer_article.shortDescription.en"
+                                                                        name="web.general_prayer.shortDescription.en"
                                                                         placeholder="Enter your Short Description"
                                                                         // aria-controls={form.control}
-                                                                        value={(wData as IWisdom)?.web?.general_prayer_article?.shortDescription?.en}
+                                                                        value={(wData as IWisdom)?.web?.general_prayer?.shortDescription?.en}
                                                                         onChange={handleInputChange}
                                                                     />
                                                                 </div>
                                                                 <div className="space-y-1">
-                                                                    <Label htmlFor="web.general_prayer_article.description.en">Description</Label>
-                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.web?.general_prayer_article?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.general_prayer_article.description.en", value: value, type: "text" } })} />
+                                                                    <Label htmlFor="web.general_prayer.description.en">Description</Label>
+                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.web?.general_prayer?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.general_prayer.description.en", value: value, type: "text" } })} />
                                                                 </div>
 
 
 
-                                                            </CardContent></>}
-
-                                                        {/* if contentType is Prayer/General Audio is Checked */}
-                                                        {(((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && (wData as IWisdom)?.general_prayer_content_type?.audio) && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type General/Prayer and Audio is Checked</h1>
-                                                            <CardTitle>WEB-ENGLISH</CardTitle>
-                                                        </CardHeader>
-                                                            <CardContent className="space-y-2">
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Title</Label>
-                                                                    <Input
-                                                                        name="web.general_prayer_audio.title.en"
-                                                                        placeholder="Enter your Title"
-                                                                        value={(wData as IWisdom)?.web?.general_prayer_audio?.title?.en}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Short Description</Label>
-                                                                    <Input
-                                                                        name="web.general_prayer_audio.shortDescription.en"
-                                                                        placeholder="Enter your Short Description"
-                                                                        // aria-controls={form.control}
-                                                                        value={(wData as IWisdom)?.web?.general_prayer_audio?.shortDescription?.en}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="web.general_prayer_audio.description.en">Description</Label>
-                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.web?.general_prayer_audio?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.general_prayer_audio.description.en", value: value, type: "text" } })} />
-                                                                </div>
-
-
-
-                                                            </CardContent></>}
-
-                                                        {/* if contentType is Prayer/General Video is Checked */}
-                                                        {(((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && (wData as IWisdom)?.general_prayer_content_type?.video) && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type General/Prayer and Video is Checked</h1>
-                                                            <CardTitle>WEB-ENGLISH</CardTitle>
-                                                        </CardHeader>
-                                                            <CardContent className="space-y-2">
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Title</Label>
-                                                                    <Input
-                                                                        name="web.general_prayer_video.title.en"
-                                                                        placeholder="Enter your Title"
-                                                                        value={(wData as IWisdom)?.web?.general_prayer_video?.title?.en}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Short Description</Label>
-                                                                    <Input
-                                                                        name="web.general_prayer_video.shortDescription.en"
-                                                                        placeholder="Enter your Short Description"
-                                                                        // aria-controls={form.control}
-                                                                        value={(wData as IWisdom)?.web?.general_prayer_video?.shortDescription?.en}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="web.general_prayer_video.description.en">Description</Label>
-                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.web?.general_prayer_video?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.general_prayer_video.description.en", value: value, type: "text" } })} />
-                                                                </div>
                                                             </CardContent></>}
 
                                                         {/* if contentType is Quotes */}
                                                         {(wData as IWisdom)?.content_type === "quotes" && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type Quotes</h1>
+                                                            <h1>CONTENT TYPE QUOTES IS CHECKED</h1>
                                                             <CardTitle>WEB-ENGLISH</CardTitle>
                                                         </CardHeader>
                                                             <CardContent className="space-y-2">
@@ -837,7 +825,7 @@ export default function ListForm() {
 
                                                         {/* if contentType is Jaago */}
                                                         {(wData as IWisdom)?.content_type === "jaago" && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type Jaago</h1>
+                                                            <h1>CONTENT TYPE JAAGO IS CHECKED</h1>
                                                             <CardTitle>WEB-ENGLISH</CardTitle>
                                                         </CardHeader>
 
@@ -876,10 +864,10 @@ export default function ListForm() {
 
                                                 {/* Hindi Content */}
                                                 <TabsContent value="Hindi">
-                                                    {/* if contentType is Prayer/General Article is Checked */}
+                                                    {/* if contentType is Prayer/General  */}
                                                     <>
-                                                        {(((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && (wData as IWisdom)?.general_prayer_content_type?.article) && <> <CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type General/Prayer and Article is Checked</h1>
+                                                        {((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && <> <CardHeader className='flex justify-between flex-row items-center'>
+                                                            <h1>CONTENT TYPE {(wData as IWisdom)?.content_type?.toUpperCase()} IS CHECKED</h1>
                                                             <CardTitle>WEB-HINDI</CardTitle>
                                                         </CardHeader>
 
@@ -887,9 +875,9 @@ export default function ListForm() {
                                                                 <div className="space-y-1">
                                                                     <Label htmlFor="name">Title</Label>
                                                                     <Input
-                                                                        name="web.general_prayer_article.title.hi"
+                                                                        name="web.general_prayer.title.hi"
                                                                         placeholder="Enter your Title"
-                                                                        value={(wData as IWisdom)?.web?.general_prayer_article?.title?.hi || ''}
+                                                                        value={(wData as IWisdom)?.web?.general_prayer?.title?.hi || ''}
                                                                         onChange={handleInputChange}
                                                                     />
                                                                 </div>
@@ -897,92 +885,25 @@ export default function ListForm() {
                                                                 <div className="space-y-1">
                                                                     <Label htmlFor="name">Short Description</Label>
                                                                     <Input
-                                                                        name="web.general_prayer_article.shortDescription.hi"
+                                                                        name="web.general_prayer.shortDescription.hi"
                                                                         placeholder="Enter your Short Description"
                                                                         // aria-controls={form.control}
-                                                                        value={(wData as IWisdom)?.web?.general_prayer_article?.shortDescription?.hi || ''}
+                                                                        value={(wData as IWisdom)?.web?.general_prayer?.shortDescription?.hi || ''}
                                                                         onChange={handleInputChange}
                                                                     />
                                                                 </div>
                                                                 <div className="space-y-1">
-                                                                    <Label htmlFor="web.general_prayer_article.description.hi">Description</Label>
-                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.web?.general_prayer_article?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.general_prayer_article.description.hi", value: value, type: "text" } })} />
+                                                                    <Label htmlFor="web.general_prayer.description.hi">Description</Label>
+                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.web?.general_prayer?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.general_prayer.description.hi", value: value, type: "text" } })} />
                                                                 </div>
 
 
 
-                                                            </CardContent></>}
-
-                                                        {/* if contentType is Prayer/General Audio is Checked */}
-                                                        {(((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && (wData as IWisdom)?.general_prayer_content_type?.audio) && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type General/Prayer and Audio is Checked</h1>
-                                                            <CardTitle>WEB-HINDI</CardTitle>
-                                                        </CardHeader>
-                                                            <CardContent className="space-y-2">
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Title</Label>
-                                                                    <Input
-                                                                        name="web.general_prayer_audio.title.hi"
-                                                                        placeholder="Enter your Title"
-                                                                        value={(wData as IWisdom)?.web?.general_prayer_audio?.title?.hi || ''}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Short Description</Label>
-                                                                    <Input
-                                                                        name="web.general_prayer_audio.shortDescription.hi"
-                                                                        placeholder="Enter your Short Description"
-                                                                        // aria-controls={form.control}
-                                                                        value={(wData as IWisdom)?.web?.general_prayer_audio?.shortDescription?.hi || ''}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="web.general_prayer_audio.description.hi">Description</Label>
-                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.web?.general_prayer_audio?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.general_prayer_audio.description.hi", value: value, type: "text" } })} />
-                                                                </div>
-
-
-
-                                                            </CardContent></>}
-
-                                                        {/* if contentType is Prayer/General Video is Checked */}
-                                                        {(((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && (wData as IWisdom)?.general_prayer_content_type?.video) && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type General/Prayer and Video is Checked</h1>
-                                                            <CardTitle>WEB-HINDI</CardTitle>
-                                                        </CardHeader>
-                                                            <CardContent className="space-y-2">
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Title</Label>
-                                                                    <Input
-                                                                        name="web.general_prayer_video.title.hi"
-                                                                        placeholder="Enter your Title"
-                                                                        value={(wData as IWisdom)?.web?.general_prayer_video?.title?.hi || ''}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Short Description</Label>
-                                                                    <Input
-                                                                        name="web.general_prayer_video.shortDescription.hi"
-                                                                        placeholder="Enter your Short Description"
-                                                                        // aria-controls={form.control}
-                                                                        value={(wData as IWisdom)?.web?.general_prayer_video?.shortDescription?.hi || ''}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="web.general_prayer_video.description.hi">Description</Label>
-                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.web?.general_prayer_video?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.general_prayer_video.description.hi", value: value, type: "text" } })} />
-                                                                </div>
                                                             </CardContent></>}
 
                                                         {/* if contentType is Quotes */}
                                                         {(wData as IWisdom)?.content_type === "quotes" && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type Quotes</h1>
+                                                            <h1>CONTENT TYPE QUOTES IS CHECKED</h1>
                                                             <CardTitle>WEB-HINDI</CardTitle>
                                                         </CardHeader>
                                                             <CardContent className="space-y-2">
@@ -1004,7 +925,7 @@ export default function ListForm() {
 
                                                         {/* if contentType is Jaago */}
                                                         {(wData as IWisdom)?.content_type === "jaago" && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type Jaago</h1>
+                                                            <h1>CONTENT TYPE JAAGO IS CHECKED</h1>
                                                             <CardTitle>WEB-HINDI</CardTitle>
                                                         </CardHeader>
 
@@ -1082,10 +1003,10 @@ export default function ListForm() {
 
                                                 {/* English Content */}
                                                 <TabsContent value="English">
-                                                    {/* if contentType is Prayer/General Article is Checked */}
+                                                    {/* if contentType is Prayer/General  */}
                                                     <>
-                                                        {(((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && (wData as IWisdom)?.general_prayer_content_type?.article) && <> <CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type General/Prayer and Article is Checked</h1>
+                                                        {((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && <> <CardHeader className='flex justify-between flex-row items-center'>
+                                                            <h1>CONTENT TYPE {(wData as IWisdom)?.content_type?.toUpperCase()} IS CHECKED</h1>
                                                             <CardTitle>APP-ENGLISH</CardTitle>
                                                         </CardHeader>
 
@@ -1093,9 +1014,9 @@ export default function ListForm() {
                                                                 <div className="space-y-1">
                                                                     <Label htmlFor="name">Title</Label>
                                                                     <Input
-                                                                        name="app.general_prayer_article.title.en"
+                                                                        name="app.general_prayer.title.en"
                                                                         placeholder="Enter your Title"
-                                                                        value={(wData as IWisdom)?.app?.general_prayer_article?.title?.en || ''}
+                                                                        value={(wData as IWisdom)?.app?.general_prayer?.title?.en || ''}
                                                                         onChange={handleInputChange}
                                                                     />
                                                                 </div>
@@ -1103,92 +1024,25 @@ export default function ListForm() {
                                                                 <div className="space-y-1">
                                                                     <Label htmlFor="name">Short Description</Label>
                                                                     <Input
-                                                                        name="app.general_prayer_article.shortDescription.en"
+                                                                        name="app.general_prayer.shortDescription.en"
                                                                         placeholder="Enter your Short Description"
                                                                         // aria-controls={form.control}
-                                                                        value={(wData as IWisdom)?.app?.general_prayer_article?.shortDescription?.en || ''}
+                                                                        value={(wData as IWisdom)?.app?.general_prayer?.shortDescription?.en || ''}
                                                                         onChange={handleInputChange}
                                                                     />
                                                                 </div>
                                                                 <div className="space-y-1">
-                                                                    <Label htmlFor="app.general_prayer_article.description.en">Description</Label>
-                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.app?.general_prayer_article?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.general_prayer_article.description.en", value: value, type: "text" } })} />
+                                                                    <Label htmlFor="app.general_prayer.description.en">Description</Label>
+                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.app?.general_prayer?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.general_prayer.description.en", value: value, type: "text" } })} />
                                                                 </div>
 
 
 
-                                                            </CardContent></>}
-
-                                                        {/* if contentType is Prayer/General Audio is Checked */}
-                                                        {(((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && (wData as IWisdom)?.general_prayer_content_type?.audio) && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type General/Prayer and Audio is Checked</h1>
-                                                            <CardTitle>APP-ENGLISH</CardTitle>
-                                                        </CardHeader>
-                                                            <CardContent className="space-y-2">
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Title</Label>
-                                                                    <Input
-                                                                        name="app.general_prayer_audio.title.en"
-                                                                        placeholder="Enter your Title"
-                                                                        value={(wData as IWisdom)?.app?.general_prayer_audio?.title?.en || ''}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Short Description</Label>
-                                                                    <Input
-                                                                        name="app.general_prayer_audio.shortDescription.en"
-                                                                        placeholder="Enter your Short Description"
-                                                                        // aria-controls={form.control}
-                                                                        value={(wData as IWisdom)?.app?.general_prayer_audio?.shortDescription?.en || ''}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="app.general_prayer_audio.description.en">Description</Label>
-                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.app?.general_prayer_audio?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.general_prayer_audio.description.en", value: value, type: "text" } })} />
-                                                                </div>
-
-
-
-                                                            </CardContent></>}
-
-                                                        {/* if contentType is Prayer/General Video is Checked */}
-                                                        {(((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && (wData as IWisdom)?.general_prayer_content_type?.video) && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type General/Prayer and Video is Checked</h1>
-                                                            <CardTitle>APP-ENGLISH</CardTitle>
-                                                        </CardHeader>
-                                                            <CardContent className="space-y-2">
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Title</Label>
-                                                                    <Input
-                                                                        name="app.general_prayer_video.title.en"
-                                                                        placeholder="Enter your Title"
-                                                                        value={(wData as IWisdom)?.app?.general_prayer_video?.title?.en || ''}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Short Description</Label>
-                                                                    <Input
-                                                                        name="app.general_prayer_video.shortDescription.en"
-                                                                        placeholder="Enter your Short Description"
-                                                                        // aria-controls={form.control}
-                                                                        value={(wData as IWisdom)?.app?.general_prayer_video?.shortDescription?.en || ''}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="app.general_prayer_video.description.en">Description</Label>
-                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.app?.general_prayer_video?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.general_prayer_video.description.en", value: value, type: "text" } })} />
-                                                                </div>
                                                             </CardContent></>}
 
                                                         {/* if contentType is Quotes */}
                                                         {(wData as IWisdom)?.content_type === "quotes" && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type Quotes</h1>
+                                                            <h1>CONTENT TYPE QUOTES IS CHECKED</h1>
                                                             <CardTitle>APP-ENGLISH</CardTitle>
                                                         </CardHeader>
                                                             <CardContent className="space-y-2">
@@ -1210,7 +1064,7 @@ export default function ListForm() {
 
                                                         {/* if contentType is Jaago */}
                                                         {(wData as IWisdom)?.content_type === "jaago" && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type Jaago</h1>
+                                                            <h1>CONTENT TYPE JAAGO IS CHECKED</h1>
                                                             <CardTitle>APP-ENGLISH</CardTitle>
                                                         </CardHeader>
 
@@ -1249,10 +1103,10 @@ export default function ListForm() {
 
                                                 {/* Hindi Content */}
                                                 <TabsContent value="Hindi">
-                                                    {/* if contentType is Prayer/General Article is Checked */}
+                                                    {/* if contentType is Prayer/General  */}
                                                     <>
-                                                        {(((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && (wData as IWisdom)?.general_prayer_content_type?.article) && <> <CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type General/Prayer and Article is Checked</h1>
+                                                        {((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && <> <CardHeader className='flex justify-between flex-row items-center'>
+                                                            <h1>CONTENT TYPE {(wData as IWisdom)?.content_type?.toUpperCase()} IS CHECKED </h1>
                                                             <CardTitle>APP-HINDI</CardTitle>
                                                         </CardHeader>
 
@@ -1260,9 +1114,9 @@ export default function ListForm() {
                                                                 <div className="space-y-1">
                                                                     <Label htmlFor="name">Title</Label>
                                                                     <Input
-                                                                        name="app.general_prayer_article.title.hi"
+                                                                        name="app.general_prayer.title.hi"
                                                                         placeholder="Enter your Title"
-                                                                        value={(wData as IWisdom)?.app?.general_prayer_article?.title?.hi || ''}
+                                                                        value={(wData as IWisdom)?.app?.general_prayer?.title?.hi || ''}
                                                                         onChange={handleInputChange}
                                                                     />
                                                                 </div>
@@ -1270,92 +1124,25 @@ export default function ListForm() {
                                                                 <div className="space-y-1">
                                                                     <Label htmlFor="name">Short Description</Label>
                                                                     <Input
-                                                                        name="app.general_prayer_article.shortDescription.hi"
+                                                                        name="app.general_prayer.shortDescription.hi"
                                                                         placeholder="Enter your Short Description"
                                                                         // aria-controls={form.control}
-                                                                        value={(wData as IWisdom)?.app?.general_prayer_article?.shortDescription?.hi || ''}
+                                                                        value={(wData as IWisdom)?.app?.general_prayer?.shortDescription?.hi || ''}
                                                                         onChange={handleInputChange}
                                                                     />
                                                                 </div>
                                                                 <div className="space-y-1">
-                                                                    <Label htmlFor="app.general_prayer_article.description.hi">Description</Label>
-                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.app?.general_prayer_article?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.general_prayer_article.description.hi", value: value, type: "text" } })} />
+                                                                    <Label htmlFor="app.general_prayer.description.hi">Description</Label>
+                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.app?.general_prayer?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.general_prayer.description.hi", value: value, type: "text" } })} />
                                                                 </div>
 
 
 
-                                                            </CardContent></>}
-
-                                                        {/* if contentType is Prayer/General Audio is Checked */}
-                                                        {(((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && (wData as IWisdom)?.general_prayer_content_type?.audio) && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type General/Prayer and Audio is Checked</h1>
-                                                            <CardTitle>APP-HINDI</CardTitle>
-                                                        </CardHeader>
-                                                            <CardContent className="space-y-2">
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Title</Label>
-                                                                    <Input
-                                                                        name="app.general_prayer_audio.title.hi"
-                                                                        placeholder="Enter your Title"
-                                                                        value={(wData as IWisdom)?.app?.general_prayer_audio?.title?.hi || ''}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Short Description</Label>
-                                                                    <Input
-                                                                        name="app.general_prayer_audio.shortDescription.hi"
-                                                                        placeholder="Enter your Short Description"
-                                                                        // aria-controls={form.control}
-                                                                        value={(wData as IWisdom)?.app?.general_prayer_audio?.shortDescription?.hi || ''}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="app.general_prayer_audio.description.hi">Description</Label>
-                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.app?.general_prayer_audio?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.general_prayer_audio.description.hi", value: value, type: "text" } })} />
-                                                                </div>
-
-
-
-                                                            </CardContent></>}
-
-                                                        {/* if contentType is Prayer/General Video is Checked */}
-                                                        {(((wData as IWisdom)?.content_type === "general" || (wData as IWisdom)?.content_type === "prayer") && (wData as IWisdom)?.general_prayer_content_type?.video) && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type General/Prayer and Video is Checked</h1>
-                                                            <CardTitle>APP-HINDI</CardTitle>
-                                                        </CardHeader>
-                                                            <CardContent className="space-y-2">
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Title</Label>
-                                                                    <Input
-                                                                        name="app.general_prayer_video.title.hi"
-                                                                        placeholder="Enter your Title"
-                                                                        value={(wData as IWisdom)?.app?.general_prayer_video?.title?.hi || ''}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="name">Short Description</Label>
-                                                                    <Input
-                                                                        name="app.general_prayer_video.shortDescription.hi"
-                                                                        placeholder="Enter your Short Description"
-                                                                        // aria-controls={form.control}
-                                                                        value={(wData as IWisdom)?.app?.general_prayer_video?.shortDescription?.hi || ''}
-                                                                        onChange={handleInputChange}
-                                                                    />
-                                                                </div>
-                                                                <div className="space-y-1">
-                                                                    <Label htmlFor="app.general_prayer_video.description.hi">Description</Label>
-                                                                    <ReactQuill theme="snow" modules={ReactQuillModuels} value={(wData as IWisdom)?.app?.general_prayer_video?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.general_prayer_video.description.hi", value: value, type: "text" } })} />
-                                                                </div>
                                                             </CardContent></>}
 
                                                         {/* if contentType is Quotes */}
                                                         {(wData as IWisdom)?.content_type === "quotes" && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type Quotes</h1>
+                                                            <h1>CONTENT TYPE QUOTES IS CHECKED</h1>
                                                             <CardTitle>APP-HINDI</CardTitle>
                                                         </CardHeader>
                                                             <CardContent className="space-y-2">
@@ -1377,7 +1164,7 @@ export default function ListForm() {
 
                                                         {/* if contentType is Jaago */}
                                                         {(wData as IWisdom)?.content_type === "jaago" && <><CardHeader className='flex justify-between flex-row items-center'>
-                                                            <h1>Content Type Jaago</h1>
+                                                            <h1>CONTENT TYPE JAAGO IS CHECKED</h1>
                                                             <CardTitle>APP-HINDI</CardTitle>
                                                         </CardHeader>
 

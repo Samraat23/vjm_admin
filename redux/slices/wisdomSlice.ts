@@ -67,6 +67,7 @@ export type IWisdom = BaseModel & {
         article?: {
             banner_image?: string;
             thumbnail_image?: string;
+            article_content?: string;
         };
         video?: {
             banner_image?: string;
@@ -92,35 +93,7 @@ export type IWisdom = BaseModel & {
     logo_image?: string;
     thumbnail_image?: string;
     web?: {
-        general_prayer_article?: {
-            title: {
-                en?: string;
-                hi?: string;
-            };
-            description?: {
-                en?: string;
-                hi?: string;
-            };
-            shortDescription?: {
-                en?: string;
-                hi?: string;
-            };
-        };
-        general_prayer_video?: {
-            title: {
-                en?: string;
-                hi?: string;
-            };
-            description?: {
-                en?: string;
-                hi?: string;
-            };
-            shortDescription?: {
-                en?: string;
-                hi?: string;
-            };
-        };
-        general_prayer_audio?: {
+        general_prayer?: {
             title: {
                 en?: string;
                 hi?: string;
@@ -157,35 +130,7 @@ export type IWisdom = BaseModel & {
         active?: boolean;
     };
     app?: {
-        general_prayer_article?: {
-            title: {
-                en?: string;
-                hi?: string;
-            };
-            description?: {
-                en?: string;
-                hi?: string;
-            };
-            shortDescription?: {
-                en?: string;
-                hi?: string;
-            };
-        };
-        general_prayer_video?: {
-            title: {
-                en?: string;
-                hi?: string;
-            };
-            description?: {
-                en?: string;
-                hi?: string;
-            };
-            shortDescription?: {
-                en?: string;
-                hi?: string;
-            };
-        };
-        general_prayer_audio?: {
+        general_prayer?: {
             title: {
                 en?: string;
                 hi?: string;
@@ -407,18 +352,12 @@ export const fetchWisdomCategoryList = createAsyncThunk<
     async (input, { dispatch, rejectWithValue, getState }) => {
         try {
             const { page, pageSize, keyword, field, active, exportData } = input || {};
-
-            console.log("The Slice Input Value is:", input);
-
-
-
             dispatch(fetchWisdomCategoryListStart());
             const response = await fetchApi(
                 `/wisdom/category/all?page=${page}&limit=${pageSize}&field=${field || ""}&text=${keyword || ""}&active=${active || ""}&exportData=${exportData || false}`,
                 { method: 'GET' }
             );
 
-            console.log("The API response Value is:", response);
             if (response?.success) {
                 if (!input?.exportData) {
                     dispatch(
@@ -484,7 +423,6 @@ export const addEditWisdomCategory = createAsyncThunk<
             }
         });
 
-        console.log('The data value is in the add Edit Category State is:', data);
 
         let response;
         if (!entityId) {
@@ -606,7 +544,6 @@ export const addEditWisdomList = createAsyncThunk<
             }
         });
 
-        console.log('The data value is in the add Edit List State is:', data);
 
         let response;
         if (!entityId) {
@@ -647,9 +584,6 @@ export const fetchWisdomList = createAsyncThunk<
         try {
             const { page, pageSize, keyword, field, active, exportData } = input || {};
 
-            console.log("The Slice Input Value is:", input);
-
-
 
             dispatch(fetchWisdomListStart());
             const response = await fetchApi(
@@ -657,7 +591,6 @@ export const fetchWisdomList = createAsyncThunk<
                 { method: 'GET' }
             );
 
-            console.log("The API response Value is:", response);
             if (response?.success) {
                 if (!input?.exportData) {
                     dispatch(
@@ -725,7 +658,6 @@ export const fetchWisdomPodcastAlbumList = createAsyncThunk<
         try {
             const { page, pageSize, keyword, field, active, exportData } = input || {};
 
-            console.log("The Slice Input Value is:", input);
 
             dispatch(fetchWisdomPodcastAlbumListStart());
             const response = await fetchApi(
@@ -733,7 +665,6 @@ export const fetchWisdomPodcastAlbumList = createAsyncThunk<
                 { method: 'GET' }
             );
 
-            console.log("The API response Value is:", response);
             if (response?.success) {
                 if (!input?.exportData) {
                     dispatch(
@@ -801,8 +732,6 @@ export const addEditWisdomPodcastAlbumList = createAsyncThunk<
                 formData.append(key, value as string | Blob);
             }
         });
-
-        console.log('The data value is in the add Edit Category State is:', data);
 
         let response;
         if (!entityId) {
@@ -919,8 +848,6 @@ export const addEditWisdomPodcastEpisodeList = createAsyncThunk<
             }
         });
 
-        console.log('The data value is in the add Edit List State is:', data);
-
         let response;
         if (!entityId) {
             response = await fetchApi('/wisdom/podcast/album/list/create', {
@@ -960,15 +887,12 @@ export const fetchWisdomPodcastEpisodeList = createAsyncThunk<
         try {
             const { page, pageSize, keyword, field, active, exportData } = input || {};
 
-            console.log("The Slice Input Value is:", input);
-
             dispatch(fetchWisdomPodcastEpisodeListStart());
             const response = await fetchApi(
                 `/wisdom/podcast/album/list/all?page=${page}&limit=${pageSize}&field=${field || ""}&text=${keyword || ""}&active=${active || ""}&exportData=${exportData || false}`,
                 { method: 'GET' }
             );
 
-            console.log("The API response Value is:", response);
             if (response?.success) {
                 if (!input?.exportData) {
                     dispatch(
@@ -1035,7 +959,6 @@ const wisdomSlice = createSlice({
         fetchWisdomCategoryListSuccess(state, action) {
             state.wisdomCategoryList.loading = false;
             const { data, totalCount } = action.payload;
-            console.log('The data and Total Count value is:', data, totalCount);
             state.wisdomCategoryList.data = data;
             state.wisdomCategoryList.pagination.totalCount = totalCount;
             state.wisdomCategoryList.error = null;
@@ -1076,15 +999,10 @@ const wisdomSlice = createSlice({
             state.singleWisdomCategoryState.data = action.payload;
         },
         updateWisdomCategoryData(state, action) {
-            console.log(
-                'The action.payload value is:',
-                action.payload,
-                Object.keys(action.payload)
-            );
+           
 
             const oldData = state.singleWisdomCategoryState.data;
             const keyFirst = Object.keys(action.payload)[0];
-            console.log('keyFirst: ', keyFirst);
 
             if (keyFirst.includes('.')) {
                 const newData = { ...oldData };
@@ -1135,7 +1053,6 @@ const wisdomSlice = createSlice({
         fetchWisdomListSuccess(state, action) {
             state.wisdomList.loading = false;
             const { data, totalCount } = action.payload;
-            console.log('The data and Total Count value is:', data, totalCount);
             state.wisdomList.data = data;
             state.wisdomList.pagination.totalCount = totalCount;
             state.wisdomList.error = null;
@@ -1164,7 +1081,6 @@ const wisdomSlice = createSlice({
         fetchWisdomPodcastAlbumListSuccess(state, action) {
             state.wisdomPodcastAlbumList.loading = false;
             const { data, totalCount } = action.payload;
-            console.log('The data and Total Count value is:', data, totalCount);
             state.wisdomPodcastAlbumList.data = data;
             state.wisdomPodcastAlbumList.pagination.totalCount = totalCount;
             state.wisdomPodcastAlbumList.error = null;
@@ -1202,15 +1118,10 @@ const wisdomSlice = createSlice({
             state.singleWisdomPodastAlbumState.data = action.payload;
         },
         updateWisdomPodcastAlbumData(state, action) {
-            console.log(
-                'The action.payload value is:',
-                action.payload,
-                Object.keys(action.payload)
-            );
+     
 
             const oldData = state.singleWisdomPodastAlbumState.data;
             const keyFirst = Object.keys(action.payload)[0];
-            console.log('keyFirst: ', keyFirst);
 
             if (keyFirst.includes('.')) {
                 const newData = { ...oldData };
@@ -1261,7 +1172,6 @@ const wisdomSlice = createSlice({
         fetchWisdomPodcastEpisodeListSuccess(state, action) {
             state.wisdomPodcastEpisodeList.loading = false;
             const { data, totalCount } = action.payload;
-            console.log('The data and Total Count value is:', data, totalCount);
             state.wisdomPodcastEpisodeList.data = data;
             state.wisdomPodcastEpisodeList.pagination.totalCount = totalCount;
             state.wisdomPodcastEpisodeList.error = null;

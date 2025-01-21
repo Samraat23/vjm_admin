@@ -39,8 +39,6 @@ export default function CategoryForm() {
     const [logoImage, setLogoImage] = React.useState<File | null>(null);
     const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
 
-    console.log("The files value is:", files);
-
     const form = useForm({
         defaultValues: {
             name: "",
@@ -52,9 +50,6 @@ export default function CategoryForm() {
             logoImage: "",
         }
     });
-
-    console.log("The cData value is:", cData);
-
 
     useEffect(() => {
         const name = (cData as IWisdomCategory)?.name;
@@ -103,7 +98,6 @@ export default function CategoryForm() {
     // }
 
     const handleSubmit = () => {
-        console.log("The handleSubmit Button is Called");
         const requiredFields: (keyof IWisdomCategory)[] = ["name", "slug"];
 
         const missingFields = requiredFields.filter(
@@ -123,7 +117,6 @@ export default function CategoryForm() {
 
         try {
             dispatch(addEditWisdomCategory(entityId || null)).then((response: any) => {
-                console.log("The response value is:", response)
                 if (!response?.error) {
                     router.push('/dashboard/wisdom/category');
                     toast.success(response?.payload?.message);
@@ -137,8 +130,6 @@ export default function CategoryForm() {
             );
         }
     }
-
-    console.log("The bannerImage type value is:", typeof (cData as IWisdomCategory)?.banner_image === "string")
 
     return (
         <PageContainer scrollable>

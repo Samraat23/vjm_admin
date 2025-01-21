@@ -78,8 +78,6 @@ export default function WallpaperForm() {
     }
   }, [dData, entityId, form]);
 
-  console.log('The dData value is:', dData);
-
   // Handle form field changes
   const handleDropdownChange = (e: any) => {
     const { name, value } = e;
@@ -101,8 +99,6 @@ export default function WallpaperForm() {
       })
     );
   };
-
-  console.log('The files value is', files);
 
   function onSubmit(data: IWallpaper) {
     dispatch(addEditWallpaper(entityId || null))
@@ -148,14 +144,11 @@ export default function WallpaperForm() {
     }
   };
 
-  console.log('The Multiple files value is:', fileFields);
-
   const handleRemoveField = (id: number) => {
     setFileFields((prev) => prev.filter((field) => field.id !== id));
   };
 
   const handleFileChange = (id: number, file: File | null) => {
-    console.log(`this $id ${id} or ${file}`);
     setFileFields((prev) =>
       prev.map((field) => (field.id === id ? { ...field, file } : field))
     );

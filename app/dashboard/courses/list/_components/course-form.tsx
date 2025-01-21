@@ -55,7 +55,6 @@ export default function Courseform() {
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-    console.log('state 1 : ', e.target.value);
     dispatch(
       updateCourseData({
         [name]:
@@ -71,12 +70,9 @@ export default function Courseform() {
   };
 
   function onSubmit() {
-    console.log('start');
     dispatch(addEditCourse(entityId || null))
       .then((response) => {
-        console.log('start 2', response);
         if (response.payload.success) {
-          console.log('start 3');
           router.push('/dashboard/courses/list');
           toast.success(response.payload.message);
 
@@ -88,7 +84,6 @@ export default function Courseform() {
         }
       })
       .catch((err: any) => toast.error('Error:', err));
-    console.log('start 4');
   }
 
   useEffect(() => {

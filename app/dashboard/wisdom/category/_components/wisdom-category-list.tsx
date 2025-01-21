@@ -66,9 +66,7 @@ export default function WisdomCategoryListPage({ currentEmp, empPermissions }: T
   }
 
   const handleExport = async () => {
-    console.log("The Handle Export Button is Clicked");
     dispatch(fetchWisdomCategoryList({ page, pageSize, keyword, field, active, exportData: true })).then((response: any) => {
-      console.log("The handleExport Response Value is:", response);
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong")
       }
@@ -79,7 +77,6 @@ export default function WisdomCategoryListPage({ currentEmp, empPermissions }: T
 
       const ws = XLSX.utils.json_to_sheet(
         allWisdomCategory?.map((row: any) => {
-          console.log("The Row value is:", row);
           const id = row?._id || 'N/A';
           const active = row?.active || 'false';
           const createdAt = row?.createdAt

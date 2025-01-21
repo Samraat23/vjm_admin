@@ -158,7 +158,7 @@ export default function ListForm() {
             dispatch(addEditWisdomPodcastEpisodeList(entityId || null)).then((response: any) => {
                 console.log("The response value is:", response)
                 if (!response?.error) {
-                    // router.push('/dashboard/wisdom/list');
+                    router.push('/dashboard/wisdom/podcast/list');
                     toast.success(response?.payload?.message);
                 } else {
                     toast.error(response.payload)

@@ -65,9 +65,7 @@ export default function TagsListPage({ currentEmp, empPermissions }: TEmployeeLi
   }
 
   const handleExport = async () => {
-    console.log("The Handle Export Button is Clicked");
     dispatch(fetchTagList({ page, pageSize, keyword, field, active, exportData: true })).then((response: any) => {
-      console.log("The handleExport Response Value is:", response);
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong")
       }
