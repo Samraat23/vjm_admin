@@ -8,15 +8,13 @@ import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useAppSelector, useAppDispatch } from '@/redux/hooks';
 import { useSearchParams } from 'next/navigation';
-
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
-import { fetchWisdomCategoryList, fetchWisdomPodcastAlbumList, IWisdomCategory, IWisdomPodcastAlbum, setWisdomCategoryData, setWisdomPodcastAlbumData } from '@/redux/slices/wisdomSlice';
+import { fetchWisdomPodcastAlbumList, IWisdomPodcastAlbum, setWisdomPodcastAlbumData } from '@/redux/slices/wisdomSlice';
 import { toast } from 'sonner';
 import * as XLSX from "xlsx";
 import WisdomPodcastAlbumListTable from './album-tables';
-
 
 
 type TEmployeeListingPage = {
@@ -44,11 +42,6 @@ export default function WisdomPodcastAlbumListPage({ currentEmp, empPermissions 
   } = useAppSelector((state) => state.wisdom);
 
 
-  // UseEffect To fetch the Employee Permission
-  // useEffect(() => {
-  //   dispatch(fetchCurrentModulePermission(moduleId));
-  // }, [])
-
   useEffect(() => {
     dispatch(fetchWisdomPodcastAlbumList({ page, pageSize }));
     dispatch(setWisdomPodcastAlbumData(null));
@@ -59,27 +52,24 @@ export default function WisdomPodcastAlbumListPage({ currentEmp, empPermissions 
 
 
   const handleSearch = () => {
-    if ((!field && keyword) || (!keyword && field)) {
-      alert('Both keyword and field is required to search with keyword');
+    if (!field || !keyword) {
+      toast.warning('Both Keyword and Field is required to Search with Keyword');
     }
     dispatch(fetchWisdomPodcastAlbumList({ page, pageSize, keyword, field, active }));
   }
 
   const handleExport = async () => {
-    console.log("The Handle Export Button is Clicked");
     dispatch(fetchWisdomPodcastAlbumList({ page, pageSize, keyword, field, active, exportData: true })).then((response: any) => {
-      console.log("The handleExport Response Value is:", response);
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong")
       }
-      const allWisdomCategory = response.payload?.wisdomCategoryList;
+      const allWisdomPodcastAlbum = response.payload?.wisdomPodcastAlbumList;
       const fileType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
-      const fileName = 'wisdom_category';
+      const fileName = 'wisdom_podcast_album';
 
       const ws = XLSX.utils.json_to_sheet(
-        allWisdomCategory?.map((row: any) => {
-          console.log("The Row value is:", row);
+        allWisdomPodcastAlbum?.map((row: any) => {
           const id = row?._id || 'N/A';
           const active = row?.active || 'false';
           const createdAt = row?.createdAt
@@ -88,15 +78,15 @@ export default function WisdomPodcastAlbumListPage({ currentEmp, empPermissions 
           const updatedAt = row?.updatedAt
             ? new Date(row.updatedAt).toLocaleDateString('en-GB', { hour12: false })
             : 'N/A';
-          const wisdomName = row?.name || 'N/A';
-          const wisdomSlug = row?.slug || 'N/A';
+          const wisdomPodcastAlbumName = row?.title || 'N/A';
+          const wisdomPodcastAlbumSlug = row?.slug || 'N/A';
           const sequence = row?.sequence || `N/A`;
 
 
           return {
             ID: id,
-            Name: wisdomName,
-            Slug: wisdomSlug,
+            Name: wisdomPodcastAlbumName,
+            Slug: wisdomPodcastAlbumSlug,
             Active: active,
             Sequence: sequence,
             MetaTitle: row?.metaTitle,

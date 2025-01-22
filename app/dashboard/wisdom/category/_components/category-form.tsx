@@ -24,7 +24,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import dynamic from 'next/dynamic';
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-import { ReactQuillModuels } from '@/utils/ReactQuillModules';
+import { ReactQuillModules } from '@/utils/ReactQuillModules';
 import 'react-quill/dist/quill.snow.css';
 
 
@@ -39,6 +39,9 @@ export default function CategoryForm() {
     const [logoImage, setLogoImage] = React.useState<File | null>(null);
     const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
 
+   
+
+    console.log("The cData value is:", cData);
     const form = useForm({
         defaultValues: {
             name: "",
@@ -370,7 +373,7 @@ export default function CategoryForm() {
                                                         </div>
                                                         <div className="space-y-1">
                                                             <Label htmlFor="web.description.en">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomCategory)?.web?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.en", value: value, type: "text" } })} />
+                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomCategory)?.web?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.en", value: value, type: "text" } })} />
                                                         </div>
                                                     </CardContent>
                                                 </TabsContent>
@@ -411,7 +414,7 @@ export default function CategoryForm() {
                                                         </div>
                                                         <div className="space-y-1">
                                                             <Label htmlFor="web.description.hi">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomCategory)?.web?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.hi", value: value, type: "text" } })} />
+                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomCategory)?.web?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.hi", value: value, type: "text" } })} />
                                                         </div>
                                                     </CardContent>
 
@@ -492,7 +495,7 @@ export default function CategoryForm() {
                                                         </div>
                                                         <div className="space-y-1">
                                                             <Label htmlFor="app.description.en">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomCategory)?.app?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.en", value: value, type: "text" } })} />
+                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomCategory)?.app?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.en", value: value, type: "text" } })} />
                                                         </div>
                                                     </CardContent>
 
@@ -533,7 +536,7 @@ export default function CategoryForm() {
                                                         </div>
                                                         <div className="space-y-1">
                                                             <Label htmlFor="app.description.hi">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomCategory)?.app?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.hi", value: value, type: "text" } })} />
+                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomCategory)?.app?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.hi", value: value, type: "text" } })} />
                                                         </div>
                                                     </CardContent>
 

@@ -75,10 +75,26 @@
   }
 }
 
+.css-b62m3t-container {
+  border-radius: 8px!important;
+  box-shadow: 0 1px 2px 0 #0000000d !important;
+}
+
+.css-13cymwt-control {
+  background-color: hsl(var(--card)) !important;
+
+}
+
+.css-1jqq78o-placeholder {
+  font-size: .875rem !important;
+  color: black !important;
+}
+
 @layer base {
   * {
     @apply border-border;
   }
+
   body {
     @apply box-border bg-background text-foreground;
   }
@@ -86,11 +102,14 @@
 
 @layer utilities {
   .min-h-screen {
-    min-height: 100vh; /* Fallback */
+    min-height: 100vh;
+    /* Fallback */
     min-height: 100dvh;
   }
+
   .h-screen {
-    height: 100vh; /* Fallback */
+    height: 100vh;
+    /* Fallback */
     height: 100dvh;
   }
 }
@@ -99,6 +118,7 @@
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
   }
@@ -106,8 +126,10 @@
 
 
 .scrollable-container {
-  overflow-x: auto; /* Enable horizontal scrolling */
-  max-width: 100%;  /* Constrain the table width */
-  border: 1px solid #ddd; /* Optional styling */
+  overflow-x: auto;
+  /* Enable horizontal scrolling */
+  max-width: 100%;
+  /* Constrain the table width */
+  border: 1px solid #ddd;
+  /* Optional styling */
 }
-

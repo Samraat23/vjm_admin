@@ -17,7 +17,6 @@ export const STATUS_OPTIONS = [
 ];
 
 export function useListTableFilters() {
-  const dispatch = useDispatch();
   const [searchQuery, setSearchQuery] = useQueryState(
     'q',
     searchParams.q

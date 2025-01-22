@@ -8,14 +8,12 @@ import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useAppSelector, useAppDispatch } from '@/redux/hooks';
 import { useSearchParams } from 'next/navigation';
-
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
-import { fetchWisdomCategoryList, fetchWisdomList, fetchWisdomPodcastEpisodeList, IWisdom, IWisdomCategory, IWisdomPodcastEpisode, setWisdomCategoryData, setWisdomListData, setWisdomPodcastEpisodeData } from '@/redux/slices/wisdomSlice';
+import { fetchWisdomCategoryList, fetchWisdomPodcastEpisodeList, IWisdomPodcastEpisode, setWisdomPodcastEpisodeData } from '@/redux/slices/wisdomSlice';
 import { toast } from 'sonner';
 import * as XLSX from "xlsx";
-import WisdomListTable from './list-tables';
 import WisdomPodcastEpisodeListTable from './list-tables';
 
 
@@ -48,37 +46,29 @@ export default function WisdomPodcastEpisodeListPage({ currentEmp, empPermission
     dispatch(setWisdomPodcastEpisodeData(null));
   }, [page, pageSize]);
 
-
-  console.log("The Wisdom Podcast Episode Data value is:",wisdomPodcastEpisodeData)
-
   // You can safely assume `eData` is populated now
   const wisdomPodcastEpisodeList: IWisdomPodcastEpisode[] = wisdomPodcastEpisodeData;
 
 
   const handleSearch = () => {
-    if ((!field && keyword) || (!keyword && field)) {
-      toast.warning('Both keyword and field is required to search with keyword');
+    if (!keyword || !field) {
+      toast.warning('Both Keyword and Field is required to Search with Keyword');
     }
-    dispatch(fetchWisdomCategoryList({ page, pageSize, keyword, field, active }));
+    dispatch(fetchWisdomPodcastEpisodeList({ page, pageSize, keyword, field, active }));
   }
 
-  console.log("The wisdomList Data value is:", wisdomPodcastEpisodeList)
-
   const handleExport = async () => {
-    console.log("The Handle Export Button is Clicked");
     dispatch(fetchWisdomPodcastEpisodeList({ page, pageSize, keyword, field, active, exportData: true })).then((response: any) => {
-      console.log("The handleExport Response Value is:", response);
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong")
       }
-      const allWisdomCategory = response.payload?.wisdomCategoryList;
+      const allWisdomPodcastEpisodeList = response.payload?.wisdomPodcastEpisodeList;
       const fileType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
-      const fileName = 'wisdom_category';
+      const fileName = 'wisdom_podcast_episodes';
 
       const ws = XLSX.utils.json_to_sheet(
-        allWisdomCategory?.map((row: any) => {
-          console.log("The Row value is:", row);
+        allWisdomPodcastEpisodeList?.map((row: any) => {
           const id = row?._id || 'N/A';
           const active = row?.active || 'false';
           const createdAt = row?.createdAt
@@ -87,15 +77,15 @@ export default function WisdomPodcastEpisodeListPage({ currentEmp, empPermission
           const updatedAt = row?.updatedAt
             ? new Date(row.updatedAt).toLocaleDateString('en-GB', { hour12: false })
             : 'N/A';
-          const wisdomName = row?.name || 'N/A';
-          const wisdomSlug = row?.slug || 'N/A';
+          const wisdomPodcastEpisodeName = row?.title || 'N/A';
+          const wisdomPodcastEpisodeSlug = row?.slug || 'N/A';
           const sequence = row?.sequence || `N/A`;
 
 
           return {
             ID: id,
-            Name: wisdomName,
-            Slug: wisdomSlug,
+            Name: wisdomPodcastEpisodeName,
+            Slug: wisdomPodcastEpisodeSlug,
             Active: active,
             Sequence: sequence,
             MetaTitle: row?.metaTitle,

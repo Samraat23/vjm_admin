@@ -10,8 +10,8 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/authOptions';
 
 export const metadata: Metadata = {
-  title: 'VJM Admin Panel',
-  description: 'Admin dashboard with Next.js and Shadcn'
+  title: 'VJM ADMIN PANEL',
+  description: 'VJM Admin Dashboard with Next.js and Shadcn'
 };
 
 const lato = Lato({

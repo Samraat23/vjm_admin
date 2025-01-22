@@ -8,15 +8,13 @@ import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useAppSelector, useAppDispatch } from '@/redux/hooks';
 import { useSearchParams } from 'next/navigation';
-
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
-import { fetchWisdomCategoryList, fetchWisdomList, IWisdom, IWisdomCategory, setWisdomCategoryData, setWisdomListData } from '@/redux/slices/wisdomSlice';
+import { fetchWisdomList, IWisdom, setWisdomListData } from '@/redux/slices/wisdomSlice';
 import { toast } from 'sonner';
 import * as XLSX from "xlsx";
 import WisdomListTable from './list-tables';
-
 
 
 type TEmployeeListingPage = {
@@ -33,7 +31,6 @@ export default function WisdomListPage({ currentEmp, empPermissions }: TEmployee
 
   const page = parseInt(searchParams.get("page") ?? '1', 10);
   const pageSize = parseInt(searchParams.get("limit") ?? '5', 10);
-  const moduleId = '673f04ecd8f4b9fe9a44598a';
 
   const {
     wisdomList: {
@@ -43,47 +40,34 @@ export default function WisdomListPage({ currentEmp, empPermissions }: TEmployee
     }
   } = useAppSelector((state) => state.wisdom);
 
-
-
-
-  // UseEffect To fetch the Employee Permission
-  // useEffect(() => {
-  //   dispatch(fetchCurrentModulePermission(moduleId));
-  // }, [])
-
   useEffect(() => {
     dispatch(fetchWisdomList({ page, pageSize }));
     dispatch(setWisdomListData(null));
   }, [page, pageSize]);
 
-  // You can safely assume `eData` is populated now
   const wisdomList: IWisdom[] = wisdomData;
 
 
   const handleSearch = () => {
-    if ((!field && keyword) || (!keyword && field)) {
-      alert('Both keyword and field is required to search with keyword');
+    if (!field || !keyword) {
+      toast.warning('Both Keyword and Field is required to Search with Keyword');
     }
-    dispatch(fetchWisdomCategoryList({ page, pageSize, keyword, field, active }));
+    dispatch(fetchWisdomList({ page, pageSize, keyword, field, active }));
   }
 
-  console.log("The wisdomList Data value is:", wisdomData)
 
   const handleExport = async () => {
-    console.log("The Handle Export Button is Clicked");
-    dispatch(fetchWisdomCategoryList({ page, pageSize, keyword, field, active, exportData: true })).then((response: any) => {
-      console.log("The handleExport Response Value is:", response);
+    dispatch(fetchWisdomList({ page, pageSize, keyword, field, active, exportData: true })).then((response: any) => {
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong")
       }
-      const allWisdomCategory = response.payload?.wisdomCategoryList;
+      const allWisodmList = response.payload?.wisdomList;
       const fileType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
-      const fileName = 'wisdom_category';
+      const fileName = 'wisdom_list';
 
       const ws = XLSX.utils.json_to_sheet(
-        allWisdomCategory?.map((row: any) => {
-          console.log("The Row value is:", row);
+        allWisodmList?.map((row: any) => {
           const id = row?._id || 'N/A';
           const active = row?.active || 'false';
           const createdAt = row?.createdAt
@@ -92,15 +76,15 @@ export default function WisdomListPage({ currentEmp, empPermissions }: TEmployee
           const updatedAt = row?.updatedAt
             ? new Date(row.updatedAt).toLocaleDateString('en-GB', { hour12: false })
             : 'N/A';
-          const wisdomName = row?.name || 'N/A';
-          const wisdomSlug = row?.slug || 'N/A';
+          const wisdomListName = row?.title || 'N/A';
+          const wisdomListSlug = row?.slug || 'N/A';
           const sequence = row?.sequence || `N/A`;
 
 
           return {
             ID: id,
-            Name: wisdomName,
-            Slug: wisdomSlug,
+            Title: wisdomListName,
+            Slug: wisdomListSlug,
             Active: active,
             Sequence: sequence,
             MetaTitle: row?.metaTitle,
@@ -136,7 +120,7 @@ export default function WisdomListPage({ currentEmp, empPermissions }: TEmployee
             <Heading title={`Wisdom List (${totalCount})`} description="" />
             <div className='flex gap-5'>
               <Button variant="default"
-              onClick={handleExport}
+                onClick={handleExport}
               >
                 Export All
               </Button>

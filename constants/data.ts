@@ -211,59 +211,59 @@ export const navItems: NavItem[] = [
       {
         title: 'Category',
         url: '/dashboard/wisdom/category',
-        icon: 'userPen'
+        icon: 'category'
       },
       {
         title: 'List (Wisdom)',
         url: '/dashboard/wisdom/list',
-        icon: 'userPen'
+        icon: 'list'
       },
       {
         title: 'Podcast',
         url: '/dashboard/wisdom/podcast',
-        icon: 'userPen',
+        icon: 'podcast',
         items: [
           {
             title: 'Album',
             url: '/dashboard/wisdom/podcast/album',
-            icon: 'userPen'
+            icon: 'album'
           },
           {
             title: 'List',
             url: '/dashboard/wisdom/podcast/list',
-            icon: 'userPen'
+            icon: 'listAlbum'
           },
           {
             title: 'Page Details',
             url: '/dashboard/wisdom/podcast/pagedetail',
-            icon: 'userPen'
+            icon: 'config'
           }
         ]
       },
       {
         title: 'Other Pages',
         url: '/dashboard/wisdom/other',
-        icon: 'userPen',
+        icon: 'pages',
         items: [
           {
             title: 'Prayers',
             url: '/dashboard/wisdom/other/prayerpage',
-            icon: 'userPen'
+            icon: 'config'
           },
           {
             title: 'Wisdom Page',
             url: '/dashboard/wisdom/other/wisdompage',
-            icon: 'userPen'
+            icon: 'config'
           },
           {
             title: 'Wisdom Details Page',
             url: '/dashboard/wisdom/other/wisdomdetails',
-            icon: 'userPen'
+            icon: 'config'
           },
           {
             title: 'Wisdom Category Details',
             url: '/dashboard/wisdom/other/categorypage',
-            icon: 'userPen'
+            icon: 'config'
           }
         ]
       }
@@ -272,7 +272,7 @@ export const navItems: NavItem[] = [
   {
     title: 'Tags',
     url: '/dashboard/tags',
-    icon: 'settings',
+    icon: 'tags',
     isActive: false,
     items: [] // No child items
   }

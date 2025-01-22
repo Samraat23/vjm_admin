@@ -26,7 +26,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import dynamic from 'next/dynamic';
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-import { ReactQuillModuels } from '@/utils/ReactQuillModules';
+import { ReactQuillModules } from '@/utils/ReactQuillModules';
 import 'react-quill/dist/quill.snow.css';
 import {
   addEditWisdomConfigPrayer,
@@ -308,7 +308,7 @@ const Page = () => {
                                 <Label htmlFor="web.desk.title.en">Title</Label>
                                 <ReactQuill
                                   theme="snow"
-                                  modules={ReactQuillModuels}
+                                  modules={ReactQuillModules}
                                   value={
                                     (cData as IPrayerConfigPage)?.web?.desk
                                       ?.title?.en || ''
@@ -347,7 +347,7 @@ const Page = () => {
                                 <Label htmlFor="web.mob.title.en">Title</Label>
                                 <ReactQuill
                                   theme="snow"
-                                  modules={ReactQuillModuels}
+                                  modules={ReactQuillModules}
                                   value={
                                     (cData as IPrayerConfigPage)?.web?.mob
                                       ?.title?.en || ''
@@ -391,7 +391,7 @@ const Page = () => {
                                 <Label htmlFor="web.desk.title.hi">Title</Label>
                                 <ReactQuill
                                   theme="snow"
-                                  modules={ReactQuillModuels}
+                                  modules={ReactQuillModules}
                                   value={
                                     (cData as IPrayerConfigPage)?.web?.desk
                                       ?.title?.hi || ''
@@ -430,7 +430,7 @@ const Page = () => {
                                 <Label htmlFor="web.mob.title.hi">Title</Label>
                                 <ReactQuill
                                   theme="snow"
-                                  modules={ReactQuillModuels}
+                                  modules={ReactQuillModules}
                                   value={
                                     (cData as IPrayerConfigPage)?.web?.mob
                                       ?.title?.hi || ''
@@ -540,7 +540,7 @@ const Page = () => {
                                 <Label htmlFor="app.title.en">Title</Label>
                                 <ReactQuill
                                   theme="snow"
-                                  modules={ReactQuillModuels}
+                                  modules={ReactQuillModules}
                                   value={
                                     (cData as IPrayerConfigPage)?.app?.title
                                       ?.en || ''
@@ -584,7 +584,7 @@ const Page = () => {
                                 <Label htmlFor="app.title.hi">Title</Label>
                                 <ReactQuill
                                   theme="snow"
-                                  modules={ReactQuillModuels}
+                                  modules={ReactQuillModules}
                                   value={
                                     (cData as IPrayerConfigPage)?.app?.title
                                       ?.hi || ''

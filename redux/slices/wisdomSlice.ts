@@ -52,8 +52,8 @@ export type IWisdom = BaseModel & {
     title?: string;
     shortDescription?: string,
     slug?: string;
-    tags?: ITag;
-    categories?: IWisdomCategory;
+    tags?: ITag[];
+    categories?: IWisdomCategory[];
     prefered_language?: "hi" | "en";
     content_type?: "general" | "prayer" | "quotes" | "jaago";
     general_prayer_content_type?: {
@@ -172,8 +172,8 @@ export type IWisdomPodcastAlbum = BaseModel & {
     title?: string;
     shortDescription?: string;
     active?: boolean;
-    categories?: IWisdomCategory;
-    tags?: ITag;
+    tags?: ITag[];
+    categories?: IWisdomCategory[];
     slug?: string;
     metaTitle?: string;
     metaDescription?: string;
@@ -219,8 +219,8 @@ export type IWisdomPodcastEpisode = BaseModel & {
     shortDescription?: string,
     slug?: string;
     parentAlbum?: IWisdomPodcastAlbum,
-    tags?: ITag;
-    categories?: IWisdomCategory;
+    tags?: ITag[];
+    categories?: IWisdomCategory[];
     prefered_language?: "hi" | "en";
     content_type?: {
         video: boolean;
@@ -518,8 +518,8 @@ export const addEditWisdomList = createAsyncThunk<
             title: data.title,
             shortDescription: data.shortDescription,
             slug: data.slug,
-            tags: data.tags,
-            categories: data.categories,
+            tags: data.tags ? data.tags?.map((tag) => tag?._id).join(",") : [],
+            categories: data.tags ? data.categories?.map((cat) => cat?._id).join(",") : [],
             prefered_language: data.prefered_language,
             content_type: data.content_type,
             general_prayer_content_type: data.general_prayer_content_type ? JSON.stringify(data.general_prayer_content_type) : undefined,
@@ -712,8 +712,8 @@ export const addEditWisdomPodcastAlbumList = createAsyncThunk<
         const reqData: any = {
             title: data.title,
             slug: data.slug,
-            tags: data.tags,
-            categories: data.categories,
+            tags: data.tags ? data.tags?.map((tag) => tag._id).join(",") : [],
+            categories: data.categories ? data.categories?.map((cat) => cat._id).join(",") : [],
             shortDescription: data.shortDescription,
             metaTitle: data.metaTitle,
             sequence: data.sequence,
@@ -824,9 +824,9 @@ export const addEditWisdomPodcastEpisodeList = createAsyncThunk<
             title: data.title,
             shortDescription: data.shortDescription,
             slug: data.slug,
-            tags: data.tags,
+            tags: data.tags ? data.tags?.map((tag) => tag._id) : [],
+            categories: data.categories ? data.categories?.map((cat) => cat._id) : [],
             parentAlbum: data.parentAlbum,
-            categories: data.categories,
             sequence: data.sequence,
             prefered_language: data.prefered_language,
             content_type: data.content_type ? JSON.stringify(data.content_type) : undefined,
@@ -999,7 +999,7 @@ const wisdomSlice = createSlice({
             state.singleWisdomCategoryState.data = action.payload;
         },
         updateWisdomCategoryData(state, action) {
-           
+
 
             const oldData = state.singleWisdomCategoryState.data;
             const keyFirst = Object.keys(action.payload)[0];
@@ -1118,7 +1118,7 @@ const wisdomSlice = createSlice({
             state.singleWisdomPodastAlbumState.data = action.payload;
         },
         updateWisdomPodcastAlbumData(state, action) {
-     
+
 
             const oldData = state.singleWisdomPodastAlbumState.data;
             const keyFirst = Object.keys(action.payload)[0];

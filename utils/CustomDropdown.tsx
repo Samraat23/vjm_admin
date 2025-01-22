@@ -44,9 +44,6 @@ const CustomDropdown = <TFieldValues extends FieldValues>({
   loading = false,
 }: CustomDropdownProps<TFieldValues>) => {
 
-
-  console.log("The CustomDropdown value is:", data, onChange, value, name)
-
   return (
     <FormField
       control={control}

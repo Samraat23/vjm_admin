@@ -27,7 +27,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import dynamic from 'next/dynamic';
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-import { ReactQuillModuels } from '@/utils/ReactQuillModules';
+import { ReactQuillModules } from '@/utils/ReactQuillModules';
 import 'react-quill/dist/quill.snow.css';
 import {
   addEditWisdomConfigCategory,
@@ -313,7 +313,7 @@ const Page = () => {
                                 <Label htmlFor="web.desk.title.en">Title</Label>
                                 <ReactQuill
                                   theme="snow"
-                                  modules={ReactQuillModuels}
+                                  modules={ReactQuillModules}
                                   value={
                                     (cData as ICategoryConfigPage)?.web?.desk
                                       ?.title?.en || ''
@@ -352,7 +352,7 @@ const Page = () => {
                                 <Label htmlFor="web.mob.title.en">Title</Label>
                                 <ReactQuill
                                   theme="snow"
-                                  modules={ReactQuillModuels}
+                                  modules={ReactQuillModules}
                                   value={
                                     (cData as ICategoryConfigPage)?.web?.mob
                                       ?.title?.en || ''
@@ -396,7 +396,7 @@ const Page = () => {
                                 <Label htmlFor="web.desk.title.hi">Title</Label>
                                 <ReactQuill
                                   theme="snow"
-                                  modules={ReactQuillModuels}
+                                  modules={ReactQuillModules}
                                   value={
                                     (cData as ICategoryConfigPage)?.web?.desk
                                       ?.title?.hi || ''
@@ -435,7 +435,7 @@ const Page = () => {
                                 <Label htmlFor="web.mob.title.hi">Title</Label>
                                 <ReactQuill
                                   theme="snow"
-                                  modules={ReactQuillModuels}
+                                  modules={ReactQuillModules}
                                   value={
                                     (cData as ICategoryConfigPage)?.web?.mob
                                       ?.title?.hi || ''
@@ -545,7 +545,7 @@ const Page = () => {
                                 <Label htmlFor="app.title.en">Title</Label>
                                 <ReactQuill
                                   theme="snow"
-                                  modules={ReactQuillModuels}
+                                  modules={ReactQuillModules}
                                   value={
                                     (cData as ICategoryConfigPage)?.app?.title
                                       ?.en || ''
@@ -589,7 +589,7 @@ const Page = () => {
                                 <Label htmlFor="app.title.hi">Title</Label>
                                 <ReactQuill
                                   theme="snow"
-                                  modules={ReactQuillModuels}
+                                  modules={ReactQuillModules}
                                   value={
                                     (cData as ICategoryConfigPage)?.app?.title
                                       ?.hi || ''

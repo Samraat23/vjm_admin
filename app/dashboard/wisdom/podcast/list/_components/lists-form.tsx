@@ -16,7 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import { addEditWisdomCategory, addEditWisdomList, addEditWisdomPodcastEpisodeList, fetchSingleWisdomCategory, fetchSingleWisdomList, fetchSingleWisdomPodcastEpisodeList, fetchWisdomCategoryList, fetchWisdomPodcastAlbumList, IWisdomPodcastEpisode, updateWisdomCategoryData, updateWisdomListData, updateWisdomPodcastEpisodeData } from '@/redux/slices/wisdomSlice';
+import { addEditWisdomPodcastEpisodeList, fetchSingleWisdomPodcastEpisodeList, fetchWisdomCategoryList, fetchWisdomPodcastAlbumList, IWisdomPodcastEpisode, updateWisdomPodcastEpisodeData } from '@/redux/slices/wisdomSlice';
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
@@ -24,12 +24,13 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import dynamic from 'next/dynamic';
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-import { ReactQuillModuels } from '@/utils/ReactQuillModules';
+import { ReactQuillModules } from '@/utils/ReactQuillModules';
 import 'react-quill/dist/quill.snow.css';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { Checkbox } from '@/components/ui/checkbox';
 import { fetchTagList } from '@/redux/slices/tagsSlice';
-import CustomMultiSelectDropDown from '@/utils/CustomMultiSelectDropDown';
+import { debounce } from 'lodash';
+import CustomReactSelect from '@/utils/CustomReactSelect';
 
 
 export default function ListForm() {
@@ -51,51 +52,56 @@ export default function ListForm() {
     const [bannerImage, setBannerImage] = React.useState<File | null>(null);
     const [logoImage, setLogoImage] = React.useState<File | null>(null);
     const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
-    const [videoBannerImage, setVideoBannerImage] = React.useState<File | null>(null);
-    const [videoThumbnailImage, setVideoThumbnailImage] = React.useState<File | null>(null);
-    const [audioBannerImage, setAudioBannerImage] = React.useState<File | null>(null);
-    const [audioThumbnailImage, setAudioThumbnailImage] = React.useState<File | null>(null);
     const [audioFile, setAudioFile] = React.useState<File | null>(null);
-
-
-    const categoryListData = [
-        { value: "1", label: "Category 1" },
-        { value: "2", label: "Category 2" },
-        { value: "3", label: "Category 3" },
-    ];
-
-    const [selectedCategories, setSelectedCategories] = React.useState<string | null>("");
-    console.log("The files value is:", files);
-
-
-    console.log("The selectedCategories value is:", selectedCategories);
 
     const contentSubType = ['audio', 'video'];
 
 
-    console.log("The WISDOM PODCAST EPISODE data value is:", wData);
+
+
+    // Code for the Multiple Selection on Search For Category DropDown
+    const [categoryQuery, setCategoryQuery] = React.useState<string>("");
+    // Debounced function for searching categories
+    const debouncedSearchCategory = React.useCallback(
+        debounce((query) => {
+            if (query) {
+                dispatch(fetchWisdomCategoryList({ field: "name", keyword: query }));
+            }
+        }, 800),
+        [dispatch]
+    );
+    // Handle search input change
+    const handleSearchCategory = (inputValue: string) => {
+        setCategoryQuery(inputValue);
+        debouncedSearchCategory(inputValue);
+    };
+
+
+    // Code for the Multiple Selection on Search For Tags DropDown
+    const [tagQuery, setTagQuery] = React.useState<string>("");
+    // Debounced function for searching Tags
+    const debouncedSearchTags = React.useCallback(
+        debounce((query) => {
+            if (query) {
+                dispatch(fetchTagList({ field: "name", keyword: query }));
+            }
+        }, 800),
+        [dispatch]
+    );
+    // Handle search input change
+    const handleSearchTag = (inputValue: string) => {
+        setTagQuery(inputValue);
+        debouncedSearchTags(inputValue);
+    };
+
 
     // useEffect for Fetching the Dropdown data
     useEffect(() => {
-        dispatch(fetchTagList());
-        dispatch(fetchWisdomCategoryList());
         dispatch(fetchWisdomPodcastAlbumList());
     }, [])
 
 
-    const form = useForm({
-        defaultValues: {
-            name: "",
-            slug: "",
-            metaTitle: "",
-            metaDescription: "",
-            metaKeyword: "",
-            bannerImage: "",
-            logoImage: "",
-        }
-    });
-
-    console.log("The cData value is:", cData);
+    const form = useForm();
 
 
     useEffect(() => {
@@ -119,7 +125,6 @@ export default function ListForm() {
 
     const handleInputChange = (e: any) => {
         const { name, value, type, files, checked } = e.target;
-        console.log("The handleInput Change is Called:", name, value, checked)
         dispatch(
             updateWisdomPodcastEpisodeData({
                 [name]:
@@ -271,39 +276,32 @@ export default function ListForm() {
                                                             data={podcastAlbumList}
                                                             onChange={(value) => handleInputChange({ target: { name: 'parentAlbum', value: value.value } })}
                                                         />
-                                                        <CustomDropdown
-                                                            // control={form.control}
-                                                            label="Tags"
-                                                            name="tags"
-                                                            placeholder="Select WisdomList Tag"
-                                                            value={(wData as IWisdomPodcastEpisode)?.tags?._id}
-                                                            defaultValue={(wData as IWisdomPodcastEpisode)?.tags?._id || ""}
-                                                            data={tagsList}
-                                                            onChange={(value) => handleInputChange({ target: { name: 'tags', value: value.value } })}
-                                                        />
-                                                        <CustomDropdown
-                                                            // control={form.control}
-                                                            label="Category"
-                                                            name="categories"
-                                                            placeholder="Select WisdomList Category"
-                                                            value={(wData as IWisdomPodcastEpisode)?.categories?._id}
-                                                            defaultValue={(wData as IWisdomPodcastEpisode)?.categories?._id || ""}
-                                                            data={categoryList}
-                                                            onChange={(value) => handleInputChange({ target: { name: "categories", value: value.value } })}
+                                                        <CustomReactSelect
+                                                            options={tagQuery ? tagsList : []}
+                                                            isMulti
+                                                            label='Tags'
+                                                            getOptionLabel={(option) => option.name}
+                                                            getOptionValue={(option) => option._id}
+                                                            placeholder="Select Tags For Wisdom List"
+                                                            onInputChange={handleSearchTag}
+                                                            onChange={(e: any) => handleInputChange({ target: { name: "tags", value: e } })}
+                                                            value={((wData as IWisdomPodcastEpisode)?.tags || [])}
                                                         />
 
-                                                        {/* <CustomMultiSelectDropDown 
-                                                        label="Categories"
-                                                            name="multiSelect"
-                                                            placeholder="Choose your options"
-                                                            value="1" // Example of selected values
-                                                            data={[
-                                                                { label: "Option 1", value: "1" },
-                                                                { label: "Option 2", value: "2" },
-                                                                { label: "Option 3", value: "3" },
-                                                            ]}
-                                                            onChange={(selectedValues) => console.log(selectedValues)}
-                                                        /> */}
+
+                                                        <CustomReactSelect
+                                                            options={categoryQuery ? categoryList : []}
+                                                            isMulti
+                                                            label='Category'
+                                                            getOptionLabel={(option) => option.name}
+                                                            getOptionValue={(option) => option._id}
+                                                            placeholder="Select Wisdom Category"
+                                                            onInputChange={handleSearchCategory}
+                                                            onChange={(e: any) => handleInputChange({ target: { name: "categories", value: e } })}
+                                                            value={((wData as IWisdomPodcastEpisode)?.categories || [])}
+                                                        />
+
+
                                                         <CustomDropdown
                                                             // control={form.control}
                                                             label="Prefer Language"
@@ -549,7 +547,7 @@ export default function ListForm() {
                                                                     <Label htmlFor="web.description.en">Description</Label>
                                                                     <ReactQuill
                                                                         theme="snow"
-                                                                        modules={ReactQuillModuels}
+                                                                        modules={ReactQuillModules}
                                                                         value={(wData as IWisdomPodcastEpisode)?.web?.description?.en || ""}
                                                                         onChange={(value) =>
                                                                             handleInputChange({
@@ -603,7 +601,7 @@ export default function ListForm() {
                                                                     <Label htmlFor="web.description.hi">Description</Label>
                                                                     <ReactQuill
                                                                         theme="snow"
-                                                                        modules={ReactQuillModuels}
+                                                                        modules={ReactQuillModules}
                                                                         value={(wData as IWisdomPodcastEpisode)?.web?.description?.hi || ""}
                                                                         onChange={(value) =>
                                                                             handleInputChange({
@@ -695,7 +693,7 @@ export default function ListForm() {
                                                                     <Label htmlFor="app.description.en">Description</Label>
                                                                     <ReactQuill
                                                                         theme="snow"
-                                                                        modules={ReactQuillModuels}
+                                                                        modules={ReactQuillModules}
                                                                         value={(wData as IWisdomPodcastEpisode)?.app?.description?.en || ""}
                                                                         onChange={(value) =>
                                                                             handleInputChange({
@@ -749,7 +747,7 @@ export default function ListForm() {
                                                                     <Label htmlFor="app.description.hi">Description</Label>
                                                                     <ReactQuill
                                                                         theme="snow"
-                                                                        modules={ReactQuillModuels}
+                                                                        modules={ReactQuillModules}
                                                                         value={(wData as IWisdomPodcastEpisode)?.app?.description?.hi || ""}
                                                                         onChange={(value) =>
                                                                             handleInputChange({

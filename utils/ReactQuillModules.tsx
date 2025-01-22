@@ -1,3 +1,4 @@
+import { fetchApi } from "@/services/utlis/fetchApi";
 
 export const customColors = [
     '#000000',
@@ -38,7 +39,7 @@ export const customColors = [
 ];
 
 
-export const ReactQuillModuels = {
+export const ReactQuillModules = {
     toolbar: {
         container: [
             [{ font: [] }, { size: [] }],
@@ -50,10 +51,50 @@ export const ReactQuillModuels = {
             [{ direction: 'rtl' }],
             ['link', 'image', 'video', 'formula'],
             [{ align: [] }],
-            ['clean']
-        ]
-    }
-}
+            ['clean'],
+        ],
+        handlers: {
+            image: async function (this: any) {
+                const input = document.createElement('input');
+                console.log("The image handle is called");
+                input.setAttribute('type', 'file');
+                input.setAttribute('accept', 'image/*');
+                input.click();
+
+                input.onchange = async () => {
+                    const file = input.files?.[0];
+                    console.log("The ReactQuill Image Upload is:", file);
+                    if (file) {
+                        const fileType = file.type.startsWith("image/") && "quill_image";
+                        const formData = new FormData();
+                        formData.append(`${fileType}`, file);
+
+                        try {
+                            const response = await fetchApi('/files', {
+                                method: 'POST',
+                                body: formData,
+                            });
+
+                            console.log("The response value is ", response, response.result.quill_image)
+                            if (response.success) {
+                                const imageUrl = response.result.quill_image;
+                                const range = this.quill.getSelection();
+                                this.quill.insertEmbed(range.index, 'image', imageUrl);
+                            } else {
+                                console.error('Image upload failed');
+                            }
+                        } catch (error) {
+                            console.error('Error uploading image:', error);
+                        }
+                    }
+                };
+            },
+        },
+    },
+
+};
+
+
 
 
 

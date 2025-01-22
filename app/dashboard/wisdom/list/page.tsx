@@ -11,7 +11,7 @@ type PageProps = {
 };
 
 export const metadata = {
-  title: "Dashboard : Wisdom Category",
+  title: "Dashboard : Wisdom List",
 };
 
 export default async function Page({ searchParams }: PageProps) {

@@ -125,7 +125,7 @@ export default function WisdomPodcastAlbumListTable({
                 />
                 <DataTableFilterBox
                     filterKey="field"
-                    title="Filetr By Field"
+                    title="Filter By Field"
                     options={FIELD_OPTIONS}
                     setFilterValue={setFieldFilter}
                     filterValue={fieldFilter}

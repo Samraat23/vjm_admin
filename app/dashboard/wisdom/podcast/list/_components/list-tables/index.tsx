@@ -1,8 +1,7 @@
 import { DataTable } from '@/components/ui/table/data-table';
-import { addEditWisdomCategory, addEditWisdomPodcastEpisodeList, IWisdom, IWisdomCategory, IWisdomPodcastEpisode, updateWisdomCategoryData, updateWisdomPodcastEpisodeData } from '@/redux/slices/wisdomSlice';
+import { addEditWisdomPodcastEpisodeList, IWisdomPodcastEpisode, updateWisdomPodcastEpisodeData } from '@/redux/slices/wisdomSlice';
 import { ColumnDef } from '@tanstack/react-table';
 import { useAppDispatch } from '@/redux/hooks';
-import { Checkbox } from '@radix-ui/react-checkbox';
 import { toast } from 'sonner';
 import { CellAction } from './cell-action';
 import { Switch } from '@/components/ui/switch';
@@ -17,12 +16,10 @@ export default function WisdomPodcastEpisodeListTable({
     data,
     totalData,
     handleSearch,
-    // handleExport
 }: {
     data: IWisdomPodcastEpisode[];
     totalData: number;
     handleSearch: any;
-    // handleExport: any;
 }) {
 
     const dispatch = useAppDispatch();
@@ -128,7 +125,7 @@ export default function WisdomPodcastEpisodeListTable({
                 />
                 <DataTableFilterBox
                     filterKey="field"
-                    title="Filetr By Field"
+                    title="Filter By Field"
                     options={FIELD_OPTIONS}
                     setFilterValue={setFieldFilter}
                     filterValue={fieldFilter}

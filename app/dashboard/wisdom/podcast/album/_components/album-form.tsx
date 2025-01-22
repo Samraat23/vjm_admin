@@ -16,7 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import { addEditWisdomCategory, addEditWisdomPodcastAlbumList, fetchSingleWisdomCategory, fetchSingleWisdomPodcastAlbum, fetchWisdomCategoryList, IWisdom, IWisdomPodcastAlbum, updateWisdomCategoryData, updateWisdomPodcastAlbumData } from '@/redux/slices/wisdomSlice';
+import { addEditWisdomPodcastAlbumList, fetchSingleWisdomPodcastAlbum, fetchWisdomCategoryList, IWisdomPodcastAlbum, updateWisdomPodcastAlbumData } from '@/redux/slices/wisdomSlice';
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
@@ -24,10 +24,12 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import dynamic from 'next/dynamic';
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-import { ReactQuillModuels } from '@/utils/ReactQuillModules';
+import { ReactQuillModules } from '@/utils/ReactQuillModules';
 import 'react-quill/dist/quill.snow.css';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { fetchTagList } from '@/redux/slices/tagsSlice';
+import { debounce } from 'lodash';
+import CustomReactSelect from '@/utils/CustomReactSelect';
 
 
 export default function PodcastAlbumForm() {
@@ -52,9 +54,43 @@ export default function PodcastAlbumForm() {
     const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
 
 
-    const form = useForm();
+    // Code for the Multiple Selection on Search For Category DropDown
+    const [categoryQuery, setCategoryQuery] = React.useState<string>("");
+    // Debounced function for searching categories
+    const debouncedSearchCategory = React.useCallback(
+        debounce((query) => {
+            if (query) {
+                dispatch(fetchWisdomCategoryList({ field: "name", keyword: query }));
+            }
+        }, 800),
+        [dispatch]
+    );
+    // Handle search input change
+    const handleSearchCategory = (inputValue: string) => {
+        setCategoryQuery(inputValue);
+        debouncedSearchCategory(inputValue);
+    };
 
-    console.log("The cData value is:", cData);
+
+    // Code for the Multiple Selection on Search For Tags DropDown
+    const [tagQuery, setTagQuery] = React.useState<string>("");
+    // Debounced function for searching Tags
+    const debouncedSearchTags = React.useCallback(
+        debounce((query) => {
+            if (query) {
+                dispatch(fetchTagList({ field: "name", keyword: query }));
+            }
+        }, 800),
+        [dispatch]
+    );
+    // Handle search input change
+    const handleSearchTag = (inputValue: string) => {
+        setTagQuery(inputValue);
+        debouncedSearchTags(inputValue);
+    };
+
+
+    const form = useForm();
 
 
     useEffect(() => {
@@ -92,12 +128,6 @@ export default function PodcastAlbumForm() {
         );
     };
 
-    // useEffect for Fetching the Dropdown data
-    useEffect(() => {
-        dispatch(fetchTagList());
-        dispatch(fetchWisdomCategoryList())
-    }, [])
-
     const handleSubmit = () => {
         const requiredFields: (keyof IWisdomPodcastAlbum)[] = ["title", "slug"];
 
@@ -133,14 +163,12 @@ export default function PodcastAlbumForm() {
         }
     }
 
-    console.log("The bannerImage type value is:", typeof (cData as IWisdomPodcastAlbum)?.desk_banner_image === "string")
-
     return (
         <PageContainer scrollable>
             <Card className="mx-auto mb-16 w-full">
                 <CardHeader>
                     <CardTitle className="text-left text-2xl font-bold">
-                        Wisdom Podcast List
+                        Wisdom Podcast Album List
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -207,25 +235,27 @@ export default function PodcastAlbumForm() {
                                                             value={(cData as IWisdomPodcastAlbum)?.shortDescription}
                                                             onChange={handleInputChange}
                                                         />
-                                                        <CustomDropdown
-                                                            // control={form.control}
-                                                            label="Category"
-                                                            name="categories"
-                                                            placeholder="Select WisdomList Category"
-                                                            value={(wData as IWisdomPodcastAlbum)?.categories?._id}
-                                                            defaultValue={(wData as IWisdomPodcastAlbum)?.categories?._id || ""}
-                                                            data={categoryList}
-                                                            onChange={(value) => handleInputChange({ target: { name: "categories", value: value.value } })}
+                                                        <CustomReactSelect
+                                                            options={tagQuery ? tagsList : []}
+                                                            isMulti
+                                                            label='Tags'
+                                                            getOptionLabel={(option) => option.name}
+                                                            getOptionValue={(option) => option._id}
+                                                            placeholder="Select Tags For Wisdom List"
+                                                            onInputChange={handleSearchTag}
+                                                            onChange={(e: any) => handleInputChange({ target: { name: "tags", value: e } })}
+                                                            value={((cData as IWisdomPodcastAlbum)?.tags || [])}
                                                         />
-                                                        <CustomDropdown
-                                                            // control={form.control}
-                                                            label="Tags"
-                                                            name="tags"
-                                                            placeholder="Select WisdomList Tag"
-                                                            value={(wData as IWisdomPodcastAlbum)?.tags?._id}
-                                                            defaultValue={(wData as IWisdomPodcastAlbum)?.tags?._id || ""}
-                                                            data={tagsList}
-                                                            onChange={(value) => handleInputChange({ target: { name: 'tags', value: value.value } })}
+                                                        <CustomReactSelect
+                                                            options={categoryQuery ? categoryList : []}
+                                                            isMulti
+                                                            label='Category'
+                                                            getOptionLabel={(option) => option.name}
+                                                            getOptionValue={(option) => option._id}
+                                                            placeholder="Select Wisdom Category"
+                                                            onInputChange={handleSearchCategory}
+                                                            onChange={(e: any) => handleInputChange({ target: { name: "categories", value: e } })}
+                                                            value={((cData as IWisdomPodcastAlbum)?.categories || [])}
                                                         />
                                                         <CustomTextField
                                                             name="sequence"
@@ -403,7 +433,7 @@ export default function PodcastAlbumForm() {
                                                         </div>
                                                         <div className="space-y-1">
                                                             <Label htmlFor="web.description.en">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomPodcastAlbum)?.web?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.en", value: value, type: "text" } })} />
+                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomPodcastAlbum)?.web?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.en", value: value, type: "text" } })} />
                                                         </div>
                                                     </CardContent>
                                                 </TabsContent>
@@ -444,7 +474,7 @@ export default function PodcastAlbumForm() {
                                                         </div>
                                                         <div className="space-y-1">
                                                             <Label htmlFor="web.description.hi">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomPodcastAlbum)?.web?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.hi", value: value, type: "text" } })} />
+                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomPodcastAlbum)?.web?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.hi", value: value, type: "text" } })} />
                                                         </div>
                                                     </CardContent>
 
@@ -525,7 +555,7 @@ export default function PodcastAlbumForm() {
                                                         </div>
                                                         <div className="space-y-1">
                                                             <Label htmlFor="app.description.en">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomPodcastAlbum)?.app?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.en", value: value, type: "text" } })} />
+                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomPodcastAlbum)?.app?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.en", value: value, type: "text" } })} />
                                                         </div>
                                                     </CardContent>
 
@@ -566,7 +596,7 @@ export default function PodcastAlbumForm() {
                                                         </div>
                                                         <div className="space-y-1">
                                                             <Label htmlFor="app.description.hi">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModuels} value={(cData as IWisdomPodcastAlbum)?.app?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.hi", value: value, type: "text" } })} />
+                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomPodcastAlbum)?.app?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.hi", value: value, type: "text" } })} />
                                                         </div>
                                                     </CardContent>
 
