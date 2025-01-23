@@ -24,6 +24,7 @@ interface CustomDropdownProps<TFieldValues extends FieldValues> {
   defaultValue?: string; // Default value for the dropdown
   data?: any[]; // Data for dropdown options
   type?: string;
+  required?: boolean;
   className?: string;
   errorMsg?: string;
   loading?: boolean;
@@ -38,6 +39,7 @@ const CustomDropdown = <TFieldValues extends FieldValues>({
   placeholder = '',
   defaultValue,
   data,
+  required,
   className,
   errorMsg,
   onChange,
@@ -50,7 +52,7 @@ const CustomDropdown = <TFieldValues extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem className={className}>
-          <FormLabel>{label}</FormLabel>
+          <FormLabel>{label}{"  "}{required && <span className="text-red-600"> *</span>}</FormLabel>
           <Select
             onValueChange={(selectedValue) => {
               field.onChange(selectedValue);

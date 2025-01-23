@@ -21,11 +21,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import dynamic from 'next/dynamic';
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-import { ReactQuillModules } from '@/utils/ReactQuillModules';
-import 'react-quill/dist/quill.snow.css';
 import { addEditWisdomConfigPage, fetchWisdomConfigPage, IWisdomConfigPage, updateWisdomConfigPage } from '@/redux/slices/configSlice';
+import CustomTextEditor from '@/utils/CustomTextEditor';
 
 const Page = () => {
     const params = useSearchParams();
@@ -259,8 +256,12 @@ const Page = () => {
                                                         <CardContent className="space-y-2">
 
                                                             <div className="space-y-1">
-                                                                <Label htmlFor="web.desk.title.en">Title</Label>
-                                                                <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomConfigPage)?.web?.desk?.title?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.desk.title.en", value: value, type: "text" } })} />
+                                                                <CustomTextEditor
+                                                                    name="web.desk.title.en"
+                                                                    label="Title"
+                                                                    value={(cData as IWisdomConfigPage)?.web?.desk?.title?.en || ""}
+                                                                    onChange={(value) => handleInputChange({ target: { name: "web.desk.title.en", value: value, type: "text" } })}
+                                                                />
                                                             </div>
                                                             <div className="space-y-1">
                                                                 <Label htmlFor="name">Description</Label>
@@ -281,7 +282,12 @@ const Page = () => {
 
                                                             <div className="space-y-1">
                                                                 <Label htmlFor="web.mob.title.en">Title</Label>
-                                                                <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomConfigPage)?.web?.mob?.title?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.mob.title.en", value: value, type: "text" } })} />
+                                                                <CustomTextEditor
+                                                                    name="web.mob.title.en"
+                                                                    label="Title"
+                                                                    value={(cData as IWisdomConfigPage)?.web?.mob?.title?.en || ""}
+                                                                    onChange={(value) => handleInputChange({ target: { name: "web.mob.title.en", value: value, type: "text" } })}
+                                                                />
                                                             </div>
                                                             <div className="space-y-1">
                                                                 <Label htmlFor="name">Description</Label>
@@ -307,8 +313,12 @@ const Page = () => {
                                                         <CardContent className="space-y-2">
 
                                                             <div className="space-y-1">
-                                                                <Label htmlFor="web.desk.title.hi">Title</Label>
-                                                                <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomConfigPage)?.web?.desk?.title?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.desk.title.hi", value: value, type: "text" } })} />
+                                                                <CustomTextEditor
+                                                                    name="web.desk.title.hi"
+                                                                    label="Title"
+                                                                    value={(cData as IWisdomConfigPage)?.web?.desk?.title?.hi || ""}
+                                                                    onChange={(value) => handleInputChange({ target: { name: "web.desk.title.hi", value: value, type: "text" } })}
+                                                                />
                                                             </div>
                                                             <div className="space-y-1">
                                                                 <Label htmlFor="name">Description</Label>
@@ -329,7 +339,12 @@ const Page = () => {
 
                                                             <div className="space-y-1">
                                                                 <Label htmlFor="web.mob.title.hi">Title</Label>
-                                                                <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomConfigPage)?.web?.mob?.title?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.mob.title.hi", value: value, type: "text" } })} />
+                                                                <CustomTextEditor
+                                                                    name="web.mob.title.hi"
+                                                                    label="Title"
+                                                                    value={(cData as IWisdomConfigPage)?.web?.mob?.title?.hi || ""}
+                                                                    onChange={(value) => handleInputChange({ target: { name: "web.mob.title.hi", value: value, type: "text" } })}
+                                                                />
                                                             </div>
                                                             <div className="space-y-1">
                                                                 <Label htmlFor="name">Description</Label>
@@ -347,8 +362,8 @@ const Page = () => {
                                         </Card>
                                     </TabsContent>
 
-                                   {/* App Tab Content */}
-                                   <TabsContent value="app">
+                                    {/* App Tab Content */}
+                                    <TabsContent value="app">
                                         <Card>
                                             <CardHeader className='flex justify-center gap-5 flex-row items-center'>
                                                 <CardTitle className=''>WISDOM PAGE CONFIG APPLICATION</CardTitle>
@@ -406,8 +421,12 @@ const Page = () => {
                                                         <CardContent className="space-y-2">
 
                                                             <div className="space-y-1">
-                                                                <Label htmlFor="app.title.en">Title</Label>
-                                                                <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomConfigPage)?.app?.title?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.title.en", value: value, type: "text" } })} />
+                                                                <CustomTextEditor
+                                                                    name="app.title.en"
+                                                                    label="Title"
+                                                                    value={(cData as IWisdomConfigPage)?.app?.title?.en || ""}
+                                                                    onChange={(value) => handleInputChange({ target: { name: "app.title.en", value: value, type: "text" } })}
+                                                                />
                                                             </div>
                                                             <div className="space-y-1">
                                                                 <Label htmlFor="name">Description</Label>
@@ -435,7 +454,12 @@ const Page = () => {
 
                                                             <div className="space-y-1">
                                                                 <Label htmlFor="app.title.hi">Title</Label>
-                                                                <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomConfigPage)?.app?.title?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.title.hi", value: value, type: "text" } })} />
+                                                                <CustomTextEditor
+                                                                    name="app.title.hi"
+                                                                    label="Title"
+                                                                    value={(cData as IWisdomConfigPage)?.app?.title?.hi || ""}
+                                                                    onChange={(value) => handleInputChange({ target: { name: "app.title.hi", value: value, type: "text" } })}
+                                                                />
                                                             </div>
                                                             <div className="space-y-1">
                                                                 <Label htmlFor="name">Description</Label>

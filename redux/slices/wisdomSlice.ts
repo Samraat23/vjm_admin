@@ -49,228 +49,244 @@ export type IWisdomCategory = BaseModel & {
 };
 
 export type IWisdom = BaseModel & {
-    title?: string;
-    shortDescription?: string,
-    slug?: string;
-    tags?: ITag[];
-    categories?: IWisdomCategory[];
-    prefered_language?: "hi" | "en";
-    content_type?: "general" | "prayer" | "quotes" | "jaago";
-    general_prayer_content_type?: {
-        article: boolean;
-        audio: boolean;
-        video: boolean;
+  title?: string;
+  shortDescription?: string,
+  slug?: string;
+  tags?: ITag[];
+  categories?: IWisdomCategory[];
+  prefered_language?: "hi" | "en";
+  content_type?: "general" | "prayer" | "quotes" | "jaago";
+  general_prayer_content_type?: {
+    article: boolean;
+    audio: boolean;
+    video: boolean;
+  };
+  prefered_content_type?: "article" | "audio" | "video";
+  google_speech?: boolean;
+  general_prayer_content?: {
+    article?: {
+      banner_image?: string;
+      thumbnail_image?: string;
+      article_content?: string;
     };
-    prefered_content_type?: "article" | "audio" | "video";
-    google_speech?: boolean;
-    general_prayer_content?: {
-        article?: {
-            banner_image?: string;
-            thumbnail_image?: string;
-            article_content?: string;
-        };
-        video?: {
-            banner_image?: string;
-            thumbnail_image?: string;
-            video_link?: string;
-        };
-        audio?: {
-            banner_image?: string;
-            thumbnail_image?: string;
-            audiofile?: string;
-        };
+    video?: {
+      banner_image?: string;
+      thumbnail_image?: string;
+      video_link?: string;
     };
-    jaago_content?: {
-        banner_image?: string;
-        thumbnail_image?: string;
-        jaago_link?: string;
+    audio?: {
+      banner_image?: string;
+      thumbnail_image?: string;
+      audiofile?: string;
     };
-    metaTitle?: string;
-    metaDescription?: string;
-    metaKeywords?: string;
-    sequence?: number;
+  };
+  jaago_content?: {
     banner_image?: string;
-    logo_image?: string;
     thumbnail_image?: string;
-    web?: {
-        general_prayer?: {
-            title: {
-                en?: string;
-                hi?: string;
-            };
-            description?: {
-                en?: string;
-                hi?: string;
-            };
-            shortDescription?: {
-                en?: string;
-                hi?: string;
-            };
-        };
-        quotes?: {
-            by?: {
-                en?: string;
-                hi?: string;
-            };
-            quote?: {
-                en?: string;
-                hi?: string;
-            };
-        };
-        jaago?: {
-            title?: {
-                en?: string;
-                hi?: string;
-            };
-            shortDescription?: {
-                en?: string;
-                hi?: string;
-            };
-        };
-        active?: boolean;
+    jaago_link?: string;
+  };
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeywords?: string;
+  sequence?: number;
+  banner_image?: string;
+  logo_image?: string;
+  thumbnail_image?: string;
+  web?: {
+    general_prayer?: {
+      title: {
+        en?: string;
+        hi?: string;
+      };
+      description?: {
+        en?: string;
+        hi?: string;
+      };
+      shortDescription?: {
+        en?: string;
+        hi?: string;
+      };
     };
-    app?: {
-        general_prayer?: {
-            title: {
-                en?: string;
-                hi?: string;
-            };
-            description?: {
-                en?: string;
-                hi?: string;
-            };
-            shortDescription?: {
-                en?: string;
-                hi?: string;
-            };
-        };
-        quotes?: {
-            by?: {
-                en?: string;
-                hi?: string;
-            };
-            quote?: {
-                en?: string;
-                hi?: string;
-            };
-        };
-        jaago?: {
-            title?: {
-                en?: string;
-                hi?: string;
-            };
-            shortDescription?: {
-                en?: string;
-                hi?: string;
-            };
-        };
-        active?: boolean;
+    quotes?: {
+      by?: {
+        en?: string;
+        hi?: string;
+      };
+      quote?: {
+        en?: string;
+        hi?: string;
+      };
     };
+    jaago?: {
+      title?: {
+        en?: string;
+        hi?: string;
+      };
+      shortDescription?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+    active?: boolean;
+  };
+  app?: {
+    general_prayer?: {
+      title: {
+        en?: string;
+        hi?: string;
+      };
+      description?: {
+        en?: string;
+        hi?: string;
+      };
+      shortDescription?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+    quotes?: {
+      by?: {
+        en?: string;
+        hi?: string;
+      };
+      quote?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+    jaago?: {
+      title?: {
+        en?: string;
+        hi?: string;
+      };
+      shortDescription?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+    active?: boolean;
+  };
 }
 
 export type IWisdomPodcastAlbum = BaseModel & {
-    title?: string;
-    shortDescription?: string;
-    active?: boolean;
-    tags?: ITag[];
-    categories?: IWisdomCategory[];
-    slug?: string;
-    metaTitle?: string;
-    metaDescription?: string;
-    metaKeywords?: string;
-    sequence?: number;
-    desk_banner_image?: File[];
-    mob_banner_image?: File[];
-    thumbnail_image?: File[];
-    web?: {
-        title: {
-            en?: string;
-            hi?: string;
-        };
-        description: {
-            en?: string;
-            hi?: string;
-        };
-        shortDescription: {
-            en?: string;
-            hi?: string;
-        };
-        active: boolean;
+  title?: string;
+  shortDescription?: string;
+  active?: boolean;
+  tags?: ITag[];
+  categories?: IWisdomCategory[];
+  slug?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeywords?: string;
+  sequence?: number;
+  desk_banner_image?: File[];
+  mob_banner_image?: File[];
+  thumbnail_image?: File[];
+  trailer_thumbnail_image?: File[];
+  trailer?: {
+    title: {
+      en: string,
+      hi: string,
+    },
+    by: {
+      en: string,
+      hi: string,
+    },
+    trailerDuration: {
+      en: string,
+      hi: string,
+    },
+    trailer_link?: string,
+  }
+  web?: {
+    title: {
+      en?: string;
+      hi?: string;
     };
-    app?: {
-        title: {
-            en?: string;
-            hi?: string;
-        };
-        description: {
-            en?: string;
-            hi?: string;
-        };
-        shortDescription: {
-            en?: string;
-            hi?: string;
-        };
-        active: boolean;
+    description: {
+      en?: string;
+      hi?: string;
     };
+    shortDescription: {
+      en?: string;
+      hi?: string;
+    };
+    active: boolean;
+  };
+  app?: {
+    title: {
+      en?: string;
+      hi?: string;
+    };
+    description: {
+      en?: string;
+      hi?: string;
+    };
+    shortDescription: {
+      en?: string;
+      hi?: string;
+    };
+    active: boolean;
+  };
 }
 
 export type IWisdomPodcastEpisode = BaseModel & {
-    title?: string;
-    shortDescription?: string,
-    slug?: string;
-    parentAlbum?: IWisdomPodcastAlbum,
-    tags?: ITag[];
-    categories?: IWisdomCategory[];
-    prefered_language?: "hi" | "en";
-    content_type?: {
-        video: boolean;
-        audio: boolean;
+  title?: string;
+  shortDescription?: string,
+  slug?: string;
+  parentAlbum?: IWisdomPodcastAlbum,
+  tags?: ITag[];
+  categories?: IWisdomCategory[];
+  prefered_language?: "hi" | "en";
+  content_type?: {
+    video: boolean;
+    audio: boolean;
+  };
+  episodeContent?: {
+    video?: {
+      video_link?: string;
     };
-    episodeContent?: {
-        video?: {
-            video_link?: string;
-        };
-        audio?: {
-            audiofile?: string;
-        };
+    audio?: {
+      audiofile?: string;
     };
-    metaTitle?: string;
-    metaDescription?: string;
-    metaKeywords?: string;
-    sequence?: number;
-    banner_image?: string;
-    episodeLogo_image?: string;
-    thumbnail_image?: string;
-    web?: {
-        title: {
-            en?: string;
-            hi?: string;
-        };
-        description?: {
-            en?: string;
-            hi?: string;
-        };
-        shortDescription?: {
-            en?: string;
-            hi?: string;
-        };
-        active?: boolean;
+  };
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeywords?: string;
+  sequence?: number;
+  banner_image?: string;
+  episodeLogo_image?: string;
+  thumbnail_image?: string;
+  web?: {
+    title: {
+      en?: string;
+      hi?: string;
     };
-    app?: {
-        title: {
-            en?: string;
-            hi?: string;
-        };
-        description?: {
-            en?: string;
-            hi?: string;
-        };
-        shortDescription?: {
-            en?: string;
-            hi?: string;
-        };
-        active?: boolean;
+    description?: {
+      en?: string;
+      hi?: string;
     };
+    shortDescription?: {
+      en?: string;
+      hi?: string;
+    };
+    active?: boolean;
+  };
+  app?: {
+    title: {
+      en?: string;
+      hi?: string;
+    };
+    description?: {
+      en?: string;
+      hi?: string;
+    };
+    shortDescription?: {
+      en?: string;
+      hi?: string;
+    };
+    active?: boolean;
+  };
 }
 
 const initialState = {
@@ -361,10 +377,8 @@ export const fetchWisdomCategoryList = createAsyncThunk<
         input || {};
       dispatch(fetchWisdomCategoryListStart());
       const response = await fetchApi(
-        `/wisdom/category/all?page=${page}&limit=${pageSize}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
+        `/wisdom/category/all?page=${page}&limit=${pageSize}&field=${field || ''
+        }&text=${keyword || ''}&active=${active || ''}&exportData=${exportData || false
         }`,
         { method: 'GET' }
       );
@@ -526,30 +540,30 @@ export const addEditWisdomList = createAsyncThunk<
         );
       }
 
-        const formData = new FormData();
-        const reqData: any = {
-            title: data.title,
-            shortDescription: data.shortDescription,
-            slug: data.slug,
-            tags: data.tags ? data.tags?.map((tag) => tag?._id).join(",") : [],
-            categories: data.tags ? data.categories?.map((cat) => cat?._id).join(",") : [],
-            prefered_language: data.prefered_language,
-            content_type: data.content_type,
-            general_prayer_content_type: data.general_prayer_content_type ? JSON.stringify(data.general_prayer_content_type) : undefined,
-            prefered_content_type: data.prefered_content_type,
-            google_speech: data.google_speech,
-            general_prayer_content: updatedGeneralPrayerContent ? JSON.stringify(updatedGeneralPrayerContent) : undefined,
-            jaago_content: updatedJaagoContent ? JSON.stringify(updatedJaagoContent) : undefined,
-            metaTitle: data.metaTitle,
-            metaDescription: data.metaDescription,
-            metaKeyword: data.metaKeywords,
-            web: data.web ? JSON.stringify(data.web) : undefined,
-            app: data.app ? JSON.stringify(data.app) : undefined,
-            // logo_image: data.logo_image,
-            banner_image: data.banner_image,
-            active: data.active,
-            thumbnail_image: data.thumbnail_image,
-        };
+      const formData = new FormData();
+      const reqData: any = {
+        title: data.title,
+        shortDescription: data.shortDescription,
+        slug: data.slug,
+        tags: data.tags ? data.tags?.map((tag) => tag?._id).join(",") : [],
+        categories: data.tags ? data.categories?.map((cat) => cat?._id).join(",") : [],
+        prefered_language: data.prefered_language,
+        content_type: data.content_type,
+        general_prayer_content_type: data.general_prayer_content_type ? JSON.stringify(data.general_prayer_content_type) : undefined,
+        prefered_content_type: data.prefered_content_type,
+        google_speech: data.google_speech,
+        general_prayer_content: updatedGeneralPrayerContent ? JSON.stringify(updatedGeneralPrayerContent) : undefined,
+        jaago_content: updatedJaagoContent ? JSON.stringify(updatedJaagoContent) : undefined,
+        metaTitle: data.metaTitle,
+        metaDescription: data.metaDescription,
+        metaKeyword: data.metaKeywords,
+        web: data.web ? JSON.stringify(data.web) : undefined,
+        app: data.app ? JSON.stringify(data.app) : undefined,
+        // logo_image: data.logo_image,
+        banner_image: data.banner_image,
+        active: data.active,
+        thumbnail_image: data.thumbnail_image,
+      };
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
@@ -607,10 +621,8 @@ export const fetchWisdomList = createAsyncThunk<
 
       dispatch(fetchWisdomListStart());
       const response = await fetchApi(
-        `/wisdom/list/all?page=${page}&limit=${pageSize}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
+        `/wisdom/list/all?page=${page}&limit=${pageSize}&field=${field || ''
+        }&text=${keyword || ''}&active=${active || ''}&exportData=${exportData || false
         }`,
         { method: 'GET' }
       );
@@ -691,10 +703,8 @@ export const fetchWisdomPodcastAlbumList = createAsyncThunk<
 
       dispatch(fetchWisdomPodcastAlbumListStart());
       const response = await fetchApi(
-        `/wisdom/podcast/album/all?page=${page}&limit=${pageSize}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
+        `/wisdom/podcast/album/all?page=${page}&limit=${pageSize}&field=${field || ''
+        }&text=${keyword || ''}&active=${active || ''}&exportData=${exportData || false
         }`,
         { method: 'GET' }
       );
@@ -744,24 +754,26 @@ export const addEditWisdomPodcastAlbumList = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
-        const formData = new FormData();
-        const reqData: any = {
-            title: data.title,
-            slug: data.slug,
-            tags: data.tags ? data.tags?.map((tag) => tag._id).join(",") : [],
-            categories: data.categories ? data.categories?.map((cat) => cat._id).join(",") : [],
-            shortDescription: data.shortDescription,
-            metaTitle: data.metaTitle,
-            sequence: data.sequence,
-            metaKeywords: data.metaKeywords,
-            metaDescription: data.metaDescription,
-            web: data.web ? JSON.stringify(data.web) : undefined,
-            app: data.app ? JSON.stringify(data.app) : undefined,
-            desk_banner_image: data.desk_banner_image,
-            mob_banner_image: data.mob_banner_image,
-            active: data.active,
-            thumbnail_image: data.thumbnail_image,
-        };
+      const formData = new FormData();
+      const reqData: any = {
+        title: data.title,
+        slug: data.slug,
+        tags: data.tags ? data.tags?.map((tag) => tag._id).join(",") : [],
+        categories: data.categories ? data.categories?.map((cat) => cat._id).join(",") : [],
+        shortDescription: data.shortDescription,
+        metaTitle: data.metaTitle,
+        sequence: data.sequence,
+        metaKeywords: data.metaKeywords,
+        metaDescription: data.metaDescription,
+        trailer: data.trailer ? JSON.stringify(data.trailer) : undefined,
+        web: data.web ? JSON.stringify(data.web) : undefined,
+        app: data.app ? JSON.stringify(data.app) : undefined,
+        desk_banner_image: data.desk_banner_image,
+        mob_banner_image: data.mob_banner_image,
+        active: data.active,
+        thumbnail_image: data.thumbnail_image,
+        trailer_thumbnail_image: data.trailer_thumbnail_image
+      };
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
@@ -858,28 +870,28 @@ export const addEditWisdomPodcastEpisodeList = createAsyncThunk<
         );
       }
 
-        const formData = new FormData();
-        const reqData: any = {
-            title: data.title,
-            shortDescription: data.shortDescription,
-            slug: data.slug,
-            tags: data.tags ? data.tags?.map((tag) => tag._id) : [],
-            categories: data.categories ? data.categories?.map((cat) => cat._id) : [],
-            parentAlbum: data.parentAlbum,
-            sequence: data.sequence,
-            prefered_language: data.prefered_language,
-            content_type: data.content_type ? JSON.stringify(data.content_type) : undefined,
-            episodeContent: updatedEpisodeContent ? JSON.stringify(updatedEpisodeContent) : undefined,
-            metaTitle: data.metaTitle,
-            metaDescription: data.metaDescription,
-            metaKeywords: data.metaKeywords,
-            web: data.web ? JSON.stringify(data.web) : undefined,
-            app: data.app ? JSON.stringify(data.app) : undefined,
-            banner_image: data.banner_image,
-            episodeLogo_image: data.episodeLogo_image,
-            active: data.active,
-            thumbnail_image: data.thumbnail_image,
-        };
+      const formData = new FormData();
+      const reqData: any = {
+        title: data.title,
+        shortDescription: data.shortDescription,
+        slug: data.slug,
+        tags: data.tags ? data.tags?.map((tag) => tag._id) : [],
+        categories: data.categories ? data.categories?.map((cat) => cat._id) : [],
+        parentAlbum: data.parentAlbum,
+        sequence: data.sequence,
+        prefered_language: data.prefered_language,
+        content_type: data.content_type ? JSON.stringify(data.content_type) : undefined,
+        episodeContent: updatedEpisodeContent ? JSON.stringify(updatedEpisodeContent) : undefined,
+        metaTitle: data.metaTitle,
+        metaDescription: data.metaDescription,
+        metaKeywords: data.metaKeywords,
+        web: data.web ? JSON.stringify(data.web) : undefined,
+        app: data.app ? JSON.stringify(data.app) : undefined,
+        banner_image: data.banner_image,
+        episodeLogo_image: data.episodeLogo_image,
+        active: data.active,
+        thumbnail_image: data.thumbnail_image,
+      };
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
@@ -940,10 +952,8 @@ export const fetchWisdomPodcastEpisodeList = createAsyncThunk<
 
       dispatch(fetchWisdomPodcastEpisodeListStart());
       const response = await fetchApi(
-        `/wisdom/podcast/album/list/all?page=${page}&limit=${pageSize}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
+        `/wisdom/podcast/album/list/all?page=${page}&limit=${pageSize}&field=${field || ''
+        }&text=${keyword || ''}&active=${active || ''}&exportData=${exportData || false
         }`,
         { method: 'GET' }
       );
@@ -1005,60 +1015,60 @@ export const fetchSingleWisdomPodcastEpisodeList = createAsyncThunk<
 );
 
 const wisdomSlice = createSlice({
-    name: 'wisdom',
-    initialState,
-    reducers: {
-        fetchWisdomCategoryListStart(state) {
-            state.wisdomCategoryList.loading = true;
-            state.wisdomCategoryList.error = null;
-        },
-        fetchWisdomCategoryListSuccess(state, action) {
-            state.wisdomCategoryList.loading = false;
-            const { data, totalCount } = action.payload;
-            state.wisdomCategoryList.data = data;
-            state.wisdomCategoryList.pagination.totalCount = totalCount;
-            state.wisdomCategoryList.error = null;
-        },
-        fetchWisdomCategoryListFailure(state, action) {
-            state.wisdomCategoryList.loading = false;
-            state.wisdomCategoryList.error = action.payload;
-        },
-        fetchWisdomCategoryLoading(state, action) {
-            state.wisdomCategoryList.loading = action.payload;
-        },
-        fetchSingleWisdomCategoryStart(state) {
-            state.singleWisdomCategoryState.loading = true;
-            state.singleWisdomCategoryState.error = null;
-        },
-        fetchSingleWisdomCategorySuccess(state, action) {
-            state.singleWisdomCategoryState.loading = false;
-            state.singleWisdomCategoryState.data = action.payload;
-            state.singleWisdomCategoryState.error = null;
-        },
-        fetchSingleWisdomCategoryFailure(state, action) {
-            state.singleWisdomCategoryState.loading = false;
-            state.singleWisdomCategoryState.error = action.payload;
-        },
-        addEditWisdomCategoryStart(state) {
-            state.singleWisdomCategoryState.loading = true;
-            state.singleWisdomCategoryState.error = null;
-        },
-        addEditWisdomCategorySuccess(state) {
-            state.singleWisdomCategoryState.loading = false;
-            state.singleWisdomCategoryState.error = null;
-        },
-        addEditWisdomCategoryFailure(state, action) {
-            state.singleWisdomCategoryState.loading = false;
-            state.singleWisdomCategoryState.error = action.payload;
-        },
-        setWisdomCategoryData(state, action) {
-            state.singleWisdomCategoryState.data = action.payload;
-        },
-        updateWisdomCategoryData(state, action) {
+  name: 'wisdom',
+  initialState,
+  reducers: {
+    fetchWisdomCategoryListStart(state) {
+      state.wisdomCategoryList.loading = true;
+      state.wisdomCategoryList.error = null;
+    },
+    fetchWisdomCategoryListSuccess(state, action) {
+      state.wisdomCategoryList.loading = false;
+      const { data, totalCount } = action.payload;
+      state.wisdomCategoryList.data = data;
+      state.wisdomCategoryList.pagination.totalCount = totalCount;
+      state.wisdomCategoryList.error = null;
+    },
+    fetchWisdomCategoryListFailure(state, action) {
+      state.wisdomCategoryList.loading = false;
+      state.wisdomCategoryList.error = action.payload;
+    },
+    fetchWisdomCategoryLoading(state, action) {
+      state.wisdomCategoryList.loading = action.payload;
+    },
+    fetchSingleWisdomCategoryStart(state) {
+      state.singleWisdomCategoryState.loading = true;
+      state.singleWisdomCategoryState.error = null;
+    },
+    fetchSingleWisdomCategorySuccess(state, action) {
+      state.singleWisdomCategoryState.loading = false;
+      state.singleWisdomCategoryState.data = action.payload;
+      state.singleWisdomCategoryState.error = null;
+    },
+    fetchSingleWisdomCategoryFailure(state, action) {
+      state.singleWisdomCategoryState.loading = false;
+      state.singleWisdomCategoryState.error = action.payload;
+    },
+    addEditWisdomCategoryStart(state) {
+      state.singleWisdomCategoryState.loading = true;
+      state.singleWisdomCategoryState.error = null;
+    },
+    addEditWisdomCategorySuccess(state) {
+      state.singleWisdomCategoryState.loading = false;
+      state.singleWisdomCategoryState.error = null;
+    },
+    addEditWisdomCategoryFailure(state, action) {
+      state.singleWisdomCategoryState.loading = false;
+      state.singleWisdomCategoryState.error = action.payload;
+    },
+    setWisdomCategoryData(state, action) {
+      state.singleWisdomCategoryState.data = action.payload;
+    },
+    updateWisdomCategoryData(state, action) {
 
 
-            const oldData = state.singleWisdomCategoryState.data;
-            const keyFirst = Object.keys(action.payload)[0];
+      const oldData = state.singleWisdomCategoryState.data;
+      const keyFirst = Object.keys(action.payload)[0];
 
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };
@@ -1079,105 +1089,105 @@ const wisdomSlice = createSlice({
       const oldData = state.singleWisdomListState.data;
       const keyFirst = Object.keys(action.payload)[0];
 
-            if (keyFirst.includes('.')) {
-                const newData = { ...oldData };
-                setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
-                state.singleWisdomListState.data = newData;
-            } else {
-                state.singleWisdomListState.data = {
-                    ...oldData,
-                    ...action.payload
-                };
-            }
-        },
-        addEditWisdomListStart(state) {
-            state.singleWisdomListState.loading = true;
-            state.singleWisdomListState.error = null;
-        },
-        addEditWisdomListSuccess(state) {
-            state.singleWisdomListState.loading = false;
-            state.singleWisdomListState.error = null;
-        },
-        addEditWisdomListFailure(state, action) {
-            state.singleWisdomListState.loading = false;
-            state.singleWisdomListState.error = action.payload;
-        },
-        fetchWisdomListStart(state) {
-            state.wisdomList.loading = true;
-            state.wisdomList.error = null;
-        },
-        fetchWisdomListSuccess(state, action) {
-            state.wisdomList.loading = false;
-            const { data, totalCount } = action.payload;
-            state.wisdomList.data = data;
-            state.wisdomList.pagination.totalCount = totalCount;
-            state.wisdomList.error = null;
-        },
-        fetchWisdomListFailure(state, action) {
-            state.wisdomList.loading = false;
-            state.wisdomList.error = action.payload;
-        },
-        fetchSingleWisdomListStart(state) {
-            state.singleWisdomListState.loading = true;
-            state.singleWisdomListState.error = null;
-        },
-        fetchSingleWisdomListSuccess(state, action) {
-            state.singleWisdomListState.loading = false;
-            state.singleWisdomListState.data = action.payload;
-            state.singleWisdomListState.error = null;
-        },
-        fetchSingleWisdomListFailure(state, action) {
-            state.singleWisdomListState.loading = false;
-            state.singleWisdomListState.error = action.payload;
-        },
-        fetchWisdomPodcastAlbumListStart(state) {
-            state.wisdomPodcastAlbumList.loading = true;
-            state.wisdomPodcastAlbumList.error = null;
-        },
-        fetchWisdomPodcastAlbumListSuccess(state, action) {
-            state.wisdomPodcastAlbumList.loading = false;
-            const { data, totalCount } = action.payload;
-            state.wisdomPodcastAlbumList.data = data;
-            state.wisdomPodcastAlbumList.pagination.totalCount = totalCount;
-            state.wisdomPodcastAlbumList.error = null;
-        },
-        fetchWisdomPodcastAlbumListFailure(state, action) {
-            state.wisdomPodcastAlbumList.loading = false;
-            state.wisdomPodcastAlbumList.error = action.payload;
-        },
-        fetchSingleWisdomPodcastAlbumStart(state) {
-            state.singleWisdomPodastAlbumState.loading = true;
-            state.singleWisdomPodastAlbumState.error = null;
-        },
-        fetchSingleWisdomPodcastAlbumSuccess(state, action) {
-            state.singleWisdomPodastAlbumState.loading = false;
-            state.singleWisdomPodastAlbumState.data = action.payload;
-            state.singleWisdomPodastAlbumState.error = null;
-        },
-        fetchSingleWisdomPodcastAlbumFailure(state, action) {
-            state.singleWisdomPodastAlbumState.loading = false;
-            state.singleWisdomPodastAlbumState.error = action.payload;
-        },
-        addEditWisdomPodcastAlbumStart(state) {
-            state.singleWisdomPodastAlbumState.loading = true;
-            state.singleWisdomPodastAlbumState.error = null;
-        },
-        addEditWisdomPodcastAlbumSuccess(state) {
-            state.singleWisdomPodastAlbumState.loading = false;
-            state.singleWisdomPodastAlbumState.error = null;
-        },
-        addEditWisdomPodcastAlbumFailure(state, action) {
-            state.singleWisdomPodastAlbumState.loading = false;
-            state.singleWisdomPodastAlbumState.error = action.payload;
-        },
-        setWisdomPodcastAlbumData(state, action) {
-            state.singleWisdomPodastAlbumState.data = action.payload;
-        },
-        updateWisdomPodcastAlbumData(state, action) {
+      if (keyFirst.includes('.')) {
+        const newData = { ...oldData };
+        setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+        state.singleWisdomListState.data = newData;
+      } else {
+        state.singleWisdomListState.data = {
+          ...oldData,
+          ...action.payload
+        };
+      }
+    },
+    addEditWisdomListStart(state) {
+      state.singleWisdomListState.loading = true;
+      state.singleWisdomListState.error = null;
+    },
+    addEditWisdomListSuccess(state) {
+      state.singleWisdomListState.loading = false;
+      state.singleWisdomListState.error = null;
+    },
+    addEditWisdomListFailure(state, action) {
+      state.singleWisdomListState.loading = false;
+      state.singleWisdomListState.error = action.payload;
+    },
+    fetchWisdomListStart(state) {
+      state.wisdomList.loading = true;
+      state.wisdomList.error = null;
+    },
+    fetchWisdomListSuccess(state, action) {
+      state.wisdomList.loading = false;
+      const { data, totalCount } = action.payload;
+      state.wisdomList.data = data;
+      state.wisdomList.pagination.totalCount = totalCount;
+      state.wisdomList.error = null;
+    },
+    fetchWisdomListFailure(state, action) {
+      state.wisdomList.loading = false;
+      state.wisdomList.error = action.payload;
+    },
+    fetchSingleWisdomListStart(state) {
+      state.singleWisdomListState.loading = true;
+      state.singleWisdomListState.error = null;
+    },
+    fetchSingleWisdomListSuccess(state, action) {
+      state.singleWisdomListState.loading = false;
+      state.singleWisdomListState.data = action.payload;
+      state.singleWisdomListState.error = null;
+    },
+    fetchSingleWisdomListFailure(state, action) {
+      state.singleWisdomListState.loading = false;
+      state.singleWisdomListState.error = action.payload;
+    },
+    fetchWisdomPodcastAlbumListStart(state) {
+      state.wisdomPodcastAlbumList.loading = true;
+      state.wisdomPodcastAlbumList.error = null;
+    },
+    fetchWisdomPodcastAlbumListSuccess(state, action) {
+      state.wisdomPodcastAlbumList.loading = false;
+      const { data, totalCount } = action.payload;
+      state.wisdomPodcastAlbumList.data = data;
+      state.wisdomPodcastAlbumList.pagination.totalCount = totalCount;
+      state.wisdomPodcastAlbumList.error = null;
+    },
+    fetchWisdomPodcastAlbumListFailure(state, action) {
+      state.wisdomPodcastAlbumList.loading = false;
+      state.wisdomPodcastAlbumList.error = action.payload;
+    },
+    fetchSingleWisdomPodcastAlbumStart(state) {
+      state.singleWisdomPodastAlbumState.loading = true;
+      state.singleWisdomPodastAlbumState.error = null;
+    },
+    fetchSingleWisdomPodcastAlbumSuccess(state, action) {
+      state.singleWisdomPodastAlbumState.loading = false;
+      state.singleWisdomPodastAlbumState.data = action.payload;
+      state.singleWisdomPodastAlbumState.error = null;
+    },
+    fetchSingleWisdomPodcastAlbumFailure(state, action) {
+      state.singleWisdomPodastAlbumState.loading = false;
+      state.singleWisdomPodastAlbumState.error = action.payload;
+    },
+    addEditWisdomPodcastAlbumStart(state) {
+      state.singleWisdomPodastAlbumState.loading = true;
+      state.singleWisdomPodastAlbumState.error = null;
+    },
+    addEditWisdomPodcastAlbumSuccess(state) {
+      state.singleWisdomPodastAlbumState.loading = false;
+      state.singleWisdomPodastAlbumState.error = null;
+    },
+    addEditWisdomPodcastAlbumFailure(state, action) {
+      state.singleWisdomPodastAlbumState.loading = false;
+      state.singleWisdomPodastAlbumState.error = action.payload;
+    },
+    setWisdomPodcastAlbumData(state, action) {
+      state.singleWisdomPodastAlbumState.data = action.payload;
+    },
+    updateWisdomPodcastAlbumData(state, action) {
 
 
-            const oldData = state.singleWisdomPodastAlbumState.data;
-            const keyFirst = Object.keys(action.payload)[0];
+      const oldData = state.singleWisdomPodastAlbumState.data;
+      const keyFirst = Object.keys(action.payload)[0];
 
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };

@@ -22,14 +22,10 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import dynamic from 'next/dynamic';
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-import { ReactQuillModules } from '@/utils/ReactQuillModules';
-import 'react-quill/dist/quill.snow.css';
-import CustomDropdown from '@/utils/CustomDropdown';
 import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
+import CustomTextEditor from '@/utils/CustomTextEditor';
 
 
 export default function PodcastAlbumForm() {
@@ -52,6 +48,7 @@ export default function PodcastAlbumForm() {
     const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(null);
     const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
     const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
+    const [trailerThumbnailImage, setTrailerThumbnailImage] = React.useState<File | null>(null);
 
 
     // Code for the Multiple Selection on Search For Category DropDown
@@ -111,6 +108,9 @@ export default function PodcastAlbumForm() {
             dispatch(fetchSingleWisdomPodcastAlbum(entityId))
         }
     }, [entityId])
+
+
+    console.log("The cData value is:", cData);
 
     const handleInputChange = (e: any) => {
         const { name, value, type, files, checked } = e.target;
@@ -266,6 +266,119 @@ export default function PodcastAlbumForm() {
                                                             value={(cData as IWisdomPodcastAlbum)?.sequence || ''}
                                                             onChange={handleInputChange}
                                                         />
+
+                                                        <Card>
+                                                            <CardHeader className='flex justify-center gap-5 flex-row items-center'>
+                                                                <CardTitle>WISDOM PODCAST TRAILER DETAILS</CardTitle>
+
+                                                            </CardHeader>
+                                                            <div className='p-6 pt-0 space-y-2 '>
+                                                                <CustomTextField
+                                                                    name="trailer.trailer_link"
+                                                                    label='Trailer Link'
+                                                                    type="text"
+                                                                    value={(cData as IWisdomPodcastAlbum)?.trailer?.trailer_link || ''}
+                                                                    onChange={handleInputChange}
+                                                                />
+                                                            </div>
+                                                            <Tabs defaultValue="English" className="mt-4 w-full">
+                                                                <TabsList className="flex w-full space-x-2 p-0">
+                                                                    <TabsTrigger
+                                                                        value="English"
+                                                                        className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                                                    >
+                                                                        English
+                                                                    </TabsTrigger>
+                                                                    <TabsTrigger
+                                                                        value="Hindi"
+                                                                        className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                                                    >
+                                                                        Hindi
+                                                                    </TabsTrigger>
+                                                                </TabsList>
+
+                                                                <TabsContent value="English">
+                                                                    <CardHeader className='flex justify-between flex-row items-center'>
+                                                                        <CardTitle>TRAILER-ENGLISH</CardTitle>
+                                                                    </CardHeader>
+
+                                                                    <CardContent className="space-y-2">
+                                                                        <div className="space-y-1">
+                                                                            <Label htmlFor="name">Title</Label>
+                                                                            <Input
+                                                                                name="trailer.title.en"
+                                                                                placeholder="Enter your Title"
+                                                                                value={(cData as IWisdomPodcastAlbum)?.trailer?.title?.en || ''}
+                                                                                onChange={handleInputChange}
+                                                                            />
+                                                                        </div>
+                                                                        <div className="space-y-1">
+                                                                            <Label htmlFor="name">By</Label>
+                                                                            <Input
+                                                                                name="trailer.by.en"
+                                                                                placeholder="Enter Podcast Album is By Name"
+                                                                                // aria-controls={form.control}
+                                                                                value={(cData as IWisdomPodcastAlbum)?.trailer?.by?.en || ''}
+                                                                                onChange={handleInputChange}
+                                                                            />
+                                                                        </div>
+                                                                        <div className="space-y-1">
+                                                                            <Label htmlFor="name">Duration</Label>
+                                                                            <Input
+                                                                                name="trailer.trailerDuration.en"
+                                                                                placeholder="Enter Podcast Trailer Duration Time"
+                                                                                // aria-controls={form.control}
+                                                                                value={(cData as IWisdomPodcastAlbum)?.trailer?.trailerDuration?.en || ''}
+                                                                                onChange={handleInputChange}
+                                                                            />
+                                                                        </div>
+                                                                    </CardContent>
+                                                                </TabsContent>
+
+                                                                {/* Hindi Content */}
+                                                                <TabsContent value="Hindi">
+                                                                    <CardHeader className='flex justify-between flex-row items-center'>
+                                                                        <CardTitle>TRAILER-HINDI</CardTitle>
+                                                                    </CardHeader>
+
+                                                                    {/* Hindi Form */}
+                                                                    <CardContent className="space-y-2">
+                                                                        <div className="space-y-1">
+                                                                            <Label htmlFor="name">Title</Label>
+                                                                            <Input
+                                                                                name="trailer.title.hi"
+                                                                                placeholder="Enter your Title"
+                                                                                value={(cData as IWisdomPodcastAlbum)?.trailer?.title?.hi || ''}
+                                                                                onChange={handleInputChange}
+                                                                            />
+                                                                        </div>
+                                                                        <div className="space-y-1">
+                                                                            <Label htmlFor="name">By</Label>
+                                                                            <Input
+                                                                                name="trailer.by.hi"
+                                                                                placeholder="Enter Podcast Album is By Name"
+                                                                                // aria-controls={form.control}
+                                                                                value={(cData as IWisdomPodcastAlbum)?.trailer?.by?.hi || ''}
+                                                                                onChange={handleInputChange}
+                                                                            />
+                                                                        </div>
+                                                                        <div className="space-y-1">
+                                                                            <Label htmlFor="name">Duration</Label>
+                                                                            <Input
+                                                                                name="trailer.trailerDuration.hi"
+                                                                                placeholder="Enter Podcast Trailer Duration Time"
+                                                                                // aria-controls={form.control}
+                                                                                value={(cData as IWisdomPodcastAlbum)?.trailer?.trailerDuration?.hi || ''}
+                                                                                onChange={handleInputChange}
+                                                                            />
+                                                                        </div>
+                                                                    </CardContent>
+
+
+                                                                </TabsContent>
+                                                            </Tabs>
+                                                        </Card>
+
                                                         <CustomTextField
                                                             name="metaTitle"
                                                             // control={form.control}
@@ -290,6 +403,25 @@ export default function PodcastAlbumForm() {
                                                             value={(cData as IWisdomPodcastAlbum)?.metaKeywords || ''}
                                                             onChange={handleInputChange}
                                                         />
+
+                                                        <FormItem className="space-y-3">
+                                                            <FormLabel>Trailer Thumbnail Image</FormLabel>
+                                                            <FileUploader
+                                                                value={trailerThumbnailImage ? [trailerThumbnailImage] : []}
+                                                                onValueChange={(newFiles: any) => {
+                                                                    setTrailerThumbnailImage(newFiles[0] || null);
+                                                                    handleInputChange({ target: { name: 'trailer_thumbnail_image', type: "file", files: newFiles } });
+                                                                }}
+                                                                accept={{ 'image/*': [] }}
+                                                                maxSize={1024 * 1024 * 2}
+                                                            /> <>
+                                                                {typeof (cData as IWisdomPodcastAlbum)?.trailer_thumbnail_image === "string" && (<>
+                                                                    <div className="max-h-48 space-y-4">
+                                                                        <FileViewCard existingImageURL={(cData as IWisdomPodcastAlbum)?.trailer_thumbnail_image} />
+                                                                    </div>
+                                                                </>)}
+                                                            </>
+                                                        </FormItem>
 
                                                         <FormItem className="space-y-3">
                                                             <FormLabel>Desktop Banner Image</FormLabel>
@@ -432,8 +564,12 @@ export default function PodcastAlbumForm() {
                                                             />
                                                         </div>
                                                         <div className="space-y-1">
-                                                            <Label htmlFor="web.description.en">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomPodcastAlbum)?.web?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.en", value: value, type: "text" } })} />
+                                                            <CustomTextEditor
+                                                                name="web.description.en"
+                                                                label="Description"
+                                                                value={(cData as IWisdomPodcastAlbum)?.web?.description?.en || ""}
+                                                                onChange={(value) => handleInputChange({ target: { name: "web.description.en", value: value, type: "text" } })}
+                                                            />
                                                         </div>
                                                     </CardContent>
                                                 </TabsContent>
@@ -473,8 +609,12 @@ export default function PodcastAlbumForm() {
                                                             />
                                                         </div>
                                                         <div className="space-y-1">
-                                                            <Label htmlFor="web.description.hi">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomPodcastAlbum)?.web?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.hi", value: value, type: "text" } })} />
+                                                            <CustomTextEditor
+                                                                name="web.description.hi"
+                                                                label="Description"
+                                                                value={(cData as IWisdomPodcastAlbum)?.web?.description?.hi || ""}
+                                                                onChange={(value) => handleInputChange({ target: { name: "web.description.hi", value: value, type: "text" } })}
+                                                            />
                                                         </div>
                                                     </CardContent>
 
@@ -554,8 +694,12 @@ export default function PodcastAlbumForm() {
                                                             />
                                                         </div>
                                                         <div className="space-y-1">
-                                                            <Label htmlFor="app.description.en">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomPodcastAlbum)?.app?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.en", value: value, type: "text" } })} />
+                                                            <CustomTextEditor
+                                                                name="app.description.en"
+                                                                label="Description"
+                                                                value={(cData as IWisdomPodcastAlbum)?.app?.description?.en || ""}
+                                                                onChange={(value) => handleInputChange({ target: { name: "app.description.en", value: value, type: "text" } })}
+                                                            />
                                                         </div>
                                                     </CardContent>
 
@@ -595,8 +739,12 @@ export default function PodcastAlbumForm() {
                                                             />
                                                         </div>
                                                         <div className="space-y-1">
-                                                            <Label htmlFor="app.description.hi">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomPodcastAlbum)?.app?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.hi", value: value, type: "text" } })} />
+                                                            <CustomTextEditor
+                                                                name="app.description.hi"
+                                                                label="Description"
+                                                                value={(cData as IWisdomPodcastAlbum)?.app?.description?.hi || ""}
+                                                                onChange={(value) => handleInputChange({ target: { name: "app.description.hi", value: value, type: "text" } })}
+                                                            />
                                                         </div>
                                                     </CardContent>
 

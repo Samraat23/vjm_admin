@@ -22,16 +22,13 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import dynamic from 'next/dynamic';
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-import { ReactQuillModules } from '@/utils/ReactQuillModules';
-import 'react-quill/dist/quill.snow.css';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { Checkbox } from '@/components/ui/checkbox';
 import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
+import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
 
 
 export default function ListForm() {
@@ -132,8 +129,11 @@ export default function ListForm() {
         }
     }, [entityId])
 
+    console.log("The audioFiles value is:", audioFile);
+
     const handleInputChange = (e: any) => {
         const { name, value, type, files, checked } = e.target;
+        console.log("The handleInputChangeValue is:", name, value)
         dispatch(
             updateWisdomListData({
                 [name]:
@@ -298,13 +298,14 @@ export default function ListForm() {
                                                         value={(wData as IWisdom)?.prefered_language}
                                                         defaultValue={(wData as IWisdom)?.prefered_language || ''}
                                                         data={languageData}
-                                                        onChange={(value) => handleInputChange({ target: { name: "prefered_language", value: value.value } })}
+                                                        onChange={(value) => handleInputChange({ target: { name: "prefered_language", value: value } })}
                                                     />
 
                                                     <CustomDropdown
                                                         // control={form.control}
                                                         label="Content Type"
                                                         name="content_type"
+                                                        required={true}
                                                         placeholder="Select Content Type"
                                                         value={(wData as IWisdom)?.content_type}
                                                         defaultValue={(wData as IWisdom)?.content_type || ''}
@@ -402,8 +403,8 @@ export default function ListForm() {
                                                                             setAudioFile(newFiles[0] || null);
                                                                             handleInputChange({ target: { name: 'general_prayer_content.audio.audiofile', type: "file", files: newFiles } });
                                                                         }}
-                                                                        accept={{ 'image/*': [] }}
-                                                                        maxSize={1024 * 1024 * 2}
+                                                                        accept={{ 'audio/*': [] }}
+                                                                        // maxSize={1024 * 1024 * 2}
                                                                     /> <>
                                                                         {typeof (wData as IWisdom)?.general_prayer_content?.audio?.audiofile === "string" && (<>
                                                                             <div className="max-h-48 space-y-4">
@@ -792,10 +793,6 @@ export default function ListForm() {
                                                                     onChange={handleInputChange}
                                                                 />
                                                             </div>
-                                                            {/* <div className="space-y-1">
-                                                            <Label htmlFor="web.description.en">Description</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(wData as IWisdom)?.web?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.en", value: value, type: "text" } })} />
-                                                        </div> */}
                                                         </CardContent></>}
 
 
@@ -835,8 +832,13 @@ export default function ListForm() {
                                                                 />
                                                             </div>
                                                             <div className="space-y-1">
-                                                                <Label htmlFor="web.general_prayer.description.hi">Description</Label>
-                                                                <ReactQuill theme="snow" modules={ReactQuillModules} value={(wData as IWisdom)?.web?.general_prayer?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.general_prayer.description.hi", value: value, type: "text" } })} />
+                                                                <CustomTextEditor
+                                                                    name="web.general_prayer.description.hi"
+                                                                    label="Description"
+                                                                    value={(wData as IWisdom)?.web?.general_prayer?.description?.hi || ""}
+                                                                    required={false}
+                                                                    onChange={(value) => handleInputChange({ target: { name: "web.general_prayer.description.hi", value: value, type: "text" } })}
+                                                                />
                                                             </div>
 
 
@@ -859,8 +861,13 @@ export default function ListForm() {
                                                                 />
                                                             </div>
                                                             <div className="space-y-1">
-                                                                <Label htmlFor="web.quotes.quote.hi">Quotes</Label>
-                                                                <ReactQuill theme="snow" modules={ReactQuillModules} value={(wData as IWisdom)?.web?.quotes?.quote?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.quotes.quote.hi", value: value, type: "text" } })} />
+                                                                <CustomTextEditor
+                                                                    name="web.quotes.quote.hi"
+                                                                    label="Quotes"
+                                                                    value={(wData as IWisdom)?.web?.quotes?.quote?.hi || ""}
+                                                                    required={false}
+                                                                    onChange={(value) => handleInputChange({ target: { name: "web.quotes.quote.hi", value: value, type: "text" } })}
+                                                                />
                                                             </div>
                                                         </CardContent>
                                                     </>}
@@ -892,10 +899,6 @@ export default function ListForm() {
                                                                     onChange={handleInputChange}
                                                                 />
                                                             </div>
-                                                            {/* <div className="space-y-1">
-                                                            <Label htmlFor="web.description.en">Description</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(wData as IWisdom)?.web?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.en", value: value, type: "text" } })} />
-                                                        </div> */}
                                                         </CardContent></>}
 
 
@@ -974,8 +977,12 @@ export default function ListForm() {
                                                                 />
                                                             </div>
                                                             <div className="space-y-1">
-                                                                <Label htmlFor="app.general_prayer.description.en">Description</Label>
-                                                                <ReactQuill theme="snow" modules={ReactQuillModules} value={(wData as IWisdom)?.app?.general_prayer?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.general_prayer.description.en", value: value, type: "text" } })} />
+                                                                <CustomTextEditor
+                                                                    name='app.general_prayer.description.en'
+                                                                    label='Description'
+                                                                    value={(wData as IWisdom)?.app?.general_prayer?.description?.en || ""}
+                                                                    onChange={(value) => handleInputChange({ target: { name: "app.general_prayer.description.en", value: value, type: "text" } })}
+                                                                />
                                                             </div>
 
 
@@ -998,8 +1005,12 @@ export default function ListForm() {
                                                                 />
                                                             </div>
                                                             <div className="space-y-1">
-                                                                <Label htmlFor="app.quotes.quote.en">Quotes</Label>
-                                                                <ReactQuill theme="snow" modules={ReactQuillModules} value={(wData as IWisdom)?.app?.quotes?.quote?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.quotes.quote.en", value: value, type: "text" } })} />
+                                                                <CustomTextEditor
+                                                                    name="app.quotes.quote.en"
+                                                                    label="Quotes"
+                                                                    value={(wData as IWisdom)?.app?.quotes?.quote?.en || ""}
+                                                                    onChange={(value) => handleInputChange({ target: { name: "app.quotes.quote.en", value: value, type: "text" } })}
+                                                                />
                                                             </div>
                                                         </CardContent>
                                                     </>}
@@ -1031,10 +1042,6 @@ export default function ListForm() {
                                                                     onChange={handleInputChange}
                                                                 />
                                                             </div>
-                                                            {/* <div className="space-y-1">
-                                                            <Label htmlFor="web.description.en">Description</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(wData as IWisdom)?.web?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.en", value: value, type: "text" } })} />
-                                                        </div> */}
                                                         </CardContent></>}
 
 
@@ -1074,8 +1081,12 @@ export default function ListForm() {
                                                                 />
                                                             </div>
                                                             <div className="space-y-1">
-                                                                <Label htmlFor="app.general_prayer.description.hi">Description</Label>
-                                                                <ReactQuill theme="snow" modules={ReactQuillModules} value={(wData as IWisdom)?.app?.general_prayer?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.general_prayer.description.hi", value: value, type: "text" } })} />
+                                                                <CustomTextEditor
+                                                                    name="app.general_prayer.description.hi"
+                                                                    label='Description'
+                                                                    value={(wData as IWisdom)?.app?.general_prayer?.description?.hi || ""}
+                                                                    onChange={(value) => handleInputChange({ target: { name: "app.general_prayer.description.hi", value: value, type: "text" } })}
+                                                                />
                                                             </div>
 
 
@@ -1098,8 +1109,12 @@ export default function ListForm() {
                                                                 />
                                                             </div>
                                                             <div className="space-y-1">
-                                                                <Label htmlFor="app.quotes.quote.hi">Quotes</Label>
-                                                                <ReactQuill theme="snow" modules={ReactQuillModules} value={(wData as IWisdom)?.app?.quotes?.quote?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.quotes.quote.hi", value: value, type: "text" } })} />
+                                                                <CustomTextEditor
+                                                                    name='app.quotes.quote.hi'
+                                                                    label="Quotes"
+                                                                    value={(wData as IWisdom)?.app?.quotes?.quote?.hi || ""}
+                                                                    onChange={(value) => handleInputChange({ target: { name: "app.quotes.quote.hi", value: value, type: "text" } })}
+                                                                />
                                                             </div>
                                                         </CardContent>
                                                     </>}
@@ -1131,10 +1146,6 @@ export default function ListForm() {
                                                                     onChange={handleInputChange}
                                                                 />
                                                             </div>
-                                                            {/* <div className="space-y-1">
-                                                            <Label htmlFor="web.description.en">Description</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(wData as IWisdom)?.web?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.en", value: value, type: "text" } })} />
-                                                        </div> */}
                                                         </CardContent></>}
 
 

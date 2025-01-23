@@ -67,7 +67,7 @@ export default function TagsTable({
         },
         {
             accessorKey: 'slug',
-            header: 'Slug',
+            header: 'SLUG',
             size: 300
         },
         {

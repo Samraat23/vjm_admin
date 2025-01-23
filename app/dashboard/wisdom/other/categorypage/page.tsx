@@ -26,15 +26,13 @@ import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import dynamic from 'next/dynamic';
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-import { ReactQuillModules } from '@/utils/ReactQuillModules';
-import 'react-quill/dist/quill.snow.css';
 import {
   addEditWisdomConfigCategory,
   fetchWisdomConfigCategory,
   ICategoryConfigPage,
   updateWisdomConfigCategory
 } from '@/redux/slices/configSlice';
+import CustomTextEditor from '@/utils/CustomTextEditor';
 
 const Page = () => {
   const params = useSearchParams();
@@ -310,10 +308,9 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <Label htmlFor="web.desk.title.en">Title</Label>
-                                <ReactQuill
-                                  theme="snow"
-                                  modules={ReactQuillModules}
+                                <CustomTextEditor
+                                  name='web.desk.title.en'
+                                  label='Title'
                                   value={
                                     (cData as ICategoryConfigPage)?.web?.desk
                                       ?.title?.en || ''
@@ -349,10 +346,9 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <Label htmlFor="web.mob.title.en">Title</Label>
-                                <ReactQuill
-                                  theme="snow"
-                                  modules={ReactQuillModules}
+                                <CustomTextEditor
+                                  name="web.mob.title.en"
+                                  label="Title"
                                   value={
                                     (cData as ICategoryConfigPage)?.web?.mob
                                       ?.title?.en || ''
@@ -393,10 +389,9 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <Label htmlFor="web.desk.title.hi">Title</Label>
-                                <ReactQuill
-                                  theme="snow"
-                                  modules={ReactQuillModules}
+                                <CustomTextEditor
+                                  name="web.desk.title.hi"
+                                  label="Title"
                                   value={
                                     (cData as ICategoryConfigPage)?.web?.desk
                                       ?.title?.hi || ''
@@ -432,10 +427,9 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <Label htmlFor="web.mob.title.hi">Title</Label>
-                                <ReactQuill
-                                  theme="snow"
-                                  modules={ReactQuillModules}
+                                <CustomTextEditor
+                                  name='web.mob.title.hi'
+                                  label='Title'
                                   value={
                                     (cData as ICategoryConfigPage)?.web?.mob
                                       ?.title?.hi || ''
@@ -542,10 +536,9 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <Label htmlFor="app.title.en">Title</Label>
-                                <ReactQuill
-                                  theme="snow"
-                                  modules={ReactQuillModules}
+                                <CustomTextEditor
+                                  name="app.title.en"
+                                  label="Title"
                                   value={
                                     (cData as ICategoryConfigPage)?.app?.title
                                       ?.en || ''
@@ -586,10 +579,9 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <Label htmlFor="app.title.hi">Title</Label>
-                                <ReactQuill
-                                  theme="snow"
-                                  modules={ReactQuillModules}
+                                <CustomTextEditor
+                                  name="app.title.hi"
+                                  label="Title"
                                   value={
                                     (cData as ICategoryConfigPage)?.app?.title
                                       ?.hi || ''

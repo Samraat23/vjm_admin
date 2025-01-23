@@ -22,10 +22,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import dynamic from 'next/dynamic';
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-import { ReactQuillModules } from '@/utils/ReactQuillModules';
-import 'react-quill/dist/quill.snow.css';
+import CustomTextEditor from '@/utils/CustomTextEditor';
 
 
 export default function CategoryForm() {
@@ -39,7 +36,7 @@ export default function CategoryForm() {
     const [logoImage, setLogoImage] = React.useState<File | null>(null);
     const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
 
-   
+
 
     console.log("The cData value is:", cData);
     const form = useForm({
@@ -263,11 +260,11 @@ export default function CategoryForm() {
                                                                 maxSize={1024 * 1024 * 2}
                                                             // multiple
                                                             />
-                                                             <>
+                                                            <>
                                                                 {typeof (cData as IWisdomCategory)?.logo_image === "string" && (<>
                                                                     <div className="max-h-48 space-y-4">
                                                                         <FileViewCard
-                                                                            existingImageURL={(cData as IWisdomCategory)?.logo_image }
+                                                                            existingImageURL={(cData as IWisdomCategory)?.logo_image}
                                                                         />
                                                                     </div>
                                                                 </>)}
@@ -287,11 +284,11 @@ export default function CategoryForm() {
                                                                 maxSize={1024 * 1024 * 2}
                                                             // multiple
                                                             />
-                                                             <>
+                                                            <>
                                                                 {typeof (cData as IWisdomCategory)?.thumbnail_image === "string" && (<>
                                                                     <div className="max-h-48 space-y-4">
                                                                         <FileCard
-                                                                            existingImageURL={(cData as IWisdomCategory)?.thumbnail_image }
+                                                                            existingImageURL={(cData as IWisdomCategory)?.thumbnail_image}
                                                                         />
                                                                     </div>
                                                                 </>)}
@@ -372,8 +369,12 @@ export default function CategoryForm() {
                                                             />
                                                         </div>
                                                         <div className="space-y-1">
-                                                            <Label htmlFor="web.description.en">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomCategory)?.web?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.en", value: value, type: "text" } })} />
+                                                            <CustomTextEditor
+                                                                name='web.description.en'
+                                                                label='Description'
+                                                                value={(cData as IWisdomCategory)?.web?.description?.en || ""}
+                                                                onChange={(value) => handleInputChange({ target: { name: "web.description.en", value: value, type: "text" } })}
+                                                            />
                                                         </div>
                                                     </CardContent>
                                                 </TabsContent>
@@ -413,8 +414,12 @@ export default function CategoryForm() {
                                                             />
                                                         </div>
                                                         <div className="space-y-1">
-                                                            <Label htmlFor="web.description.hi">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomCategory)?.web?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "web.description.hi", value: value, type: "text" } })} />
+                                                            <CustomTextEditor
+                                                                name='web.description.hi'
+                                                                label='Description'
+                                                                value={(cData as IWisdomCategory)?.web?.description?.hi || ""}
+                                                                onChange={(value) => handleInputChange({ target: { name: "web.description.hi", value: value, type: "text" } })}
+                                                            />
                                                         </div>
                                                     </CardContent>
 
@@ -494,8 +499,12 @@ export default function CategoryForm() {
                                                             />
                                                         </div>
                                                         <div className="space-y-1">
-                                                            <Label htmlFor="app.description.en">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomCategory)?.app?.description?.en || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.en", value: value, type: "text" } })} />
+                                                            <CustomTextEditor
+                                                                name='app.description.en'
+                                                                label='Description'
+                                                                value={(cData as IWisdomCategory)?.app?.description?.en || ""}
+                                                                onChange={(value) => handleInputChange({ target: { name: "app.description.en", value: value, type: "text" } })}
+                                                            />
                                                         </div>
                                                     </CardContent>
 
@@ -535,8 +544,12 @@ export default function CategoryForm() {
                                                             />
                                                         </div>
                                                         <div className="space-y-1">
-                                                            <Label htmlFor="app.description.hi">Descripton</Label>
-                                                            <ReactQuill theme="snow" modules={ReactQuillModules} value={(cData as IWisdomCategory)?.app?.description?.hi || ""} onChange={(value) => handleInputChange({ target: { name: "app.description.hi", value: value, type: "text" } })} />
+                                                            <CustomTextEditor
+                                                                name='app.description.hi'
+                                                                label='Description'
+                                                                value={(cData as IWisdomCategory)?.app?.description?.hi || ""}
+                                                                onChange={(value) => handleInputChange({ target: { name: "app.description.hi", value: value, type: "text" } })}
+                                                            />
                                                         </div>
                                                     </CardContent>
 

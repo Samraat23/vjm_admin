@@ -22,15 +22,12 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import dynamic from 'next/dynamic';
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-import { ReactQuillModules } from '@/utils/ReactQuillModules';
-import 'react-quill/dist/quill.snow.css';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { Checkbox } from '@/components/ui/checkbox';
 import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
+import CustomTextEditor from '@/utils/CustomTextEditor';
 
 
 export default function ListForm() {
@@ -544,10 +541,9 @@ export default function ListForm() {
                                                                     />
                                                                 </div>
                                                                 <div className="space-y-1">
-                                                                    <Label htmlFor="web.description.en">Description</Label>
-                                                                    <ReactQuill
-                                                                        theme="snow"
-                                                                        modules={ReactQuillModules}
+                                                                    <CustomTextEditor
+                                                                        name="web.description.en"
+                                                                        label="Description"
                                                                         value={(wData as IWisdomPodcastEpisode)?.web?.description?.en || ""}
                                                                         onChange={(value) =>
                                                                             handleInputChange({
@@ -598,10 +594,9 @@ export default function ListForm() {
                                                                     />
                                                                 </div>
                                                                 <div className="space-y-1">
-                                                                    <Label htmlFor="web.description.hi">Description</Label>
-                                                                    <ReactQuill
-                                                                        theme="snow"
-                                                                        modules={ReactQuillModules}
+                                                                    <CustomTextEditor
+                                                                        name="web.description.hi"
+                                                                        label="Description"
                                                                         value={(wData as IWisdomPodcastEpisode)?.web?.description?.hi || ""}
                                                                         onChange={(value) =>
                                                                             handleInputChange({
@@ -690,10 +685,9 @@ export default function ListForm() {
                                                                     />
                                                                 </div>
                                                                 <div className="space-y-1">
-                                                                    <Label htmlFor="app.description.en">Description</Label>
-                                                                    <ReactQuill
-                                                                        theme="snow"
-                                                                        modules={ReactQuillModules}
+                                                                    <CustomTextEditor
+                                                                        name="app.description.en"
+                                                                        label="Description"
                                                                         value={(wData as IWisdomPodcastEpisode)?.app?.description?.en || ""}
                                                                         onChange={(value) =>
                                                                             handleInputChange({
@@ -744,10 +738,9 @@ export default function ListForm() {
                                                                     />
                                                                 </div>
                                                                 <div className="space-y-1">
-                                                                    <Label htmlFor="app.description.hi">Description</Label>
-                                                                    <ReactQuill
-                                                                        theme="snow"
-                                                                        modules={ReactQuillModules}
+                                                                    <CustomTextEditor
+                                                                        name="app.description.hi"
+                                                                        label="Description"
                                                                         value={(wData as IWisdomPodcastEpisode)?.app?.description?.hi || ""}
                                                                         onChange={(value) =>
                                                                             handleInputChange({
