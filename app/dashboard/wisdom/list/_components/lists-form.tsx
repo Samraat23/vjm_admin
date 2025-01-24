@@ -295,10 +295,10 @@ export default function ListForm() {
                                                         label="Prefer Language"
                                                         name="prefer_language"
                                                         placeholder="Select Prefered Language"
-                                                        value={(wData as IWisdom)?.prefered_language}
+                                                        value={(wData as IWisdom)?.prefered_language || ''}
                                                         defaultValue={(wData as IWisdom)?.prefered_language || ''}
                                                         data={languageData}
-                                                        onChange={(value) => handleInputChange({ target: { name: "prefered_language", value: value } })}
+                                                        onChange={(value) => handleInputChange({ target: { name: "prefered_language", value: value.value } })}
                                                     />
 
                                                     <CustomDropdown
