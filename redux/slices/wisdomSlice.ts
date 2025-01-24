@@ -560,6 +560,7 @@ export const addEditWisdomList = createAsyncThunk<
         web: data.web ? JSON.stringify(data.web) : undefined,
         app: data.app ? JSON.stringify(data.app) : undefined,
         // logo_image: data.logo_image,
+        sequence: data.sequence,
         banner_image: data.banner_image,
         active: data.active,
         thumbnail_image: data.thumbnail_image,

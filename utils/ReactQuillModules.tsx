@@ -75,9 +75,9 @@ export const ReactQuillModules = {
                                 body: formData,
                             });
 
-                            console.log("The response value is ", response, response.result.quill_image)
+                            console.log("The response value is ", response, response.result.quillImgURL)
                             if (response.success) {
-                                const imageUrl = response.result.quill_image;
+                                const imageUrl = response.result.quillImgURL;
                                 const range = this.quill.getSelection();
                                 this.quill.insertEmbed(range.index, 'image', imageUrl);
                             } else {
