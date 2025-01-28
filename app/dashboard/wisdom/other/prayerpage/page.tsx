@@ -66,10 +66,10 @@ const Page = () => {
           type === 'file'
             ? files[0]
             : type === 'checkbox'
-              ? checked
-              : type === 'number'
-                ? Number(value)
-                : value
+            ? checked
+            : type === 'number'
+            ? Number(value)
+            : value
       })
     );
   };
@@ -227,17 +227,17 @@ const Page = () => {
                           <>
                             {typeof (cData as IPrayerConfigPage)?.web
                               ?.web_images?.desk_banner_image === 'string' && (
-                                <>
-                                  <div className="max-h-48 space-y-4">
-                                    <FileViewCard
-                                      existingImageURL={
-                                        (cData as IPrayerConfigPage)?.web
-                                          ?.web_images?.desk_banner_image
-                                      }
-                                    />
-                                  </div>
-                                </>
-                              )}
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as IPrayerConfigPage)?.web
+                                        ?.web_images?.desk_banner_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
                           </>
                         </FormItem>
                         <FormItem className="space-y-3">
@@ -258,22 +258,22 @@ const Page = () => {
                             accept={{ 'image/*': [] }}
                             // maxFiles={2}
                             maxSize={1024 * 1024 * 2}
-                          // multiple
+                            // multiple
                           />
                           <>
                             {typeof (cData as IPrayerConfigPage)?.web
                               ?.web_images?.mob_banner_image === 'string' && (
-                                <>
-                                  <div className="max-h-48 space-y-4">
-                                    <FileViewCard
-                                      existingImageURL={
-                                        (cData as IPrayerConfigPage)?.web
-                                          ?.web_images.mob_banner_image
-                                      }
-                                    />
-                                  </div>
-                                </>
-                              )}
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as IPrayerConfigPage)?.web
+                                        ?.web_images.mob_banner_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
                           </>
                         </FormItem>
                       </div>
@@ -332,6 +332,18 @@ const Page = () => {
                                   onChange={handleInputChange}
                                 />
                               </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Full Description</Label>
+                                <Input
+                                  name="web.desk.fulldescription.en"
+                                  placeholder="Enter your full Description"
+                                  value={
+                                    (cData as IPrayerConfigPage)?.web?.desk
+                                      ?.fulldescription?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
                             </CardContent>
 
                             <CardHeader className="flex flex-row items-center justify-between">
@@ -366,6 +378,18 @@ const Page = () => {
                                   value={
                                     (cData as IPrayerConfigPage)?.web?.mob
                                       ?.description?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Full Description</Label>
+                                <Input
+                                  name="web.mob.fulldescription.en"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IPrayerConfigPage)?.web?.mob
+                                      ?.fulldescription?.en
                                   }
                                   onChange={handleInputChange}
                                 />
@@ -422,7 +446,7 @@ const Page = () => {
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
                                 <CustomTextEditor
-                                  name='web.mob.title.hi'
+                                  name="web.mob.title.hi"
                                   label="Title"
                                   value={
                                     (cData as IPrayerConfigPage)?.web?.mob
@@ -486,22 +510,22 @@ const Page = () => {
                             accept={{ 'image/*': [] }}
                             // maxFiles={2}
                             maxSize={1024 * 1024 * 2}
-                          // multiple
+                            // multiple
                           />
                           <>
                             {typeof (cData as IPrayerConfigPage)?.app
                               ?.app_images?.app_banner_image === 'string' && (
-                                <>
-                                  <div className="max-h-48 space-y-4">
-                                    <FileCard
-                                      existingImageURL={
-                                        (cData as IPrayerConfigPage)?.app
-                                          ?.app_images?.app_banner_image
-                                      }
-                                    />
-                                  </div>
-                                </>
-                              )}
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileCard
+                                    existingImageURL={
+                                      (cData as IPrayerConfigPage)?.app
+                                        ?.app_images?.app_banner_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
                           </>
                         </FormItem>
                       </div>
@@ -628,6 +652,6 @@ const Page = () => {
       </Card>
     </PageContainer>
   );
-}
+};
 
 export default Page;
