@@ -2,11 +2,11 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import { ReactQuillModules } from './ReactQuillModules';
 import 'react-quill/dist/quill.snow.css';
-import Quill from 'quill';
-import ImageResize from 'quill-image-resize-module-react';
+// import Quill from 'quill';
+// import ImageResize from 'quill-image-resize-module-react';
 
 // Register ImageResize module with Quill
-Quill.register('modules/imageResize', ImageResize);
+// Quill.register('modules/imageResize', ImageResize);
 
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 

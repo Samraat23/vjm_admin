@@ -1,9 +1,9 @@
 import { fetchApi } from '@/services/utlis/fetchApi';
-import Quill from 'quill';
-import ImageResize from 'quill-image-resize-module-react';
+// import Quill from 'quill';
+// import ImageResize from 'quill-image-resize-module-react';
 
 // Register the image resize module with Quill
-Quill.register('modules/imageResize', ImageResize);
+// Quill.register('modules/imageResize', ImageResize);
 
 export const customColors = [
   '#000000',
@@ -95,10 +95,10 @@ export const ReactQuillModules = {
           }
         };
       }
-    },
-    imageResize: {
-      parchment: Quill.import('parchment'),
-      modules: ['Resize', 'DisplaySize']
     }
+    // imageResize: {
+    //   parchment: Quill.import('parchment'),
+    //   modules: ['Resize', 'DisplaySize']
+    // }
   }
 };
