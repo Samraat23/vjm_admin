@@ -5,7 +5,7 @@ import { useQueryState } from 'nuqs';
 import { useCallback, useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 export const FIELD_OPTIONS = [
-  { value: 'name', label: 'Name' },
+  { value: 'title', label: 'Title' },
   { value: 'slug', label: 'Slug' },
   { value: 'meta_description', label: 'Meta Deacription' },
   { value: 'meta_title', label: 'Meta Title' },

@@ -2,6 +2,12 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import { ReactQuillModules } from './ReactQuillModules';
 import 'react-quill/dist/quill.snow.css';
+import Quill from 'quill';
+import ImageResize from 'quill-image-resize-module-react';
+
+// Register ImageResize module with Quill
+Quill.register('modules/imageResize', ImageResize);
+
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 interface CustomTextEditorProps {
@@ -21,7 +27,7 @@ const CustomTextEditor: React.FC<CustomTextEditorProps> = ({
   value = '',
   required = false,
   className = '',
-  onChange,
+  onChange
 }) => {
   return (
     <div className="space-y-2">
@@ -40,7 +46,7 @@ const CustomTextEditor: React.FC<CustomTextEditorProps> = ({
         modules={ReactQuillModules}
         placeholder={placeholder}
         value={value}
-        onChange={(editorValue) => {
+        onChange={(editorValue: any) => {
           if (onChange) onChange(editorValue);
         }}
         className={`quill-editor ${className}`}
