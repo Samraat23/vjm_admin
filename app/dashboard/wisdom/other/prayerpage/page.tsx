@@ -48,6 +48,7 @@ const Page = () => {
   console.log('The cData value is:', cData);
   const form = useForm({
     defaultValues: {
+      title: '',
       name: '',
       slug: '',
       metaTitle: '',
@@ -76,6 +77,7 @@ const Page = () => {
 
   const handleSubmit = () => {
     const requiredFields: (keyof IPrayerConfigPage)[] = [
+      'title',
       'metaTitle',
       'metaDescription',
       'metaKeyword'
@@ -87,6 +89,7 @@ const Page = () => {
 
     if (missingFields.length > 0) {
       const fieldLabels: { [key in keyof IPrayerConfigPage]?: string } = {
+        title: 'title',
         metaTitle: 'metaTitle',
         metaDescription: 'metaDescription',
         metaKeyword: 'metaKeyword'
@@ -163,7 +166,14 @@ const Page = () => {
                       <CardContent>
                         <form className="space-y-8">
                           {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-
+                          <CustomTextField
+                            name="title"
+                            // control={form.control}
+                            label="Title"
+                            placeholder="Enter your Title"
+                            value={(cData as IPrayerConfigPage)?.title}
+                            onChange={handleInputChange}
+                          />
                           <CustomTextField
                             name="metaTitle"
                             // control={form.control}
