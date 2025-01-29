@@ -50,18 +50,18 @@ export type IWisdomCategory = BaseModel & {
 
 export type IWisdom = BaseModel & {
   title?: string;
-  shortDescription?: string,
+  shortDescription?: string;
   slug?: string;
   tags?: ITag[];
   categories?: IWisdomCategory[];
-  prefered_language?: "hi" | "en";
-  content_type?: "general" | "prayer" | "quotes" | "jaago";
+  prefered_language?: 'hi' | 'en';
+  content_type?: 'general' | 'prayer' | 'quotes' | 'jaago';
   general_prayer_content_type?: {
     article: boolean;
     audio: boolean;
     video: boolean;
   };
-  prefered_content_type?: "article" | "audio" | "video";
+  prefered_content_type?: 'article' | 'audio' | 'video';
   google_speech?: boolean;
   general_prayer_content?: {
     article?: {
@@ -166,7 +166,7 @@ export type IWisdom = BaseModel & {
     };
     active?: boolean;
   };
-}
+};
 
 export type IWisdomPodcastAlbum = BaseModel & {
   title?: string;
@@ -175,6 +175,7 @@ export type IWisdomPodcastAlbum = BaseModel & {
   tags?: ITag[];
   categories?: IWisdomCategory[];
   slug?: string;
+  prefered_language?: 'hi' | 'en';
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
@@ -185,19 +186,19 @@ export type IWisdomPodcastAlbum = BaseModel & {
   trailer_thumbnail_image?: File[];
   trailer?: {
     title: {
-      en: string,
-      hi: string,
-    },
+      en: string;
+      hi: string;
+    };
     by: {
-      en: string,
-      hi: string,
-    },
+      en: string;
+      hi: string;
+    };
     trailerDuration: {
-      en: string,
-      hi: string,
-    },
-    trailer_link?: string,
-  }
+      en: string;
+      hi: string;
+    };
+    trailer_link?: string;
+  };
   web?: {
     title: {
       en?: string;
@@ -228,16 +229,16 @@ export type IWisdomPodcastAlbum = BaseModel & {
     };
     active: boolean;
   };
-}
+};
 
 export type IWisdomPodcastEpisode = BaseModel & {
   title?: string;
-  shortDescription?: string,
+  shortDescription?: string;
   slug?: string;
-  parentAlbum?: IWisdomPodcastAlbum,
+  parentAlbum?: IWisdomPodcastAlbum;
   tags?: ITag[];
   categories?: IWisdomCategory[];
-  prefered_language?: "hi" | "en";
+  prefered_language?: 'hi' | 'en';
   content_type?: {
     video: boolean;
     audio: boolean;
@@ -287,7 +288,7 @@ export type IWisdomPodcastEpisode = BaseModel & {
     };
     active?: boolean;
   };
-}
+};
 
 const initialState = {
   wisdomCategoryList: {
@@ -377,8 +378,10 @@ export const fetchWisdomCategoryList = createAsyncThunk<
         input || {};
       dispatch(fetchWisdomCategoryListStart());
       const response = await fetchApi(
-        `/wisdom/category/all?page=${page}&limit=${pageSize}&field=${field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${exportData || false
+        `/wisdom/category/all?page=${page}&limit=${pageSize}&field=${
+          field || ''
+        }&text=${keyword || ''}&active=${active || ''}&exportData=${
+          exportData || false
         }`,
         { method: 'GET' }
       );
@@ -432,7 +435,7 @@ export const addEditWisdomCategory = createAsyncThunk<
       slug: data.slug,
       metaTitle: data.metaTitle,
       sequence: data.sequence,
-      metaKeyword: data.metaKeywords,
+      metaKeywords: data.metaKeywords,
       metaDescription: data.metaDescription,
       web: data.web ? JSON.stringify(data.web) : undefined,
       app: data.app ? JSON.stringify(data.app) : undefined,
@@ -545,25 +548,33 @@ export const addEditWisdomList = createAsyncThunk<
         title: data.title,
         shortDescription: data.shortDescription,
         slug: data.slug,
-        tags: data.tags ? data.tags?.map((tag) => tag?._id).join(",") : [],
-        categories: data.tags ? data.categories?.map((cat) => cat?._id).join(",") : [],
+        tags: data.tags ? data.tags?.map((tag) => tag?._id).join(',') : [],
+        categories: data.tags
+          ? data.categories?.map((cat) => cat?._id).join(',')
+          : [],
         prefered_language: data.prefered_language,
         content_type: data.content_type,
-        general_prayer_content_type: data.general_prayer_content_type ? JSON.stringify(data.general_prayer_content_type) : undefined,
+        general_prayer_content_type: data.general_prayer_content_type
+          ? JSON.stringify(data.general_prayer_content_type)
+          : undefined,
         prefered_content_type: data.prefered_content_type,
         google_speech: data.google_speech,
-        general_prayer_content: updatedGeneralPrayerContent ? JSON.stringify(updatedGeneralPrayerContent) : undefined,
-        jaago_content: updatedJaagoContent ? JSON.stringify(updatedJaagoContent) : undefined,
+        general_prayer_content: updatedGeneralPrayerContent
+          ? JSON.stringify(updatedGeneralPrayerContent)
+          : undefined,
+        jaago_content: updatedJaagoContent
+          ? JSON.stringify(updatedJaagoContent)
+          : undefined,
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
-        metaKeyword: data.metaKeywords,
+        metaKeywords: data.metaKeywords,
         web: data.web ? JSON.stringify(data.web) : undefined,
         app: data.app ? JSON.stringify(data.app) : undefined,
         // logo_image: data.logo_image,
         sequence: data.sequence,
         banner_image: data.banner_image,
         active: data.active,
-        thumbnail_image: data.thumbnail_image,
+        thumbnail_image: data.thumbnail_image
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -587,7 +598,7 @@ export const addEditWisdomList = createAsyncThunk<
 
       if (response?.success) {
         dispatch(addEditWisdomListSuccess());
-        // dispatch(fetchWisdomCategoryList());
+        dispatch(fetchWisdomList());
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -622,8 +633,10 @@ export const fetchWisdomList = createAsyncThunk<
 
       dispatch(fetchWisdomListStart());
       const response = await fetchApi(
-        `/wisdom/list/all?page=${page}&limit=${pageSize}&field=${field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${exportData || false
+        `/wisdom/list/all?page=${page}&limit=${pageSize}&field=${
+          field || ''
+        }&text=${keyword || ''}&active=${active || ''}&exportData=${
+          exportData || false
         }`,
         { method: 'GET' }
       );
@@ -704,8 +717,10 @@ export const fetchWisdomPodcastAlbumList = createAsyncThunk<
 
       dispatch(fetchWisdomPodcastAlbumListStart());
       const response = await fetchApi(
-        `/wisdom/podcast/album/all?page=${page}&limit=${pageSize}&field=${field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${exportData || false
+        `/wisdom/podcast/album/all?page=${page}&limit=${pageSize}&field=${
+          field || ''
+        }&text=${keyword || ''}&active=${active || ''}&exportData=${
+          exportData || false
         }`,
         { method: 'GET' }
       );
@@ -759,9 +774,12 @@ export const addEditWisdomPodcastAlbumList = createAsyncThunk<
       const reqData: any = {
         title: data.title,
         slug: data.slug,
-        tags: data.tags ? data.tags?.map((tag) => tag._id).join(",") : [],
-        categories: data.categories ? data.categories?.map((cat) => cat._id).join(",") : [],
+        tags: data.tags ? data.tags?.map((tag) => tag._id).join(',') : [],
+        categories: data.categories
+          ? data.categories?.map((cat) => cat._id).join(',')
+          : [],
         shortDescription: data.shortDescription,
+        prefered_language: data.prefered_language,
         metaTitle: data.metaTitle,
         sequence: data.sequence,
         metaKeywords: data.metaKeywords,
@@ -877,12 +895,18 @@ export const addEditWisdomPodcastEpisodeList = createAsyncThunk<
         shortDescription: data.shortDescription,
         slug: data.slug,
         tags: data.tags ? data.tags?.map((tag) => tag._id) : [],
-        categories: data.categories ? data.categories?.map((cat) => cat._id) : [],
+        categories: data.categories
+          ? data.categories?.map((cat) => cat._id)
+          : [],
         parentAlbum: data.parentAlbum,
         sequence: data.sequence,
         prefered_language: data.prefered_language,
-        content_type: data.content_type ? JSON.stringify(data.content_type) : undefined,
-        episodeContent: updatedEpisodeContent ? JSON.stringify(updatedEpisodeContent) : undefined,
+        content_type: data.content_type
+          ? JSON.stringify(data.content_type)
+          : undefined,
+        episodeContent: updatedEpisodeContent
+          ? JSON.stringify(updatedEpisodeContent)
+          : undefined,
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         metaKeywords: data.metaKeywords,
@@ -891,7 +915,7 @@ export const addEditWisdomPodcastEpisodeList = createAsyncThunk<
         banner_image: data.banner_image,
         episodeLogo_image: data.episodeLogo_image,
         active: data.active,
-        thumbnail_image: data.thumbnail_image,
+        thumbnail_image: data.thumbnail_image
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -953,8 +977,10 @@ export const fetchWisdomPodcastEpisodeList = createAsyncThunk<
 
       dispatch(fetchWisdomPodcastEpisodeListStart());
       const response = await fetchApi(
-        `/wisdom/podcast/album/list/all?page=${page}&limit=${pageSize}&field=${field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${exportData || false
+        `/wisdom/podcast/album/list/all?page=${page}&limit=${pageSize}&field=${
+          field || ''
+        }&text=${keyword || ''}&active=${active || ''}&exportData=${
+          exportData || false
         }`,
         { method: 'GET' }
       );
@@ -1066,8 +1092,6 @@ const wisdomSlice = createSlice({
       state.singleWisdomCategoryState.data = action.payload;
     },
     updateWisdomCategoryData(state, action) {
-
-
       const oldData = state.singleWisdomCategoryState.data;
       const keyFirst = Object.keys(action.payload)[0];
 
@@ -1185,8 +1209,6 @@ const wisdomSlice = createSlice({
       state.singleWisdomPodastAlbumState.data = action.payload;
     },
     updateWisdomPodcastAlbumData(state, action) {
-
-
       const oldData = state.singleWisdomPodastAlbumState.data;
       const keyFirst = Object.keys(action.payload)[0];
 
