@@ -31,6 +31,7 @@ import {
   updateWisdomConfigPrayer
 } from '@/redux/slices/configSlice';
 import CustomTextEditor from '@/utils/CustomTextEditor';
+import { cornersOfRectangle } from '@dnd-kit/core/dist/utilities/algorithms/helpers';
 const Page = () => {
   const dispatch = useAppDispatch();
   const {
@@ -41,6 +42,13 @@ const Page = () => {
   );
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
+
+  console.log(
+    'The mobBannerImage value is:',
+    deskBannerImage,
+    mobBannerImage,
+    appBannerImage
+  );
 
   useEffect(() => {
     dispatch(fetchWisdomConfigPrayer(null));
@@ -107,6 +115,9 @@ const Page = () => {
     try {
       dispatch(addEditWisdomConfigPrayer(null)).then((response: any) => {
         if (!response?.error) {
+          setAppBannerImage(null);
+          setMobBannerImage(null);
+          setDeskBannerImage(null);
           toast.success(response?.payload?.message);
         } else {
           toast.error(response.payload);

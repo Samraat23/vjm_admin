@@ -71,10 +71,10 @@ const Page = () => {
           type === 'file'
             ? files[0]
             : type === 'checkbox'
-              ? checked
-              : type === 'number'
-                ? Number(value)
-                : value
+            ? checked
+            : type === 'number'
+            ? Number(value)
+            : value
       })
     );
   };
@@ -109,6 +109,9 @@ const Page = () => {
     try {
       dispatch(addEditWisdomConfigDetails(null)).then((response: any) => {
         if (!response?.error) {
+          setAppBannerImage(null);
+          setMobBannerImage(null);
+          setDeskBannerImage(null);
           toast.success(response?.payload?.message);
         } else {
           toast.error(response.payload);
@@ -232,17 +235,17 @@ const Page = () => {
                           <>
                             {typeof (cData as IDetailsConfigPage)?.web
                               ?.web_images?.desk_banner_image === 'string' && (
-                                <>
-                                  <div className="max-h-48 space-y-4">
-                                    <FileViewCard
-                                      existingImageURL={
-                                        (cData as IDetailsConfigPage)?.web
-                                          ?.web_images?.desk_banner_image
-                                      }
-                                    />
-                                  </div>
-                                </>
-                              )}
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as IDetailsConfigPage)?.web
+                                        ?.web_images?.desk_banner_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
                           </>
                         </FormItem>
                         <FormItem className="space-y-3">
@@ -263,22 +266,22 @@ const Page = () => {
                             accept={{ 'image/*': [] }}
                             // maxFiles={2}
                             maxSize={1024 * 1024 * 2}
-                          // multiple
+                            // multiple
                           />
                           <>
                             {typeof (cData as IDetailsConfigPage)?.web
                               ?.web_images?.mob_banner_image === 'string' && (
-                                <>
-                                  <div className="max-h-48 space-y-4">
-                                    <FileViewCard
-                                      existingImageURL={
-                                        (cData as IDetailsConfigPage)?.web
-                                          ?.web_images.mob_banner_image
-                                      }
-                                    />
-                                  </div>
-                                </>
-                              )}
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as IDetailsConfigPage)?.web
+                                        ?.web_images.mob_banner_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
                           </>
                         </FormItem>
                       </div>
@@ -491,22 +494,22 @@ const Page = () => {
                             accept={{ 'image/*': [] }}
                             // maxFiles={2}
                             maxSize={1024 * 1024 * 2}
-                          // multiple
+                            // multiple
                           />
                           <>
                             {typeof (cData as IDetailsConfigPage)?.app
                               ?.app_images?.app_banner_image === 'string' && (
-                                <>
-                                  <div className="max-h-48 space-y-4">
-                                    <FileCard
-                                      existingImageURL={
-                                        (cData as IDetailsConfigPage)?.app
-                                          ?.app_images?.app_banner_image
-                                      }
-                                    />
-                                  </div>
-                                </>
-                              )}
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileCard
+                                    existingImageURL={
+                                      (cData as IDetailsConfigPage)?.app
+                                        ?.app_images?.app_banner_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
                           </>
                         </FormItem>
                       </div>
@@ -634,6 +637,6 @@ const Page = () => {
       </Card>
     </PageContainer>
   );
-}
+};
 
 export default Page;

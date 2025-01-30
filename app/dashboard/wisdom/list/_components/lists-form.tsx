@@ -143,6 +143,7 @@ export default function ListForm() {
   }, [(wData as IWisdom)?.title]);
 
   useEffect(() => {
+    console.log('The useEffect is Called');
     if (entityId) {
       dispatch(fetchSingleWisdomList(entityId));
     }

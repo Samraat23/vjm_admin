@@ -1,14 +1,24 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { ReactQuillModules } from './ReactQuillModules';
 import 'react-quill/dist/quill.snow.css';
+
+const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+
 // import Quill from 'quill';
 // import ImageResize from 'quill-image-resize-module-react';
 
 // Register ImageResize module with Quill
 // Quill.register('modules/imageResize', ImageResize);
 
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+let Quill: any;
+let ImageResize: any;
+
+// if (typeof window !== 'undefined') {
+//   Quill = require('quill');
+//   ImageResize = require('quill-resize-image').default;
+//   Quill.register('modules/imageResize', ImageResize);
+// }
 
 interface CustomTextEditorProps {
   name?: string;
@@ -29,6 +39,16 @@ const CustomTextEditor: React.FC<CustomTextEditorProps> = ({
   className = '',
   onChange
 }) => {
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      import('quill').then((Quill) => {
+        import('quill-resize-image').then((ImageResize) => {
+          Quill.default.register('modules/imageResize', ImageResize.default);
+        });
+      });
+    }
+  }, []);
+
   return (
     <div className="space-y-2">
       {label && (
