@@ -288,5 +288,72 @@ export const navItems: NavItem[] = [
         icon: 'settings'
       }
     ]
+  },
+  {
+    title: 'Publication',
+    url: '/dashboard/Publication',
+    icon: 'published',
+    isActive: false,
+    items: [
+      {
+        title: 'Books',
+        url: '/dashboard/settings/books',
+        icon: 'book',
+        items: [
+          {
+            title: 'Category',
+            url: '/dashboard/settings/books/Category',
+            icon: 'category'
+          },
+          {
+            title: 'Publishing',
+            url: '/dashboard/settings/books/publishing',
+            icon: 'publishing'
+          },
+          {
+            title: 'Author',
+            url: '/dashboard/settings/books/author',
+            icon: 'userPen'
+          },
+          {
+            title: 'Book List',
+            url: '/dashboard/settings/books/List',
+            icon: 'bookList'
+          },
+          {
+            title: 'FAQ',
+            url: '/dashboard/settings/books/faq',
+            icon: 'faq'
+          },
+          {
+            title: 'E-Book Page Details',
+            url: '/dashboard/settings/books/e-book',
+            icon: 'ebook'
+          },
+          {
+            title: 'Sprichula Page Details',
+            url: '/dashboard/settings/books/sprichula',
+            icon: 'sprout'
+          }
+        ]
+      },
+      {
+        title: 'Jeevan Sanchetna',
+        url: '/dashboard/settings/jeevan-sanchetna',
+        icon: 'awareness',
+        items: [
+          {
+            title: 'FAQ',
+            url: '/dashboard/settings/jeevan-sanchetna/fq',
+            icon: 'faq'
+          },
+          {
+            title: 'Magazine',
+            url: '/dashboard/settings/jeevan-sanchetna/magazine',
+            icon: 'newspaper'
+          }
+        ]
+      }
+    ]
   }
 ];

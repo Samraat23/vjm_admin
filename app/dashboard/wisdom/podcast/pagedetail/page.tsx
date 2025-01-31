@@ -346,6 +346,25 @@ const Page = () => {
                                   onChange={handleInputChange}
                                 />
                               </div>
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="web.desk.fulldescription.en"
+                                  label="Full Description"
+                                  value={
+                                    (cData as IWisdomPodcastConfigPage)?.web
+                                      ?.desk?.fulldescription?.en || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.desk.fulldescription.en',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
+                                />
+                              </div>
                             </CardContent>
 
                             <CardHeader className="flex flex-row items-center justify-between">
@@ -382,6 +401,25 @@ const Page = () => {
                                       ?.mob?.description?.en
                                   }
                                   onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="web.mob.fulldescription.en"
+                                  label="Full Description"
+                                  value={
+                                    (cData as IWisdomPodcastConfigPage)?.web
+                                      ?.mob?.fulldescription?.en || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.mob.fulldescription.en',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
                                 />
                               </div>
                             </CardContent>
@@ -427,6 +465,25 @@ const Page = () => {
                                   onChange={handleInputChange}
                                 />
                               </div>
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="web.desk.fulldescription.hi"
+                                  label="Full Description"
+                                  value={
+                                    (cData as IWisdomPodcastConfigPage)?.web
+                                      ?.desk?.fulldescription?.hi || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.desk.fulldescription.hi',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
+                                />
+                              </div>
                             </CardContent>
 
                             <CardHeader className="flex flex-row items-center justify-between">
@@ -463,6 +520,25 @@ const Page = () => {
                                       ?.mob?.description?.hi
                                   }
                                   onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="web.mob.fulldescription.hi"
+                                  label="Full Description"
+                                  value={
+                                    (cData as IWisdomPodcastConfigPage)?.web
+                                      ?.mob?.fulldescription?.hi || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.mob.fulldescription.hi',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
                                 />
                               </div>
                             </CardContent>

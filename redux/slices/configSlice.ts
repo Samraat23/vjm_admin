@@ -215,6 +215,10 @@ export type IWisdomPodcastConfigPage = {
         en: string;
         hi: string;
       };
+      fulldescription: {
+        en: string;
+        hi: string;
+      };
     };
     mob: {
       title: {
@@ -222,6 +226,10 @@ export type IWisdomPodcastConfigPage = {
         hi: string;
       };
       description: {
+        en: string;
+        hi: string;
+      };
+      fulldescription: {
         en: string;
         hi: string;
       };
