@@ -297,59 +297,59 @@ export const navItems: NavItem[] = [
     items: [
       {
         title: 'Books',
-        url: '/dashboard/settings/books',
+        url: '/dashboard/publication/books',
         icon: 'book',
         items: [
           {
             title: 'Category',
-            url: '/dashboard/settings/books/Category',
+            url: '/dashboard/publication/books/category',
             icon: 'category'
           },
           {
             title: 'Publishing',
-            url: '/dashboard/settings/books/publishing',
+            url: '/dashboard/publication/books/publishing',
             icon: 'publishing'
           },
           {
             title: 'Author',
-            url: '/dashboard/settings/books/author',
+            url: '/dashboard/publication/books/author',
             icon: 'userPen'
           },
           {
             title: 'Book List',
-            url: '/dashboard/settings/books/List',
+            url: '/dashboard/publication/books/List',
             icon: 'bookList'
           },
           {
             title: 'FAQ',
-            url: '/dashboard/settings/books/faq',
+            url: '/dashboard/publication/books/faq',
             icon: 'faq'
           },
           {
             title: 'E-Book Page Details',
-            url: '/dashboard/settings/books/e-book',
+            url: '/dashboard/publication/books/e-book',
             icon: 'ebook'
           },
           {
             title: 'Sprichula Page Details',
-            url: '/dashboard/settings/books/sprichula',
+            url: '/dashboard/publication/books/sprichula',
             icon: 'sprout'
           }
         ]
       },
       {
         title: 'Jeevan Sanchetna',
-        url: '/dashboard/settings/jeevan-sanchetna',
+        url: '/dashboard/publication/jeevan-sanchetna',
         icon: 'awareness',
         items: [
           {
             title: 'FAQ',
-            url: '/dashboard/settings/jeevan-sanchetna/fq',
+            url: '/dashboard/publication/jeevan-sanchetna/fq',
             icon: 'faq'
           },
           {
             title: 'Magazine',
-            url: '/dashboard/settings/jeevan-sanchetna/magazine',
+            url: '/dashboard/publication/jeevan-sanchetna/magazine',
             icon: 'newspaper'
           }
         ]

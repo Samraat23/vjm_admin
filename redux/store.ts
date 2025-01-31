@@ -9,6 +9,7 @@ import wisdomReducer from './slices/wisdomSlice';
 import tagsReducer from './slices/tagsSlice';
 import configReducer from './slices/configSlice';
 import settingReducer from './slices/settingSlice';
+import publicationReducer from './slices/publicationSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -22,7 +23,8 @@ export const makeStore = () => {
       wisdom: wisdomReducer,
       tags: tagsReducer,
       config: configReducer,
-      settings: settingReducer
+      settings: settingReducer,
+      publication: publicationReducer
     }
   });
 };
