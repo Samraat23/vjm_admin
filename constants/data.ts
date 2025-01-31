@@ -281,6 +281,12 @@ export const navItems: NavItem[] = [
     url: '/dashboard/settings',
     icon: 'settings',
     isActive: false,
-    items: []
+    items: [
+      {
+        title: 'General',
+        url: '/dashboard/settings/general',
+        icon: 'settings'
+      }
+    ]
   }
 ];

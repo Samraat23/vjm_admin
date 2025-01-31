@@ -6,8 +6,9 @@ import courseReducer from './slices/courseSlice';
 import eventReducer from './slices/eventSlice';
 import wallpaperReducer from './slices/wallpaperSlice';
 import wisdomReducer from './slices/wisdomSlice';
-import tagsReducer from "./slices/tagsSlice";
-import configReducer from "./slices/configSlice";
+import tagsReducer from './slices/tagsSlice';
+import configReducer from './slices/configSlice';
+import settingReducer from './slices/settingSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -21,6 +22,7 @@ export const makeStore = () => {
       wisdom: wisdomReducer,
       tags: tagsReducer,
       config: configReducer,
+      settings: settingReducer
     }
   });
 };
