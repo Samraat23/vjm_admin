@@ -10,7 +10,6 @@ export type IWisdomConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
-
   web?: {
     web_images: {
       desk_banner_image?: string;
