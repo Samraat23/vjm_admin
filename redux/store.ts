@@ -10,6 +10,7 @@ import tagsReducer from './slices/tagsSlice';
 import configReducer from './slices/configSlice';
 import settingReducer from './slices/settingSlice';
 import publicationReducer from './slices/publicationSlice';
+import authorReducer from './slices/authorSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -24,7 +25,8 @@ export const makeStore = () => {
       tags: tagsReducer,
       config: configReducer,
       settings: settingReducer,
-      publication: publicationReducer
+      publication: publicationReducer,
+      author: authorReducer
     }
   });
 };
