@@ -4,6 +4,7 @@ import { RootState } from '../store';
 import { cloneDeep } from 'lodash';
 import { processNestedFields } from '@/utils/UploadNestedFiles';
 import { fetchApi } from '@/services/utlis/fetchApi';
+import { setNestedProperty } from '@/utils/SetNestedProperty';
 
 // Define author type
 export type IAuthor = {
@@ -26,55 +27,77 @@ export type IAuthor = {
 const initialState = {
   authorState: {
     data: null,
-    loading: false,
+    loading: null,
     error: null
   } as BaseState<IAuthor | null>
 };
 
-// **1️⃣ Async Thunk for Adding or Updating an Author**
 export const addEditAuthor = createAsyncThunk<
   any,
   IAuthor,
   { state: RootState }
->('author/addEdit', async (authorData, { dispatch, rejectWithValue }) => {
+>('books/author', async (entityId, { dispatch, rejectWithValue, getState }) => {
   try {
+    const {
+      author: {
+        authorState: { data }
+      }
+    } = getState();
+
     dispatch(addEditAuthorStart());
 
-    // Clone data to avoid mutations
-    const clonedData = cloneDeep(authorData);
-
-    // Process images if necessary
-    if (clonedData.banner_image) {
-      clonedData.banner_image = await processNestedFields(
-        clonedData.banner_image
-      );
+    console.log('start 1');
+    if (!data) {
+      return rejectWithValue('Please Provide Details');
     }
+
+    const clonedData = cloneDeep(data);
+
+    let updatedBanner_Image = {};
+    if (clonedData.banner_image) {
+      updatedBanner_Image = await processNestedFields(
+        clonedData.banner_image || {}
+      );
+      clonedData.banner_image = updatedBanner_Image as string;
+    }
+    console.log('start 3', clonedData);
 
     // Create FormData for API request
     const formData = new FormData();
+    console.log('short 1');
     Object.entries(clonedData).forEach(([key, value]) => {
+      console.log('short 2');
       if (value !== undefined && value !== null) {
+        console.log('short 3');
         if (typeof value === 'object') {
+          console.log('short 4');
           Object.entries(value).forEach(([lang, langValue]) => {
+            console.log('short 5', key, lang, langValue);
             formData.append(`${key}[${lang}]`, langValue as string);
+            console.log('short 6', formData);
           });
         } else {
+          console.log('short 7');
           formData.append(key, value as string | Blob);
         }
       }
     });
 
+    console.log('formdata', formData);
+
     // API Request
-    let response = await fetchApi('/author/createOrUpdate', {
+    let response = await fetchApi('/author/createorupdateauthor', {
       method: 'POST',
       body: formData
     });
 
     if (response?.success) {
       dispatch(addEditAuthorSuccess(response.data));
-      return response.data;
+      dispatch(setAuthor(null));
+      dispatch(fetchAuthor(null));
+      return response;
     } else {
-      const errorMsg = response?.message ?? 'Something Went Wrong!';
+      const errorMsg = response?.data?.message ?? 'Something Went Wrong!';
       dispatch(addEditAuthorFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
@@ -85,24 +108,22 @@ export const addEditAuthor = createAsyncThunk<
   }
 });
 
-// **2️⃣ Async Thunk for Fetching an Author**
 export const fetchAuthor = createAsyncThunk<
   IAuthor,
   string | null,
   { state: RootState }
->('author/fetch', async (authorId, { dispatch, rejectWithValue }) => {
+>('author/fetch', async (input, { dispatch, rejectWithValue, getState }) => {
   try {
     dispatch(fetchAuthorStart());
-
-    const response = await fetchApi(`/author/get/${authorId ?? ''}`, {
+    const response = await fetchApi(`/author/getauthor/`, {
       method: 'GET'
     });
 
     if (response?.success) {
       dispatch(fetchAuthorSuccess(response.data));
-      return response.data;
+      return response;
     } else {
-      const errorMsg = response?.message || 'Something Went Wrong';
+      const errorMsg = response?.data?.message || 'Something Went Wrong';
       dispatch(fetchAuthorFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
@@ -122,11 +143,11 @@ const authorSlice = createSlice({
       state.authorState.loading = true;
       state.authorState.error = null;
     },
-    addEditAuthorSuccess: (state, action: PayloadAction<IAuthor>) => {
+    addEditAuthorSuccess: (state, action) => {
       state.authorState.loading = false;
       state.authorState.data = action.payload;
     },
-    addEditAuthorFailure: (state, action: PayloadAction<string>) => {
+    addEditAuthorFailure: (state, action) => {
       state.authorState.loading = false;
       state.authorState.error = action.payload;
     },
@@ -134,13 +155,33 @@ const authorSlice = createSlice({
       state.authorState.loading = true;
       state.authorState.error = null;
     },
-    fetchAuthorSuccess: (state, action: PayloadAction<IAuthor>) => {
+    fetchAuthorSuccess: (state, action) => {
       state.authorState.loading = false;
       state.authorState.data = action.payload;
+      state.authorState.error = null;
     },
-    fetchAuthorFailure: (state, action: PayloadAction<string>) => {
+    fetchAuthorFailure: (state, action) => {
       state.authorState.loading = false;
       state.authorState.error = action.payload;
+    },
+    setAuthor(state, action) {
+      state.authorState.data = action.payload;
+    },
+    updateAuthor(state, action) {
+      const oldData = state.authorState.data;
+      const keyFirst = Object.keys(action.payload)[0];
+
+      if (keyFirst.includes('.')) {
+        const newData: IAuthor = {
+          name: { en: '', hi: '' },
+          slug: { en: '', hi: '' },
+          description: { en: '', hi: '' },
+          banner_image: '',
+          ...oldData
+        };
+        setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+        state.authorState.data = newData;
+      }
     }
   }
 });
@@ -152,7 +193,9 @@ export const {
   addEditAuthorFailure,
   fetchAuthorStart,
   fetchAuthorSuccess,
-  fetchAuthorFailure
+  fetchAuthorFailure,
+  updateAuthor,
+  setAuthor
 } = authorSlice.actions;
 
 // Export reducer

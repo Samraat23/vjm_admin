@@ -20,7 +20,8 @@ import { toast } from 'sonner';
 import {
   addEditAuthor,
   fetchAuthor,
-  IAuthor
+  IAuthor,
+  updateAuthor
 } from '@/redux/slices/authorSlice';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
@@ -28,74 +29,65 @@ import CustomTextEditor from '@/utils/CustomTextEditor';
 const Page = () => {
   const dispatch = useAppDispatch();
   const {
-    authorState: { data: cData }
+    authorState: { data: cData = [] }
   } = useAppSelector((state) => state.author);
 
   const [deskBannerImage, setDeskBannerImage] = useState<File | null>(null);
 
   useEffect(() => {
     dispatch(fetchAuthor(null));
-  }, [dispatch]);
+  }, []);
 
   const form = useForm({
     defaultValues: {
-      name_en: '',
-      name_hi: '',
-      slug_en: '',
-      slug_hi: '',
-      description_en: '',
-      description_hi: '',
-      bannerImage: ''
+      name: '',
+      slug: '',
+      description: ''
     }
   });
 
-  useEffect(() => {
-    if (cData) {
-      form.reset({
-        name_en: cData?.name?.en || '',
-        name_hi: cData?.name?.hi || '',
-        slug_en: cData?.slug?.en || '',
-        slug_hi: cData?.slug?.hi || '',
-        description_en: cData?.description?.en || '',
-        description_hi: cData?.description?.hi || ''
-      });
-    }
-  }, [cData, form]);
+  const handleInputChange = (e: any) => {
+    const { name, value, type, files, checked } = e.target;
+    dispatch(
+      updateAuthor({
+        [name]:
+          type === 'file'
+            ? files[0]
+            : type === 'checkbox'
+            ? checked
+            : type === 'number'
+            ? Number(value)
+            : value
+      })
+    );
+  };
 
-  const handleSubmit = (data: any) => {
-    if (!data.name_en || !data.name_hi || !data.slug_en || !data.slug_hi) {
-      toast.error('Please fill all required fields.');
+  const handleSubmit = () => {
+    console.log('Stary');
+    const requiredFields: (keyof IAuthor)[] = ['name', 'slug', 'description'];
+
+    // Find missing fields
+    const missingFields = requiredFields.filter(
+      (field) => !cData || !(cData as IAuthor)[field]
+    );
+
+    if (missingFields.length > 0) {
+      const missingFieldLabels = missingFields.join(', ');
+      toast.error(`Please fill the required fields: ${missingFieldLabels}`);
       return;
     }
-
-    const authorData: IAuthor = {
-      name: {
-        en: data.name_en,
-        hi: data.name_hi
-      },
-      slug: {
-        en: data.slug_en,
-        hi: data.slug_hi
-      },
-      description: {
-        en: data.description_en,
-        hi: data.description_hi
-      },
-      banner_image: deskBannerImage
-        ? URL.createObjectURL(deskBannerImage)
-        : cData?.banner_image || ''
-    };
-
-    dispatch(addEditAuthor(authorData))
-      .then((response: any) => {
-        if (!response.error) {
+    try {
+      dispatch(addEditAuthor(null)).then((response: any) => {
+        if (!response?.error) {
           setDeskBannerImage(null);
-          toast.success('Author details saved successfully!');
+          toast.success(response?.payload?.message);
         } else {
-          toast.error(response.payload || 'Something went wrong!');
+          toast.error(response.payload);
         }
-      })
-      .catch(() => toast.error('Something went wrong!'));
+      });
+    } catch (error) {
+      toast.error('Something went wrong!');
+    }
   };
 
   return (
@@ -124,13 +116,30 @@ const Page = () => {
                       value={deskBannerImage ? [deskBannerImage] : []}
                       onValueChange={(newFiles: any) => {
                         setDeskBannerImage(newFiles[0] || null);
+                        handleInputChange({
+                          target: {
+                            name: 'banner_image',
+                            type: 'file',
+                            files: newFiles
+                          }
+                        });
                       }}
                       accept={{ 'image/*': [] }}
                       maxSize={1024 * 1024 * 2}
-                    />
-                    {typeof cData?.banner_image === 'string' && (
-                      <FileViewCard existingImageURL={cData.banner_image} />
-                    )}
+                    />{' '}
+                    <>
+                      {typeof (cData as IAuthor)?.banner_image === 'string' && (
+                        <>
+                          <div className="max-h-48 space-y-4">
+                            <FileViewCard
+                              existingImageURL={
+                                (cData as IAuthor)?.banner_image
+                              }
+                            />
+                          </div>
+                        </>
+                      )}
+                    </>
                   </FormItem>
                 </CardContent>
 
@@ -159,24 +168,34 @@ const Page = () => {
                       <div className="space-y-1">
                         <Label>Author Name</Label>
                         <Input
-                          {...form.register('name_en')}
+                          name="name.en"
                           placeholder="Enter Author Name"
+                          value={(cData as IAuthor)?.name.en}
+                          onChange={handleInputChange}
                         />
                       </div>
                       <div className="space-y-1">
                         <Label>Slug</Label>
                         <Input
-                          {...form.register('slug_en')}
+                          name="slug.en"
                           placeholder="Enter Slug"
+                          value={(cData as IAuthor)?.slug.en}
+                          onChange={handleInputChange}
                         />
                       </div>
                       <div className="space-y-1">
                         <CustomTextEditor
-                          name="description_en"
+                          name="description.en"
                           label="Full Description"
-                          value={form.watch('description_en')}
+                          value={(cData as IAuthor)?.description?.en || ''}
                           onChange={(value) =>
-                            form.setValue('description_en', value)
+                            handleInputChange({
+                              target: {
+                                name: 'description.en',
+                                value: value,
+                                type: 'text'
+                              }
+                            })
                           }
                         />
                       </div>
@@ -192,24 +211,34 @@ const Page = () => {
                       <div className="space-y-1">
                         <Label>Author Name</Label>
                         <Input
-                          {...form.register('name_hi')}
-                          placeholder="लेखक का नाम दर्ज करें"
+                          name="name.hi"
+                          placeholder="Enter Author Name"
+                          value={(cData as IAuthor)?.name.hi}
+                          onChange={handleInputChange}
                         />
                       </div>
                       <div className="space-y-1">
                         <Label>Slug</Label>
                         <Input
-                          {...form.register('slug_hi')}
-                          placeholder="स्लग दर्ज करें"
+                          name="slug.hi"
+                          placeholder="Enter Slug"
+                          value={(cData as IAuthor)?.slug.hi}
+                          onChange={handleInputChange}
                         />
                       </div>
                       <div className="space-y-1">
                         <CustomTextEditor
-                          name="description_hi"
+                          name="description.hi"
                           label="Full Description"
-                          value={form.watch('description_hi')}
+                          value={(cData as IAuthor)?.description?.hi || ''}
                           onChange={(value) =>
-                            form.setValue('description_hi', value)
+                            handleInputChange({
+                              target: {
+                                name: 'description.hi',
+                                value: value,
+                                type: 'text'
+                              }
+                            })
                           }
                         />
                       </div>
@@ -222,7 +251,7 @@ const Page = () => {
         </CardContent>
 
         <CardFooter className="flex justify-center">
-          <Button type="submit" onClick={form.handleSubmit(handleSubmit)}>
+          <Button type="submit" onClick={() => handleSubmit()}>
             Submit
           </Button>
         </CardFooter>
