@@ -32,81 +32,80 @@ const initialState = {
   } as BaseState<IAuthor | null>
 };
 
-export const addEditAuthor = createAsyncThunk<
-  any,
-  IAuthor,
-  { state: RootState }
->('books/author', async (entityId, { dispatch, rejectWithValue, getState }) => {
-  try {
-    const {
-      author: {
-        authorState: { data }
-      }
-    } = getState();
-
-    dispatch(addEditAuthorStart());
-
-    console.log('start 1');
-    if (!data) {
-      return rejectWithValue('Please Provide Details');
-    }
-
-    const clonedData = cloneDeep(data);
-
-    let updatedBanner_Image = {};
-    if (clonedData.banner_image) {
-      updatedBanner_Image = await processNestedFields(
-        clonedData.banner_image || {}
-      );
-      clonedData.banner_image = updatedBanner_Image as string;
-    }
-    console.log('start 3', clonedData);
-
-    // Create FormData for API request
-    const formData = new FormData();
-    console.log('short 1');
-    Object.entries(clonedData).forEach(([key, value]) => {
-      console.log('short 2');
-      if (value !== undefined && value !== null) {
-        console.log('short 3');
-        if (typeof value === 'object') {
-          console.log('short 4');
-          Object.entries(value).forEach(([lang, langValue]) => {
-            console.log('short 5', key, lang, langValue);
-            formData.append(`${key}[${lang}]`, langValue as string);
-            console.log('short 6', formData);
-          });
-        } else {
-          console.log('short 7');
-          formData.append(key, value as string | Blob);
+export const addEditAuthor = createAsyncThunk<any, null, { state: RootState }>(
+  'books/author',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const {
+        author: {
+          authorState: { data }
         }
+      } = getState();
+
+      dispatch(addEditAuthorStart());
+
+      console.log('start 1');
+      if (!data) {
+        return rejectWithValue('Please Provide Details');
       }
-    });
 
-    console.log('formdata', formData);
+      const clonedData = cloneDeep(data);
 
-    // API Request
-    let response = await fetchApi('/author/createorupdateauthor', {
-      method: 'POST',
-      body: formData
-    });
+      let updatedBanner_Image = {};
+      if (clonedData.banner_image) {
+        updatedBanner_Image = await processNestedFields(
+          clonedData.banner_image || {}
+        );
+        clonedData.banner_image = updatedBanner_Image as string;
+      }
+      console.log('start 3', clonedData);
 
-    if (response?.success) {
-      dispatch(addEditAuthorSuccess(response.data));
-      dispatch(setAuthor(null));
-      dispatch(fetchAuthor(null));
-      return response;
-    } else {
-      const errorMsg = response?.data?.message ?? 'Something Went Wrong!';
+      // Create FormData for API request
+      const formData = new FormData();
+      console.log('short 1');
+      Object.entries(clonedData).forEach(([key, value]) => {
+        console.log('short 2');
+        if (value !== undefined && value !== null) {
+          console.log('short 3');
+          if (typeof value === 'object') {
+            console.log('short 4');
+            Object.entries(value).forEach(([lang, langValue]) => {
+              console.log('short 5', key, lang, langValue);
+              formData.append(`${key}[${lang}]`, langValue as string);
+              console.log('short 6', formData);
+            });
+          } else {
+            console.log('short 7');
+            formData.append(key, value as string | Blob);
+          }
+        }
+      });
+
+      console.log('formdata', formData);
+
+      // API Request
+      let response = await fetchApi('/author/createorupdateauthor', {
+        method: 'POST',
+        body: formData
+      });
+
+      if (response?.success) {
+        dispatch(addEditAuthorSuccess(response.data));
+        dispatch(setAuthor(null));
+        dispatch(fetchAuthor(null));
+        return response;
+      } else {
+        const errorMsg = response?.data?.message ?? 'Something Went Wrong!';
+        dispatch(addEditAuthorFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!';
       dispatch(addEditAuthorFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
-  } catch (error: any) {
-    const errorMsg = error?.message ?? 'Something Went Wrong!';
-    dispatch(addEditAuthorFailure(errorMsg));
-    return rejectWithValue(errorMsg);
   }
-});
+);
 
 export const fetchAuthor = createAsyncThunk<
   IAuthor,
