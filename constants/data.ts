@@ -353,6 +353,18 @@ export const navItems: NavItem[] = [
             icon: 'newspaper'
           }
         ]
+      },
+      {
+        title: 'Other Pages',
+        url: '/dashboard/publication/other',
+        icon: 'pages',
+        items: [
+          {
+            title: 'Publication',
+            url: '/dashboard/publication/other/publicationpage',
+            icon: 'config'
+          }
+        ]
       }
     ]
   }
