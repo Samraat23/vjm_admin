@@ -32,6 +32,7 @@ import {
 } from '@/redux/slices/bookConfigSlice';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { cornersOfRectangle } from '@dnd-kit/core/dist/utilities/algorithms/helpers';
+
 const Page = () => {
   const dispatch = useAppDispatch();
   const {
@@ -44,16 +45,10 @@ const Page = () => {
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
 
-  console.log(
-    'The mobBannerImage value is:',
-    deskBannerImage,
-    mobBannerImage,
-    appBannerImage
-  );
-
   useEffect(() => {
     dispatch(fetchEbook(null));
   }, []);
+
   console.log('The cData value is:', cData);
   const form = useForm({
     defaultValues: {
@@ -92,12 +87,9 @@ const Page = () => {
       'metaKeyword'
     ];
 
-    console.log('handle SUbmit data', requiredFields);
-
     const missingFields = requiredFields.filter(
       (field) => !(cData as IEbookConfigPage)?.[field]
     );
-    console.log('handle SUbmit data 1', missingFields);
 
     if (missingFields.length > 0) {
       const fieldLabels: { [key in keyof IEbookConfigPage]?: string } = {

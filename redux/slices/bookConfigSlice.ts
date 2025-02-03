@@ -165,12 +165,12 @@ export const fetchEbook = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchEbookStart());
+
       const response = await fetchApi(
-        `/publication/ebook/getpublictionebookconfigforuser`,
-        {
-          method: 'GET'
-        }
+        `/publication/ebook/getpublictionebookconfig`,
+        { method: 'GET' }
       );
+
       console.log('e book response get api', response);
       if (response?.success) {
         dispatch(fetchEbookSuccess(response?.data));
