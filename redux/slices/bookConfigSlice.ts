@@ -85,6 +85,8 @@ export const addEditPublicationConfigEbook = createAsyncThunk<
 
       dispatch(addEditEbookStart());
 
+      console.log('stap 1', data);
+
       if (!data) {
         return rejectWithValue('Please Provide Details');
       }
@@ -129,10 +131,13 @@ export const addEditPublicationConfigEbook = createAsyncThunk<
 
       console.log('The data value is in the add Edit List State is:', data);
 
-      let response = await fetchApi('/ebook/createorupdatepublictionebook', {
-        method: 'POST',
-        body: formData
-      });
+      let response = await fetchApi(
+        '/publication/ebook/createorupdatepublictionebook',
+        {
+          method: 'POST',
+          body: formData
+        }
+      );
       if (response?.success) {
         dispatch(addEditEbookSuccess());
         dispatch(setEbook(null));
@@ -160,11 +165,15 @@ export const fetchEbook = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchEbookStart());
-      const response = await fetchApi(`/ebook/getpublictionebookconfig`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/publication/ebook/getpublictionebookconfigforuser`,
+        {
+          method: 'GET'
+        }
+      );
+      console.log('e book response get api', response);
       if (response?.success) {
-        dispatch(fetchEbookSuccess(response?.wisdomPrayerData));
+        dispatch(fetchEbookSuccess(response?.data));
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';

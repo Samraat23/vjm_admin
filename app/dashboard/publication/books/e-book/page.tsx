@@ -37,6 +37,7 @@ const Page = () => {
   const {
     ebookConfigState: { loading, data: cData = [] }
   } = useAppSelector((state) => state.ebook);
+  console.log('c data is ', cData);
   const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(
     null
   );
@@ -91,9 +92,12 @@ const Page = () => {
       'metaKeyword'
     ];
 
+    console.log('handle SUbmit data', requiredFields);
+
     const missingFields = requiredFields.filter(
       (field) => !(cData as IEbookConfigPage)?.[field]
     );
+    console.log('handle SUbmit data 1', missingFields);
 
     if (missingFields.length > 0) {
       const fieldLabels: { [key in keyof IEbookConfigPage]?: string } = {
@@ -320,7 +324,7 @@ const Page = () => {
                             </CardHeader>
 
                             <CardContent className="space-y-2">
-                              <div className="space-y-1">
+                              {/* <div className="space-y-1">
                                 <CustomTextEditor
                                   name="web.desk.title.en"
                                   label="Title"
@@ -338,6 +342,18 @@ const Page = () => {
                                     })
                                   }
                                 />
+                              </div> */}
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.desk.title.en"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IEbookConfigPage)?.web?.desk
+                                      ?.title?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
                               </div>
                               <div className="space-y-1">
                                 <Label htmlFor="name">Description</Label>
@@ -351,7 +367,7 @@ const Page = () => {
                                   onChange={handleInputChange}
                                 />
                               </div>
-                              <div className="space-y-1">
+                              {/* <div className="space-y-1">
                                 <Label htmlFor="name">Full Description</Label>
                                 <Input
                                   name="web.desk.fulldescription.en"
@@ -362,6 +378,26 @@ const Page = () => {
                                   }
                                   onChange={handleInputChange}
                                 />
+                              </div> */}
+
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="web.desk.fulldescription.en"
+                                  label="Full Description"
+                                  value={
+                                    (cData as IEbookConfigPage)?.web?.desk
+                                      ?.fulldescription?.en || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.desk.fulldescription.en',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
+                                />
                               </div>
                             </CardContent>
 
@@ -371,7 +407,7 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                {/* <CustomTextEditor
                                   name="web.mob.title.en"
                                   label="Title"
                                   value={
@@ -387,6 +423,16 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                /> */}
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.mob.title.en"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IEbookConfigPage)?.web?.mob?.title
+                                      ?.en
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -402,7 +448,7 @@ const Page = () => {
                                 />
                               </div>
                               <div className="space-y-1">
-                                <Label htmlFor="name">Full Description</Label>
+                                {/* <Label htmlFor="name">Full Description</Label>
                                 <Input
                                   name="web.mob.fulldescription.en"
                                   placeholder="Enter your Title"
@@ -411,6 +457,23 @@ const Page = () => {
                                       ?.fulldescription?.en
                                   }
                                   onChange={handleInputChange}
+                                /> */}
+                                <CustomTextEditor
+                                  name="web.mob.fulldescription.en"
+                                  label="Full Description"
+                                  value={
+                                    (cData as IEbookConfigPage)?.web?.mob
+                                      ?.fulldescription?.en || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.mob.fulldescription.en',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
                                 />
                               </div>
                             </CardContent>
@@ -426,22 +489,15 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                <Label htmlFor="name">Title</Label>
+                                <Input
                                   name="web.desk.title.hi"
-                                  label="Title"
+                                  placeholder="Enter your Title"
                                   value={
                                     (cData as IEbookConfigPage)?.web?.desk
                                       ?.title?.hi || ''
                                   }
-                                  onChange={(value) =>
-                                    handleInputChange({
-                                      target: {
-                                        name: 'web.desk.title.hi',
-                                        value: value,
-                                        type: 'text'
-                                      }
-                                    })
-                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -456,6 +512,25 @@ const Page = () => {
                                   onChange={handleInputChange}
                                 />
                               </div>
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="web.desk.fulldescription.hi"
+                                  label="Full Description"
+                                  value={
+                                    (cData as IEbookConfigPage)?.web?.desk
+                                      ?.fulldescription?.hi || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.desk.fulldescription.hi',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
+                                />
+                              </div>
                             </CardContent>
 
                             <CardHeader className="flex flex-row items-center justify-between">
@@ -464,22 +539,15 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                <Label htmlFor="name">Title</Label>
+                                <Input
                                   name="web.mob.title.hi"
-                                  label="Title"
+                                  placeholder="Enter your Title"
                                   value={
                                     (cData as IEbookConfigPage)?.web?.mob?.title
-                                      ?.hi || ''
+                                      ?.hi
                                   }
-                                  onChange={(value) =>
-                                    handleInputChange({
-                                      target: {
-                                        name: 'web.mob.title.hi',
-                                        value: value,
-                                        type: 'text'
-                                      }
-                                    })
-                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -492,6 +560,25 @@ const Page = () => {
                                       ?.description?.hi
                                   }
                                   onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="web.mob.fulldescription.hi"
+                                  label="Full Description"
+                                  value={
+                                    (cData as IEbookConfigPage)?.web?.mob
+                                      ?.fulldescription?.hi || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.mob.fulldescription.hi',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
                                 />
                               </div>
                             </CardContent>
