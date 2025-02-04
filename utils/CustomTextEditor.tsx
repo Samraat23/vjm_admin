@@ -1,24 +1,9 @@
-import React, { useEffect } from 'react';
+'use client';
+import { fetchApi } from '@/services/utlis/fetchApi';
 import dynamic from 'next/dynamic';
-import { ReactQuillModules } from './ReactQuillModules';
+import React from 'react';
 import 'react-quill/dist/quill.snow.css';
-
 const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
-
-// import Quill from 'quill';
-// import ImageResize from 'quill-image-resize-module-react';
-
-// Register ImageResize module with Quill
-// Quill.register('modules/imageResize', ImageResize);
-
-let Quill: any;
-let ImageResize: any;
-
-// if (typeof window !== 'undefined') {
-//   Quill = require('quill');
-//   ImageResize = require('quill-resize-image').default;
-//   Quill.register('modules/imageResize', ImageResize);
-// }
 
 interface CustomTextEditorProps {
   name?: string;
@@ -30,6 +15,44 @@ interface CustomTextEditorProps {
   onChange?: (value: string) => void;
 }
 
+const customColors = [
+  '#000000',
+  '#e60000',
+  '#ff9900',
+  '#ffff00',
+  '#008a00',
+  '#0066cc',
+  '#35209F',
+  '#ffffff',
+  '#facccc',
+  '#ffebcc',
+  '#ffffcc',
+  '#cce8cc',
+  '#cce0f5',
+  '#B767A2',
+  '#bbbbbb',
+  '#f06666',
+  '#ffc266',
+  '#ffff66',
+  '#66b966',
+  '#66a3e0',
+  '#c285ff',
+  '#888888',
+  '#a10000',
+  '#b26b00',
+  '#b2b200',
+  '#006100',
+  '#0047b2',
+  '#6b24b2',
+  '#444444',
+  '#5c0000',
+  '#663d00',
+  '#666600',
+  '#003700',
+  '#002966',
+  '#3d1466'
+];
+
 const CustomTextEditor: React.FC<CustomTextEditorProps> = ({
   name,
   label,
@@ -39,13 +62,77 @@ const CustomTextEditor: React.FC<CustomTextEditorProps> = ({
   className = '',
   onChange
 }) => {
-  useEffect(() => {
+  const [modules, setModules] = React.useState<any>(null);
+
+  React.useEffect(() => {
     if (typeof window !== 'undefined') {
-      import('quill').then((Quill) => {
-        import('quill-resize-image').then((ImageResize) => {
-          Quill.default.register('modules/imageResize', ImageResize.default);
+      (async () => {
+        const Quill = (await import('quill')).default;
+        const ImageResize = (await import('quill-image-resize-module-react'))
+          .default;
+        Quill.register('modules/imageResize', ImageResize);
+
+        setModules({
+          toolbar: {
+            container: [
+              [{ font: [] }, { size: [] }],
+              ['bold', 'italic', 'underline', 'strike'],
+              [{ color: customColors }, { background: customColors }],
+              [{ script: 'sub' }, { script: 'super' }],
+              [{ header: '1' }, { header: '2' }, 'blockquote', 'code-block'],
+              [
+                { list: 'ordered' },
+                { list: 'bullet' },
+                { indent: '-1' },
+                { indent: '+1' }
+              ],
+              [{ direction: 'rtl' }],
+              ['link', 'image', 'video', 'formula'],
+              [{ align: [] }],
+              ['clean']
+            ],
+            handlers: {
+              image: async function (this: any) {
+                const input = document.createElement('input');
+                input.setAttribute('type', 'file');
+                input.setAttribute('accept', 'image/*');
+                input.click();
+
+                input.onchange = async () => {
+                  const file = input.files?.[0];
+                  if (file) {
+                    const fileType =
+                      file.type.startsWith('image/') && 'quill_image';
+                    const formData = new FormData();
+                    formData.append(`${fileType}`, file);
+
+                    try {
+                      const response = await fetchApi('/files', {
+                        method: 'POST',
+                        body: formData
+                      });
+
+                      if (response.success) {
+                        const imageUrl = response.result.quillImgURL;
+                        const range = this.quill.getSelection();
+                        this.quill.insertEmbed(range.index, 'image', imageUrl);
+                      } else {
+                        console.error('Image upload failed');
+                      }
+                    } catch (error) {
+                      console.error('Error uploading image:', error);
+                    }
+                  }
+                };
+              }
+            }
+          },
+          imageResize: {
+            parchment: Quill.import('parchment'),
+            modules: ['Resize', 'DisplaySize']
+          }
         });
-      });
+      })();
     }
   }, []);
 
@@ -63,7 +150,7 @@ const CustomTextEditor: React.FC<CustomTextEditorProps> = ({
       <ReactQuill
         id={name}
         theme="snow"
-        modules={ReactQuillModules}
+        modules={modules}
         placeholder={placeholder}
         value={value}
         onChange={(editorValue: any) => {
