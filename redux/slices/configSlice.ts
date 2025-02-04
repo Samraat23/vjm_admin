@@ -104,7 +104,6 @@ export type IPrayerConfigPage = {
     };
   };
 };
-
 export type IDetailsConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
@@ -195,7 +194,6 @@ export type ICategoryConfigPage = {
     };
   };
 };
-
 export type IWisdomPodcastConfigPage = {
   metaTitle?: string;
   metaDescription?: string;

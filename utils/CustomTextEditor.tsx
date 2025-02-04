@@ -147,17 +147,19 @@ const CustomTextEditor: React.FC<CustomTextEditorProps> = ({
           {required && <span className="text-red-600"> *</span>}
         </label>
       )}
-      <ReactQuill
-        id={name}
-        theme="snow"
-        modules={modules}
-        placeholder={placeholder}
-        value={value}
-        onChange={(editorValue: any) => {
-          if (onChange) onChange(editorValue);
-        }}
-        className={`quill-editor ${className}`}
-      />
+      {modules && (
+        <ReactQuill
+          id={name}
+          theme="snow"
+          modules={modules}
+          placeholder={placeholder}
+          value={value}
+          onChange={(editorValue: any) => {
+            if (onChange) onChange(editorValue);
+          }}
+          className={`quill-editor ${className}`}
+        />
+      )}
     </div>
   );
 };

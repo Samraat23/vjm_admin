@@ -270,26 +270,6 @@ export const navItems: NavItem[] = [
     ]
   },
   {
-    title: 'Tags',
-    url: '/dashboard/tags',
-    icon: 'tags',
-    isActive: false,
-    items: [] // No child items
-  },
-  {
-    title: 'Setting',
-    url: '/dashboard/settings',
-    icon: 'settings',
-    isActive: false,
-    items: [
-      {
-        title: 'General',
-        url: '/dashboard/settings/general',
-        icon: 'settings'
-      }
-    ]
-  },
-  {
     title: 'Publication',
     url: '/dashboard/Publication',
     icon: 'published',
@@ -306,8 +286,8 @@ export const navItems: NavItem[] = [
             icon: 'category'
           },
           {
-            title: 'Publishing',
-            url: '/dashboard/publication/books/publishing',
+            title: 'Publisher',
+            url: '/dashboard/publication/books/publisher',
             icon: 'publishing'
           },
           {
@@ -317,22 +297,22 @@ export const navItems: NavItem[] = [
           },
           {
             title: 'Book List',
-            url: '/dashboard/publication/books/List',
+            url: '/dashboard/publication/books/list',
             icon: 'bookList'
           },
           {
-            title: 'FAQ',
+            title: 'List FAQ',
             url: '/dashboard/publication/books/faq',
             icon: 'faq'
           },
           {
             title: 'E-Book Page Details',
-            url: '/dashboard/publication/books/e-book',
+            url: '/dashboard/publication/books/ebook',
             icon: 'ebook'
           },
           {
-            title: 'Sprichula Page Details',
-            url: '/dashboard/publication/books/sprichula',
+            title: 'Spiritual Page Details',
+            url: '/dashboard/publication/books/spiritual',
             icon: 'sprout'
           }
         ]
@@ -365,6 +345,26 @@ export const navItems: NavItem[] = [
             icon: 'config'
           }
         ]
+      }
+    ]
+  },
+  {
+    title: 'Tags',
+    url: '/dashboard/tags',
+    icon: 'tags',
+    isActive: false,
+    items: [] // No child items
+  },
+  {
+    title: 'Setting',
+    url: '/dashboard/settings',
+    icon: 'settings',
+    isActive: false,
+    items: [
+      {
+        title: 'General',
+        url: '/dashboard/settings/general',
+        icon: 'settings'
       }
     ]
   }
