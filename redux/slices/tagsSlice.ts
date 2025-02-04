@@ -4,267 +4,306 @@ import { fetchApi } from '@/services/utlis/fetchApi';
 
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { toast } from 'sonner';
+import { setNestedProperty } from '@/utils/SetNestedProperty';
 
 export type ITag = BaseModel & {
-    _id?: string;
-    name?: string;
-    slug?: string;
-    active?: boolean;
+  _id?: string;
+  name?: string;
+  slug?: string;
+  title?: {
+    en: string;
+    hi: string;
+  };
+  active?: boolean;
 };
 
 const initialState = {
-    tagListState: {
-        data: [],
-        loading: false,
-        error: null,
-        pagination: {
-            page: 1,
-            pageSize: 10,
-            totalCount: 0
-        }
-    } as PaginationState<ITag[]>,
-    singleTagState: {
-        data: null,
-        loading: null,
-        error: null
-    } as BaseState<ITag | null>,
-    currentTagState: {
-        data: null,
-        loading: null,
-        error: null
-    } as BaseState<ITag | null>,
+  tagListState: {
+    data: [],
+    loading: false,
+    error: null,
+    pagination: {
+      page: 1,
+      pageSize: 10,
+      totalCount: 0
+    }
+  } as PaginationState<ITag[]>,
+  singleTagState: {
+    data: null,
+    loading: null,
+    error: null
+  } as BaseState<ITag | null>,
+  currentTagState: {
+    data: null,
+    loading: null,
+    error: null
+  } as BaseState<ITag | null>
 };
 
 export const fetchTagList = createAsyncThunk<
-    any,
-    { page?: number; pageSize?: number; keyword?: string, field?: string; active?: string; exportData?: boolean } | void,
-    { state: RootState }
+  any,
+  {
+    page?: number;
+    pageSize?: number;
+    keyword?: string;
+    field?: string;
+    active?: string;
+    exportData?: boolean;
+  } | void,
+  { state: RootState }
 >(
-    'tag/fetchTagList',
-    async (input, { dispatch, rejectWithValue, getState }) => {
-        try {
-            const { page, pageSize, keyword, field, active, exportData } = input || {};
+  'tag/fetchTagList',
+  async (input, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const { page, pageSize, keyword, field, active, exportData } =
+        input || {};
 
-            dispatch(fetchTagStart());
-            const response = await fetchApi(`/tags/all?page=${page || 1}&limit=${pageSize || 10}&text=${keyword || ""}&field=${field || ""}&active=${active || ""}&exportData=${exportData || false}`, { method: 'GET' });
-            // Check if the API response is valid and has the expected data
-            if (response?.success) {
-                if (!input?.exportData) {
-                    dispatch(
-                        fetchTagListSuccess({
-                            data: response.TagsData,
-                            totalCount: response.totalCount
-                        })
-                    );
-                } else {
-                    dispatch(fetchTagListLoading(false));
-                }
-                return response;
-            } else {
-                // Handle response with no status or an error
-                throw new Error('No status or invalid response');
-            }
-        } catch (error: any) {
-            const errorMsg = error?.message ?? 'Something Went Wrong!!';
-            dispatch(fetchTagFailure(errorMsg));
-            return rejectWithValue(errorMsg);
+      dispatch(fetchTagStart());
+      const response = await fetchApi(
+        `/tags/all?page=${page || 1}&limit=${pageSize || 10}&text=${
+          keyword || ''
+        }&field=${field || ''}&active=${active || ''}&exportData=${
+          exportData || false
+        }`,
+        { method: 'GET' }
+      );
+      // Check if the API response is valid and has the expected data
+      if (response?.success) {
+        if (!input?.exportData) {
+          dispatch(
+            fetchTagListSuccess({
+              data: response.TagsData,
+              totalCount: response.totalCount
+            })
+          );
+        } else {
+          dispatch(fetchTagListLoading(false));
         }
+        return response;
+      } else {
+        // Handle response with no status or an error
+        throw new Error('No status or invalid response');
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(fetchTagFailure(errorMsg));
+      return rejectWithValue(errorMsg);
     }
+  }
 );
 export const addEditTag = createAsyncThunk<
-    any,
-    string | null,
-    { state: RootState }
+  any,
+  string | null,
+  { state: RootState }
 >('tag/add', async (entityId, { dispatch, rejectWithValue, getState }) => {
-    try {
-        const {
-            tags: {
-                singleTagState: { data }
-            }
-        } = getState();
+  try {
+    const {
+      tags: {
+        singleTagState: { data }
+      }
+    } = getState();
 
-        dispatch(addEditTagStart());
+    dispatch(addEditTagStart());
 
-        if (!data) {
-            return rejectWithValue('Please Provide Details');
-        }
-
-        const formData = new FormData();
-        const reqData: any = {
-            name: data.name,
-            slug: data.slug,
-            active: data.active,
-        };
-        // Append only defined fields to FormData
-        Object.entries(reqData).forEach(([key, value]) => {
-            if (value !== undefined && value !== null) {
-                formData.append(key, value as string | Blob);
-            }
-        });
-
-        let response;
-        if (!entityId) {
-            response = await fetchApi('/tags/new', {
-                method: 'POST',
-                body: formData
-            });
-        } else {
-            response = await fetchApi(`/tags/update/${entityId}`, {
-                method: 'PUT',
-                body: formData
-            });
-        }
-        if (response?.success) {
-            dispatch(addEditTagSuccess());
-            dispatch(fetchTagList());
-            return response;
-        } else {
-            const errorMsg = response?.data?.message ?? 'Something Went Wrong1!!';
-            dispatch(addEditTagFailure(errorMsg));
-            return rejectWithValue(errorMsg);
-        }
-    } catch (error: any) {
-        const errorMsg = error?.message ?? 'Something Went Wrong!!';
-        dispatch(addEditTagFailure(errorMsg));
-        return rejectWithValue(errorMsg);
+    if (!data) {
+      return rejectWithValue('Please Provide Details');
     }
+
+    console.log('this is a data', data);
+
+    const formData = new FormData();
+    const reqData: any = {
+      name: data.name,
+      slug: data.slug,
+      active: data.active,
+      title: data.title ? JSON.stringify(data.title) : null
+    };
+    console.log('kbchbasb', reqData);
+    // Append only defined fields to FormData
+    Object.entries(reqData).forEach(([key, value]) => {
+      console.log('reqData', key, value);
+      if (value !== undefined && value !== null) {
+        console.log('reqData 2');
+        formData.append(key, value as string | Blob);
+        console.log('reqData 3', formData);
+      }
+    });
+    console.log('kbchbasb 2', formData);
+
+    let response;
+    if (!entityId) {
+      response = await fetchApi('/tags/new', {
+        method: 'POST',
+        body: formData
+      });
+    } else {
+      response = await fetchApi(`/tags/update/${entityId}`, {
+        method: 'PUT',
+        body: formData
+      });
+    }
+    if (response?.success) {
+      dispatch(addEditTagSuccess());
+      dispatch(fetchTagList());
+      return response;
+    } else {
+      const errorMsg = response?.data?.message ?? 'Something Went Wrong1!!';
+      dispatch(addEditTagFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  } catch (error: any) {
+    const errorMsg = error?.message ?? 'Something Went Wrong!!';
+    dispatch(addEditTagFailure(errorMsg));
+    return rejectWithValue(errorMsg);
+  }
 });
 export const fetchSingleTag = createAsyncThunk<
-    any,
-    string | null,
-    { state: RootState }
+  any,
+  string | null,
+  { state: RootState }
 >(
-    'tags/getsingletag',
-    async (entityId, { dispatch, rejectWithValue, getState }) => {
-        try {
-            dispatch(fetchSingleTagStart());
-            const response = await fetchApi(`/tags/single/${entityId}`, { method: "GET" });
-            if (response?.success) {
-                dispatch(fetchSingleTagSuccess(response?.tagdata));
-                return response;
-            } else {
-                let errorMsg = response?.data?.message || "Something Went Wrong";
-                dispatch(fetchSingleTagFailure(errorMsg));
-                return rejectWithValue(errorMsg);
-            }
-        } catch (error: any) {
-            let errorMsg = error?.message || 'Something Went Wrong';
-            dispatch(fetchSingleTagFailure(errorMsg));
-            return rejectWithValue(errorMsg);
-        }
+  'tags/getsingletag',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      dispatch(fetchSingleTagStart());
+      const response = await fetchApi(`/tags/single/${entityId}`, {
+        method: 'GET'
+      });
+      if (response?.success) {
+        dispatch(fetchSingleTagSuccess(response?.tagdata));
+        return response;
+      } else {
+        let errorMsg = response?.data?.message || 'Something Went Wrong';
+        dispatch(fetchSingleTagFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      let errorMsg = error?.message || 'Something Went Wrong';
+      dispatch(fetchSingleTagFailure(errorMsg));
+      return rejectWithValue(errorMsg);
     }
+  }
 );
 
-
 export const deleteTag = createAsyncThunk<any, string, { state: RootState }>(
-    'tag/delete',
-    async (id, { dispatch }) => {
-        dispatch(deleteTagStart());
-        try {
-            const response = await fetchApi(`/tags/delete/${id}`, { method: 'DELETE' });
-            if (response.success) {
-
-                dispatch(deleteTagSuccess(id));
-                dispatch(fetchTagList())
-                toast.success("Tag deleted successfuly")
-                return response
-            } else {
-                let errorMsg = response?.data?.message || "Something Went Wrong";
-                toast.error(errorMsg)
-                dispatch(deleteTagFailure(errorMsg));
-            }
-        } catch (error: any) {
-            dispatch(deleteTagFailure(error.message || 'Failed to delete tag'));
-            toast.error(error.message)
-        }
-    });
-
+  'tag/delete',
+  async (id, { dispatch }) => {
+    dispatch(deleteTagStart());
+    try {
+      const response = await fetchApi(`/tags/delete/${id}`, {
+        method: 'DELETE'
+      });
+      if (response.success) {
+        dispatch(deleteTagSuccess(id));
+        dispatch(fetchTagList());
+        toast.success('Tag deleted successfuly');
+        return response;
+      } else {
+        let errorMsg = response?.data?.message || 'Something Went Wrong';
+        toast.error(errorMsg);
+        dispatch(deleteTagFailure(errorMsg));
+      }
+    } catch (error: any) {
+      dispatch(deleteTagFailure(error.message || 'Failed to delete tag'));
+      toast.error(error.message);
+    }
+  }
+);
 
 const tagSlice = createSlice({
-    name: 'tags',
-    initialState,
-    reducers: {
-        fetchTagStart(state) {
-            state.tagListState.loading = true;
-            state.tagListState.error = null;
-        },
-        fetchTagListSuccess(state, action) {
-            state.tagListState.loading = false;
-            const { data, totalCount } = action.payload;
-            state.tagListState.data = data;
-            state.tagListState.pagination.totalCount = totalCount;
-            state.tagListState.error = null;
-        },
-        fetchTagFailure(state, action) {
-            state.tagListState.loading = false;
-            state.tagListState.error = action.payload;
-        },
-        fetchTagListLoading(state, action) {
-            state.tagListState.loading = action.payload;
-        },
-        setTagData(state, action) {
-            state.singleTagState.data = action.payload;
-        },
-        updateTagData(state, action) {
-            const oldData = state.singleTagState.data;
-            state.singleTagState.data = { ...oldData, ...action.payload };
-        },
-        addEditTagStart(state) {
-            state.singleTagState.loading = true;
-            state.singleTagState.error = null;
-        },
-        addEditTagSuccess(state) {
-            state.singleTagState.loading = false;
-            state.singleTagState.error = null;
-        },
-        addEditTagFailure(state, action) {
-            state.singleTagState.loading = false;
-            state.singleTagState.error = action.payload;
-        },
-        fetchSingleTagStart(state) {
-            state.singleTagState.loading = true;
-            state.singleTagState.error = null;
-        },
-        fetchSingleTagSuccess(state, action) {
-            state.singleTagState.loading = false;
-            state.singleTagState.data = action.payload;
-            state.singleTagState.error = null;
-        },
-        fetchSingleTagFailure(state, action) {
-            state.singleTagState.loading = false;
-            state.singleTagState.error = action.payload;
-        },
-        deleteTagStart(state) {
-            state.singleTagState.loading = true;
-            state.singleTagState.error = null;
-        },
-        deleteTagSuccess(state, action) {
-            state.singleTagState.loading = false;
+  name: 'tags',
+  initialState,
+  reducers: {
+    fetchTagStart(state) {
+      state.tagListState.loading = true;
+      state.tagListState.error = null;
+    },
+    fetchTagListSuccess(state, action) {
+      state.tagListState.loading = false;
+      const { data, totalCount } = action.payload;
+      state.tagListState.data = data;
+      state.tagListState.pagination.totalCount = totalCount;
+      state.tagListState.error = null;
+    },
+    fetchTagFailure(state, action) {
+      state.tagListState.loading = false;
+      state.tagListState.error = action.payload;
+    },
+    fetchTagListLoading(state, action) {
+      state.tagListState.loading = action.payload;
+    },
+    setTagData(state, action) {
+      state.singleTagState.data = action.payload;
+    },
+    updateTagData(state, action) {
+      const oldData = state.singleTagState.data;
 
-        },
-        deleteTagFailure(state, action) {
-            state.singleTagState.loading = false;
-            state.singleTagState.error = action.payload;
-        },
+      const keyFirst = Object.keys(action.payload)[0];
+      console.log('jnckjan', keyFirst);
+      if (keyFirst.includes('.')) {
+        const newData = { ...oldData };
+        setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+        console.log('jnckjan 3', newData);
+        state.singleTagState.data = newData;
+      } else {
+        state.singleTagState.data = { ...oldData, ...action.payload };
+      }
+    },
+    addEditTagStart(state) {
+      state.singleTagState.loading = true;
+      state.singleTagState.error = null;
+    },
+    addEditTagSuccess(state) {
+      state.singleTagState.loading = false;
+      state.singleTagState.error = null;
+    },
+    addEditTagFailure(state, action) {
+      state.singleTagState.loading = false;
+      state.singleTagState.error = action.payload;
+    },
+    fetchSingleTagStart(state) {
+      state.singleTagState.loading = true;
+      state.singleTagState.error = null;
+    },
+    fetchSingleTagSuccess(state, action) {
+      state.singleTagState.loading = false;
+      state.singleTagState.data = action.payload;
+      state.singleTagState.error = null;
+    },
+    fetchSingleTagFailure(state, action) {
+      state.singleTagState.loading = false;
+      state.singleTagState.error = action.payload;
+    },
+    deleteTagStart(state) {
+      state.singleTagState.loading = true;
+      state.singleTagState.error = null;
+    },
+    deleteTagSuccess(state, action) {
+      state.singleTagState.loading = false;
+    },
+    deleteTagFailure(state, action) {
+      state.singleTagState.loading = false;
+      state.singleTagState.error = action.payload;
     }
-})
+  }
+});
 
 export const {
-    fetchTagStart,
-    fetchTagListSuccess,
-    fetchTagFailure,
-    fetchTagListLoading,
-    addEditTagStart,
-    addEditTagSuccess,
-    addEditTagFailure,
-    setTagData,
-    updateTagData,
-    fetchSingleTagStart,
-    fetchSingleTagSuccess,
-    fetchSingleTagFailure,
-    deleteTagStart,
-    deleteTagFailure,
-    deleteTagSuccess
-} = tagSlice.actions
+  fetchTagStart,
+  fetchTagListSuccess,
+  fetchTagFailure,
+  fetchTagListLoading,
+  addEditTagStart,
+  addEditTagSuccess,
+  addEditTagFailure,
+  setTagData,
+  updateTagData,
+  fetchSingleTagStart,
+  fetchSingleTagSuccess,
+  fetchSingleTagFailure,
+  deleteTagStart,
+  deleteTagFailure,
+  deleteTagSuccess
+} = tagSlice.actions;
 
-export default tagSlice.reducer
+export default tagSlice.reducer;
