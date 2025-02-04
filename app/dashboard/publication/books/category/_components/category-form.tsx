@@ -18,6 +18,7 @@ import { Input } from '@/components/ui/input';
 import slugify from 'slugify';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import {
@@ -32,6 +33,8 @@ import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import CustomTextEditor from '@/utils/CustomTextEditor';
+import { debounce } from 'lodash';
+import CustomReactSelect from '@/utils/CustomReactSelect';
 
 export default function CategoryForm() {
   const params = useSearchParams();
@@ -45,6 +48,7 @@ export default function CategoryForm() {
   const [bannerImage, setBannerImage] = React.useState<File | null>(null);
   const [logoImage, setLogoImage] = React.useState<File | null>(null);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
+  const [tagQuery, setTagQuery] = React.useState<string>('');
 
   console.log('The cData value is:', cData);
   const form = useForm({
@@ -58,6 +62,26 @@ export default function CategoryForm() {
       logoImage: ''
     }
   });
+
+  const {
+    tagListState: {
+      loading: tagListLoading,
+      data: tagsList = []
+      // pagination: { totalCount }
+    }
+  } = useAppSelector((state) => state.tags);
+  const debouncedSearchTags = React.useCallback(
+    debounce((query) => {
+      if (query) {
+        dispatch(fetchTagList({ field: 'name', keyword: query }));
+      }
+    }, 800),
+    [dispatch]
+  );
+  const handleSearchTag = (inputValue: string) => {
+    setTagQuery(inputValue);
+    debouncedSearchTags(inputValue);
+  };
 
   useEffect(() => {
     const name = (cData as IPublicationCategory)?.name;
@@ -221,6 +245,23 @@ export default function CategoryForm() {
                                 (cData as IPublicationCategory)?.sequence || ''
                               }
                               onChange={handleInputChange}
+                            />
+                            <CustomReactSelect
+                              options={tagQuery ? tagsList : []}
+                              isMulti
+                              label="Tags"
+                              getOptionLabel={(option) => option.name}
+                              getOptionValue={(option) => option._id}
+                              placeholder="Select Tags For Wisdom List"
+                              onInputChange={handleSearchTag}
+                              onChange={(e: any) =>
+                                handleInputChange({
+                                  target: { name: 'tags', value: e }
+                                })
+                              }
+                              value={
+                                (cData as IPublicationCategory)?.tags || []
+                              }
                             />
                             <CustomTextField
                               name="metaTitle"

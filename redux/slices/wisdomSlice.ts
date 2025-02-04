@@ -13,6 +13,7 @@ export type IWisdomCategory = BaseModel & {
   metaDescription?: string;
   metaKeywords?: string;
   sequence?: number;
+  tags?: ITag[];
   banner_image?: File[];
   logo_image?: File[];
   thumbnail_image?: File[];
@@ -424,6 +425,7 @@ export const addEditWisdomCategory = createAsyncThunk<
     } = getState();
 
     dispatch(addEditWisdomCategoryStart());
+    console.log('This is are Data', data);
 
     if (!data) {
       return rejectWithValue('Please Provide Details');
@@ -435,6 +437,7 @@ export const addEditWisdomCategory = createAsyncThunk<
       slug: data.slug,
       metaTitle: data.metaTitle,
       sequence: data.sequence,
+      tags: data.tags ? data.tags?.map((tag) => tag?._id).join(',') : [],
       metaKeywords: data.metaKeywords,
       metaDescription: data.metaDescription,
       web: data.web ? JSON.stringify(data.web) : undefined,
@@ -444,7 +447,6 @@ export const addEditWisdomCategory = createAsyncThunk<
       active: data.active,
       thumbnail_image: data.thumbnail_image
     };
-
     Object.entries(reqData).forEach(([key, value]) => {
       if (value !== undefined && value !== null) {
         formData.append(key, value as string | Blob);
@@ -492,6 +494,7 @@ export const fetchSingleWisdomCategory = createAsyncThunk<
       const response = await fetchApi(`/wisdom/category/get/${entityId}`, {
         method: 'GET'
       });
+      console.log('rest data', response);
       if (response?.success) {
         dispatch(fetchSingleWisdomCategorySuccess(response.categoryData));
         return response;

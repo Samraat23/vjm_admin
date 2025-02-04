@@ -3,6 +3,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { RootState } from '../store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
+import { ITag } from './tagsSlice';
 
 export type IPublicationCategory = BaseModel & {
   name?: string;
@@ -11,6 +12,7 @@ export type IPublicationCategory = BaseModel & {
   metaDescription?: string;
   metaKeywords?: string;
   sequence?: number;
+  tags?: ITag[];
   banner_image?: File[];
   logo_image?: File[];
   thumbnail_image?: File[];
@@ -148,6 +150,7 @@ export const addEditPublicationCategory = createAsyncThunk<
         slug: data?.slug,
         metaTitle: data?.metaTitle,
         sequence: data?.sequence,
+        tags: data.tags ? data.tags?.map((tag) => tag?._id).join(',') : [],
         metaKeywords: data?.metaKeywords,
         metaDescription: data?.metaDescription,
         web: data?.web ? JSON.stringify(data.web) : undefined,
