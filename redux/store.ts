@@ -6,8 +6,13 @@ import courseReducer from './slices/courseSlice';
 import eventReducer from './slices/eventSlice';
 import wallpaperReducer from './slices/wallpaperSlice';
 import wisdomReducer from './slices/wisdomSlice';
-import tagsReducer from "./slices/tagsSlice";
-import configReducer from "./slices/configSlice";
+import tagsReducer from './slices/tagsSlice';
+import configReducer from './slices/configSlice';
+import settingReducer from './slices/settingSlice';
+import publicationReducer from './slices/publicationSlice';
+import authorReducer from './slices/authorSlice';
+import bookConfig from './slices/bookConfigSlice';
+import publicationConfigReducer from './slices/publicationConfigSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -21,6 +26,11 @@ export const makeStore = () => {
       wisdom: wisdomReducer,
       tags: tagsReducer,
       config: configReducer,
+      settings: settingReducer,
+      publication: publicationReducer,
+      author: authorReducer,
+      ebook: bookConfig,
+      publicationConfig: publicationConfigReducer
     }
   });
 };

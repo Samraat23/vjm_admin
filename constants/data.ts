@@ -281,6 +281,91 @@ export const navItems: NavItem[] = [
     url: '/dashboard/settings',
     icon: 'settings',
     isActive: false,
-    items: []
+    items: [
+      {
+        title: 'General',
+        url: '/dashboard/settings/general',
+        icon: 'settings'
+      }
+    ]
+  },
+  {
+    title: 'Publication',
+    url: '/dashboard/Publication',
+    icon: 'published',
+    isActive: false,
+    items: [
+      {
+        title: 'Books',
+        url: '/dashboard/publication/books',
+        icon: 'book',
+        items: [
+          {
+            title: 'Category',
+            url: '/dashboard/publication/books/category',
+            icon: 'category'
+          },
+          {
+            title: 'Publishing',
+            url: '/dashboard/publication/books/publishing',
+            icon: 'publishing'
+          },
+          {
+            title: 'Author',
+            url: '/dashboard/publication/books/author',
+            icon: 'userPen'
+          },
+          {
+            title: 'Book List',
+            url: '/dashboard/publication/books/List',
+            icon: 'bookList'
+          },
+          {
+            title: 'FAQ',
+            url: '/dashboard/publication/books/faq',
+            icon: 'faq'
+          },
+          {
+            title: 'E-Book Page Details',
+            url: '/dashboard/publication/books/e-book',
+            icon: 'ebook'
+          },
+          {
+            title: 'Sprichula Page Details',
+            url: '/dashboard/publication/books/sprichula',
+            icon: 'sprout'
+          }
+        ]
+      },
+      {
+        title: 'Jeevan Sanchetna',
+        url: '/dashboard/publication/jeevan-sanchetna',
+        icon: 'awareness',
+        items: [
+          {
+            title: 'FAQ',
+            url: '/dashboard/publication/jeevan-sanchetna/fq',
+            icon: 'faq'
+          },
+          {
+            title: 'Magazine',
+            url: '/dashboard/publication/jeevan-sanchetna/magazine',
+            icon: 'newspaper'
+          }
+        ]
+      },
+      {
+        title: 'Other Pages',
+        url: '/dashboard/publication/other',
+        icon: 'pages',
+        items: [
+          {
+            title: 'Publication',
+            url: '/dashboard/publication/other/publicationpage',
+            icon: 'config'
+          }
+        ]
+      }
+    ]
   }
 ];

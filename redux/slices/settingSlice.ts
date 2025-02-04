@@ -6,13 +6,22 @@ import { processNestedFields } from '@/utils/UploadNestedFiles';
 import { fetchApi } from '@/services/utlis/fetchApi';
 
 export type ISetting = BaseModel & {
-  main_logo?: { logo?: string; link?: string };
-  google?: { logo?: string; link?: string };
-  apple?: { logo?: string; link?: string };
-  facebook?: { logo?: string; link?: string };
-  instagram?: { logo?: string; link?: string };
-  youtube?: { logo?: string; link?: string };
-  x?: { logo?: string; link?: string };
+  general: {
+    dark_logo: { type: string };
+    light_logo: { type: String };
+    fav_icon: { type: String };
+    copyright: { type: string };
+  };
+  app: {
+    play_store_link: { type: String };
+    app_store_link: { type: String };
+  };
+  social_links: {
+    facebook: { type: String };
+    instagram: { type: String };
+    youtube: { type: String };
+    x: { type: String };
+  };
 };
 
 const initialState = {
@@ -23,6 +32,35 @@ const initialState = {
   } as BaseState<ISetting | null>
 };
 
+export const fetchSetting = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>('setting/fetchSetting', async (_, { dispatch, rejectWithValue }) => {
+  try {
+    dispatch(fetchSettingStart());
+    console.log('set 1');
+    const response = await fetchApi('/setting/getSetting', {
+      method: 'GET'
+    });
+
+    console.log('set 2', response);
+
+    if (response?.success) {
+      dispatch(fetchSettingSuccess(response.setting));
+      return response.setting;
+    } else {
+      const errorMsg = response?.message ?? 'Failed to fetch settings!';
+      dispatch(fetchSettingFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  } catch (error: any) {
+    const errorMsg = error?.message ?? 'Failed to fetch settings!';
+    dispatch(fetchSettingFailure(errorMsg));
+    return rejectWithValue(errorMsg);
+  }
+});
+
 export const addEditSettingPage = createAsyncThunk<
   any,
   null,
@@ -30,7 +68,7 @@ export const addEditSettingPage = createAsyncThunk<
 >('setting/settingpage', async (_, { dispatch, rejectWithValue, getState }) => {
   try {
     const {
-      config: {
+      settings: {
         settingState: { data }
       }
     } = getState();
@@ -43,22 +81,38 @@ export const addEditSettingPage = createAsyncThunk<
 
     const clonedData = cloneDeep(data);
 
+    console.log('this s a cload data', clonedData);
+
+    console.log('start 1');
+
     if (clonedData) {
+      console.log('start 2');
       const uploadedLogos = await processNestedFields(clonedData);
+      console.log('start 3', uploadedLogos);
       Object.keys(uploadedLogos).forEach((key) => {
-        if (clonedData[key]) clonedData[key].logo = uploadedLogos[key];
+        if (
+          clonedData[key as keyof ISetting] &&
+          typeof clonedData[key as keyof ISetting] === 'object'
+        ) {
+          (clonedData[key as keyof ISetting] as any).logo = uploadedLogos[key];
+        }
       });
+
+      console.log('start 5');
     }
+
+    console.log('start 6');
 
     // Prepare FormData
     const formData = new FormData();
     Object.entries(clonedData).forEach(([key, value]) => {
       if (value !== undefined && value !== null) {
-        formData.append(key, JSON.stringify(value));
+        formData.append(key, value as string | Blob);
       }
     });
 
-    let response = await fetchApi('/config/createSetting', {
+    console.log('this is formData ', formData);
+    let response = await fetchApi('/setting/createOrUpdateSetting', {
       method: 'POST',
       body: formData
     });
@@ -89,7 +143,7 @@ const settingSlice = createSlice({
       state.settingState.error = null;
     },
     addEditSettingSuccess(state) {
-      state.settingState.loading = true;
+      state.settingState.loading = false;
       state.settingState.error = null;
     },
     addEditSettingFailure(state, action) {
@@ -98,6 +152,18 @@ const settingSlice = createSlice({
     },
     setSetting(state, action) {
       state.settingState.data = action.payload;
+    },
+    fetchSettingStart(state) {
+      state.settingState.loading = true;
+      state.settingState.error = null;
+    },
+    fetchSettingSuccess(state, action) {
+      state.settingState.loading = false;
+      state.settingState.data = action.payload;
+    },
+    fetchSettingFailure(state, action) {
+      state.settingState.loading = false;
+      state.settingState.error = action.payload;
     }
   }
 });
@@ -106,5 +172,10 @@ export const {
   addEditSettingFailure,
   addEditSettingPageStart,
   addEditSettingSuccess,
-  setSetting
+  setSetting,
+  fetchSettingStart,
+  fetchSettingSuccess,
+  fetchSettingFailure
 } = settingSlice.actions;
+
+export default settingSlice.reducer;
