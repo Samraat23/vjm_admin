@@ -56,7 +56,7 @@ const Page = () => {
   console.log('The cData value is:', cData);
   const form = useForm({
     defaultValues: {
-      title: '',
+      // title: '',
       name: '',
       slug: '',
       metaTitle: '',
@@ -85,7 +85,6 @@ const Page = () => {
 
   const handleSubmit = () => {
     const requiredFields: (keyof IPrayerConfigPage)[] = [
-      'title',
       'metaTitle',
       'metaDescription',
       'metaKeyword'
@@ -97,7 +96,6 @@ const Page = () => {
 
     if (missingFields.length > 0) {
       const fieldLabels: { [key in keyof IPrayerConfigPage]?: string } = {
-        title: 'title',
         metaTitle: 'metaTitle',
         metaDescription: 'metaDescription',
         metaKeyword: 'metaKeyword'
@@ -177,14 +175,14 @@ const Page = () => {
                       <CardContent>
                         <form className="space-y-8">
                           {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-                          <CustomTextField
+                          {/* <CustomTextField
                             name="title"
                             // control={form.control}
                             label="Title"
                             placeholder="Enter your Title"
                             value={(cData as IPrayerConfigPage)?.title}
                             onChange={handleInputChange}
-                          />
+                          /> */}
                           <CustomTextField
                             name="metaTitle"
                             // control={form.control}
@@ -323,7 +321,7 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                {/* <CustomTextEditor
                                   name="web.desk.title.en"
                                   label="Title"
                                   value={
@@ -339,6 +337,16 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                /> */}
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.desk.title.en"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IPrayerConfigPage)?.web?.desk
+                                      ?.title?.en
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -354,7 +362,7 @@ const Page = () => {
                                 />
                               </div>
                               <div className="space-y-1">
-                                <Label htmlFor="name">Full Description</Label>
+                                {/* <Label htmlFor="name">Full Description</Label>
                                 <Input
                                   name="web.desk.fulldescription.en"
                                   placeholder="Enter your full Description"
@@ -363,6 +371,24 @@ const Page = () => {
                                       ?.fulldescription?.en
                                   }
                                   onChange={handleInputChange}
+                                /> */}
+
+                                <CustomTextEditor
+                                  name="web.desk.fulldescription.en"
+                                  label="Full Description"
+                                  value={
+                                    (cData as IPrayerConfigPage)?.web?.desk
+                                      ?.fulldescription?.en || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.desk.fulldescription.en',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
                                 />
                               </div>
                             </CardContent>
@@ -373,7 +399,7 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                {/* <CustomTextEditor
                                   name="web.mob.title.en"
                                   label="Title"
                                   value={
@@ -389,6 +415,16 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                /> */}
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.mob.title.en"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IPrayerConfigPage)?.web?.mob
+                                      ?.title?.en
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -404,7 +440,7 @@ const Page = () => {
                                 />
                               </div>
                               <div className="space-y-1">
-                                <Label htmlFor="name">Full Description</Label>
+                                {/* <Label htmlFor="name">Full Description</Label>
                                 <Input
                                   name="web.mob.fulldescription.en"
                                   placeholder="Enter your Title"
@@ -413,6 +449,24 @@ const Page = () => {
                                       ?.fulldescription?.en
                                   }
                                   onChange={handleInputChange}
+                                /> */}
+
+                                <CustomTextEditor
+                                  name="web.mob.fulldescription.en"
+                                  label="Full Description"
+                                  value={
+                                    (cData as IPrayerConfigPage)?.web?.mob
+                                      ?.fulldescription?.en || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.mob.fulldescription.en',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
                                 />
                               </div>
                             </CardContent>
@@ -428,7 +482,7 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                {/* <CustomTextEditor
                                   name="web.desk.title.hi"
                                   label="Title"
                                   value={
@@ -444,6 +498,16 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                /> */}
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.desk.title.hi"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IPrayerConfigPage)?.web?.desk
+                                      ?.title?.hi || ''
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -458,6 +522,25 @@ const Page = () => {
                                   onChange={handleInputChange}
                                 />
                               </div>
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="web.desk.fulldescription.hi"
+                                  label="Full Description"
+                                  value={
+                                    (cData as IPrayerConfigPage)?.web?.desk
+                                      ?.fulldescription?.hi || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.desk.fulldescription.hi',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
+                                />
+                              </div>
                             </CardContent>
 
                             <CardHeader className="flex flex-row items-center justify-between">
@@ -466,7 +549,7 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                {/* <CustomTextEditor
                                   name="web.mob.title.hi"
                                   label="Title"
                                   value={
@@ -482,18 +565,47 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                /> */}
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.mob.title.hi"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IPrayerConfigPage)?.web?.mob
+                                      ?.title?.hi
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
                                 <Label htmlFor="name">Description</Label>
                                 <Input
                                   name="web.mob.description.hi"
-                                  placeholder="Enter your Title"
+                                  placeholder="Enter your Description"
                                   value={
                                     (cData as IPrayerConfigPage)?.web?.mob
                                       ?.description?.hi
                                   }
                                   onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="web.mob.fulldescription.hi"
+                                  label="Full Description"
+                                  value={
+                                    (cData as IPrayerConfigPage)?.web?.mob
+                                      ?.fulldescription?.hi || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.mob.fulldescription.hi',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
                                 />
                               </div>
                             </CardContent>

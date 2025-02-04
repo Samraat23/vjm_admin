@@ -51,7 +51,6 @@ export type IWisdomConfigPage = {
   };
 };
 export type IPrayerConfigPage = {
-  title?: string;
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
@@ -429,7 +428,6 @@ export const addEditWisdomConfigPrayer = createAsyncThunk<
 
       const formData = new FormData();
       const reqData: any = {
-        title: clonedData.title,
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
