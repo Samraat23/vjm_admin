@@ -310,7 +310,7 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                {/* <CustomTextEditor
                                   name="web.desk.title.en"
                                   label="Title"
                                   value={
@@ -326,6 +326,16 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                /> */}
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.desk.title.en"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IDetailsConfigPage)?.web?.desk
+                                      ?.title?.en
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -348,7 +358,7 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                {/* <CustomTextEditor
                                   name="web.mob.title.en"
                                   label="Title"
                                   value={
@@ -364,6 +374,16 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                /> */}
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.mob.title.en"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IDetailsConfigPage)?.web?.mob
+                                      ?.title?.en
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -391,7 +411,7 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                {/* <CustomTextEditor
                                   name="web.desk.title.hi"
                                   label="Title"
                                   value={
@@ -407,6 +427,16 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                /> */}
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.desk.title.hi"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IDetailsConfigPage)?.web?.desk
+                                      ?.title?.hi || ''
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -429,7 +459,7 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                {/* <CustomTextEditor
                                   name="web.mob.title.hi"
                                   label="Title"
                                   value={
@@ -445,6 +475,16 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                /> */}
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.mob.title.hi"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IDetailsConfigPage)?.web?.mob
+                                      ?.title?.hi
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">

@@ -72,10 +72,10 @@ const Page = () => {
           type === 'file'
             ? files[0]
             : type === 'checkbox'
-              ? checked
-              : type === 'number'
-                ? Number(value)
-                : value
+            ? checked
+            : type === 'number'
+            ? Number(value)
+            : value
       })
     );
   };
@@ -233,17 +233,17 @@ const Page = () => {
                           <>
                             {typeof (cData as ICategoryConfigPage)?.web
                               ?.web_images?.desk_banner_image === 'string' && (
-                                <>
-                                  <div className="max-h-48 space-y-4">
-                                    <FileViewCard
-                                      existingImageURL={
-                                        (cData as ICategoryConfigPage)?.web
-                                          ?.web_images?.desk_banner_image
-                                      }
-                                    />
-                                  </div>
-                                </>
-                              )}
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as ICategoryConfigPage)?.web
+                                        ?.web_images?.desk_banner_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
                           </>
                         </FormItem>
                         <FormItem className="space-y-3">
@@ -264,22 +264,22 @@ const Page = () => {
                             accept={{ 'image/*': [] }}
                             // maxFiles={2}
                             maxSize={1024 * 1024 * 2}
-                          // multiple
+                            // multiple
                           />
                           <>
                             {typeof (cData as ICategoryConfigPage)?.web
                               ?.web_images?.mob_banner_image === 'string' && (
-                                <>
-                                  <div className="max-h-48 space-y-4">
-                                    <FileViewCard
-                                      existingImageURL={
-                                        (cData as ICategoryConfigPage)?.web
-                                          ?.web_images.mob_banner_image
-                                      }
-                                    />
-                                  </div>
-                                </>
-                              )}
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as ICategoryConfigPage)?.web
+                                        ?.web_images.mob_banner_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
                           </>
                         </FormItem>
                       </div>
@@ -308,7 +308,7 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                {/* <CustomTextEditor
                                   name='web.desk.title.en'
                                   label='Title'
                                   value={
@@ -324,6 +324,16 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                /> */}
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.desk.title.en"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as ICategoryConfigPage)?.web?.desk
+                                      ?.title?.en
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -346,7 +356,7 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                {/* <CustomTextEditor
                                   name="web.mob.title.en"
                                   label="Title"
                                   value={
@@ -362,6 +372,16 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                /> */}
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.mob.title.en"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as ICategoryConfigPage)?.web?.mob
+                                      ?.title?.en
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -389,7 +409,7 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                {/* <CustomTextEditor
                                   name="web.desk.title.hi"
                                   label="Title"
                                   value={
@@ -405,6 +425,16 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                /> */}
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.desk.title.hi"
+                                  placeholder="Enter your title"
+                                  value={
+                                    (cData as ICategoryConfigPage)?.web?.desk
+                                      ?.title?.hi || ''
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -427,7 +457,7 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <CustomTextEditor
+                                {/* <CustomTextEditor
                                   name='web.mob.title.hi'
                                   label='Title'
                                   value={
@@ -443,6 +473,16 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                /> */}
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.mob.title.hi"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as ICategoryConfigPage)?.web?.mob
+                                      ?.title?.hi
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -492,22 +532,22 @@ const Page = () => {
                             accept={{ 'image/*': [] }}
                             // maxFiles={2}
                             maxSize={1024 * 1024 * 2}
-                          // multiple
+                            // multiple
                           />
                           <>
                             {typeof (cData as ICategoryConfigPage)?.app
                               ?.app_images?.app_banner_image === 'string' && (
-                                <>
-                                  <div className="max-h-48 space-y-4">
-                                    <FileCard
-                                      existingImageURL={
-                                        (cData as ICategoryConfigPage)?.app
-                                          ?.app_images?.app_banner_image
-                                      }
-                                    />
-                                  </div>
-                                </>
-                              )}
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileCard
+                                    existingImageURL={
+                                      (cData as ICategoryConfigPage)?.app
+                                        ?.app_images?.app_banner_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
                           </>
                         </FormItem>
                       </div>
@@ -634,6 +674,6 @@ const Page = () => {
       </Card>
     </PageContainer>
   );
-}
+};
 
 export default Page;
