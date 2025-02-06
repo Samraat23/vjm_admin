@@ -398,6 +398,22 @@ export default function PodcastAlbumForm() {
                                       />
                                     </div>
                                     <div className="space-y-1">
+                                      <Label htmlFor="name">
+                                        Short Description
+                                      </Label>
+                                      <Input
+                                        name="trailer.shortDescription.en"
+                                        placeholder="Enter Podcast Album Trailer Short Description"
+                                        // aria-controls={form.control}
+                                        value={
+                                          (cData as IWisdomPodcastAlbum)
+                                            ?.trailer?.shortDescription?.en ||
+                                          ''
+                                        }
+                                        onChange={handleInputChange}
+                                      />
+                                    </div>
+                                    <div className="space-y-1">
                                       <Label htmlFor="name">Duration</Label>
                                       <Input
                                         name="trailer.trailerDuration.en"
@@ -442,6 +458,22 @@ export default function PodcastAlbumForm() {
                                         value={
                                           (cData as IWisdomPodcastAlbum)
                                             ?.trailer?.by?.hi || ''
+                                        }
+                                        onChange={handleInputChange}
+                                      />
+                                    </div>
+                                    <div className="space-y-1">
+                                      <Label htmlFor="name">
+                                        Short Description
+                                      </Label>
+                                      <Input
+                                        name="trailer.shortDescription.hi"
+                                        placeholder="Enter Podcast Album Trailer Short Description"
+                                        // aria-controls={form.control}
+                                        value={
+                                          (cData as IWisdomPodcastAlbum)
+                                            ?.trailer?.shortDescription?.hi ||
+                                          ''
                                         }
                                         onChange={handleInputChange}
                                       />

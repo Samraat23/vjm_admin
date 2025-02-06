@@ -194,6 +194,10 @@ export type IWisdomPodcastAlbum = BaseModel & {
       en: string;
       hi: string;
     };
+    shortDescription: {
+      en: string;
+      hi: string;
+    };
     trailerDuration: {
       en: string;
       hi: string;
