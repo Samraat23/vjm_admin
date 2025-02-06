@@ -10,9 +10,10 @@ import tagsReducer from './slices/tagsSlice';
 import configReducer from './slices/configSlice';
 import settingReducer from './slices/settingSlice';
 import publicationReducer from './slices/publicationSlice';
-import authorReducer from './slices/authorSlice';
+import authorReducer from './slices/publication/authorSlice';
 import bookConfig from './slices/bookConfigSlice';
 import publicationConfigReducer from './slices/publicationConfigSlice';
+import publishersReducer from './slices/publication/publisherSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -30,7 +31,8 @@ export const makeStore = () => {
       publication: publicationReducer,
       author: authorReducer,
       ebook: bookConfig,
-      publicationConfig: publicationConfigReducer
+      publicationConfig: publicationConfigReducer,
+      publishers: publishersReducer
     }
   });
 };
