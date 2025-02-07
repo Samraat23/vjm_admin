@@ -393,7 +393,7 @@ const Page = () => {
                                   placeholder="Enter your Description"
                                   value={
                                     (cData as IWisdomConfigPage)?.web?.mob
-                                      ?.title?.en
+                                      ?.description?.en
                                   }
                                   onChange={handleInputChange}
                                 />
