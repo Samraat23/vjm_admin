@@ -1232,7 +1232,7 @@ const wisdomSlice = createSlice({
       }
     },
     setWisdomPodcastEpisodeData(state, action) {
-      state.singleWisdomListState.data = action.payload;
+      state.singleWisdomPodcastEpisode.data = action.payload;
     },
     updateWisdomPodcastEpisodeData(state, action) {
       const oldData = state.singleWisdomPodcastEpisode.data;
