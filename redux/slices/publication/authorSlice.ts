@@ -61,11 +61,11 @@ export const fetchAuthorList = createAsyncThunk<
       dispatch(fetchAuthorListStart());
       console.log('starte data 2');
       const response = await fetchApi(
-        `/publication/author/all?page=${page}&limit=${pageSize}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/publication/author/all?page=${page || 1}&limit=${
+          pageSize || 10
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       console.log('starte data 3');

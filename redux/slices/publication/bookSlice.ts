@@ -37,12 +37,12 @@ export type IBook = BaseModel & {
   categories?: IPublicationCategory[];
   authors?: IAuthor[];
   publishers?: IPublisher[];
-  book_type: 'ebook' | 'spiritual';
+  book_type?: 'ebook' | 'spiritual';
   spiritual_book?: ISpiritualBook;
-  desk_banner_image?: File[];
-  mob_banner_image?: File[];
-  thumbnail_image?: File[];
-  featured_image?: File[];
+  desk_banner_image?: File[] | string;
+  mob_banner_image?: File[] | string;
+  thumbnail_image?: File[] | string;
+  featured_image?: File[] | string;
   web?: {
     title: {
       en?: string;
@@ -119,33 +119,38 @@ export const addEditBookList = createAsyncThunk<
         title: data.title,
         shortDescription: data.shortDescription,
         slug: data.slug,
+        mrp: data.mrp,
+        selling_price: data.selling_price,
+        edition: data.edition,
+        no_of_pages: data.no_of_pages,
+        rating: data.rating,
+        publish_date: data.publish_date,
         tags: data.tags ? data.tags?.map((tag) => tag?._id).join(',') : [],
         categories: data.tags
           ? data.categories?.map((cat) => cat?._id).join(',')
           : [],
+        authors: data.authors
+          ? data.authors?.map((author) => author?._id).join(',')
+          : [],
+        publishers: data.publishers
+          ? data.publishers?.map((publisher) => publisher?._id).join(',')
+          : [],
         language: data.language,
-        content_type: data.content_type,
-        general_prayer_content_type: data.general_prayer_content_type
-          ? JSON.stringify(data.general_prayer_content_type)
-          : undefined,
-        prefered_content_type: data.prefered_content_type,
-        google_speech: data.google_speech,
-        general_prayer_content: updatedGeneralPrayerContent
-          ? JSON.stringify(updatedGeneralPrayerContent)
-          : undefined,
-        jaago_content: updatedJaagoContent
-          ? JSON.stringify(updatedJaagoContent)
-          : undefined,
+        book_type: data.book_type,
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         metaKeywords: data.metaKeywords,
         web: data.web ? JSON.stringify(data.web) : undefined,
         app: data.app ? JSON.stringify(data.app) : undefined,
-        // logo_image: data.logo_image,
+        spiritual_book: data.spiritual_book
+          ? JSON.stringify(data.spiritual_book)
+          : undefined,
         sequence: data.sequence,
-        banner_image: data.banner_image,
-        active: data.active,
-        thumbnail_image: data.thumbnail_image
+        desk_banner_image: data.desk_banner_image,
+        mob_banner_image: data.mob_banner_image,
+        featured_image: data.featured_image,
+        thumbnail_image: data.thumbnail_image,
+        active: data.active
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -156,12 +161,12 @@ export const addEditBookList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/wisdom/list/create', {
+        response = await fetchApi('/publication/book/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/wisdom/list/update/${entityId}`, {
+        response = await fetchApi(`/publication/book/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -169,7 +174,7 @@ export const addEditBookList = createAsyncThunk<
 
       if (response?.success) {
         dispatch(addEditBookListSuccess());
-        dispatch(fetchWisdomList());
+        dispatch(fetchBookList());
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -184,7 +189,7 @@ export const addEditBookList = createAsyncThunk<
   }
 );
 
-export const fetchWisdomList = createAsyncThunk<
+export const fetchBookList = createAsyncThunk<
   any,
   {
     page?: number;
@@ -196,15 +201,15 @@ export const fetchWisdomList = createAsyncThunk<
   } | void,
   { state: RootState }
 >(
-  'wisdom/fetchWisdomList',
+  'book/fetchBookList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       const { page, pageSize, keyword, field, active, exportData } =
         input || {};
 
-      dispatch(fetchWisdomListStart());
+      dispatch(fetchBookListStart());
       const response = await fetchApi(
-        `/wisdom/list/all?page=${page}&limit=${pageSize}&field=${
+        `/publication/book/all?page=${page || 1}&limit=${pageSize || 5}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -215,13 +220,13 @@ export const fetchWisdomList = createAsyncThunk<
       if (response?.success) {
         if (!input?.exportData) {
           dispatch(
-            fetchWisdomListSuccess({
-              data: response.bookList,
-              totalCount: response.totalWisdomList
+            fetchBookListSuccess({
+              data: response.publicationBookList,
+              totalCount: response.totalWisdomPublicationBooks
             })
           );
         } else {
-          dispatch(fetchWisdomCategoryLoading(false));
+          dispatch(fetchBookExportLoading(false));
         }
 
         // Always return the response data
@@ -231,26 +236,26 @@ export const fetchWisdomList = createAsyncThunk<
       }
     } catch (error: any) {
       const errorMsg = error?.message ?? 'Something Went Wrong!!';
-      dispatch(fetchWisdomListFailure(errorMsg));
+      dispatch(fetchBookListFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
 );
 
-export const fetchSingleWisdomList = createAsyncThunk<
+export const fetchSingleBookList = createAsyncThunk<
   any,
   string | null,
   { state: RootState }
 >(
-  'category/getSingleWisdomList',
+  'book/getSingleBookList',
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
-      dispatch(fetchSingleWisdomCategoryStart());
-      const response = await fetchApi(`/wisdom/list/get/${entityId}`, {
+      dispatch(fetchSingleWisdomListStart());
+      const response = await fetchApi(`/publication/book/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
-        dispatch(fetchSingleWisdomListSuccess(response.listData));
+        dispatch(fetchSingleWisdomListSuccess(response.wisdomBookData));
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';
@@ -269,10 +274,10 @@ const bookSlice = createSlice({
   name: 'book',
   initialState,
   reducers: {
-    setWisdomListData(state, action) {
+    setBookListData(state, action) {
       state.singleBookListState.data = action.payload;
     },
-    updateWisdomListData(state, action) {
+    updateBookListData(state, action) {
       const oldData = state.singleBookListState.data;
       const keyFirst = Object.keys(action.payload)[0];
 
@@ -299,18 +304,18 @@ const bookSlice = createSlice({
       state.singleBookListState.loading = false;
       state.singleBookListState.error = action.payload;
     },
-    fetchWisdomListStart(state) {
+    fetchBookListStart(state) {
       state.bookList.loading = true;
       state.bookList.error = null;
     },
-    fetchWisdomListSuccess(state, action) {
+    fetchBookListSuccess(state, action) {
       state.bookList.loading = false;
       const { data, totalCount } = action.payload;
       state.bookList.data = data;
       state.bookList.pagination.totalCount = totalCount;
       state.bookList.error = null;
     },
-    fetchWisdomListFailure(state, action) {
+    fetchBookListFailure(state, action) {
       state.bookList.loading = false;
       state.bookList.error = action.payload;
     },
@@ -326,21 +331,25 @@ const bookSlice = createSlice({
     fetchSingleWisdomListFailure(state, action) {
       state.singleBookListState.loading = false;
       state.singleBookListState.error = action.payload;
+    },
+    fetchBookExportLoading(state, action) {
+      state.bookList.loading = action.payload;
     }
   }
 });
 
 export const {
-  setWisdomListData,
-  updateWisdomListData,
+  setBookListData,
+  updateBookListData,
   addEditBookListStart,
   addEditBookListSuccess,
   addEditBookListFailure,
-  fetchWisdomListStart,
-  fetchWisdomListSuccess,
-  fetchWisdomListFailure,
+  fetchBookListStart,
+  fetchBookListSuccess,
+  fetchBookListFailure,
   fetchSingleWisdomListStart,
   fetchSingleWisdomListSuccess,
-  fetchSingleWisdomListFailure
+  fetchSingleWisdomListFailure,
+  fetchBookExportLoading
 } = bookSlice.actions;
 export default bookSlice.reducer;

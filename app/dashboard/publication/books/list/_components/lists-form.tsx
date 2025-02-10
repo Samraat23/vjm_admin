@@ -20,13 +20,6 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import {
-  addEditWisdomList,
-  fetchSingleWisdomList,
-  fetchWisdomCategoryList,
-  IWisdom,
-  updateWisdomListData
-} from '@/redux/slices/wisdomSlice';
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
@@ -38,6 +31,15 @@ import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
+import {
+  addEditBookList,
+  fetchSingleBookList,
+  IBook,
+  updateBookListData
+} from '@/redux/slices/publication/bookSlice';
+import { fetchPublicationCategoryList } from '@/redux/slices/publicationSlice';
+import { fetchAuthorList } from '@/redux/slices/publication/authorSlice';
+import { fetchPublisherList } from '@/redux/slices/publication/publisherSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -45,18 +47,32 @@ export default function ListForm() {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const {
-    singleBookListState: { data: wData }
+    singleBookListState: { data: bData }
   } = useAppSelector((state) => state.book);
 
   const {
     tagListState: { loading: tagListLoading, data: tagsList = [] }
   } = useAppSelector((state) => state.tags);
 
-  const [bannerImage, setBannerImage] = React.useState<File | null>(null);
+  const {
+    publicationCategoryList: { data: categoryList = [] }
+  } = useAppSelector((state) => state.publication);
+  const {
+    authorList: { data: authorList = [] }
+  } = useAppSelector((state) => state.author);
+
+  const {
+    publisherListState: { data: publisherList = [] }
+  } = useAppSelector((state) => state.publishers);
+
+  const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(
+    null
+  );
+  const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [featuredImage, setFeaturedImage] = React.useState<File | null>(null);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
 
-  console.log('The bData value is:', wData);
+  console.log('The bData value is:', bData);
 
   // Code for the Multiple Selection on Search For Category DropDown
   const [categoryQuery, setCategoryQuery] = React.useState<string>('');
@@ -64,7 +80,9 @@ export default function ListForm() {
   const debouncedSearchCategory = React.useCallback(
     debounce((query) => {
       if (query) {
-        dispatch(fetchWisdomCategoryList({ field: 'name', keyword: query }));
+        dispatch(
+          fetchPublicationCategoryList({ field: 'name', keyword: query })
+        );
       }
     }, 800),
     [dispatch]
@@ -92,6 +110,40 @@ export default function ListForm() {
     debouncedSearchTags(inputValue);
   };
 
+  // Code for the Multiple Selection on Search For Tags DropDown
+  const [authorQuery, setAuthorQuery] = React.useState<string>('');
+  // Debounced function for searching Tags
+  const debouncedSearchAuthor = React.useCallback(
+    debounce((query) => {
+      if (query) {
+        dispatch(fetchAuthorList({ field: 'name', keyword: query }));
+      }
+    }, 800),
+    [dispatch]
+  );
+  // Handle search input change
+  const handleSearchAuthor = (inputValue: string) => {
+    setAuthorQuery(inputValue);
+    debouncedSearchAuthor(inputValue);
+  };
+
+  // Code for the Multiple Selection on Search For Tags DropDown
+  const [pubisherQuery, setPublisherQuery] = React.useState<string>('');
+  // Debounced function for searching Tags
+  const debouncedSearchPublisher = React.useCallback(
+    debounce((query) => {
+      if (query) {
+        dispatch(fetchPublisherList({ field: 'name', keyword: query }));
+      }
+    }, 800),
+    [dispatch]
+  );
+  // Handle search input change
+  const handleSearchPublisher = (inputValue: string) => {
+    setPublisherQuery(inputValue);
+    debouncedSearchPublisher(inputValue);
+  };
+
   const languageData = [
     { _id: 'hi', name: 'Hindi' },
     { _id: 'en', name: 'English' }
@@ -100,21 +152,20 @@ export default function ListForm() {
   const form = useForm({});
 
   useEffect(() => {
-    const title = (wData as IWisdom)?.title;
+    const title = (bData as IBook)?.title;
     if (title) {
       const generatedSlug = slugify(title, {
         lower: true,
         strict: true,
         trim: true
       });
-      dispatch(updateWisdomListData({ ['slug']: generatedSlug }));
+      dispatch(updateBookListData({ ['slug']: generatedSlug }));
     }
-  }, [(wData as IWisdom)?.title]);
+  }, [(bData as IBook)?.title]);
 
   useEffect(() => {
-    console.log('The useEffect is Called');
     if (entityId) {
-      dispatch(fetchSingleWisdomList(entityId));
+      dispatch(fetchSingleBookList(entityId));
     }
   }, [entityId]);
 
@@ -122,7 +173,7 @@ export default function ListForm() {
     const { name, value, type, files, checked } = e.target;
     console.log('The handleInputChangeValue is:', name, value);
     dispatch(
-      updateWisdomListData({
+      updateBookListData({
         [name]:
           type === 'file'
             ? files[0]
@@ -134,20 +185,17 @@ export default function ListForm() {
       })
     );
   };
-
-  console.log('The WData value is:', wData);
   const handleSubmit = () => {
-    const requiredFields: (keyof IWisdom)[] = ['title', 'slug', 'content_type'];
+    const requiredFields: (keyof IBook)[] = ['title', 'slug'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IWisdom)?.[field]
+      (field) => !(bData as IBook)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IWisdom]?: string } = {
+      const fieldLabels: { [key in keyof IBook]?: string } = {
         title: 'Title',
-        slug: 'Slug',
-        content_type: 'Content Type'
+        slug: 'Slug'
       };
 
       const missingFieldLabels = missingFields.map(
@@ -160,9 +208,9 @@ export default function ListForm() {
     }
 
     try {
-      dispatch(addEditWisdomList(entityId || null)).then((response: any) => {
+      dispatch(addEditBookList(entityId || null)).then((response: any) => {
         if (!response?.error) {
-          router.push('/dashboard/wisdom/list');
+          router.push('/dashboard/publication/books/list');
           toast.success(response?.payload?.message);
         } else {
           toast.error(response.payload);
@@ -172,8 +220,6 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log('The wData value is:', wData);
 
   return (
     <PageContainer scrollable>
@@ -228,7 +274,7 @@ export default function ListForm() {
                             label="Title"
                             required={true}
                             placeholder="Enter your Book List title"
-                            value={(wData as IWisdom)?.title}
+                            value={(bData as IBook)?.title}
                             onChange={handleInputChange}
                           />
                           <CustomTextField
@@ -237,7 +283,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Slug"
                             placeholder="Enter your Slug"
-                            value={(wData as IWisdom)?.slug}
+                            value={(bData as IBook)?.slug}
                             onChange={handleInputChange}
                           />
                           <CustomTextField
@@ -246,7 +292,7 @@ export default function ListForm() {
                             label="Short Description"
                             required={true}
                             placeholder="Enter your Book List Short Description"
-                            value={(wData as IWisdom)?.shortDescription}
+                            value={(bData as IBook)?.shortDescription}
                             onChange={handleInputChange}
                           />
 
@@ -257,7 +303,7 @@ export default function ListForm() {
                               label="Maximum Retail Price"
                               required={true}
                               placeholder="Enter your Book MRP"
-                              value={(wData as IWisdom)?.shortDescription}
+                              value={(bData as IBook)?.mrp}
                               type="number"
                               onChange={handleInputChange}
                             />
@@ -268,7 +314,7 @@ export default function ListForm() {
                               required={true}
                               placeholder="Enter your Book Selling Price"
                               type="number"
-                              value={(wData as IWisdom)?.shortDescription}
+                              value={(bData as IBook)?.selling_price}
                               onChange={handleInputChange}
                             />
                           </div>
@@ -278,7 +324,7 @@ export default function ListForm() {
                               // control={form.control}
                               label="Edition"
                               placeholder="Enter your Book Edition"
-                              value={(wData as IWisdom)?.metaTitle}
+                              value={(bData as IBook)?.edition}
                               onChange={handleInputChange}
                             />
                             <CustomTextField
@@ -286,7 +332,7 @@ export default function ListForm() {
                               // control={form.control}
                               label="Number of Pages"
                               placeholder="Enter your Book Number of Pages"
-                              value={(wData as IWisdom)?.metaTitle}
+                              value={(bData as IBook)?.no_of_pages}
                               type="number"
                               onChange={handleInputChange}
                             />
@@ -297,7 +343,7 @@ export default function ListForm() {
                               // control={form.control}
                               label="SKU Code"
                               placeholder="Enter your Book SKU Code"
-                              value={(wData as IWisdom)?.metaTitle}
+                              value={(bData as IBook)?.sku_code}
                               type="number"
                               onChange={handleInputChange}
                             />
@@ -306,7 +352,7 @@ export default function ListForm() {
                               // control={form.control}
                               label="ISBN Code"
                               placeholder="Enter your Book ISBN Code"
-                              value={(wData as IWisdom)?.metaTitle}
+                              value={(bData as IBook)?.isbn_code}
                               type="number"
                               onChange={handleInputChange}
                             />
@@ -318,7 +364,7 @@ export default function ListForm() {
                               label="Sequence"
                               placeholder="Enter your Sequence"
                               type="number"
-                              value={(wData as IWisdom)?.sequence || ''}
+                              value={(bData as IBook)?.sequence || ''}
                               onChange={handleInputChange}
                             />
                             <CustomTextField
@@ -327,27 +373,25 @@ export default function ListForm() {
                               label="Rating Out of Five"
                               placeholder="Enter your Sequence"
                               type="number"
-                              value={(wData as IWisdom)?.sequence || ''}
+                              value={(bData as IBook)?.rating || ''}
                               onChange={handleInputChange}
                             />
                           </div>
                           <CustomTextField
-                            name="publish"
+                            name="publish_date"
                             // control={form.control}
                             label="Publish Date"
                             placeholder="Enter your Sequence"
                             type="date"
-                            value={(wData as IWisdom)?.sequence || ''}
+                            value={(bData as IBook)?.publish_date || ''}
                             onChange={handleInputChange}
                           />
                           <CustomDropdown
                             label="Book Language"
                             name="language"
                             placeholder="Select Book Language"
-                            value={(wData as IWisdom)?.prefered_language || ''}
-                            defaultValue={
-                              (wData as IWisdom)?.prefered_language || ''
-                            }
+                            value={(bData as IBook)?.language || ''}
+                            defaultValue={(bData as IBook)?.language || ''}
                             data={languageData}
                             onChange={(value) =>
                               handleInputChange({
@@ -371,7 +415,7 @@ export default function ListForm() {
                                 target: { name: 'tags', value: e }
                               })
                             }
-                            value={(wData as IWisdom)?.tags || []}
+                            value={(bData as IBook)?.tags || []}
                           />
                           <CustomReactSelect
                             options={categoryQuery ? categoryList : []}
@@ -386,37 +430,37 @@ export default function ListForm() {
                                 target: { name: 'categories', value: e }
                               })
                             }
-                            value={(wData as IWisdom)?.categories || []}
+                            value={(bData as IBook)?.categories || []}
                           />
                           <CustomReactSelect
-                            options={categoryQuery ? categoryList : []}
+                            options={authorQuery ? authorList : []}
                             isMulti
                             label="Author"
                             getOptionLabel={(option) => option.name}
                             getOptionValue={(option) => option._id}
                             placeholder="Search keyword to Select Book Author"
-                            onInputChange={handleSearchCategory}
+                            onInputChange={handleSearchAuthor}
                             onChange={(e: any) =>
                               handleInputChange({
-                                target: { name: 'categories', value: e }
+                                target: { name: 'authors', value: e }
                               })
                             }
-                            value={(wData as IWisdom)?.categories || []}
+                            value={(bData as IBook)?.authors || []}
                           />
                           <CustomReactSelect
-                            options={categoryQuery ? categoryList : []}
+                            options={pubisherQuery ? publisherList : []}
                             isMulti
                             label="Publisher"
                             getOptionLabel={(option) => option.name}
                             getOptionValue={(option) => option._id}
                             placeholder="Select Keyword to Select Book Publisher"
-                            onInputChange={handleSearchCategory}
+                            onInputChange={handleSearchPublisher}
                             onChange={(e: any) =>
                               handleInputChange({
-                                target: { name: 'categories', value: e }
+                                target: { name: 'publishers', value: e }
                               })
                             }
-                            value={(wData as IWisdom)?.categories || []}
+                            value={(bData as IBook)?.publishers || []}
                           />
                           <CustomDropdown
                             // control={form.control}
@@ -424,10 +468,8 @@ export default function ListForm() {
                             name="book_type"
                             required={true}
                             placeholder="Select Book Type"
-                            value={(wData as IWisdom)?.content_type}
-                            defaultValue={
-                              (wData as IWisdom)?.content_type || ''
-                            }
+                            value={(bData as IBook)?.book_type}
+                            defaultValue={(bData as IBook)?.book_type || ''}
                             data={[
                               { _id: 'ebook', name: 'E-Book' },
                               { _id: 'spiritual', name: 'Spiritual' }
@@ -435,42 +477,48 @@ export default function ListForm() {
                             onChange={(value) =>
                               handleInputChange({
                                 target: {
-                                  name: 'content_type',
+                                  name: 'book_type',
                                   value: value.value
                                 }
                               })
                             }
                           />
 
-                          {(wData as IWisdom)?.content_type === 'spiritual' && (
+                          {(bData as IBook)?.book_type === 'spiritual' && (
                             <div className="space-y-1">
                               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                                 <CustomTextField
-                                  name="spiritual.height"
+                                  name="spiritual_book.height"
                                   // control={form.control}
                                   label="Book Height"
                                   required={true}
                                   placeholder="Enter your Book Height"
-                                  value={(wData as IWisdom)?.shortDescription}
+                                  value={
+                                    (bData as IBook)?.spiritual_book?.height
+                                  }
                                   onChange={handleInputChange}
                                 />
                                 <CustomTextField
-                                  name="spiritual.width"
+                                  name="spiritual_book.width"
                                   // control={form.control}
                                   label="Book Width"
                                   required={true}
                                   placeholder="Enter your Book Width"
-                                  value={(wData as IWisdom)?.shortDescription}
+                                  value={
+                                    (bData as IBook)?.spiritual_book?.width
+                                  }
                                   onChange={handleInputChange}
                                 />
                               </div>
                               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                                 <CustomTextField
-                                  name="spiritual.weight"
+                                  name="spiritual_book.weight"
                                   // control={form.control}
                                   label="Book Weight"
                                   placeholder="Enter your Book Weight"
-                                  value={(wData as IWisdom)?.metaTitle}
+                                  value={
+                                    (bData as IBook)?.spiritual_book?.weight
+                                  }
                                   onChange={handleInputChange}
                                 />
                               </div>
@@ -482,7 +530,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Meta Title"
                             placeholder="Enter your Meta Title"
-                            value={(wData as IWisdom)?.metaTitle}
+                            value={(bData as IBook)?.metaTitle}
                             onChange={handleInputChange}
                           />
                           <CustomTextField
@@ -490,7 +538,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Meta Description"
                             placeholder="Enter your Meta Description"
-                            value={(wData as IWisdom)?.metaDescription}
+                            value={(bData as IBook)?.metaDescription}
                             onChange={handleInputChange}
                           />
                           <CustomTextField
@@ -498,19 +546,19 @@ export default function ListForm() {
                             // control={form.control}
                             label="Meta keywords"
                             placeholder="Enter your Meta Keywords"
-                            value={(wData as IWisdom)?.metaKeywords || ''}
+                            value={(bData as IBook)?.metaKeywords || ''}
                             onChange={handleInputChange}
                           />
 
                           <FormItem className="space-y-3">
-                            <FormLabel>Banner Image</FormLabel>
+                            <FormLabel>Desk Banner Image</FormLabel>
                             <FileUploader
-                              value={bannerImage ? [bannerImage] : []}
+                              value={deskBannerImage ? [deskBannerImage] : []}
                               onValueChange={(newFiles: any) => {
-                                setBannerImage(newFiles[0] || null);
+                                setDeskBannerImage(newFiles[0] || null);
                                 handleInputChange({
                                   target: {
-                                    name: 'banner_image',
+                                    name: 'desk_banner_image',
                                     type: 'file',
                                     files: newFiles
                                   }
@@ -520,13 +568,14 @@ export default function ListForm() {
                               maxSize={1024 * 1024 * 2}
                             />{' '}
                             <>
-                              {typeof (wData as IWisdom)?.banner_image ===
+                              {typeof (bData as IBook)?.desk_banner_image ===
                                 'string' && (
                                 <>
                                   <div className="max-h-48 space-y-4">
                                     <FileViewCard
                                       existingImageURL={
-                                        (wData as IWisdom)?.banner_image
+                                        (bData as IBook)?.desk_banner_image ||
+                                        ''
                                       }
                                     />
                                   </div>
@@ -534,30 +583,73 @@ export default function ListForm() {
                               )}
                             </>
                           </FormItem>
-                          {/* <FormItem className="space-y-3">
-                                                            <FormLabel>Logo Image</FormLabel>
-                                                            <FileUploader
-                                                                value={logoImage ? [logoImage] : []}
-                                                                onValueChange={(newFiles: any) => {
-                                                                    setLogoImage(newFiles[0] || null);
-                                                                    handleInputChange({ target: { name: 'logo_image', type: 'file', files: newFiles } });
-                                                                }}
-                                                                // onUpload={handleInputChange}
-                                                                accept={{ 'image/*': [] }}
-                                                                // maxFiles={2}
-                                                                maxSize={1024 * 1024 * 2}
-                                                            // multiple
-                                                            />
-                                                             <>
-                                                                {typeof (wData as IWisdom)?.logo_image === "string" && (<>
-                                                                    <div className="max-h-48 space-y-4">
-                                                                        <FileViewCard
-                                                                            existingImageURL={(wData as IWisdom)?.logo_image }
-                                                                        />
-                                                                    </div>
-                                                                </>)}
-                                                            </>
-                                                        </FormItem> */}
+                          <FormItem className="space-y-3">
+                            <FormLabel>Mobile Banner Image (Website)</FormLabel>
+                            <FileUploader
+                              value={mobBannerImage ? [mobBannerImage] : []}
+                              onValueChange={(newFiles: any) => {
+                                setMobBannerImage(newFiles[0] || null);
+                                handleInputChange({
+                                  target: {
+                                    name: 'mob_banner_image',
+                                    type: 'file',
+                                    files: newFiles
+                                  }
+                                });
+                              }}
+                              accept={{ 'image/*': [] }}
+                              maxSize={1024 * 1024 * 2}
+                            />{' '}
+                            <>
+                              {typeof (bData as IBook)?.mob_banner_image ===
+                                'string' && (
+                                <>
+                                  <div className="max-h-48 space-y-4">
+                                    <FileViewCard
+                                      existingImageURL={
+                                        (bData as IBook)?.mob_banner_image || ''
+                                      }
+                                    />
+                                  </div>
+                                </>
+                              )}
+                            </>
+                          </FormItem>
+                          <FormItem className="space-y-3">
+                            <FormLabel>Featured Image</FormLabel>
+                            <FileUploader
+                              value={featuredImage ? [featuredImage] : []}
+                              onValueChange={(newFiles: any) => {
+                                setFeaturedImage(newFiles[0] || null);
+                                handleInputChange({
+                                  target: {
+                                    name: 'featured_image',
+                                    type: 'file',
+                                    files: newFiles
+                                  }
+                                });
+                              }}
+                              // onUpload={handleInputChange}
+                              accept={{ 'image/*': [] }}
+                              // maxFiles={2}
+                              maxSize={1024 * 1024 * 2}
+                              // multiple
+                            />
+                            <>
+                              {typeof (bData as IBook)?.featured_image ===
+                                'string' && (
+                                <>
+                                  <div className="max-h-48 space-y-4">
+                                    <FileViewCard
+                                      existingImageURL={
+                                        (bData as IBook)?.featured_image
+                                      }
+                                    />
+                                  </div>
+                                </>
+                              )}
+                            </>
+                          </FormItem>
                           <FormItem className="space-y-3">
                             <FormLabel>Thumbnail Image</FormLabel>
                             <FileUploader
@@ -579,13 +671,13 @@ export default function ListForm() {
                               // multiple
                             />
                             <>
-                              {typeof (wData as IWisdom)?.thumbnail_image ===
+                              {typeof (bData as IBook)?.thumbnail_image ===
                                 'string' && (
                                 <>
                                   <div className="max-h-48 space-y-4">
                                     <FileCard
                                       existingImageURL={
-                                        (wData as IWisdom)?.thumbnail_image
+                                        (bData as IBook)?.thumbnail_image
                                       }
                                     />
                                   </div>
@@ -606,7 +698,7 @@ export default function ListForm() {
                       <CardTitle>BOOK LIST WEB STATUS</CardTitle>
                       <Switch
                         className="!m-0"
-                        checked={(wData as IWisdom)?.web?.active}
+                        checked={(bData as IBook)?.web?.active}
                         // onCheckedChange={handleToggle}
                         onCheckedChange={(checked: any) =>
                           handleInputChange({
@@ -642,41 +734,36 @@ export default function ListForm() {
                             <div className="space-y-1">
                               <Label htmlFor="name">Title</Label>
                               <Input
-                                name="web.general_prayer.title.en"
+                                name="web.title.en"
                                 placeholder="Enter your Title"
-                                value={
-                                  (wData as IWisdom)?.web?.general_prayer?.title
-                                    ?.en || ''
-                                }
+                                value={(bData as IBook)?.web?.title?.en || ''}
                                 onChange={handleInputChange}
                               />
                             </div>
                             <div className="space-y-1">
                               <Label htmlFor="name">Short Description</Label>
                               <Input
-                                name="web.general_prayer.shortDescription.en"
+                                name="web.shortDescription.en"
                                 placeholder="Enter your Short Description"
                                 // aria-controls={form.control}
                                 value={
-                                  (wData as IWisdom)?.web?.general_prayer
-                                    ?.shortDescription?.en
+                                  (bData as IBook)?.web?.shortDescription?.en
                                 }
                                 onChange={handleInputChange}
                               />
                             </div>
                             <div className="space-y-1">
                               <CustomTextEditor
-                                name="web.general_prayer.description.en"
+                                name="web.description.en"
                                 label="Description"
                                 value={
-                                  (wData as IWisdom)?.web?.general_prayer
-                                    ?.description?.en || ''
+                                  (bData as IBook)?.web?.description?.en || ''
                                 }
                                 required={false}
                                 onChange={(value) =>
                                   handleInputChange({
                                     target: {
-                                      name: 'web.general_prayer.description.en',
+                                      name: 'web.description.en',
                                       value: value,
                                       type: 'text'
                                     }
@@ -694,41 +781,36 @@ export default function ListForm() {
                             <div className="space-y-1">
                               <Label htmlFor="name">Title</Label>
                               <Input
-                                name="web.general_prayer.title.en"
+                                name="web.title.hi"
                                 placeholder="Enter your Title"
-                                value={
-                                  (wData as IWisdom)?.web?.general_prayer?.title
-                                    ?.en || ''
-                                }
+                                value={(bData as IBook)?.web?.title?.hi || ''}
                                 onChange={handleInputChange}
                               />
                             </div>
                             <div className="space-y-1">
                               <Label htmlFor="name">Short Description</Label>
                               <Input
-                                name="web.general_prayer.shortDescription.en"
+                                name="web.shortDescription.hi"
                                 placeholder="Enter your Short Description"
                                 // aria-controls={form.control}
                                 value={
-                                  (wData as IWisdom)?.web?.general_prayer
-                                    ?.shortDescription?.en
+                                  (bData as IBook)?.web?.shortDescription?.hi
                                 }
                                 onChange={handleInputChange}
                               />
                             </div>
                             <div className="space-y-1">
                               <CustomTextEditor
-                                name="web.general_prayer.description.en"
+                                name="web.description.hi"
                                 label="Description"
                                 value={
-                                  (wData as IWisdom)?.web?.general_prayer
-                                    ?.description?.en || ''
+                                  (bData as IBook)?.web?.description?.hi || ''
                                 }
                                 required={false}
                                 onChange={(value) =>
                                   handleInputChange({
                                     target: {
-                                      name: 'web.general_prayer.description.en',
+                                      name: 'web.description.hi',
                                       value: value,
                                       type: 'text'
                                     }
@@ -750,13 +832,13 @@ export default function ListForm() {
                       <CardTitle>BOOK LIST APP STATUS</CardTitle>
                       <Switch
                         className="!m-0"
-                        checked={(wData as IWisdom)?.web?.active}
+                        checked={(bData as IBook)?.web?.active}
                         // onCheckedChange={handleToggle}
                         onCheckedChange={(checked: any) =>
                           handleInputChange({
                             target: {
                               type: 'checkbox',
-                              name: 'web.active',
+                              name: 'app.active',
                               checked
                             }
                           })
@@ -786,41 +868,36 @@ export default function ListForm() {
                             <div className="space-y-1">
                               <Label htmlFor="name">Title</Label>
                               <Input
-                                name="web.general_prayer.title.en"
+                                name="app.title.en"
                                 placeholder="Enter your Title"
-                                value={
-                                  (wData as IWisdom)?.web?.general_prayer?.title
-                                    ?.en || ''
-                                }
+                                value={(bData as IBook)?.app?.title?.en || ''}
                                 onChange={handleInputChange}
                               />
                             </div>
                             <div className="space-y-1">
                               <Label htmlFor="name">Short Description</Label>
                               <Input
-                                name="web.general_prayer.shortDescription.en"
+                                name="app.shortDescription.en"
                                 placeholder="Enter your Short Description"
                                 // aria-controls={form.control}
                                 value={
-                                  (wData as IWisdom)?.web?.general_prayer
-                                    ?.shortDescription?.en
+                                  (bData as IBook)?.app?.shortDescription?.en
                                 }
                                 onChange={handleInputChange}
                               />
                             </div>
                             <div className="space-y-1">
                               <CustomTextEditor
-                                name="web.general_prayer.description.en"
+                                name="app.description.en"
                                 label="Description"
                                 value={
-                                  (wData as IWisdom)?.web?.general_prayer
-                                    ?.description?.en || ''
+                                  (bData as IBook)?.app?.description?.en || ''
                                 }
                                 required={false}
                                 onChange={(value) =>
                                   handleInputChange({
                                     target: {
-                                      name: 'web.general_prayer.description.en',
+                                      name: 'app.description.en',
                                       value: value,
                                       type: 'text'
                                     }
@@ -838,41 +915,36 @@ export default function ListForm() {
                             <div className="space-y-1">
                               <Label htmlFor="name">Title</Label>
                               <Input
-                                name="web.general_prayer.title.en"
+                                name="app.title.hi"
                                 placeholder="Enter your Title"
-                                value={
-                                  (wData as IWisdom)?.web?.general_prayer?.title
-                                    ?.en || ''
-                                }
+                                value={(bData as IBook)?.app?.title?.hi || ''}
                                 onChange={handleInputChange}
                               />
                             </div>
                             <div className="space-y-1">
                               <Label htmlFor="name">Short Description</Label>
                               <Input
-                                name="web.general_prayer.shortDescription.en"
+                                name="app.shortDescription.hi"
                                 placeholder="Enter your Short Description"
                                 // aria-controls={form.control}
                                 value={
-                                  (wData as IWisdom)?.web?.general_prayer
-                                    ?.shortDescription?.en
+                                  (bData as IBook)?.app?.shortDescription?.hi
                                 }
                                 onChange={handleInputChange}
                               />
                             </div>
                             <div className="space-y-1">
                               <CustomTextEditor
-                                name="web.general_prayer.description.en"
+                                name="app.description.hi"
                                 label="Description"
                                 value={
-                                  (wData as IWisdom)?.web?.general_prayer
-                                    ?.description?.en || ''
+                                  (bData as IBook)?.app?.description?.hi || ''
                                 }
                                 required={false}
                                 onChange={(value) =>
                                   handleInputChange({
                                     target: {
-                                      name: 'web.general_prayer.description.en',
+                                      name: 'app.description.hi',
                                       value: value,
                                       type: 'text'
                                     }

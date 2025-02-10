@@ -20,6 +20,11 @@ import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import WisdomListTable from './list-tables';
 import BookListTable from './list-tables';
+import {
+  fetchBookList,
+  IBook,
+  setBookListData
+} from '@/redux/slices/publication/bookSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -40,19 +45,19 @@ export default function BookListPage({
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
 
   const {
-    wisdomList: {
-      loading: wisdomListLoading,
-      data: wisdomData = [],
+    bookList: {
+      loading: bookListLoading,
+      data: bookData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.wisdom);
+  } = useAppSelector((state) => state.book);
 
   useEffect(() => {
-    dispatch(fetchWisdomList({ page, pageSize }));
-    dispatch(setWisdomListData(null));
+    dispatch(fetchBookList({ page, pageSize }));
+    dispatch(setBookListData(null));
   }, [page, pageSize]);
 
-  const wisdomList: IWisdom[] = wisdomData;
+  const booklist: IBook[] = bookData;
 
   const handleSearch = () => {
     if (!field || !keyword) {
@@ -60,12 +65,12 @@ export default function BookListPage({
         'Both Keyword and Field is required to Search with Keyword'
       );
     }
-    dispatch(fetchWisdomList({ page, pageSize, keyword, field, active }));
+    dispatch(fetchBookList({ page, pageSize, keyword, field, active }));
   };
 
   const handleExport = async () => {
     dispatch(
-      fetchWisdomList({
+      fetchBookList({
         page,
         pageSize,
         keyword,
@@ -77,7 +82,7 @@ export default function BookListPage({
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong");
       }
-      const allWisodmList = response.payload?.wisdomList;
+      const allWisodmList = response.payload?.publicationBookList;
       const fileType =
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
@@ -161,7 +166,7 @@ export default function BookListPage({
           </div>
           <Separator />
           <BookListTable
-            data={wisdomList}
+            data={booklist}
             totalData={totalCount}
             handleSearch={handleSearch}
           />

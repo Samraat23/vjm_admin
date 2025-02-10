@@ -8,13 +8,14 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
+import { IBook } from '@/redux/slices/publication/bookSlice';
 import { IWisdom } from '@/redux/slices/wisdomSlice';
 import { Edit, MoreHorizontal, Trash } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: IWisdom;
+  data: IBook;
 }
 
 export const CellAction: React.FC<CellActionProps> = ({ data }) => {
@@ -45,7 +46,9 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
 
           <DropdownMenuItem
             onClick={() =>
-              router.push(`/dashboard/wisdom/list/edit?id=${data._id}`)
+              router.push(
+                `/dashboard/publication/books/list/edit?id=${data._id}`
+              )
             }
           >
             <Edit className="mr-2 h-4 w-4" /> Update

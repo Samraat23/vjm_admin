@@ -18,13 +18,18 @@ import {
   STATUS_OPTIONS,
   useListTableFilters
 } from './use-lists-table-filters';
+import {
+  addEditBookList,
+  IBook,
+  updateBookListData
+} from '@/redux/slices/publication/bookSlice';
 
 export default function BookListTable({
   data,
   totalData,
   handleSearch
 }: {
-  data: IWisdom[];
+  data: IBook[];
   totalData: number;
   handleSearch: any;
 }) {
@@ -41,7 +46,7 @@ export default function BookListTable({
     setSearchQuery
   } = useListTableFilters();
 
-  const columns: ColumnDef<IWisdom>[] = [
+  const columns: ColumnDef<IBook>[] = [
     // {
     //     id: 'select',
     //     header: ({ table }) => (
@@ -92,9 +97,9 @@ export default function BookListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateWisdomListData(updatedData));
+            dispatch(updateBookListData(updatedData));
             const result = await dispatch(
-              addEditWisdomList(row.original._id || null)
+              addEditBookList(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {

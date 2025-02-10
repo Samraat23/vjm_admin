@@ -58,6 +58,7 @@ export const fetchPublisherList = createAsyncThunk<
       const { page, pageSize, keyword, field, active, exportData } =
         input || {};
 
+      console.log('The page and pageSize value is:', page, pageSize);
       dispatch(fetchPublisherStart());
       const response = await fetchApi(
         `/publication/publisher/all?page=${page || 1}&limit=${
