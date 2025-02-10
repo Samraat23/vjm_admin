@@ -44,6 +44,10 @@ const Page = () => {
   );
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
+  const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
+  const [appThumbnailImage, setAppThumbnailImage] = React.useState<File | null>(
+    null
+  );
 
   useEffect(() => {
     dispatch(fetchEbook(null));
@@ -291,6 +295,42 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
+                        <FormItem className="space-y-3">
+                          <FormLabel>Thumbnail Image (Web)</FormLabel>
+                          <FileUploader
+                            value={thumbnailImage ? [thumbnailImage] : []}
+                            onValueChange={(newFiles: any) => {
+                              setThumbnailImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'web.web_images.thumbnail_image',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            // onUpload={handleInputChange}
+                            accept={{ 'image/*': [] }}
+                            // maxFiles={2}
+                            maxSize={1024 * 1024 * 2}
+                            // multiple
+                          />
+                          <>
+                            {typeof (cData as IEbookConfigPage)?.web?.web_images
+                              ?.thumbnail_image === 'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as IEbookConfigPage)?.web
+                                        ?.web_images.thumbnail_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
                       </div>
 
                       <Tabs defaultValue="English" className="mt-4 w-full">
@@ -391,6 +431,20 @@ const Page = () => {
                                   }
                                 />
                               </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">
+                                  Config Card Description
+                                </Label>
+                                <Input
+                                  name="web.desk.configCardDescription.en"
+                                  placeholder="Enter Config Card Description"
+                                  value={
+                                    (cData as IEbookConfigPage)?.web?.desk
+                                      ?.configCardDescription?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
                             </CardContent>
 
                             <CardHeader className="flex flex-row items-center justify-between">
@@ -435,6 +489,20 @@ const Page = () => {
                                   value={
                                     (cData as IEbookConfigPage)?.web?.mob
                                       ?.description?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">
+                                  Config Card Description
+                                </Label>
+                                <Input
+                                  name="web.mob.configCardDescription.en"
+                                  placeholder="Enter your Config Description"
+                                  value={
+                                    (cData as IEbookConfigPage)?.web?.mob
+                                      ?.configCardDescription?.en
                                   }
                                   onChange={handleInputChange}
                                 />
@@ -505,6 +573,20 @@ const Page = () => {
                                 />
                               </div>
                               <div className="space-y-1">
+                                <Label htmlFor="name">
+                                  Config Card Description
+                                </Label>
+                                <Input
+                                  name="web.desk.configCardDescription.hi"
+                                  placeholder="Enter your Config Card Description"
+                                  value={
+                                    (cData as IEbookConfigPage)?.web?.desk
+                                      ?.configCardDescription?.hi || ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
                                 <CustomTextEditor
                                   name="web.desk.fulldescription.hi"
                                   label="Full Description"
@@ -550,6 +632,20 @@ const Page = () => {
                                   value={
                                     (cData as IEbookConfigPage)?.web?.mob
                                       ?.description?.hi
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">
+                                  Config Card Description
+                                </Label>
+                                <Input
+                                  name="web.mob.configCardDescription.hi"
+                                  placeholder="Enter your Config Card Description"
+                                  value={
+                                    (cData as IEbookConfigPage)?.web?.mob
+                                      ?.configCardDescription?.hi
                                   }
                                   onChange={handleInputChange}
                                 />
@@ -626,6 +722,42 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
+                        <FormItem className="space-y-3">
+                          <FormLabel>Application Thumbnail Image</FormLabel>
+                          <FileUploader
+                            value={appThumbnailImage ? [appThumbnailImage] : []}
+                            onValueChange={(newFiles: any) => {
+                              setAppThumbnailImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'app.app_images.app_thumbnail_image',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            // onUpload={handleInputChange}
+                            accept={{ 'image/*': [] }}
+                            // maxFiles={2}
+                            maxSize={1024 * 1024 * 2}
+                            // multiple
+                          />
+                          <>
+                            {typeof (cData as IEbookConfigPage)?.app?.app_images
+                              ?.app_thumbnail_image === 'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileCard
+                                    existingImageURL={
+                                      (cData as IEbookConfigPage)?.app
+                                        ?.app_images?.app_thumbnail_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
                       </div>
                       <Tabs defaultValue="English" className="mt-4 w-full">
                         <TabsList className="flex w-full space-x-2 p-0">
@@ -682,6 +814,20 @@ const Page = () => {
                                   onChange={handleInputChange}
                                 />
                               </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">
+                                  Config Card Description
+                                </Label>
+                                <Input
+                                  name="app.configCardDescription.en"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IEbookConfigPage)?.app
+                                      ?.configCardDescription?.en || ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
                             </CardContent>
                           </div>
                         </TabsContent>
@@ -721,6 +867,18 @@ const Page = () => {
                                   value={
                                     (cData as IEbookConfigPage)?.app
                                       ?.description?.hi || ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Config Description</Label>
+                                <Input
+                                  name="app.configCardDescription.hi"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IEbookConfigPage)?.app
+                                      ?.configCardDescription?.hi || ''
                                   }
                                   onChange={handleInputChange}
                                 />

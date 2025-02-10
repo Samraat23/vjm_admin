@@ -16,6 +16,7 @@ export type IEbookConfigPage = {
     web_images: {
       desk_banner_image?: string;
       mob_banner_image?: string;
+      thumbnail_image?: string;
     };
     desk: {
       title: {
@@ -27,6 +28,10 @@ export type IEbookConfigPage = {
         hi: string;
       };
       fulldescription: {
+        en: string;
+        hi: string;
+      };
+      configCardDescription: {
         en: string;
         hi: string;
       };
@@ -44,17 +49,26 @@ export type IEbookConfigPage = {
         en: string;
         hi: string;
       };
+      configCardDescription: {
+        en: string;
+        hi: string;
+      };
     };
   };
   app?: {
     app_images: {
       app_banner_image?: string;
+      app_thumbnail_image?: string;
     };
     title: {
       en: string;
       hi: string;
     };
     description: {
+      en: string;
+      hi: string;
+    };
+    configCardDescription: {
       en: string;
       hi: string;
     };
