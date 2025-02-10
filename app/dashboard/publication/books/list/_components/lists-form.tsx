@@ -25,7 +25,6 @@ import {
   fetchSingleWisdomList,
   fetchWisdomCategoryList,
   IWisdom,
-  IWisdomCategory,
   updateWisdomListData
 } from '@/redux/slices/wisdomSlice';
 import CustomTextField from '@/utils/CustomTextField';
@@ -39,7 +38,6 @@ import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
-import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -47,45 +45,18 @@ export default function ListForm() {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const {
-    singleWisdomCategoryState: { loading, data: cData = [] },
-    wisdomCategoryList: {
-      loading: wisdomCategoryLoading,
-      data: categoryList = []
-      //   pagination: { totalCount }
-    },
-    singleWisdomListState: { data: wData }
-  } = useAppSelector((state) => state.wisdom);
+    singleBookListState: { data: wData }
+  } = useAppSelector((state) => state.book);
 
   const {
-    tagListState: {
-      loading: tagListLoading,
-      data: tagsList = []
-      // pagination: { totalCount }
-    }
+    tagListState: { loading: tagListLoading, data: tagsList = [] }
   } = useAppSelector((state) => state.tags);
+
   const [bannerImage, setBannerImage] = React.useState<File | null>(null);
-  const [logoImage, setLogoImage] = React.useState<File | null>(null);
+  const [featuredImage, setFeaturedImage] = React.useState<File | null>(null);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
-  const [articleBannerImage, setArticleBannerImage] =
-    React.useState<File | null>(null);
-  const [articleThumbnailImage, setArticleThumbnailImage] =
-    React.useState<File | null>(null);
-  const [videoBannerImage, setVideoBannerImage] = React.useState<File | null>(
-    null
-  );
-  const [videoThumbnailImage, setVideoThumbnailImage] =
-    React.useState<File | null>(null);
-  const [audioBannerImage, setAudioBannerImage] = React.useState<File | null>(
-    null
-  );
-  const [audioThumbnailImage, setAudioThumbnailImage] =
-    React.useState<File | null>(null);
-  const [audioFile, setAudioFile] = React.useState<File | null>(null);
-  const [jaagoBannerImage, setJaagoBannerImage] = React.useState<File | null>(
-    null
-  );
-  const [jaagoThumbnailImage, setJaagoThumbnailImage] =
-    React.useState<File | null>(null);
+
+  console.log('The bData value is:', wData);
 
   // Code for the Multiple Selection on Search For Category DropDown
   const [categoryQuery, setCategoryQuery] = React.useState<string>('');
@@ -121,8 +92,6 @@ export default function ListForm() {
     debouncedSearchTags(inputValue);
   };
 
-  const contentSubType = ['article', 'video', 'audio'];
-
   const languageData = [
     { _id: 'hi', name: 'Hindi' },
     { _id: 'en', name: 'English' }
@@ -148,8 +117,6 @@ export default function ListForm() {
       dispatch(fetchSingleWisdomList(entityId));
     }
   }, [entityId]);
-
-  console.log('The audioFiles value is:', audioFile);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
@@ -285,41 +252,119 @@ export default function ListForm() {
 
                           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                             <CustomTextField
-                              name="shortDescription"
+                              name="mrp"
                               // control={form.control}
-                              label="Short Description"
+                              label="Maximum Retail Price"
                               required={true}
-                              placeholder="Enter your Book List Short Description"
+                              placeholder="Enter your Book MRP"
                               value={(wData as IWisdom)?.shortDescription}
+                              type="number"
                               onChange={handleInputChange}
                             />
                             <CustomTextField
-                              name="shortDescription"
+                              name="selling_price"
                               // control={form.control}
-                              label="Short Description"
+                              label="Selling Price"
                               required={true}
-                              placeholder="Enter your Book List Short Description"
+                              placeholder="Enter your Book Selling Price"
+                              type="number"
                               value={(wData as IWisdom)?.shortDescription}
                               onChange={handleInputChange}
                             />
                           </div>
+                          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                            <CustomTextField
+                              name="edition"
+                              // control={form.control}
+                              label="Edition"
+                              placeholder="Enter your Book Edition"
+                              value={(wData as IWisdom)?.metaTitle}
+                              onChange={handleInputChange}
+                            />
+                            <CustomTextField
+                              name="no_of_pages"
+                              // control={form.control}
+                              label="Number of Pages"
+                              placeholder="Enter your Book Number of Pages"
+                              value={(wData as IWisdom)?.metaTitle}
+                              type="number"
+                              onChange={handleInputChange}
+                            />
+                          </div>
+                          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                            <CustomTextField
+                              name="sku_code"
+                              // control={form.control}
+                              label="SKU Code"
+                              placeholder="Enter your Book SKU Code"
+                              value={(wData as IWisdom)?.metaTitle}
+                              type="number"
+                              onChange={handleInputChange}
+                            />
+                            <CustomTextField
+                              name="isbn"
+                              // control={form.control}
+                              label="ISBN Code"
+                              placeholder="Enter your Book ISBN Code"
+                              value={(wData as IWisdom)?.metaTitle}
+                              type="number"
+                              onChange={handleInputChange}
+                            />
+                          </div>
+                          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                            <CustomTextField
+                              name="sequence"
+                              // control={form.control}
+                              label="Sequence"
+                              placeholder="Enter your Sequence"
+                              type="number"
+                              value={(wData as IWisdom)?.sequence || ''}
+                              onChange={handleInputChange}
+                            />
+                            <CustomTextField
+                              name="rating"
+                              // control={form.control}
+                              label="Rating Out of Five"
+                              placeholder="Enter your Sequence"
+                              type="number"
+                              value={(wData as IWisdom)?.sequence || ''}
+                              onChange={handleInputChange}
+                            />
+                          </div>
                           <CustomTextField
-                            name="sequence"
+                            name="publish"
                             // control={form.control}
-                            label="Sequence"
+                            label="Publish Date"
                             placeholder="Enter your Sequence"
-                            type="number"
+                            type="date"
                             value={(wData as IWisdom)?.sequence || ''}
                             onChange={handleInputChange}
                           />
-
+                          <CustomDropdown
+                            label="Book Language"
+                            name="language"
+                            placeholder="Select Book Language"
+                            value={(wData as IWisdom)?.prefered_language || ''}
+                            defaultValue={
+                              (wData as IWisdom)?.prefered_language || ''
+                            }
+                            data={languageData}
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'language',
+                                  value: value.value
+                                }
+                              })
+                            }
+                          />
                           <CustomReactSelect
                             options={tagQuery ? tagsList : []}
                             isMulti
                             label="Tags"
                             getOptionLabel={(option) => option.name}
                             getOptionValue={(option) => option._id}
-                            placeholder="Select Tags For Wisdom List"
+                            placeholder="Select Tags For Book List"
                             onInputChange={handleSearchTag}
                             onChange={(e: any) =>
                               handleInputChange({
@@ -334,7 +379,7 @@ export default function ListForm() {
                             label="Category"
                             getOptionLabel={(option) => option.name}
                             getOptionValue={(option) => option._id}
-                            placeholder="Select Wisdom Category"
+                            placeholder="Search Keyword to Select Book Category"
                             onInputChange={handleSearchCategory}
                             onChange={(e: any) =>
                               handleInputChange({
@@ -343,14 +388,13 @@ export default function ListForm() {
                             }
                             value={(wData as IWisdom)?.categories || []}
                           />
-
                           <CustomReactSelect
                             options={categoryQuery ? categoryList : []}
                             isMulti
                             label="Author"
                             getOptionLabel={(option) => option.name}
                             getOptionValue={(option) => option._id}
-                            placeholder="Select Wisdom Category"
+                            placeholder="Search keyword to Select Book Author"
                             onInputChange={handleSearchCategory}
                             onChange={(e: any) =>
                               handleInputChange({
@@ -365,7 +409,7 @@ export default function ListForm() {
                             label="Publisher"
                             getOptionLabel={(option) => option.name}
                             getOptionValue={(option) => option._id}
-                            placeholder="Select Wisdom Category"
+                            placeholder="Select Keyword to Select Book Publisher"
                             onInputChange={handleSearchCategory}
                             onChange={(e: any) =>
                               handleInputChange({
@@ -398,519 +442,37 @@ export default function ListForm() {
                             }
                           />
 
-                          {((wData as IWisdom)?.content_type === 'general' ||
-                            (wData as IWisdom)?.content_type === 'prayer') && (
+                          {(wData as IWisdom)?.content_type === 'spiritual' && (
                             <div className="space-y-1">
-                              {/* <Label htmlFor="web.description.en">Select Content Type is General/Prayer</Label> */}
-                              <div className="my-5 space-y-1">
-                                <CustomDropdown
+                              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                                <CustomTextField
+                                  name="spiritual.height"
                                   // control={form.control}
-                                  label="Prefer Content"
-                                  name="prefer_content"
-                                  placeholder="Select prefer Content"
-                                  value={
-                                    (wData as IWisdom)?.prefered_content_type
-                                  }
-                                  defaultValue={
-                                    (wData as IWisdom)?.prefered_content_type ||
-                                    ''
-                                  }
-                                  data={[
-                                    { _id: 'article', name: 'Article' },
-                                    { _id: 'audio', name: 'Audio' },
-                                    { _id: 'video', name: 'Video' }
-                                  ]}
-                                  onChange={(value) =>
-                                    handleInputChange({
-                                      target: {
-                                        name: 'prefered_content_type',
-                                        value: value.value
-                                      }
-                                    })
-                                  }
+                                  label="Book Height"
+                                  required={true}
+                                  placeholder="Enter your Book Height"
+                                  value={(wData as IWisdom)?.shortDescription}
+                                  onChange={handleInputChange}
+                                />
+                                <CustomTextField
+                                  name="spiritual.width"
+                                  // control={form.control}
+                                  label="Book Width"
+                                  required={true}
+                                  placeholder="Enter your Book Width"
+                                  value={(wData as IWisdom)?.shortDescription}
+                                  onChange={handleInputChange}
                                 />
                               </div>
-                              <div className="my-5 flex items-center justify-around space-x-6">
-                                {contentSubType.map((type: string) => (
-                                  <div
-                                    key={type}
-                                    className="flex items-center space-x-2"
-                                  >
-                                    <FormLabel>{type.toUpperCase()}</FormLabel>
-                                    <Checkbox
-                                      checked={
-                                        (wData as IWisdom)
-                                          ?.general_prayer_content_type?.[
-                                          type
-                                        ] || false
-                                      }
-                                      onCheckedChange={
-                                        (checked: boolean) =>
-                                          handleInputChange({
-                                            target: {
-                                              name: `general_prayer_content_type.${type}`,
-                                              type: 'checkbox',
-                                              checked: checked
-                                            }
-                                          }) // Pass correct type
-                                      }
-                                    />
-                                  </div>
-                                ))}
-                              </div>
-
-                              <div className="space-y-1">
-                                <div className="flex  items-center space-x-6 py-4">
-                                  <Label htmlFor="web.description.en">
-                                    Google Speech
-                                  </Label>
-                                  <Switch
-                                    checked={
-                                      (wData as IWisdom)?.google_speech || false
-                                    }
-                                    onCheckedChange={(checked: any) =>
-                                      handleInputChange({
-                                        target: {
-                                          type: 'checkbox',
-                                          name: 'google_speech',
-                                          checked
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </div>
-                              {(wData as IWisdom)?.general_prayer_content_type
-                                ?.audio && (
-                                <div className="space-y-1">
-                                  <FormItem className="space-y-3">
-                                    <FormLabel>Audio Banner Image</FormLabel>
-                                    <FileUploader
-                                      value={
-                                        audioBannerImage
-                                          ? [audioBannerImage]
-                                          : []
-                                      }
-                                      onValueChange={(newFiles: any) => {
-                                        setAudioBannerImage(
-                                          newFiles[0] || null
-                                        );
-                                        handleInputChange({
-                                          target: {
-                                            name: 'general_prayer_content.audio.banner_image',
-                                            type: 'file',
-                                            files: newFiles
-                                          }
-                                        });
-                                      }}
-                                      accept={{ 'image/*': [] }}
-                                      maxSize={1024 * 1024 * 2}
-                                    />{' '}
-                                    <>
-                                      {typeof (wData as IWisdom)
-                                        ?.general_prayer_content?.audio
-                                        ?.banner_image === 'string' && (
-                                        <>
-                                          <div className="max-h-48 space-y-4">
-                                            <FileViewCard
-                                              existingImageURL={
-                                                (wData as IWisdom)
-                                                  ?.general_prayer_content
-                                                  ?.audio?.banner_image
-                                              }
-                                            />
-                                          </div>
-                                        </>
-                                      )}
-                                    </>
-                                  </FormItem>
-                                  <FormItem className="space-y-3">
-                                    <FormLabel>Audio Thumbnail Image</FormLabel>
-                                    <FileUploader
-                                      value={
-                                        audioThumbnailImage
-                                          ? [audioThumbnailImage]
-                                          : []
-                                      }
-                                      onValueChange={(newFiles: any) => {
-                                        setAudioThumbnailImage(
-                                          newFiles[0] || null
-                                        );
-                                        handleInputChange({
-                                          target: {
-                                            name: 'general_prayer_content.audio.thumbnail_image',
-                                            type: 'file',
-                                            files: newFiles
-                                          }
-                                        });
-                                      }}
-                                      accept={{ 'image/*': [] }}
-                                      maxSize={1024 * 1024 * 2}
-                                    />{' '}
-                                    <>
-                                      {typeof (wData as IWisdom)
-                                        ?.general_prayer_content?.audio
-                                        ?.thumbnail_image === 'string' && (
-                                        <>
-                                          <div className="max-h-48 space-y-4">
-                                            <FileViewCard
-                                              existingImageURL={
-                                                (wData as IWisdom)
-                                                  ?.general_prayer_content
-                                                  ?.audio?.thumbnail_image
-                                              }
-                                            />
-                                          </div>
-                                        </>
-                                      )}
-                                    </>
-                                  </FormItem>
-                                  <FormItem className="space-y-3">
-                                    <FormLabel>Audio File</FormLabel>
-                                    <FileUploader
-                                      value={audioFile ? [audioFile] : []}
-                                      onValueChange={(newFiles: any) => {
-                                        setAudioFile(newFiles[0] || null);
-                                        handleInputChange({
-                                          target: {
-                                            name: 'general_prayer_content.audio.audiofile',
-                                            type: 'file',
-                                            files: newFiles
-                                          }
-                                        });
-                                      }}
-                                      accept={{ 'audio/*': [] }}
-                                      // maxSize={1024 * 1024 * 2}
-                                    />{' '}
-                                    <>
-                                      {typeof (wData as IWisdom)
-                                        ?.general_prayer_content?.audio
-                                        ?.audiofile === 'string' && (
-                                        <>
-                                          <div className="max-h-48 space-y-4">
-                                            <FileViewCard
-                                              existingImageURL={
-                                                (wData as IWisdom)
-                                                  ?.general_prayer_content
-                                                  ?.audio?.audiofile
-                                              }
-                                            />
-                                          </div>
-                                        </>
-                                      )}
-                                    </>
-                                  </FormItem>
-                                </div>
-                              )}
-                              {(wData as IWisdom)?.general_prayer_content_type
-                                ?.video && (
-                                <div className="space-y-1">
-                                  <div className="space-y-1">
-                                    <FormItem className="space-y-3">
-                                      <FormLabel>Video Banner Image</FormLabel>
-                                      <FileUploader
-                                        value={
-                                          videoBannerImage
-                                            ? [videoBannerImage]
-                                            : []
-                                        }
-                                        onValueChange={(newFiles: any) => {
-                                          setVideoBannerImage(
-                                            newFiles[0] || null
-                                          );
-                                          handleInputChange({
-                                            target: {
-                                              name: 'general_prayer_content.video.banner_image',
-                                              type: 'file',
-                                              files: newFiles
-                                            }
-                                          });
-                                        }}
-                                        accept={{ 'image/*': [] }}
-                                        maxSize={1024 * 1024 * 2}
-                                      />{' '}
-                                      <>
-                                        {typeof (wData as IWisdom)
-                                          ?.general_prayer_content?.video
-                                          ?.banner_image === 'string' && (
-                                          <>
-                                            <div className="max-h-48 space-y-4">
-                                              <FileViewCard
-                                                existingImageURL={
-                                                  (wData as IWisdom)
-                                                    ?.general_prayer_content
-                                                    ?.video?.banner_image
-                                                }
-                                              />
-                                            </div>
-                                          </>
-                                        )}
-                                      </>
-                                    </FormItem>
-                                    <FormItem className="space-y-3">
-                                      <FormLabel>
-                                        Video Thumbnail Image
-                                      </FormLabel>
-                                      <FileUploader
-                                        value={
-                                          videoThumbnailImage
-                                            ? [videoThumbnailImage]
-                                            : []
-                                        }
-                                        onValueChange={(newFiles: any) => {
-                                          setVideoThumbnailImage(
-                                            newFiles[0] || null
-                                          );
-                                          handleInputChange({
-                                            target: {
-                                              name: 'general_prayer_content.video.thumbnail_image',
-                                              type: 'file',
-                                              files: newFiles
-                                            }
-                                          });
-                                        }}
-                                        accept={{ 'image/*': [] }}
-                                        maxSize={1024 * 1024 * 2}
-                                      />{' '}
-                                      <>
-                                        {typeof (wData as IWisdom)
-                                          ?.general_prayer_content?.video
-                                          ?.thumbnail_image === 'string' && (
-                                          <>
-                                            <div className="max-h-48 space-y-4">
-                                              <FileViewCard
-                                                existingImageURL={
-                                                  (wData as IWisdom)
-                                                    ?.general_prayer_content
-                                                    ?.article?.thumbnail_image
-                                                }
-                                              />
-                                            </div>
-                                          </>
-                                        )}
-                                      </>
-                                    </FormItem>
-                                    <div className="my-3 space-y-3">
-                                      <CustomTextField
-                                        name="general_prayer_content.video.video_link"
-                                        // control={form.control}
-                                        label="Video Link"
-                                        placeholder="Enter the Video Link"
-                                        value={
-                                          (wData as IWisdom)
-                                            ?.general_prayer_content?.video
-                                            ?.video_link || ''
-                                        }
-                                        onChange={handleInputChange}
-                                      />
-                                    </div>
-                                  </div>
-                                </div>
-                              )}
-                              {(wData as IWisdom)?.general_prayer_content_type
-                                ?.article && (
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="general_prayer_content.article.article_content"
-                                    label="Article Content"
-                                    placeholder="Write Something Here..."
-                                    value={
-                                      (wData as IWisdom)?.general_prayer_content
-                                        ?.article?.article_content || ''
-                                    }
-                                    required={false}
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'general_prayer_content.article.article_content',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                  <FormItem className="space-y-3">
-                                    <FormLabel>Article Banner Image</FormLabel>
-                                    <FileUploader
-                                      value={
-                                        articleBannerImage
-                                          ? [articleBannerImage]
-                                          : []
-                                      }
-                                      onValueChange={(newFiles: any) => {
-                                        setArticleBannerImage(
-                                          newFiles[0] || null
-                                        );
-                                        handleInputChange({
-                                          target: {
-                                            name: 'general_prayer_content.article.banner_image',
-                                            type: 'file',
-                                            files: newFiles
-                                          }
-                                        });
-                                      }}
-                                      accept={{ 'image/*': [] }}
-                                      maxSize={1024 * 1024 * 2}
-                                    />{' '}
-                                    <>
-                                      {typeof (wData as IWisdom)
-                                        ?.general_prayer_content?.article
-                                        ?.banner_image === 'string' && (
-                                        <>
-                                          <div className="max-h-48 space-y-4">
-                                            <FileViewCard
-                                              existingImageURL={
-                                                (wData as IWisdom)
-                                                  ?.general_prayer_content
-                                                  ?.article?.banner_image
-                                              }
-                                            />
-                                          </div>
-                                        </>
-                                      )}
-                                    </>
-                                  </FormItem>
-                                  <FormItem className="space-y-3">
-                                    <FormLabel>
-                                      Article Thumbnail Image
-                                    </FormLabel>
-                                    <FileUploader
-                                      value={
-                                        articleThumbnailImage
-                                          ? [articleThumbnailImage]
-                                          : []
-                                      }
-                                      onValueChange={(newFiles: any) => {
-                                        setArticleThumbnailImage(
-                                          newFiles[0] || null
-                                        );
-                                        handleInputChange({
-                                          target: {
-                                            name: 'general_prayer_content.article.thumbnail_image',
-                                            type: 'file',
-                                            files: newFiles
-                                          }
-                                        });
-                                      }}
-                                      accept={{ 'image/*': [] }}
-                                      maxSize={1024 * 1024 * 2}
-                                    />{' '}
-                                    <>
-                                      {typeof (wData as IWisdom)
-                                        ?.general_prayer_content?.article
-                                        ?.thumbnail_image === 'string' && (
-                                        <>
-                                          <div className="max-h-48 space-y-4">
-                                            <FileViewCard
-                                              existingImageURL={
-                                                (wData as IWisdom)
-                                                  ?.general_prayer_content
-                                                  ?.article?.thumbnail_image
-                                              }
-                                            />
-                                          </div>
-                                        </>
-                                      )}
-                                    </>
-                                  </FormItem>
-                                </div>
-                              )}
-                            </div>
-                          )}
-
-                          {(wData as IWisdom)?.content_type === 'jaago' && (
-                            <div className="space-y-1">
-                              <Label htmlFor="web.description.en">
-                                Content Type is Jagoo
-                              </Label>
-                              <div className="space-y-1">
-                                <FormItem className="space-y-3">
-                                  <FormLabel>Jaago Banner Image</FormLabel>
-                                  <FileUploader
-                                    value={
-                                      jaagoBannerImage ? [jaagoBannerImage] : []
-                                    }
-                                    onValueChange={(newFiles: any) => {
-                                      setJaagoBannerImage(newFiles[0] || null);
-                                      handleInputChange({
-                                        target: {
-                                          name: 'jaago_content.banner_image',
-                                          type: 'file',
-                                          files: newFiles
-                                        }
-                                      });
-                                    }}
-                                    accept={{ 'image/*': [] }}
-                                    maxSize={1024 * 1024 * 2}
-                                  />{' '}
-                                  <>
-                                    {typeof (wData as IWisdom)?.jaago_content
-                                      ?.banner_image === 'string' && (
-                                      <>
-                                        <div className="max-h-48 space-y-4">
-                                          <FileViewCard
-                                            existingImageURL={
-                                              (wData as IWisdom)?.jaago_content
-                                                ?.banner_image
-                                            }
-                                          />
-                                        </div>
-                                      </>
-                                    )}
-                                  </>
-                                </FormItem>
-                                <FormItem className="space-y-3">
-                                  <FormLabel>Jaago Thumbnail Image</FormLabel>
-                                  <FileUploader
-                                    value={
-                                      jaagoThumbnailImage
-                                        ? [jaagoThumbnailImage]
-                                        : []
-                                    }
-                                    onValueChange={(newFiles: any) => {
-                                      setJaagoThumbnailImage(
-                                        newFiles[0] || null
-                                      );
-                                      handleInputChange({
-                                        target: {
-                                          name: 'jaago_content.thumbnail_image',
-                                          type: 'file',
-                                          files: newFiles
-                                        }
-                                      });
-                                    }}
-                                    accept={{ 'image/*': [] }}
-                                    maxSize={1024 * 1024 * 2}
-                                  />{' '}
-                                  <>
-                                    {typeof (wData as IWisdom)?.jaago_content
-                                      ?.thumbnail_image === 'string' && (
-                                      <>
-                                        <div className="max-h-48 space-y-4">
-                                          <FileViewCard
-                                            existingImageURL={
-                                              (wData as IWisdom)?.jaago_content
-                                                ?.thumbnail_image
-                                            }
-                                          />
-                                        </div>
-                                      </>
-                                    )}
-                                  </>
-                                </FormItem>
-                                <div className="my-3 space-y-3">
-                                  <CustomTextField
-                                    name="jaago_content.jaago_link"
-                                    // control={form.control}
-                                    label="Jaago Link URL"
-                                    placeholder="Enter the your Jaago URL Link"
-                                    value={
-                                      (wData as IWisdom)?.jaago_content
-                                        ?.jaago_link || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
+                              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                                <CustomTextField
+                                  name="spiritual.weight"
+                                  // control={form.control}
+                                  label="Book Weight"
+                                  placeholder="Enter your Book Weight"
+                                  value={(wData as IWisdom)?.metaTitle}
+                                  onChange={handleInputChange}
+                                />
                               </div>
                             </div>
                           )}
@@ -1041,7 +603,7 @@ export default function ListForm() {
                 <TabsContent value="web">
                   <Card>
                     <CardHeader className="flex flex-row items-center justify-center gap-5">
-                      <CardTitle>WISDOM LIST WEB STATUS</CardTitle>
+                      <CardTitle>BOOK LIST WEB STATUS</CardTitle>
                       <Switch
                         className="!m-0"
                         checked={(wData as IWisdom)?.web?.active}
@@ -1075,333 +637,106 @@ export default function ListForm() {
                       </TabsList>
 
                       <TabsContent value="English">
-                        {/* if contentType is Prayer/General  */}
                         <>
-                          {((wData as IWisdom)?.content_type === 'general' ||
-                            (wData as IWisdom)?.content_type === 'prayer') && (
-                            <>
-                              {' '}
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>
-                                  CONTENT TYPE{' '}
-                                  {(
-                                    wData as IWisdom
-                                  )?.content_type?.toUpperCase()}{' '}
-                                  IS CHECKED
-                                </h1>
-                                <CardTitle>WEB-ENGLISH</CardTitle>
-                              </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">Title</Label>
-                                  <Input
-                                    name="web.general_prayer.title.en"
-                                    placeholder="Enter your Title"
-                                    value={
-                                      (wData as IWisdom)?.web?.general_prayer
-                                        ?.title?.en || ''
+                          <CardContent className="space-y-2">
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Title</Label>
+                              <Input
+                                name="web.general_prayer.title.en"
+                                placeholder="Enter your Title"
+                                value={
+                                  (wData as IWisdom)?.web?.general_prayer?.title
+                                    ?.en || ''
+                                }
+                                onChange={handleInputChange}
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Short Description</Label>
+                              <Input
+                                name="web.general_prayer.shortDescription.en"
+                                placeholder="Enter your Short Description"
+                                // aria-controls={form.control}
+                                value={
+                                  (wData as IWisdom)?.web?.general_prayer
+                                    ?.shortDescription?.en
+                                }
+                                onChange={handleInputChange}
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <CustomTextEditor
+                                name="web.general_prayer.description.en"
+                                label="Description"
+                                value={
+                                  (wData as IWisdom)?.web?.general_prayer
+                                    ?.description?.en || ''
+                                }
+                                required={false}
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'web.general_prayer.description.en',
+                                      value: value,
+                                      type: 'text'
                                     }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">
-                                    Short Description
-                                  </Label>
-                                  <Input
-                                    name="web.general_prayer.shortDescription.en"
-                                    placeholder="Enter your Short Description"
-                                    // aria-controls={form.control}
-                                    value={
-                                      (wData as IWisdom)?.web?.general_prayer
-                                        ?.shortDescription?.en
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="web.general_prayer.description.en"
-                                    label="Description"
-                                    value={
-                                      (wData as IWisdom)?.web?.general_prayer
-                                        ?.description?.en || ''
-                                    }
-                                    required={false}
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'web.general_prayer.description.en',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          )}
-
-                          {/* if contentType is Quotes */}
-                          {(wData as IWisdom)?.content_type === 'quotes' && (
-                            <>
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>CONTENT TYPE QUOTES IS CHECKED</h1>
-                                <CardTitle>WEB-ENGLISH</CardTitle>
-                              </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">By</Label>
-                                  <Input
-                                    name="web.quotes.by.en"
-                                    placeholder="Enter Name as Quotes By"
-                                    value={
-                                      (wData as IWisdom)?.web?.quotes?.by?.en
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="web.quotes.quote.en"
-                                    label="Description"
-                                    value={
-                                      (wData as IWisdom)?.web?.quotes?.quote
-                                        ?.en || ''
-                                    }
-                                    required={false}
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'web.quotes.quote.en',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          )}
-
-                          {/* if contentType is Jaago */}
-                          {(wData as IWisdom)?.content_type === 'jaago' && (
-                            <>
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>CONTENT TYPE JAAGO IS CHECKED</h1>
-                                <CardTitle>WEB-ENGLISH</CardTitle>
-                              </CardHeader>
-
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">Title</Label>
-                                  <Input
-                                    name="web.jaago.title.en"
-                                    placeholder="Enter your Title"
-                                    value={
-                                      (wData as IWisdom)?.web?.jaago?.title
-                                        ?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">
-                                    Short Description
-                                  </Label>
-                                  <Input
-                                    name="web.jaago.shortDescription.en"
-                                    placeholder="Enter your Short Description"
-                                    // aria-controls={form.control}
-                                    value={
-                                      (wData as IWisdom)?.web?.jaago
-                                        ?.shortDescription?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          )}
-
-                          {(wData as IWisdom)?.content_type === undefined && (
-                            <>
-                              <h1 className="text-bold m-5 p-5 text-center">
-                                Select the Content Type First To Fill the
-                                Content Details
-                              </h1>
-                            </>
-                          )}
+                                  })
+                                }
+                              />
+                            </div>
+                          </CardContent>
                         </>
                       </TabsContent>
 
-                      {/* Hindi Content */}
                       <TabsContent value="Hindi">
-                        {/* if contentType is Prayer/General  */}
                         <>
-                          {((wData as IWisdom)?.content_type === 'general' ||
-                            (wData as IWisdom)?.content_type === 'prayer') && (
-                            <>
-                              {' '}
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>
-                                  CONTENT TYPE{' '}
-                                  {(
-                                    wData as IWisdom
-                                  )?.content_type?.toUpperCase()}{' '}
-                                  IS CHECKED
-                                </h1>
-                                <CardTitle>WEB-HINDI</CardTitle>
-                              </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">Title</Label>
-                                  <Input
-                                    name="web.general_prayer.title.hi"
-                                    placeholder="Enter your Title"
-                                    value={
-                                      (wData as IWisdom)?.web?.general_prayer
-                                        ?.title?.hi || ''
+                          <CardContent className="space-y-2">
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Title</Label>
+                              <Input
+                                name="web.general_prayer.title.en"
+                                placeholder="Enter your Title"
+                                value={
+                                  (wData as IWisdom)?.web?.general_prayer?.title
+                                    ?.en || ''
+                                }
+                                onChange={handleInputChange}
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Short Description</Label>
+                              <Input
+                                name="web.general_prayer.shortDescription.en"
+                                placeholder="Enter your Short Description"
+                                // aria-controls={form.control}
+                                value={
+                                  (wData as IWisdom)?.web?.general_prayer
+                                    ?.shortDescription?.en
+                                }
+                                onChange={handleInputChange}
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <CustomTextEditor
+                                name="web.general_prayer.description.en"
+                                label="Description"
+                                value={
+                                  (wData as IWisdom)?.web?.general_prayer
+                                    ?.description?.en || ''
+                                }
+                                required={false}
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'web.general_prayer.description.en',
+                                      value: value,
+                                      type: 'text'
                                     }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">
-                                    Short Description
-                                  </Label>
-                                  <Input
-                                    name="web.general_prayer.shortDescription.hi"
-                                    placeholder="Enter your Short Description"
-                                    // aria-controls={form.control}
-                                    value={
-                                      (wData as IWisdom)?.web?.general_prayer
-                                        ?.shortDescription?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="web.general_prayer.description.hi"
-                                    label="Description"
-                                    value={
-                                      (wData as IWisdom)?.web?.general_prayer
-                                        ?.description?.hi || ''
-                                    }
-                                    required={false}
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'web.general_prayer.description.hi',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          )}
-
-                          {/* if contentType is Quotes */}
-                          {(wData as IWisdom)?.content_type === 'quotes' && (
-                            <>
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>CONTENT TYPE QUOTES IS CHECKED</h1>
-                                <CardTitle>WEB-HINDI</CardTitle>
-                              </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">By</Label>
-                                  <Input
-                                    name="web.quotes.by.hi"
-                                    placeholder="Enter Name as Quotes By"
-                                    value={
-                                      (wData as IWisdom)?.web?.quotes?.by?.hi
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="web.quotes.quote.hi"
-                                    label="Quotes"
-                                    value={
-                                      (wData as IWisdom)?.web?.quotes?.quote
-                                        ?.hi || ''
-                                    }
-                                    required={false}
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'web.quotes.quote.hi',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          )}
-
-                          {/* if contentType is Jaago */}
-                          {(wData as IWisdom)?.content_type === 'jaago' && (
-                            <>
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>CONTENT TYPE JAAGO IS CHECKED</h1>
-                                <CardTitle>WEB-HINDI</CardTitle>
-                              </CardHeader>
-
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">Title</Label>
-                                  <Input
-                                    name="web.jaago.title.hi"
-                                    placeholder="Enter your Title"
-                                    value={
-                                      (wData as IWisdom)?.web?.jaago?.title
-                                        ?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">
-                                    Short Description
-                                  </Label>
-                                  <Input
-                                    name="web.jaago.shortDescription.hi"
-                                    placeholder="Enter your Short Description"
-                                    // aria-controls={form.control}
-                                    value={
-                                      (wData as IWisdom)?.web?.jaago
-                                        ?.shortDescription?.hi
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          )}
-
-                          {(wData as IWisdom)?.content_type === undefined && (
-                            <>
-                              <h1 className="text-bold m-5 p-5 text-center">
-                                Select the Content Type First To Fill the
-                                Content Details
-                              </h1>
-                            </>
-                          )}
+                                  })
+                                }
+                              />
+                            </div>
+                          </CardContent>
                         </>
                       </TabsContent>
                     </Tabs>
@@ -1412,15 +747,16 @@ export default function ListForm() {
                 <TabsContent value="app">
                   <Card>
                     <CardHeader className="flex flex-row items-center justify-center gap-5">
-                      <CardTitle className="">WISDOM LIST APP STATUS</CardTitle>
+                      <CardTitle>BOOK LIST APP STATUS</CardTitle>
                       <Switch
                         className="!m-0"
-                        checked={(wData as IWisdom)?.app?.active}
+                        checked={(wData as IWisdom)?.web?.active}
+                        // onCheckedChange={handleToggle}
                         onCheckedChange={(checked: any) =>
                           handleInputChange({
                             target: {
                               type: 'checkbox',
-                              name: 'app.active',
+                              name: 'web.active',
                               checked
                             }
                           })
@@ -1444,332 +780,107 @@ export default function ListForm() {
                         </TabsTrigger>
                       </TabsList>
 
-                      {/* English Content */}
                       <TabsContent value="English">
-                        {/* if contentType is Prayer/General  */}
                         <>
-                          {((wData as IWisdom)?.content_type === 'general' ||
-                            (wData as IWisdom)?.content_type === 'prayer') && (
-                            <>
-                              {' '}
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>
-                                  CONTENT TYPE{' '}
-                                  {(
-                                    wData as IWisdom
-                                  )?.content_type?.toUpperCase()}{' '}
-                                  IS CHECKED
-                                </h1>
-                                <CardTitle>APP-ENGLISH</CardTitle>
-                              </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">Title</Label>
-                                  <Input
-                                    name="app.general_prayer.title.en"
-                                    placeholder="Enter your Title"
-                                    value={
-                                      (wData as IWisdom)?.app?.general_prayer
-                                        ?.title?.en || ''
+                          <CardContent className="space-y-2">
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Title</Label>
+                              <Input
+                                name="web.general_prayer.title.en"
+                                placeholder="Enter your Title"
+                                value={
+                                  (wData as IWisdom)?.web?.general_prayer?.title
+                                    ?.en || ''
+                                }
+                                onChange={handleInputChange}
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Short Description</Label>
+                              <Input
+                                name="web.general_prayer.shortDescription.en"
+                                placeholder="Enter your Short Description"
+                                // aria-controls={form.control}
+                                value={
+                                  (wData as IWisdom)?.web?.general_prayer
+                                    ?.shortDescription?.en
+                                }
+                                onChange={handleInputChange}
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <CustomTextEditor
+                                name="web.general_prayer.description.en"
+                                label="Description"
+                                value={
+                                  (wData as IWisdom)?.web?.general_prayer
+                                    ?.description?.en || ''
+                                }
+                                required={false}
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'web.general_prayer.description.en',
+                                      value: value,
+                                      type: 'text'
                                     }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">
-                                    Short Description
-                                  </Label>
-                                  <Input
-                                    name="app.general_prayer.shortDescription.en"
-                                    placeholder="Enter your Short Description"
-                                    // aria-controls={form.control}
-                                    value={
-                                      (wData as IWisdom)?.app?.general_prayer
-                                        ?.shortDescription?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="app.general_prayer.description.en"
-                                    label="Description"
-                                    value={
-                                      (wData as IWisdom)?.app?.general_prayer
-                                        ?.description?.en || ''
-                                    }
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'app.general_prayer.description.en',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          )}
-
-                          {/* if contentType is Quotes */}
-                          {(wData as IWisdom)?.content_type === 'quotes' && (
-                            <>
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>CONTENT TYPE QUOTES IS CHECKED</h1>
-                                <CardTitle>APP-ENGLISH</CardTitle>
-                              </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">By</Label>
-                                  <Input
-                                    name="app.quotes.by.en"
-                                    placeholder="Enter Name as Quotes By"
-                                    value={
-                                      (wData as IWisdom)?.app?.quotes?.by?.en
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="app.quotes.quote.en"
-                                    label="Quotes"
-                                    value={
-                                      (wData as IWisdom)?.app?.quotes?.quote
-                                        ?.en || ''
-                                    }
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'app.quotes.quote.en',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          )}
-
-                          {/* if contentType is Jaago */}
-                          {(wData as IWisdom)?.content_type === 'jaago' && (
-                            <>
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>CONTENT TYPE JAAGO IS CHECKED</h1>
-                                <CardTitle>APP-ENGLISH</CardTitle>
-                              </CardHeader>
-
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">Title</Label>
-                                  <Input
-                                    name="app.jaago.title.en"
-                                    placeholder="Enter your Title"
-                                    value={
-                                      (wData as IWisdom)?.app?.jaago?.title
-                                        ?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">
-                                    Short Description
-                                  </Label>
-                                  <Input
-                                    name="app.jaago.shortDescription.en"
-                                    placeholder="Enter your Short Description"
-                                    // aria-controls={form.control}
-                                    value={
-                                      (wData as IWisdom)?.app?.jaago
-                                        ?.shortDescription?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          )}
-
-                          {(wData as IWisdom)?.content_type === undefined && (
-                            <>
-                              <h1 className="text-bold m-5 p-5 text-center">
-                                Select the Content Type First To Fill the
-                                Content Details
-                              </h1>
-                            </>
-                          )}
+                                  })
+                                }
+                              />
+                            </div>
+                          </CardContent>
                         </>
                       </TabsContent>
 
-                      {/* Hindi Content */}
                       <TabsContent value="Hindi">
-                        {/* if contentType is Prayer/General  */}
                         <>
-                          {((wData as IWisdom)?.content_type === 'general' ||
-                            (wData as IWisdom)?.content_type === 'prayer') && (
-                            <>
-                              {' '}
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>
-                                  CONTENT TYPE{' '}
-                                  {(
-                                    wData as IWisdom
-                                  )?.content_type?.toUpperCase()}{' '}
-                                  IS CHECKED{' '}
-                                </h1>
-                                <CardTitle>APP-HINDI</CardTitle>
-                              </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">Title</Label>
-                                  <Input
-                                    name="app.general_prayer.title.hi"
-                                    placeholder="Enter your Title"
-                                    value={
-                                      (wData as IWisdom)?.app?.general_prayer
-                                        ?.title?.hi || ''
+                          <CardContent className="space-y-2">
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Title</Label>
+                              <Input
+                                name="web.general_prayer.title.en"
+                                placeholder="Enter your Title"
+                                value={
+                                  (wData as IWisdom)?.web?.general_prayer?.title
+                                    ?.en || ''
+                                }
+                                onChange={handleInputChange}
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Short Description</Label>
+                              <Input
+                                name="web.general_prayer.shortDescription.en"
+                                placeholder="Enter your Short Description"
+                                // aria-controls={form.control}
+                                value={
+                                  (wData as IWisdom)?.web?.general_prayer
+                                    ?.shortDescription?.en
+                                }
+                                onChange={handleInputChange}
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <CustomTextEditor
+                                name="web.general_prayer.description.en"
+                                label="Description"
+                                value={
+                                  (wData as IWisdom)?.web?.general_prayer
+                                    ?.description?.en || ''
+                                }
+                                required={false}
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'web.general_prayer.description.en',
+                                      value: value,
+                                      type: 'text'
                                     }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">
-                                    Short Description
-                                  </Label>
-                                  <Input
-                                    name="app.general_prayer.shortDescription.hi"
-                                    placeholder="Enter your Short Description"
-                                    // aria-controls={form.control}
-                                    value={
-                                      (wData as IWisdom)?.app?.general_prayer
-                                        ?.shortDescription?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="app.general_prayer.description.hi"
-                                    label="Description"
-                                    value={
-                                      (wData as IWisdom)?.app?.general_prayer
-                                        ?.description?.hi || ''
-                                    }
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'app.general_prayer.description.hi',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          )}
-
-                          {/* if contentType is Quotes */}
-                          {(wData as IWisdom)?.content_type === 'quotes' && (
-                            <>
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>CONTENT TYPE QUOTES IS CHECKED</h1>
-                                <CardTitle>APP-HINDI</CardTitle>
-                              </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">By</Label>
-                                  <Input
-                                    name="app.quotes.by.hi"
-                                    placeholder="Enter Name as Quotes By"
-                                    value={
-                                      (wData as IWisdom)?.app?.quotes?.by?.hi ||
-                                      ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="app.quotes.quote.hi"
-                                    label="Quotes"
-                                    value={
-                                      (wData as IWisdom)?.app?.quotes?.quote
-                                        ?.hi || ''
-                                    }
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'app.quotes.quote.hi',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          )}
-
-                          {/* if contentType is Jaago */}
-                          {(wData as IWisdom)?.content_type === 'jaago' && (
-                            <>
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>CONTENT TYPE JAAGO IS CHECKED</h1>
-                                <CardTitle>APP-HINDI</CardTitle>
-                              </CardHeader>
-
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">Title</Label>
-                                  <Input
-                                    name="app.jaago.title.hi"
-                                    placeholder="Enter your Title"
-                                    value={
-                                      (wData as IWisdom)?.app?.jaago?.title
-                                        ?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">
-                                    Short Description
-                                  </Label>
-                                  <Input
-                                    name="app.jaago.shortDescription.hi"
-                                    placeholder="Enter your Short Description"
-                                    // aria-controls={form.control}
-                                    value={
-                                      (wData as IWisdom)?.app?.jaago
-                                        ?.shortDescription?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          )}
-
-                          {(wData as IWisdom)?.content_type === undefined && (
-                            <>
-                              <h1 className="text-bold m-5 p-5 text-center">
-                                Select the Content Type First To Fill the
-                                Content Details
-                              </h1>
-                            </>
-                          )}
+                                  })
+                                }
+                              />
+                            </div>
+                          </CardContent>
                         </>
                       </TabsContent>
                     </Tabs>

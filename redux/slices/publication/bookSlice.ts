@@ -5,129 +5,78 @@ import { fetchApi } from '@/services/utlis/fetchApi';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
 import { processNestedFields } from '@/utils/UploadNestedFiles';
 import { RootState } from '@/redux/store';
+import { ITag } from '../tagsSlice';
+import { IPublicationCategory } from '../publicationSlice';
+import { IAuthor } from './authorSlice';
+import { IPublisher } from './publisherSlice';
+interface ISpiritualBook {
+  height: number;
+  width: number;
+  weight: number;
+}
 
-export type IWisdom = BaseModel & {
+export type IBook = BaseModel & {
   title?: string;
-  shortDescription?: string;
   slug?: string;
-  tags?: ITag[];
-  categories?: IWisdomCategory[];
-  prefered_language?: 'hi' | 'en';
-  content_type?: 'general' | 'prayer' | 'quotes' | 'jaago';
-  general_prayer_content_type?: {
-    article: boolean;
-    audio: boolean;
-    video: boolean;
-  };
-  prefered_content_type?: 'article' | 'audio' | 'video';
-  google_speech?: boolean;
-  general_prayer_content?: {
-    article?: {
-      banner_image?: string;
-      thumbnail_image?: string;
-      article_content?: string;
-    };
-    video?: {
-      banner_image?: string;
-      thumbnail_image?: string;
-      video_link?: string;
-    };
-    audio?: {
-      banner_image?: string;
-      thumbnail_image?: string;
-      audiofile?: string;
-    };
-  };
-  jaago_content?: {
-    banner_image?: string;
-    thumbnail_image?: string;
-    jaago_link?: string;
-  };
+  shortDescription?: string;
+  active?: boolean;
+  mrp?: number;
+  selling_price?: number;
+  edition?: string;
+  no_of_pages?: number;
+  sku_code?: string;
+  isbn_code?: string;
+  sequence?: number;
+  rating?: number;
+  language?: 'hi' | 'en';
+  publish_date?: Date;
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
-  sequence?: number;
-  banner_image?: string;
-  logo_image?: string;
-  thumbnail_image?: string;
+  tags?: ITag[];
+  categories?: IPublicationCategory[];
+  authors?: IAuthor[];
+  publishers?: IPublisher[];
+  book_type: 'ebook' | 'spiritual';
+  spiritual_book?: ISpiritualBook;
+  desk_banner_image?: File[];
+  mob_banner_image?: File[];
+  thumbnail_image?: File[];
+  featured_image?: File[];
   web?: {
-    general_prayer?: {
-      title: {
-        en?: string;
-        hi?: string;
-      };
-      description?: {
-        en?: string;
-        hi?: string;
-      };
-      shortDescription?: {
-        en?: string;
-        hi?: string;
-      };
+    title: {
+      en?: string;
+      hi?: string;
     };
-    quotes?: {
-      by?: {
-        en?: string;
-        hi?: string;
-      };
-      quote?: {
-        en?: string;
-        hi?: string;
-      };
+    description: {
+      en?: string;
+      hi?: string;
     };
-    jaago?: {
-      title?: {
-        en?: string;
-        hi?: string;
-      };
-      shortDescription?: {
-        en?: string;
-        hi?: string;
-      };
+    shortDescription: {
+      en?: string;
+      hi?: string;
     };
-    active?: boolean;
+    active: boolean;
   };
   app?: {
-    general_prayer?: {
-      title: {
-        en?: string;
-        hi?: string;
-      };
-      description?: {
-        en?: string;
-        hi?: string;
-      };
-      shortDescription?: {
-        en?: string;
-        hi?: string;
-      };
+    title: {
+      en?: string;
+      hi?: string;
     };
-    quotes?: {
-      by?: {
-        en?: string;
-        hi?: string;
-      };
-      quote?: {
-        en?: string;
-        hi?: string;
-      };
+    description: {
+      en?: string;
+      hi?: string;
     };
-    jaago?: {
-      title?: {
-        en?: string;
-        hi?: string;
-      };
-      shortDescription?: {
-        en?: string;
-        hi?: string;
-      };
+    shortDescription: {
+      en?: string;
+      hi?: string;
     };
-    active?: boolean;
+    active: boolean;
   };
 };
 
 const initialState = {
-  wisdomList: {
+  bookList: {
     data: [],
     loading: false,
     error: null,
@@ -136,47 +85,33 @@ const initialState = {
       pageSize: 10,
       totalCount: 0
     }
-  } as PaginationState<IWisdom[]>,
-  singleWisdomListState: {
+  } as PaginationState<IBook[]>,
+  singleBookListState: {
     data: null,
     loading: null,
     error: null
-  } as BaseState<IWisdom | null>
+  } as BaseState<IBook | null>
 };
 
-// Wisdom List Section
-export const addEditWisdomList = createAsyncThunk<
+// Book List Section
+export const addEditBookList = createAsyncThunk<
   any,
   string | null,
   { state: RootState }
 >(
-  'wisdom/addList',
+  'book/addEditList',
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
-        wisdom: {
-          singleWisdomListState: { data }
+        book: {
+          singleBookListState: { data }
         }
       } = getState();
 
-      dispatch(addEditWisdomListStart());
+      dispatch(addEditBookListStart());
 
       if (!data) {
         return rejectWithValue('Please Provide Details');
-      }
-
-      // Process nested fields for general_prayer_content and jaago_content
-      let updatedGeneralPrayerContent = {};
-      if (data.general_prayer_content) {
-        updatedGeneralPrayerContent = await processNestedFields(
-          data.general_prayer_content || {}
-        );
-      }
-      let updatedJaagoContent = {};
-      if (data.jaago_content) {
-        updatedJaagoContent = await processNestedFields(
-          data.jaago_content || {}
-        );
       }
 
       const formData = new FormData();
@@ -188,7 +123,7 @@ export const addEditWisdomList = createAsyncThunk<
         categories: data.tags
           ? data.categories?.map((cat) => cat?._id).join(',')
           : [],
-        prefered_language: data.prefered_language,
+        language: data.language,
         content_type: data.content_type,
         general_prayer_content_type: data.general_prayer_content_type
           ? JSON.stringify(data.general_prayer_content_type)
@@ -233,17 +168,17 @@ export const addEditWisdomList = createAsyncThunk<
       }
 
       if (response?.success) {
-        dispatch(addEditWisdomListSuccess());
+        dispatch(addEditBookListSuccess());
         dispatch(fetchWisdomList());
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
-        dispatch(addEditWisdomListFailure(errorMsg));
+        dispatch(addEditBookListFailure(errorMsg));
         return rejectWithValue(errorMsg);
       }
     } catch (error: any) {
       const errorMsg = error?.message ?? 'Something Went Wrong!!';
-      dispatch(addEditWisdomListFailure(errorMsg));
+      dispatch(addEditBookListFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
@@ -281,7 +216,7 @@ export const fetchWisdomList = createAsyncThunk<
         if (!input?.exportData) {
           dispatch(
             fetchWisdomListSuccess({
-              data: response.wisdomList,
+              data: response.bookList,
               totalCount: response.totalWisdomList
             })
           );
@@ -330,67 +265,67 @@ export const fetchSingleWisdomList = createAsyncThunk<
   }
 );
 
-const wisdomSlice = createSlice({
-  name: 'wisdom',
+const bookSlice = createSlice({
+  name: 'book',
   initialState,
   reducers: {
     setWisdomListData(state, action) {
-      state.singleWisdomListState.data = action.payload;
+      state.singleBookListState.data = action.payload;
     },
     updateWisdomListData(state, action) {
-      const oldData = state.singleWisdomListState.data;
+      const oldData = state.singleBookListState.data;
       const keyFirst = Object.keys(action.payload)[0];
 
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };
         setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
-        state.singleWisdomListState.data = newData;
+        state.singleBookListState.data = newData;
       } else {
-        state.singleWisdomListState.data = {
+        state.singleBookListState.data = {
           ...oldData,
           ...action.payload
         };
       }
     },
-    addEditWisdomListStart(state) {
-      state.singleWisdomListState.loading = true;
-      state.singleWisdomListState.error = null;
+    addEditBookListStart(state) {
+      state.singleBookListState.loading = true;
+      state.singleBookListState.error = null;
     },
-    addEditWisdomListSuccess(state) {
-      state.singleWisdomListState.loading = false;
-      state.singleWisdomListState.error = null;
+    addEditBookListSuccess(state) {
+      state.singleBookListState.loading = false;
+      state.singleBookListState.error = null;
     },
-    addEditWisdomListFailure(state, action) {
-      state.singleWisdomListState.loading = false;
-      state.singleWisdomListState.error = action.payload;
+    addEditBookListFailure(state, action) {
+      state.singleBookListState.loading = false;
+      state.singleBookListState.error = action.payload;
     },
     fetchWisdomListStart(state) {
-      state.wisdomList.loading = true;
-      state.wisdomList.error = null;
+      state.bookList.loading = true;
+      state.bookList.error = null;
     },
     fetchWisdomListSuccess(state, action) {
-      state.wisdomList.loading = false;
+      state.bookList.loading = false;
       const { data, totalCount } = action.payload;
-      state.wisdomList.data = data;
-      state.wisdomList.pagination.totalCount = totalCount;
-      state.wisdomList.error = null;
+      state.bookList.data = data;
+      state.bookList.pagination.totalCount = totalCount;
+      state.bookList.error = null;
     },
     fetchWisdomListFailure(state, action) {
-      state.wisdomList.loading = false;
-      state.wisdomList.error = action.payload;
+      state.bookList.loading = false;
+      state.bookList.error = action.payload;
     },
     fetchSingleWisdomListStart(state) {
-      state.singleWisdomListState.loading = true;
-      state.singleWisdomListState.error = null;
+      state.singleBookListState.loading = true;
+      state.singleBookListState.error = null;
     },
     fetchSingleWisdomListSuccess(state, action) {
-      state.singleWisdomListState.loading = false;
-      state.singleWisdomListState.data = action.payload;
-      state.singleWisdomListState.error = null;
+      state.singleBookListState.loading = false;
+      state.singleBookListState.data = action.payload;
+      state.singleBookListState.error = null;
     },
     fetchSingleWisdomListFailure(state, action) {
-      state.singleWisdomListState.loading = false;
-      state.singleWisdomListState.error = action.payload;
+      state.singleBookListState.loading = false;
+      state.singleBookListState.error = action.payload;
     }
   }
 });
@@ -398,14 +333,14 @@ const wisdomSlice = createSlice({
 export const {
   setWisdomListData,
   updateWisdomListData,
-  addEditWisdomListStart,
-  addEditWisdomListSuccess,
-  addEditWisdomListFailure,
+  addEditBookListStart,
+  addEditBookListSuccess,
+  addEditBookListFailure,
   fetchWisdomListStart,
   fetchWisdomListSuccess,
   fetchWisdomListFailure,
   fetchSingleWisdomListStart,
   fetchSingleWisdomListSuccess,
   fetchSingleWisdomListFailure
-} = wisdomSlice.actions;
-export default wisdomSlice.reducer;
+} = bookSlice.actions;
+export default bookSlice.reducer;
