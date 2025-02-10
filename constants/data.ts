@@ -307,7 +307,7 @@ export const navItems: NavItem[] = [
           },
           {
             title: 'E-Book Page Details',
-            url: '/dashboard/publication/books/ebook',
+            url: '/dashboard/publication/books/e-book',
             icon: 'ebook'
           },
           {
