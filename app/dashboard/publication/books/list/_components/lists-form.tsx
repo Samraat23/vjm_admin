@@ -344,16 +344,16 @@ export default function ListForm() {
                               label="SKU Code"
                               placeholder="Enter your Book SKU Code"
                               value={(bData as IBook)?.sku_code}
-                              type="number"
+                              type="text"
                               onChange={handleInputChange}
                             />
                             <CustomTextField
-                              name="isbn"
+                              name="isbn_code"
                               // control={form.control}
                               label="ISBN Code"
                               placeholder="Enter your Book ISBN Code"
                               value={(bData as IBook)?.isbn_code}
-                              type="number"
+                              type="text"
                               onChange={handleInputChange}
                             />
                           </div>
@@ -383,7 +383,13 @@ export default function ListForm() {
                             label="Publish Date"
                             placeholder="Enter your Sequence"
                             type="date"
-                            value={(bData as IBook)?.publish_date || ''}
+                            value={
+                              (bData as IBook)?.publish_date
+                                ? new Date((bData as IBook).publish_date)
+                                    .toISOString()
+                                    .split('T')[0]
+                                : ''
+                            }
                             onChange={handleInputChange}
                           />
                           <CustomDropdown

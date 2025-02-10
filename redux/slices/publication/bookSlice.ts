@@ -124,6 +124,8 @@ export const addEditBookList = createAsyncThunk<
         edition: data.edition,
         no_of_pages: data.no_of_pages,
         rating: data.rating,
+        sku_code: data.sku_code,
+        isbn_code: data.isbn_code,
         publish_date: data.publish_date,
         tags: data.tags ? data.tags?.map((tag) => tag?._id).join(',') : [],
         categories: data.tags
@@ -152,6 +154,8 @@ export const addEditBookList = createAsyncThunk<
         thumbnail_image: data.thumbnail_image,
         active: data.active
       };
+
+      console.log('this is a add Book list data', reqData);
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
@@ -216,7 +220,6 @@ export const fetchBookList = createAsyncThunk<
         }`,
         { method: 'GET' }
       );
-
       if (response?.success) {
         if (!input?.exportData) {
           dispatch(
@@ -254,6 +257,7 @@ export const fetchSingleBookList = createAsyncThunk<
       const response = await fetchApi(`/publication/book/get/${entityId}`, {
         method: 'GET'
       });
+      console.log('this is a Publication data', response);
       if (response?.success) {
         dispatch(fetchSingleWisdomListSuccess(response.wisdomBookData));
         return response;
