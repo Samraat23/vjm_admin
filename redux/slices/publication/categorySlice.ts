@@ -1,9 +1,9 @@
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { RootState } from '../store';
+import { RootState } from '../../store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
-import { ITag } from './tagsSlice';
+import { ITag } from '../tagsSlice';
 
 export type IPublicationCategory = BaseModel & {
   name?: string;
@@ -132,7 +132,7 @@ export const addEditPublicationCategory = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
-        publication: {
+        publicationcategory: {
           singlePublicationCategoryState: { data }
         }
       } = getState();

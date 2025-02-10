@@ -30,14 +30,14 @@ import {
   fetchPublicationConfigPage,
   IPublicationConfigPage,
   updatePublicationConfigPage
-} from '@/redux/slices/publicationConfigSlice';
+} from '@/redux/slices/publication/configSlice';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 
 const Page = () => {
   const dispatch = useAppDispatch();
   const {
     publicationPageConfigState: { loading, data: cData = [] }
-  } = useAppSelector((state) => state.publicationConfig);
+  } = useAppSelector((state) => state.publicationconfig);
   const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(
     null
   );

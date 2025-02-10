@@ -3,7 +3,7 @@ import {
   addEditPublicationCategory,
   IPublicationCategory,
   updatePublicationCategoryData
-} from '@/redux/slices/publicationSlice';
+} from '@/redux/slices/publication/categorySlice';
 import { ColumnDef } from '@tanstack/react-table';
 import { useAppDispatch } from '@/redux/hooks';
 import { Checkbox } from '@radix-ui/react-checkbox';

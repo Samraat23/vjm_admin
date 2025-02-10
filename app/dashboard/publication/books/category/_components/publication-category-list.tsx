@@ -17,7 +17,7 @@ import {
   fetchPublicationCategoryList,
   IPublicationCategory,
   setPublicationCategoryData
-} from '@/redux/slices/publicationSlice';
+} from '@/redux/slices/publication/categorySlice';
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 
@@ -43,7 +43,7 @@ export default function PublicationCategoryListPage() {
       data: cData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.publication);
+  } = useAppSelector((state) => state.publicationcategory);
 
   // UseEffect To fetch the Employee Permission
   // useEffect(() => {

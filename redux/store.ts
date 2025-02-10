@@ -9,12 +9,11 @@ import wisdomReducer from './slices/wisdomSlice';
 import tagsReducer from './slices/tagsSlice';
 import configReducer from './slices/configSlice';
 import settingReducer from './slices/settingSlice';
-import publicationReducer from './slices/publicationSlice';
+import publicationCategoryReducer from './slices/publication/categorySlice';
 import authorReducer from './slices/publication/authorSlice';
-import bookConfig from './slices/bookConfigSlice';
-import publicationConfigReducer from './slices/publicationConfigSlice';
 import publishersReducer from './slices/publication/publisherSlice';
 import BookReducer from './slices/publication/bookSlice';
+import PublicationConfigReducer from './slices/publication/configSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -29,12 +28,11 @@ export const makeStore = () => {
       tags: tagsReducer,
       config: configReducer,
       settings: settingReducer,
-      publication: publicationReducer,
+      publicationcategory: publicationCategoryReducer,
       author: authorReducer,
-      ebook: bookConfig,
-      publicationConfig: publicationConfigReducer,
       publishers: publishersReducer,
-      book: BookReducer
+      book: BookReducer,
+      publicationconfig: PublicationConfigReducer
     }
   });
 };

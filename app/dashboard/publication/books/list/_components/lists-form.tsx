@@ -37,7 +37,7 @@ import {
   IBook,
   updateBookListData
 } from '@/redux/slices/publication/bookSlice';
-import { fetchPublicationCategoryList } from '@/redux/slices/publicationSlice';
+import { fetchPublicationCategoryList } from '@/redux/slices/publication/categorySlice';
 import { fetchAuthorList } from '@/redux/slices/publication/authorSlice';
 import { fetchPublisherList } from '@/redux/slices/publication/publisherSlice';
 
@@ -56,7 +56,7 @@ export default function ListForm() {
 
   const {
     publicationCategoryList: { data: categoryList = [] }
-  } = useAppSelector((state) => state.publication);
+  } = useAppSelector((state) => state.publicationcategory);
   const {
     authorList: { data: authorList = [] }
   } = useAppSelector((state) => state.author);

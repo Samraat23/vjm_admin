@@ -29,7 +29,7 @@ import {
   fetchEbook,
   IEbookConfigPage,
   updateEbook
-} from '@/redux/slices/bookConfigSlice';
+} from '@/redux/slices/publication/configSlice';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { cornersOfRectangle } from '@dnd-kit/core/dist/utilities/algorithms/helpers';
 
@@ -37,7 +37,7 @@ const Page = () => {
   const dispatch = useAppDispatch();
   const {
     ebookConfigState: { loading, data: cData = [] }
-  } = useAppSelector((state) => state.ebook);
+  } = useAppSelector((state) => state.publicationconfig);
   console.log('c data is ', cData);
   const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(
     null

@@ -26,7 +26,7 @@ import {
   fetchSinglePublicationCategory,
   IPublicationCategory,
   updatePublicationCategoryData
-} from '@/redux/slices/publicationSlice';
+} from '@/redux/slices/publication/categorySlice';
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
@@ -43,7 +43,7 @@ export default function CategoryForm() {
   const router = useRouter();
   const {
     singlePublicationCategoryState: { loading, data: cData = [] }
-  } = useAppSelector((state) => state.publication);
+  } = useAppSelector((state) => state.publicationcategory);
   const [files, setFiles] = React.useState<File[]>([]);
   const [bannerImage, setBannerImage] = React.useState<File | null>(null);
   const [logoImage, setLogoImage] = React.useState<File | null>(null);
