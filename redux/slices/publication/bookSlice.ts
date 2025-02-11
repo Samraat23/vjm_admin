@@ -6,7 +6,7 @@ import { setNestedProperty } from '@/utils/SetNestedProperty';
 import { processNestedFields } from '@/utils/UploadNestedFiles';
 import { RootState } from '@/redux/store';
 import { ITag } from '../tagsSlice';
-import { IPublicationCategory } from './publicationSlice';
+import { IPublicationCategory } from '../publication/categorySlice';
 import { IAuthor } from './authorSlice';
 import { IPublisher } from './publisherSlice';
 interface ISpiritualBook {
