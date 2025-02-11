@@ -52,7 +52,6 @@ export type IPublicationConfigPage = {
 };
 
 export type ISpiritualConfigPage = {
-  title?: string;
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
@@ -121,7 +120,142 @@ export type ISpiritualConfigPage = {
 };
 
 export type IEbookConfigPage = {
-  title?: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeyword?: string;
+
+  web?: {
+    web_images: {
+      desk_banner_image?: string;
+      mob_banner_image?: string;
+      thumbnail_image?: string;
+    };
+    desk: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      fulldescription: {
+        en: string;
+        hi: string;
+      };
+      configCardDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    mob: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      fulldescription: {
+        en: string;
+        hi: string;
+      };
+      configCardDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  app?: {
+    app_images: {
+      app_banner_image?: string;
+      app_thumbnail_image?: string;
+    };
+    title: {
+      en: string;
+      hi: string;
+    };
+    description: {
+      en: string;
+      hi: string;
+    };
+    configCardDescription: {
+      en: string;
+      hi: string;
+    };
+  };
+};
+
+export type IJeevanSanchetnaConfigPage = {
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeyword?: string;
+
+  web?: {
+    web_images: {
+      desk_banner_image?: string;
+      mob_banner_image?: string;
+      thumbnail_image?: string;
+    };
+    desk: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      fulldescription: {
+        en: string;
+        hi: string;
+      };
+      configCardDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    mob: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      fulldescription: {
+        en: string;
+        hi: string;
+      };
+      configCardDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  app?: {
+    app_images: {
+      app_banner_image?: string;
+      app_thumbnail_image?: string;
+    };
+    title: {
+      en: string;
+      hi: string;
+    };
+    description: {
+      en: string;
+      hi: string;
+    };
+    configCardDescription: {
+      en: string;
+      hi: string;
+    };
+  };
+};
+
+export type INewsLatterConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
@@ -206,7 +340,19 @@ const initialState = {
     data: null,
     loading: null,
     error: null
-  } as BaseState<IPublicationConfigPage | null>
+  } as BaseState<IPublicationConfigPage | null>,
+
+  jeevanSanchetnaConfigState: {
+    data: null,
+    loading: null,
+    error: null
+  } as BaseState<IJeevanSanchetnaConfigPage | null>,
+
+  newsLatterConfigState: {
+    data: null,
+    loading: null,
+    error: null
+  } as BaseState<INewsLatterConfigPage | null>
 };
 
 export const addEditPublicationConfigPage = createAsyncThunk<
@@ -236,7 +382,6 @@ export const addEditPublicationConfigPage = createAsyncThunk<
         updatedWebContent = await processNestedFields(
           clonedData.web.web_images || {}
         );
-        console.log('The updatedWebContent Value is:', updatedWebContent);
         clonedData.web.web_images = updatedWebContent; // Update cloned data
       }
 
@@ -245,7 +390,6 @@ export const addEditPublicationConfigPage = createAsyncThunk<
         updatedAppContent = await processNestedFields(
           clonedData.app.app_images || {}
         );
-        console.log('The updatedAppContent Value is:', updatedWebContent);
         clonedData.app.app_images = updatedAppContent; // Update cloned data
       }
 
@@ -263,8 +407,6 @@ export const addEditPublicationConfigPage = createAsyncThunk<
           formData.append(key, value as string | Blob);
         }
       });
-
-      console.log('The data value is in the add Edit List State is:', data);
 
       let response = await fetchApi(
         '/publication/config/createorupdatepublicationpageconfig',
@@ -340,13 +482,9 @@ export const addEditPublicationConfigSpiritual = createAsyncThunk<
 
       dispatch(addEditSpiritualStart());
 
-      console.log('stap 1', data);
-
       if (!data) {
         return rejectWithValue('Please Provide Details');
       }
-
-      console.log('Mine data', data);
       // Create a deep clone of data to avoid mutating the original object
       const clonedData = cloneDeep(data);
 
@@ -355,7 +493,6 @@ export const addEditPublicationConfigSpiritual = createAsyncThunk<
         updatedWebContent = await processNestedFields(
           clonedData.web.web_images || {}
         );
-        console.log('The updatedWebContent Value is:', updatedWebContent);
         clonedData.web.web_images = updatedWebContent; // Update cloned data
       }
 
@@ -364,13 +501,11 @@ export const addEditPublicationConfigSpiritual = createAsyncThunk<
         updatedAppContent = await processNestedFields(
           clonedData.app.app_images || {}
         );
-        console.log('The updatedAppContent Value is:', updatedWebContent);
         clonedData.app.app_images = updatedAppContent; // Update cloned data
       }
 
       const formData = new FormData();
       const reqData: any = {
-        title: clonedData.title,
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
@@ -383,8 +518,6 @@ export const addEditPublicationConfigSpiritual = createAsyncThunk<
           formData.append(key, value as string | Blob);
         }
       });
-
-      console.log('The data value is in the add Edit List State is:', data);
 
       let response = await fetchApi(
         '/publication/spiritual/createorupdatepublictionspiritual',
@@ -425,8 +558,6 @@ export const fetchSpiritual = createAsyncThunk<
         `/publication/spiritual/getpublictionspiritualconfig`,
         { method: 'GET' }
       );
-
-      console.log('e book response get api', response);
       if (response?.success) {
         dispatch(fetchSpiritualSuccess(response?.data));
         return response;
@@ -459,13 +590,10 @@ export const addEditPublicationConfigEbook = createAsyncThunk<
 
       dispatch(addEditEbookStart());
 
-      console.log('stap 1', data);
-
       if (!data) {
         return rejectWithValue('Please Provide Details');
       }
 
-      console.log('Mine data', data);
       // Create a deep clone of data to avoid mutating the original object
       const clonedData = cloneDeep(data);
 
@@ -474,7 +602,6 @@ export const addEditPublicationConfigEbook = createAsyncThunk<
         updatedWebContent = await processNestedFields(
           clonedData.web.web_images || {}
         );
-        console.log('The updatedWebContent Value is:', updatedWebContent);
         clonedData.web.web_images = updatedWebContent; // Update cloned data
       }
 
@@ -483,13 +610,11 @@ export const addEditPublicationConfigEbook = createAsyncThunk<
         updatedAppContent = await processNestedFields(
           clonedData.app.app_images || {}
         );
-        console.log('The updatedAppContent Value is:', updatedWebContent);
         clonedData.app.app_images = updatedAppContent; // Update cloned data
       }
 
       const formData = new FormData();
       const reqData: any = {
-        title: clonedData.title,
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
@@ -502,8 +627,6 @@ export const addEditPublicationConfigEbook = createAsyncThunk<
           formData.append(key, value as string | Blob);
         }
       });
-
-      console.log('The data value is in the add Edit List State is:', data);
 
       let response = await fetchApi(
         '/publication/ebook/createorupdatepublictionebook',
@@ -544,8 +667,6 @@ export const fetchEbook = createAsyncThunk<
         `/publication/ebook/getpublictionebookconfig`,
         { method: 'GET' }
       );
-
-      console.log('e book response get api', response);
       if (response?.success) {
         dispatch(fetchEbookSuccess(response?.data));
         return response;
@@ -557,6 +678,227 @@ export const fetchEbook = createAsyncThunk<
     } catch (error: any) {
       let errorMsg = error?.message || 'Something Went Wrong';
       dispatch(fetchEbookFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const addEditPublicationConfigNewsLatter = createAsyncThunk<
+  any,
+  null,
+  { state: RootState }
+>(
+  'publication/newsLatter',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const {
+        publicationconfig: {
+          newsLatterConfigState: { data }
+        }
+      } = getState();
+
+      dispatch(addEditNewsLatterStart());
+
+      if (!data) {
+        return rejectWithValue('Please Provide Details');
+      }
+
+      // Create a deep clone of data to avoid mutating the original object
+      const clonedData = cloneDeep(data);
+
+      let updatedWebContent = {};
+      if (clonedData.web?.web_images) {
+        updatedWebContent = await processNestedFields(
+          clonedData.web.web_images || {}
+        );
+
+        clonedData.web.web_images = updatedWebContent; // Update cloned data
+      }
+
+      let updatedAppContent = {};
+      if (clonedData.app?.app_images) {
+        updatedAppContent = await processNestedFields(
+          clonedData.app.app_images || {}
+        );
+
+        clonedData.app.app_images = updatedAppContent; // Update cloned data
+      }
+
+      const formData = new FormData();
+      const reqData: any = {
+        metaTitle: clonedData.metaTitle,
+        metaDescription: clonedData.metaDescription,
+        metaKeyword: clonedData.metaKeyword,
+        web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
+        app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
+      };
+
+      Object.entries(reqData).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          formData.append(key, value as string | Blob);
+        }
+      });
+
+      let response = await fetchApi(
+        '/publication/newslatter/createorupdatepublictionnewslatter',
+        {
+          method: 'POST',
+          body: formData
+        }
+      );
+      if (response?.success) {
+        dispatch(addEditNewsLatterSuccess());
+        dispatch(setNewsLatter(null));
+        dispatch(fetchNewsLatter(null));
+        return response;
+      } else {
+        const errorMsg = response?.data?.message ?? 'Something Went Wrong1!!';
+        dispatch(addEditNewsLatterSuccess(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(addEditNewsLatterFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const fetchNewsLatter = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'publication/newsLatter',
+  async (input, { dispatch, rejectWithValue, getState }) => {
+    try {
+      dispatch(fetchNewsLatterStart());
+
+      const response = await fetchApi(
+        `/publication/newslatter/getpublictionnewslatterconfig`,
+        { method: 'GET' }
+      );
+
+      if (response?.success) {
+        dispatch(fetchNewsLatterSuccess(response?.data));
+        return response;
+      } else {
+        let errorMsg = response?.data?.message || 'Something Went Wrong';
+        dispatch(fetchNewsLatterFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      let errorMsg = error?.message || 'Something Went Wrong';
+      dispatch(fetchNewsLatterFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const addEditPublicationConfigJeevanSanchetna = createAsyncThunk<
+  any,
+  null,
+  { state: RootState }
+>(
+  'publication/jeevanSanchetna',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const {
+        publicationconfig: {
+          jeevanSanchetnaConfigState: { data }
+        }
+      } = getState();
+
+      dispatch(addEditJeevanSanchetnaStart());
+
+      if (!data) {
+        return rejectWithValue('Please Provide Details');
+      }
+
+      // Create a deep clone of data to avoid mutating the original object
+      const clonedData = cloneDeep(data);
+
+      let updatedWebContent = {};
+      if (clonedData.web?.web_images) {
+        updatedWebContent = await processNestedFields(
+          clonedData.web.web_images || {}
+        );
+        clonedData.web.web_images = updatedWebContent; // Update cloned data
+      }
+
+      let updatedAppContent = {};
+      if (clonedData.app?.app_images) {
+        updatedAppContent = await processNestedFields(
+          clonedData.app.app_images || {}
+        );
+        clonedData.app.app_images = updatedAppContent; // Update cloned data
+      }
+
+      const formData = new FormData();
+      const reqData: any = {
+        metaTitle: clonedData.metaTitle,
+        metaDescription: clonedData.metaDescription,
+        metaKeyword: clonedData.metaKeyword,
+        web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
+        app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
+      };
+
+      Object.entries(reqData).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          formData.append(key, value as string | Blob);
+        }
+      });
+
+      let response = await fetchApi(
+        '/publication/jeevansanchetna/createorupdatepublictionjeevansanchetna',
+        {
+          method: 'POST',
+          body: formData
+        }
+      );
+      if (response?.success) {
+        dispatch(addEditJeevanSanchetnaSuccess());
+        dispatch(setJeevanSanchetna(null));
+        dispatch(fetchJeevanSanchetna(null));
+        return response;
+      } else {
+        const errorMsg = response?.data?.message ?? 'Something Went Wrong1!!';
+        dispatch(addEditJeevanSanchetnaSuccess(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(addEditJeevanSanchetnaFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const fetchJeevanSanchetna = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'publication/jeevanSanchetna',
+  async (input, { dispatch, rejectWithValue, getState }) => {
+    try {
+      dispatch(fetchJeevanSanchetnaStart());
+
+      const response = await fetchApi(
+        `/publication/jeevansanchetna/getpublictionjeevansanchetnaconfig`,
+        { method: 'GET' }
+      );
+      if (response?.success) {
+        dispatch(fetchJeevanSanchetnaSuccess(response?.data));
+        return response;
+      } else {
+        let errorMsg = response?.data?.message || 'Something Went Wrong';
+        dispatch(fetchJeevanSanchetnaFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      let errorMsg = error?.message || 'Something Went Wrong';
+      dispatch(fetchJeevanSanchetnaFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
@@ -691,6 +1033,93 @@ const publicationConfigSlice = createSlice({
     addEditPublicationConfigPageFailure(state, action) {
       state.publicationPageConfigState.loading = false;
       state.publicationPageConfigState.error = action.payload;
+    },
+
+    fetchNewsLatterStart(state) {
+      (state.newsLatterConfigState.loading = true),
+        (state.newsLatterConfigState.loading = null);
+    },
+    fetchNewsLatterSuccess(state, action) {
+      state.newsLatterConfigState.loading = false;
+      state.newsLatterConfigState.data = action.payload;
+      state.newsLatterConfigState.error = null;
+    },
+    fetchNewsLatterFailure(state, action) {
+      (state.newsLatterConfigState.loading = false),
+        (state.newsLatterConfigState.data = action.payload);
+      state.newsLatterConfigState.error = null;
+    },
+    setNewsLatter(state, action) {
+      state.newsLatterConfigState.data = action.payload;
+    },
+    updateNewsLatter(state, action) {
+      const oldData = state.newsLatterConfigState.data;
+      const keyFirst = Object.keys(action.payload)[0];
+
+      if (keyFirst.includes('.')) {
+        const newData = { ...oldData };
+        setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+        state.newsLatterConfigState.data = newData;
+      } else {
+        state.newsLatterConfigState.data = { ...oldData, ...action.payload };
+      }
+    },
+    addEditNewsLatterStart(state) {
+      state.newsLatterConfigState.loading = true;
+      state.newsLatterConfigState.error = null;
+    },
+    addEditNewsLatterSuccess(state) {
+      state.newsLatterConfigState.loading = false;
+      state.newsLatterConfigState.error = null;
+    },
+    addEditNewsLatterFailure(state, action) {
+      state.newsLatterConfigState.loading = false;
+      state.newsLatterConfigState.error = action.payload;
+    },
+
+    fetchJeevanSanchetnaStart(state) {
+      (state.jeevanSanchetnaConfigState.loading = true),
+        (state.jeevanSanchetnaConfigState.loading = null);
+    },
+    fetchJeevanSanchetnaSuccess(state, action) {
+      state.jeevanSanchetnaConfigState.loading = false;
+      state.jeevanSanchetnaConfigState.data = action.payload;
+      state.jeevanSanchetnaConfigState.error = null;
+    },
+    fetchJeevanSanchetnaFailure(state, action) {
+      (state.jeevanSanchetnaConfigState.loading = false),
+        (state.jeevanSanchetnaConfigState.data = action.payload);
+      state.jeevanSanchetnaConfigState.error = null;
+    },
+    setJeevanSanchetna(state, action) {
+      state.jeevanSanchetnaConfigState.data = action.payload;
+    },
+    updateJeevanSanchetna(state, action) {
+      const oldData = state.jeevanSanchetnaConfigState.data;
+      const keyFirst = Object.keys(action.payload)[0];
+
+      if (keyFirst.includes('.')) {
+        const newData = { ...oldData };
+        setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+        state.jeevanSanchetnaConfigState.data = newData;
+      } else {
+        state.jeevanSanchetnaConfigState.data = {
+          ...oldData,
+          ...action.payload
+        };
+      }
+    },
+    addEditJeevanSanchetnaStart(state) {
+      state.jeevanSanchetnaConfigState.loading = true;
+      state.jeevanSanchetnaConfigState.error = null;
+    },
+    addEditJeevanSanchetnaSuccess(state) {
+      state.jeevanSanchetnaConfigState.loading = false;
+      state.jeevanSanchetnaConfigState.error = null;
+    },
+    addEditJeevanSanchetnaFailure(state, action) {
+      state.jeevanSanchetnaConfigState.loading = false;
+      state.jeevanSanchetnaConfigState.error = action.payload;
     }
   }
 });
@@ -721,7 +1150,25 @@ export const {
   fetchPublicationConfigPageStart,
   fetchPublicationConfigPageSuccess,
   setPublicationConfigPage,
-  updatePublicationConfigPage
+  updatePublicationConfigPage,
+
+  addEditJeevanSanchetnaFailure,
+  addEditJeevanSanchetnaStart,
+  addEditJeevanSanchetnaSuccess,
+  fetchJeevanSanchetnaFailure,
+  fetchJeevanSanchetnaStart,
+  fetchJeevanSanchetnaSuccess,
+  setJeevanSanchetna,
+  updateJeevanSanchetna,
+
+  addEditNewsLatterFailure,
+  addEditNewsLatterStart,
+  addEditNewsLatterSuccess,
+  fetchNewsLatterFailure,
+  fetchNewsLatterStart,
+  fetchNewsLatterSuccess,
+  setNewsLatter,
+  updateNewsLatter
 } = publicationConfigSlice.actions;
 
 export default publicationConfigSlice.reducer;

@@ -38,7 +38,6 @@ const Page = () => {
   const {
     spiritualConfigState: { loading, data: cData = [] }
   } = useAppSelector((state) => state.publicationconfig);
-  console.log('c data is ', cData);
   const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(
     null
   );
@@ -52,8 +51,6 @@ const Page = () => {
   useEffect(() => {
     dispatch(fetchSpiritual(null));
   }, []);
-
-  console.log('The cData value is:', cData);
   const form = useForm({
     defaultValues: {
       title: '',
@@ -85,7 +82,6 @@ const Page = () => {
 
   const handleSubmit = () => {
     const requiredFields: (keyof ISpiritualConfigPage)[] = [
-      'title',
       'metaTitle',
       'metaDescription',
       'metaKeyword'
@@ -97,7 +93,6 @@ const Page = () => {
 
     if (missingFields.length > 0) {
       const fieldLabels: { [key in keyof ISpiritualConfigPage]?: string } = {
-        title: 'title',
         metaTitle: 'metaTitle',
         metaDescription: 'metaDescription',
         metaKeyword: 'metaKeyword'
@@ -129,8 +124,6 @@ const Page = () => {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log('The bannerImage type value is:', cData);
 
   return (
     <PageContainer scrollable>
@@ -179,14 +172,6 @@ const Page = () => {
                       <CardContent>
                         <form className="space-y-8">
                           {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-                          {/* <CustomTextField
-                            name="title"
-                            // control={form.control}
-                            label="Title"
-                            placeholder="Enter your Title"
-                            value={(cData as ISpiritualConfigPage)?.title}
-                            onChange={handleInputChange}
-                          /> */}
                           <CustomTextField
                             name="metaTitle"
                             // control={form.control}
