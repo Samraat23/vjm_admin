@@ -11,14 +11,8 @@ import { useSearchParams } from 'next/navigation';
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
-import {
-  fetchWisdomList,
-  IWisdom,
-  setWisdomListData
-} from '@/redux/slices/wisdomSlice';
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
-import WisdomListTable from './list-tables';
 import BookListFaqTable from './list-tables';
 import {
   fetchBookListFaq,
@@ -52,8 +46,6 @@ export default function BookListFaqPage({
     }
   } = useAppSelector((state) => state.bookListFaq);
 
-  console.log('statebookFaq', totalCount);
-
   useEffect(() => {
     dispatch(fetchBookListFaq({ page, pageSize }));
     dispatch(setBookListFaqData(null));
@@ -70,67 +62,71 @@ export default function BookListFaqPage({
     dispatch(fetchBookListFaq({ page, pageSize, keyword, field, active }));
   };
 
-  console.log('The book data value is:', bookData, totalCount);
-
   const handleExport = async () => {
-    // dispatch(
-    //   fetchBookListFaq({
-    //     page,
-    //     pageSize,
-    //     keyword,
-    //     field,
-    //     active,
-    //     exportData: true
-    //   })
-    // ).then((response: any) => {
-    //   if (response?.error) {
-    //     toast.error("Can't Export The Data Something Went Wrong");
-    //   }
-    //   const allWisodmList = response.payload?.publicationBookListFaq;
-    //   const fileType =
-    //     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
-    //   const fileExtension = '.xlsx';
-    //   const fileName = 'wisdom_list';
-    //   const ws = XLSX.utils.json_to_sheet(
-    //     allWisodmList?.map((row: any) => {
-    //       const id = row?._id || 'N/A';
-    //       const active = row?.active || 'false';
-    //       const createdAt = row?.createdAt
-    //         ? new Date(row.createdAt).toLocaleDateString('en-GB', {
-    //             hour12: false
-    //           })
-    //         : 'N/A';
-    //       const updatedAt = row?.updatedAt
-    //         ? new Date(row.updatedAt).toLocaleDateString('en-GB', {
-    //             hour12: false
-    //           })
-    //         : 'N/A';
-    //       const wisdomListName = row?.title || 'N/A';
-    //       const wisdomListSlug = row?.slug || 'N/A';
-    //       const sequence = row?.sequence || `N/A`;
-    //       return {
-    //         ID: id,
-    //         Title: wisdomListName,
-    //         Slug: wisdomListSlug,
-    //         Active: active,
-    //         Sequence: sequence,
-    //         MetaTitle: row?.metaTitle,
-    //         MetaDescription: row?.metaDescription,
-    //         MetaKeyword: row?.metaKeywords,
-    //         Created_At: createdAt,
-    //         Updated_At: updatedAt
-    //       };
-    //     })
-    //   );
-    //   const wb = { Sheets: { data: ws }, SheetNames: ['data'] };
-    //   const excelBuffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-    //   const data = new Blob([excelBuffer], { type: fileType });
-    //   const url = URL.createObjectURL(data);
-    //   const a = document.createElement('a');
-    //   a.href = url;
-    //   a.download = fileName + fileExtension;
-    //   a.click();
-    // });
+    dispatch(
+      fetchBookListFaq({
+        page,
+        pageSize,
+        keyword,
+        field,
+        active,
+        exportData: true
+      })
+    ).then((response: any) => {
+      if (response?.error) {
+        toast.error("Can't Export The Data Something Went Wrong");
+      }
+      const allWisodmPublicationFAQList =
+        response.payload?.publicationBookListFaq;
+      const fileType =
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+      const fileExtension = '.xlsx';
+      const fileName = 'FAQ_List';
+      const ws = XLSX.utils.json_to_sheet(
+        allWisodmPublicationFAQList?.map((row: any) => {
+          const id = row?._id || 'N/A';
+          const active = row?.active || 'false';
+          const wisdomListFaqName = row?.name || 'N/A';
+          const sequence = row?.sequence || `N/A`;
+          const publication_Type = row?.type;
+          const web_Question_English = row?.web?.question?.en;
+          const web_Answer_English = row?.web?.answer?.en;
+          const web_Question_Hindi = row?.web?.question?.hi;
+          const web_Answer_Hindi = row?.web?.answer?.hi;
+          const web_Active = row?.web?.active;
+          const app_Question_English = row?.app?.question?.en;
+          const app_Answer_English = row?.app?.answer?.en;
+          const app_Question_Hindi = row?.app?.question?.hi;
+          const app_Answer_Hindi = row?.app?.answer?.hi;
+          const app_Active = row?.app?.active;
+          return {
+            ID: id,
+            Title: wisdomListFaqName,
+            Sequence: sequence,
+            Active: active,
+            Publication_Type: publication_Type,
+            Web_Active: web_Active,
+            Web_Question_English: web_Question_English,
+            Web_Answer_English: web_Answer_English,
+            Web_Question_Hindi: web_Question_Hindi,
+            Web_Answer_Hindi: web_Answer_Hindi,
+            app_Active: app_Active,
+            app_Question_English: app_Question_English,
+            app_Answer_English: app_Answer_English,
+            app_Question_Hindi: app_Question_Hindi,
+            app_Answer_Hindi: app_Answer_Hindi
+          };
+        })
+      );
+      const wb = { Sheets: { data: ws }, SheetNames: ['data'] };
+      const excelBuffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+      const data = new Blob([excelBuffer], { type: fileType });
+      const url = URL.createObjectURL(data);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName + fileExtension;
+      a.click();
+    });
   };
   if (empPermissions?.permission?.view === false) {
     return (

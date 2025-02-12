@@ -1,9 +1,4 @@
 'use client';
-import {
-  FileCard,
-  FileUploader,
-  FileViewCard
-} from '@/components/file-uploader';
 import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import {
@@ -26,20 +21,14 @@ import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import CustomDropdown from '@/utils/CustomDropdown';
-import { Checkbox } from '@/components/ui/checkbox';
 import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
-import CustomReactSelect from '@/utils/CustomReactSelect';
-import CustomTextEditor from '@/utils/CustomTextEditor';
 import {
   addEditBookListFaq,
   fetchSingleBookListFaq,
   IBookFaq,
   updateBookListFaqData
 } from '@/redux/slices/publication/bookListFaqSlice';
-import { fetchPublicationCategoryList } from '@/redux/slices/publication/categorySlice';
-import { fetchAuthorList } from '@/redux/slices/publication/authorSlice';
-import { fetchPublisherList } from '@/redux/slices/publication/publisherSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -49,100 +38,6 @@ export default function ListForm() {
   const {
     singleBookListFaqState: { data: bData }
   } = useAppSelector((state) => state.bookListFaq);
-
-  const {
-    tagListState: { loading: tagListLoading, data: tagsList = [] }
-  } = useAppSelector((state) => state.tags);
-
-  const {
-    publicationCategoryList: { data: categoryList = [] }
-  } = useAppSelector((state) => state.publicationcategory);
-  const {
-    authorList: { data: authorList = [] }
-  } = useAppSelector((state) => state.author);
-
-  const {
-    publisherListState: { data: publisherList = [] }
-  } = useAppSelector((state) => state.publishers);
-
-  const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(
-    null
-  );
-  const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
-  const [featuredImage, setFeaturedImage] = React.useState<File | null>(null);
-  const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
-
-  console.log('The bData value is:', bData);
-
-  // Code for the Multiple Selection on Search For Category DropDown
-  const [categoryQuery, setCategoryQuery] = React.useState<string>('');
-  // Debounced function for searching categories
-  const debouncedSearchCategory = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(
-          fetchPublicationCategoryList({ field: 'name', keyword: query })
-        );
-      }
-    }, 800),
-    [dispatch]
-  );
-  // Handle search input change
-  const handleSearchCategory = (inputValue: string) => {
-    setCategoryQuery(inputValue);
-    debouncedSearchCategory(inputValue);
-  };
-
-  // Code for the Multiple Selection on Search For Tags DropDown
-  const [tagQuery, setTagQuery] = React.useState<string>('');
-  // Debounced function for searching Tags
-  const debouncedSearchTags = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchTagList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
-  // Handle search input change
-  const handleSearchTag = (inputValue: string) => {
-    setTagQuery(inputValue);
-    debouncedSearchTags(inputValue);
-  };
-
-  // Code for the Multiple Selection on Search For Tags DropDown
-  const [authorQuery, setAuthorQuery] = React.useState<string>('');
-  // Debounced function for searching Tags
-  const debouncedSearchAuthor = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchAuthorList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
-  // Handle search input change
-  const handleSearchAuthor = (inputValue: string) => {
-    setAuthorQuery(inputValue);
-    debouncedSearchAuthor(inputValue);
-  };
-
-  // Code for the Multiple Selection on Search For Tags DropDown
-  const [pubisherQuery, setPublisherQuery] = React.useState<string>('');
-  // Debounced function for searching Tags
-  const debouncedSearchPublisher = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchPublisherList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
-  // Handle search input change
-  const handleSearchPublisher = (inputValue: string) => {
-    setPublisherQuery(inputValue);
-    debouncedSearchPublisher(inputValue);
-  };
 
   const typeData = [
     { _id: 'spiritual', name: 'Spiritual' },
@@ -161,7 +56,6 @@ export default function ListForm() {
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-    console.log('The handleInputChangeValue is:', name, value);
     dispatch(
       updateBookListFaqData({
         [name]:
@@ -248,7 +142,7 @@ export default function ListForm() {
                   <Card className="mx-auto mb-16 w-full">
                     <CardHeader>
                       <CardTitle className="text-left text-lg font-bold">
-                        GENERAL & SEO DETAILS
+                        GENERAL DETAILS
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
@@ -257,10 +151,8 @@ export default function ListForm() {
                           onSubmit={form.handleSubmit(handleSubmit)}
                           className="space-y-8"
                         >
-                          {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
                           <CustomTextField
                             name="name"
-                            // control={form.control}
                             label="Title"
                             required={true}
                             placeholder="Enter your Book List Name "
@@ -269,8 +161,8 @@ export default function ListForm() {
                           />
                           <CustomTextField
                             name="sequence"
-                            // control={form.control}
                             label="Sequence"
+                            type="number"
                             required={true}
                             placeholder="Enter your Book List Name "
                             value={(bData as IBookFaq)?.sequence}
@@ -292,12 +184,12 @@ export default function ListForm() {
                               })
                             }
                           />
-                          {/* </div> */}
                         </form>
                       </Form>
                     </CardContent>
                   </Card>
                 </TabsContent>
+
                 {/* Web Tab Content */}
                 <TabsContent value="web">
                   <Card>
@@ -306,7 +198,6 @@ export default function ListForm() {
                       <Switch
                         className="!m-0"
                         checked={(bData as IBookFaq)?.web?.active}
-                        // onCheckedChange={handleToggle}
                         onCheckedChange={(checked: any) =>
                           handleInputChange({
                             target: {
@@ -342,7 +233,7 @@ export default function ListForm() {
                               <Label htmlFor="name">Question</Label>
                               <Input
                                 name="web.question.en"
-                                placeholder="Enter your question"
+                                placeholder="Enter Your Question"
                                 value={
                                   (bData as IBookFaq)?.web?.question?.en || ''
                                 }
@@ -353,8 +244,7 @@ export default function ListForm() {
                               <Label htmlFor="name">Answer</Label>
                               <Input
                                 name="web.answer.en"
-                                placeholder="Enter your Short answer"
-                                // aria-controls={form.control}
+                                placeholder="Enter Your Answer"
                                 value={(bData as IBookFaq)?.web?.answer?.en}
                                 onChange={handleInputChange}
                               />
@@ -370,7 +260,7 @@ export default function ListForm() {
                               <Label htmlFor="name">Question</Label>
                               <Input
                                 name="web.question.hi"
-                                placeholder="Enter your question"
+                                placeholder="Enter Your Question"
                                 value={
                                   (bData as IBookFaq)?.web?.question?.hi || ''
                                 }
@@ -381,7 +271,7 @@ export default function ListForm() {
                               <Label htmlFor="name">Answer</Label>
                               <Input
                                 name="web.answer.hi"
-                                placeholder="Enter your answer"
+                                placeholder="Enter Your Answer"
                                 // aria-controls={form.control}
                                 value={(bData as IBookFaq)?.web?.answer?.hi}
                                 onChange={handleInputChange}
@@ -401,7 +291,7 @@ export default function ListForm() {
                       <CardTitle>BOOK LIST FAQ APP STATUS</CardTitle>
                       <Switch
                         className="!m-0"
-                        checked={(bData as IBookFaq)?.web?.active}
+                        checked={(bData as IBookFaq)?.app?.active}
                         // onCheckedChange={handleToggle}
                         onCheckedChange={(checked: any) =>
                           handleInputChange({
@@ -435,10 +325,10 @@ export default function ListForm() {
                         <>
                           <CardContent className="space-y-2">
                             <div className="space-y-1">
-                              <Label htmlFor="name">question</Label>
+                              <Label htmlFor="name">Question</Label>
                               <Input
                                 name="app.question.en"
-                                placeholder="Enter your Short question"
+                                placeholder="Enter Your Question"
                                 value={
                                   (bData as IBookFaq)?.app?.question?.en || ''
                                 }
@@ -449,7 +339,7 @@ export default function ListForm() {
                               <Label htmlFor="name">Answer</Label>
                               <Input
                                 name="app.answer.en"
-                                placeholder="Enter your answer"
+                                placeholder="Enter Your Answer"
                                 // aria-controls={form.control}
                                 value={(bData as IBookFaq)?.app?.answer?.en}
                                 onChange={handleInputChange}
@@ -463,10 +353,10 @@ export default function ListForm() {
                         <>
                           <CardContent className="space-y-2">
                             <div className="space-y-1">
-                              <Label htmlFor="name">question</Label>
+                              <Label htmlFor="name">Question</Label>
                               <Input
                                 name="app.question.hi"
-                                placeholder="Enter your question"
+                                placeholder="Enter Your Question"
                                 value={
                                   (bData as IBookFaq)?.app?.question?.hi || ''
                                 }
@@ -477,7 +367,7 @@ export default function ListForm() {
                               <Label htmlFor="name">Answer</Label>
                               <Input
                                 name="app.answer.hi"
-                                placeholder="Enter your Answer"
+                                placeholder="Enter Your Answer"
                                 // aria-controls={form.control}
                                 value={(bData as IBookFaq)?.app?.answer?.hi}
                                 onChange={handleInputChange}

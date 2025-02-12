@@ -1,9 +1,4 @@
 import { DataTable } from '@/components/ui/table/data-table';
-import {
-  addEditWisdomList,
-  IWisdom,
-  updateWisdomListData
-} from '@/redux/slices/wisdomSlice';
 import { ColumnDef } from '@tanstack/react-table';
 import { useAppDispatch } from '@/redux/hooks';
 import { toast } from 'sonner';
@@ -47,25 +42,6 @@ export default function BookListFaqTable({
   } = useListTableFilters();
 
   const columns: ColumnDef<IBookFaq>[] = [
-    // {
-    //     id: 'select',
-    //     header: ({ table }) => (
-    //         <Checkbox
-    //             checked={table.getIsAllPageRowsSelected()}
-    //             onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-    //             aria-label="Select all"
-    //         />
-    //     ),
-    //     cell: ({ row }) => (
-    //         <Checkbox
-    //             checked={row.getIsSelected()}
-    //             onCheckedChange={(value) => row.toggleSelected(!!value)}
-    //             aria-label="Select row"
-    //         />
-    //     ),
-    //     enableSorting: false,
-    //     enableHiding: false
-    // },
     {
       accessorKey: 'name',
       header: 'Name',
@@ -78,13 +54,9 @@ export default function BookListFaqTable({
       size: 300
     },
     {
-      accessorKey: 'question',
-      header: 'Question',
+      accessorKey: 'sequence',
+      header: 'Sequence',
       size: 300
-    },
-    {
-      accessorKey: 'answer',
-      header: 'Answer'
     },
     {
       accessorKey: 'active',
@@ -99,7 +71,6 @@ export default function BookListFaqTable({
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {
-            console.error('Error updating active status:', error);
             toast.error('Failed to Update Status');
           }
         };

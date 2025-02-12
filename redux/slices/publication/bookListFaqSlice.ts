@@ -181,7 +181,6 @@ export const fetchSingleBookListFaq = createAsyncThunk<
 >(
   'book/getSingleBookList',
   async (entityId, { dispatch, rejectWithValue, getState }) => {
-    console.log('njbdbhdhb', entityId);
     try {
       dispatch(fetchSingleWisdomListFaqStart());
       const response = await fetchApi(
@@ -191,7 +190,7 @@ export const fetchSingleBookListFaq = createAsyncThunk<
         }
       );
       if (response?.success) {
-        dispatch(fetchSingleWisdomListFaqSuccess(response.wisdomBookData));
+        dispatch(fetchSingleWisdomListFaqSuccess(response.wisdomBookFaqData));
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';

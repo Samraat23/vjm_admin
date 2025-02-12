@@ -5,11 +5,9 @@ import { useQueryState } from 'nuqs';
 import { useCallback, useMemo } from 'react';
 import { useDispatch } from 'react-redux';
 export const FIELD_OPTIONS = [
-  { value: 'title', label: 'Title' },
-  { value: 'slug', label: 'Slug' },
-  { value: 'meta_description', label: 'Meta Deacription' },
-  { value: 'meta_title', label: 'Meta Title' },
-  { value: 'metaKeywords', label: 'Meta Keyword' }
+  { value: 'name', label: 'Title' },
+  { value: 'sequence', label: 'Sequence' },
+  { value: 'type', label: 'Publication Type' }
 ];
 export const STATUS_OPTIONS = [
   { value: 'true', label: 'True' },
