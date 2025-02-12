@@ -3,16 +3,17 @@ import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
-import { processNestedFields } from '@/utils/UploadNestedFiles';
+import { processNestedFields, uploadFile } from '@/utils/UploadNestedFiles';
 import { RootState } from '@/redux/store';
 import { ITag } from '../tagsSlice';
-import { IPublicationCategory } from '../publication/categorySlice';
 import { IAuthor } from './authorSlice';
 import { IPublisher } from './publisherSlice';
+import { IPublicationCategory } from './categorySlice';
 interface ISpiritualBook {
   height: number;
   width: number;
   weight: number;
+  binding: number;
 }
 
 export type IBook = BaseModel & {
@@ -37,12 +38,16 @@ export type IBook = BaseModel & {
   categories?: IPublicationCategory[];
   authors?: IAuthor[];
   publishers?: IPublisher[];
-  book_type?: 'ebook' | 'spiritual';
+  book_type?: {
+    ebook: boolean;
+    spiritual: boolean;
+  };
   spiritual_book?: ISpiritualBook;
   desk_banner_image?: File[] | string;
   mob_banner_image?: File[] | string;
   thumbnail_image?: File[] | string;
   featured_image?: File[] | string;
+  other_images?: File[] | string[];
   web?: {
     title: {
       en?: string;
@@ -114,6 +119,17 @@ export const addEditBookList = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
+      console.log('The otherImages value is:', data?.other_images);
+
+      const existingUrls = (data.other_images || []).filter(
+        (item: any) => typeof item === 'string'
+      ); // Keep existing URLs
+      const newFiles = (data.other_images || []).filter(
+        (item: any) => item instanceof File
+      ); // Identify new files
+      const uploadedUrls = await Promise.all(newFiles.map(uploadFile));
+      const updatedOtherImages = [...existingUrls, ...uploadedUrls];
+
       const formData = new FormData();
       const reqData: any = {
         title: data.title,
@@ -138,7 +154,7 @@ export const addEditBookList = createAsyncThunk<
           ? data.publishers?.map((publisher) => publisher?._id).join(',')
           : [],
         language: data.language,
-        book_type: data.book_type,
+        book_type: data.book_type ? JSON.stringify(data?.book_type) : undefined,
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         metaKeywords: data.metaKeywords,
@@ -152,10 +168,11 @@ export const addEditBookList = createAsyncThunk<
         mob_banner_image: data.mob_banner_image,
         featured_image: data.featured_image,
         thumbnail_image: data.thumbnail_image,
+        other_images: updatedOtherImages
+          ? JSON.stringify(updatedOtherImages)
+          : undefined,
         active: data.active
       };
-
-      console.log('this is a add Book list data', reqData);
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
