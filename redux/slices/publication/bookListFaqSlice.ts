@@ -82,19 +82,11 @@ export const addEditBookListFaq = createAsyncThunk<
         active: data.active
       };
 
-      console.log('this is a reqData', reqData);
-      console.log('Run 1');
       Object.entries(reqData).forEach(([key, value]) => {
-        console.log('Run 2');
         if (value !== undefined && value !== null) {
-          console.log('Run 3');
           formData.append(key, value as string | Blob);
-          console.log('Run 4');
         }
-        console.log('Run 5');
       });
-
-      console.log('this is a Data going', formData);
 
       let response;
       if (!entityId) {
@@ -149,8 +141,6 @@ export const fetchBookListFaq = createAsyncThunk<
     try {
       const { page, pageSize, keyword, field, active, exportData } =
         input || {};
-
-      console.log('The input field value is:', input);
       dispatch(fetchBookListFaqStart());
       const response = await fetchApi(
         `/publication/booklistfaq/getallbooklistfaq?page=${page || 1}&limit=${
@@ -160,7 +150,6 @@ export const fetchBookListFaq = createAsyncThunk<
         }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
-      console.log('this is a data ', response);
       if (response?.success) {
         if (!input?.exportData) {
           dispatch(
@@ -192,12 +181,15 @@ export const fetchSingleBookListFaq = createAsyncThunk<
 >(
   'book/getSingleBookList',
   async (entityId, { dispatch, rejectWithValue, getState }) => {
+    console.log('njbdbhdhb', entityId);
     try {
       dispatch(fetchSingleWisdomListFaqStart());
-      const response = await fetchApi(`/publication/book/get/${entityId}`, {
-        method: 'GET'
-      });
-      console.log('this is a Publication data', response);
+      const response = await fetchApi(
+        `/publication/booklistfaq/getsinglebooklistfaq/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(fetchSingleWisdomListFaqSuccess(response.wisdomBookData));
         return response;
@@ -255,7 +247,6 @@ const bookFaqSlice = createSlice({
     fetchBookListFaqSuccess(state, action) {
       state.bookListFaq.loading = false;
       const { data, totalCount } = action.payload;
-      console.log('The data and totalCount is called', data, totalCount);
       state.bookListFaq.data = data;
       state.bookListFaq.pagination.totalCount = totalCount;
       state.bookListFaq.error = null;

@@ -47,7 +47,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/publication/books/faq/edit?id=${data._id}`
+                `/dashboard/publication/books/faq/edit?bookFaqId=${data._id}`
               )
             }
           >
