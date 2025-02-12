@@ -85,7 +85,6 @@ const Page = () => {
 
   const handleSubmit = () => {
     const requiredFields: (keyof ISpiritualConfigPage)[] = [
-      'title',
       'metaTitle',
       'metaDescription',
       'metaKeyword'

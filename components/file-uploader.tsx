@@ -114,7 +114,7 @@ export function FileUploader(props: FileUploaderProps) {
     onChange: onValueChange
   });
 
-  console.log("The files value is:", files, existingImageURL, files?.length);
+  console.log('The files value is:', files, existingImageURL, files?.length);
 
   const onDrop = React.useCallback(
     (acceptedFiles: File[], rejectedFiles: FileRejection[]) => {
@@ -262,9 +262,7 @@ export function FileUploader(props: FileUploaderProps) {
           </div>
           {existingImageURL && (
             <div className="max-h-48 space-y-4">
-              <FileCard
-                existingImageURL={existingImageURL}
-              />
+              <FileCard existingImageURL={existingImageURL} />
             </div>
           )}
         </ScrollArea>
@@ -280,9 +278,17 @@ interface FileCardProps {
   existingImageURL?: string;
 }
 
-export function FileCard({ file, progress, onRemove, existingImageURL }: FileCardProps) {
-  console.log("The exisitngImage URL in the FileUploader is:", existingImageURL);
-  console.log("The FileCard Props value is:", file, existingImageURL)
+export function FileCard({
+  file,
+  progress,
+  onRemove,
+  existingImageURL
+}: FileCardProps) {
+  console.log(
+    'The exisitngImage URL in the FileUploader is:',
+    existingImageURL
+  );
+  console.log('The FileCard Props value is:', file, existingImageURL);
   return (
     <div className="relative flex items-center space-x-4">
       <div className="flex flex-1 space-x-4">
@@ -308,7 +314,6 @@ export function FileCard({ file, progress, onRemove, existingImageURL }: FileCar
             className="aspect-square shrink-0 rounded-md object-cover"
           />
         ) : null}
-
       </div>
       <div className="flex items-center gap-2">
         <Button
@@ -333,12 +338,18 @@ function isFileWithPreview(file: File): file is File & { preview: string } {
 // File Card To Preview the Edit or Uploaded Images With URL
 interface FileViewCardProps {
   onRemove?: () => void;
-  existingImageURL?: string;
+  existingImageURL?: any;
 }
 
-export function FileViewCard({ onRemove, existingImageURL }: FileViewCardProps) {
-  console.log("The exisitngImage URL in the FileUploader is:", existingImageURL);
-  console.log("The FileCard Props value is:", existingImageURL)
+export function FileViewCard({
+  onRemove,
+  existingImageURL
+}: FileViewCardProps) {
+  console.log(
+    'The exisitngImage URL in the FileUploader is:',
+    existingImageURL
+  );
+  console.log('The FileCard Props value is:', existingImageURL);
   return (
     <div className="relative flex items-center space-x-4">
       <div className="flex flex-1 space-x-4">
@@ -350,7 +361,8 @@ export function FileViewCard({ onRemove, existingImageURL }: FileViewCardProps) 
             height={48}
             loading="lazy"
             className="aspect-square shrink-0 rounded-md object-cover"
-          />)}
+          />
+        )}
       </div>
       <div className="flex items-center gap-2">
         <Button

@@ -40,12 +40,20 @@ import {
 import { fetchPublicationCategoryList } from '@/redux/slices/publication/categorySlice';
 import { fetchAuthorList } from '@/redux/slices/publication/authorSlice';
 import { fetchPublisherList } from '@/redux/slices/publication/publisherSlice';
+import { X } from 'lucide-react';
 
 export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
   const dispatch = useAppDispatch();
   const router = useRouter();
+  const bookType = ['ebook', 'spiritual'];
+  const fileInputRef = React.useRef<HTMLInputElement>(null); // Ref for file input
+
+  const handleButtonClick = () => {
+    fileInputRef.current?.click(); // Programmatically trigger input
+  };
+
   const {
     singleBookListState: { data: bData }
   } = useAppSelector((state) => state.book);
@@ -71,9 +79,39 @@ export default function ListForm() {
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [featuredImage, setFeaturedImage] = React.useState<File | null>(null);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
+  const [otherImages, setOtherImages] = React.useState<File[]>([]);
+  const [existingImagesURL, setExistingImagesURL] = React.useState<string[]>(
+    []
+  );
+
+  // 📌 Handle File Selection
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const files = Array.from(e.target.files || []);
+      setOtherImages((prev) => [...prev, ...files]);
+
+      // Generate image previews
+      const newPreviews = files.map((file: any) => URL.createObjectURL(file));
+      setExistingImagesURL((prev) => [...prev, ...newPreviews]);
+    }
+  };
+
+  // 📌 Remove Selected Image
+  const removeImage = (index: number) => {
+    setOtherImages((prev) => {
+      const updatedImages = prev.filter((_, i) => i !== index);
+      return updatedImages.length ? updatedImages : []; // Ensure it's an empty array when all removed
+    });
+
+    setExistingImagesURL((prev) => {
+      const updatedURLs = prev.filter((_, i) => i !== index);
+      return updatedURLs.length ? updatedURLs : []; // Ensure it's an empty array when all removed
+    });
+  };
 
   console.log('The bData value is:', bData);
 
+  console.log('The existing Image URL value is:', existingImagesURL);
   // Code for the Multiple Selection on Search For Category DropDown
   const [categoryQuery, setCategoryQuery] = React.useState<string>('');
   // Debounced function for searching categories
@@ -185,7 +223,8 @@ export default function ListForm() {
       })
     );
   };
-  const handleSubmit = () => {
+  const handleSubmit = (e: any) => {
+    e.preventDefault();
     const requiredFields: (keyof IBook)[] = ['title', 'slug'];
 
     const missingFields = requiredFields.filter(
@@ -207,6 +246,12 @@ export default function ListForm() {
       return;
     }
 
+    if (otherImages.length === 0) {
+      dispatch(updateBookListData({ ['other_images']: [] })); // Set empty array when no images
+    } else {
+      dispatch(updateBookListData({ ['other_images']: otherImages }));
+    }
+
     try {
       dispatch(addEditBookList(entityId || null)).then((response: any) => {
         if (!response?.error) {
@@ -220,6 +265,16 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
+
+  React.useEffect(() => {
+    if (bData?.other_images) {
+      setExistingImagesURL(bData?.other_images?.map((img: any) => img) || []);
+      setOtherImages(bData?.other_images?.map((img: any) => img) || []);
+    }
+  }, [bData]);
+
+  console.log('The other_images URL value is:', otherImages);
+  console.log('The existingImage URL value is:', existingImagesURL);
 
   return (
     <PageContainer scrollable>
@@ -468,29 +523,38 @@ export default function ListForm() {
                             }
                             value={(bData as IBook)?.publishers || []}
                           />
-                          <CustomDropdown
-                            // control={form.control}
-                            label="Book Type"
-                            name="book_type"
-                            required={true}
-                            placeholder="Select Book Type"
-                            value={(bData as IBook)?.book_type}
-                            defaultValue={(bData as IBook)?.book_type || ''}
-                            data={[
-                              { _id: 'ebook', name: 'E-Book' },
-                              { _id: 'spiritual', name: 'Spiritual' }
-                            ]}
-                            onChange={(value) =>
-                              handleInputChange({
-                                target: {
-                                  name: 'book_type',
-                                  value: value.value
-                                }
-                              })
-                            }
-                          />
 
-                          {(bData as IBook)?.book_type === 'spiritual' && (
+                          <div className="my-5 flex items-center justify-around space-x-6">
+                            <FormLabel>
+                              BOOK TYPE:{' '}
+                              <span className="text-md text-red-600">*</span>{' '}
+                            </FormLabel>
+                            {bookType.map((type: string) => (
+                              <div
+                                key={type}
+                                className="flex items-center space-x-2"
+                              >
+                                <FormLabel>{type.toUpperCase()}</FormLabel>
+                                <Checkbox
+                                  checked={
+                                    (bData as IBook)?.book_type?.[type] || false
+                                  }
+                                  onCheckedChange={
+                                    (checked: boolean) =>
+                                      handleInputChange({
+                                        target: {
+                                          name: `book_type.${type}`,
+                                          type: 'checkbox',
+                                          checked: checked
+                                        }
+                                      }) // Pass correct type
+                                  }
+                                />
+                              </div>
+                            ))}
+                          </div>
+
+                          {(bData as IBook)?.book_type?.spiritual && (
                             <div className="space-y-1">
                               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                                 <CustomTextField
@@ -516,7 +580,7 @@ export default function ListForm() {
                                   onChange={handleInputChange}
                                 />
                               </div>
-                              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                              <div className="!mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
                                 <CustomTextField
                                   name="spiritual_book.weight"
                                   // control={form.control}
@@ -524,6 +588,16 @@ export default function ListForm() {
                                   placeholder="Enter your Book Weight"
                                   value={
                                     (bData as IBook)?.spiritual_book?.weight
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                                <CustomTextField
+                                  name="spiritual_book.binding"
+                                  // control={form.control}
+                                  label="Book Binding (Cover Type)"
+                                  placeholder="Enter your Book Binding & Cover Type"
+                                  value={
+                                    (bData as IBook)?.spiritual_book?.binding
                                   }
                                   onChange={handleInputChange}
                                 />
@@ -681,7 +755,7 @@ export default function ListForm() {
                                 'string' && (
                                 <>
                                   <div className="max-h-48 space-y-4">
-                                    <FileCard
+                                    <FileViewCard
                                       existingImageURL={
                                         (bData as IBook)?.thumbnail_image
                                       }
@@ -691,6 +765,46 @@ export default function ListForm() {
                               )}
                             </>
                           </FormItem>
+
+                          <div className="space-y-4">
+                            {/* File Input */}
+                            <input
+                              type="file"
+                              multiple
+                              accept="image/*"
+                              onChange={handleFileChange}
+                              className="hidden"
+                              ref={fileInputRef} // Assign ref to input
+                            />
+
+                            {/* Button to Trigger File Input */}
+                            <Button
+                              variant="outline"
+                              type="button"
+                              onClick={handleButtonClick}
+                            >
+                              Select Other Images
+                            </Button>
+
+                            {/* Selected Images Preview */}
+                            <div className="flex flex-wrap gap-4">
+                              {existingImagesURL.map((image, index) => (
+                                <div key={index} className="relative h-24 w-24">
+                                  <img
+                                    src={image}
+                                    alt={`Selected ${index}`}
+                                    className="h-full w-full rounded-lg border object-cover"
+                                  />
+                                  <button
+                                    className="absolute right-1 top-1 rounded-full bg-red-500 p-1 text-white"
+                                    onClick={() => removeImage(index)}
+                                  >
+                                    <X size={14} />
+                                  </button>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
                           {/* </div> */}
                         </form>
                       </Form>
@@ -975,7 +1089,7 @@ export default function ListForm() {
             marginBottom: '1rem'
           }}
         >
-          <Button type="submit" onClick={() => handleSubmit()}>
+          <Button type="submit" onClick={(e: any) => handleSubmit(e)}>
             Submit
           </Button>
         </CardFooter>
