@@ -99,7 +99,7 @@ const Page = () => {
               className="space-y-8"
             >
               <div className="flex items-center space-x-2">
-                <Tabs defaultValue="seo" className="mt-4 w-full">
+                <Tabs defaultValue="gen" className="mt-4 w-full">
                   <TabsList className="flex w-full space-x-1 p-0">
                     <TabsTrigger
                       value="gen"
@@ -236,7 +236,7 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
-                        <CustomTextField
+                        {/* <CustomTextField
                           name="copyright"
                           // control={form.control}
                           label="Copyright Link"
@@ -245,6 +245,13 @@ const Page = () => {
                             (cData as ISetting)?.general
                               ?.copyright as unknown as string
                           }
+                          onChange={handleInputChange}
+                        /> */}
+                        <Label htmlFor="name">Name</Label>
+                        <Input
+                          name="general.copyright"
+                          placeholder="Enter your Tag Name"
+                          value={(cData as ISetting)?.general?.copyright}
                           onChange={handleInputChange}
                         />
                       </div>
