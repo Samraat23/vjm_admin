@@ -102,7 +102,7 @@ const Page = () => {
                 <Tabs defaultValue="seo" className="mt-4 w-full">
                   <TabsList className="flex w-full space-x-1 p-0">
                     <TabsTrigger
-                      value="seo"
+                      value="gen"
                       className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
                     >
                       BASIC
@@ -119,9 +119,15 @@ const Page = () => {
                     >
                       SOCIAL LINKS
                     </TabsTrigger>
+                    <TabsTrigger
+                      value="seo"
+                      className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                    >
+                      SEO
+                    </TabsTrigger>
                   </TabsList>
 
-                  <TabsContent value="seo">
+                  <TabsContent value="gen">
                     <Card>
                       <CardHeader className="flex flex-row items-center justify-center gap-5">
                         <CardTitle>BASIC LOGO / IMAGES</CardTitle>
@@ -232,7 +238,7 @@ const Page = () => {
                         </FormItem>
                         <CustomTextField
                           name="copyright"
-                          control={form.control}
+                          // control={form.control}
                           label="Copyright Link"
                           placeholder="Enter your Link"
                           value={
@@ -321,6 +327,79 @@ const Page = () => {
                             value={(cData as ISetting)?.social_links?.x}
                             onChange={handleInputChange}
                           />
+                          {/* </div> */}
+                        </form>
+                      </CardContent>
+                    </Card>
+                  </TabsContent>
+                  <TabsContent value="seo">
+                    <Card className="mx-auto mb-16 w-full">
+                      <CardHeader>
+                        <CardTitle className="text-left text-lg font-bold">
+                          SEO
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <form className="space-y-8">
+                          {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
+                          <CustomTextField
+                            // name="Meta"
+                            // control={form.control}
+                            label="Mera Title"
+                            placeholder="Enter your Meta Title"
+                            // value={(cData as ISetting)?.social_links?.facebook}
+                            onChange={handleInputChange}
+                          />
+                          <CustomTextField
+                            // name="Meta"
+                            // control={form.control}
+                            label="Mera Description"
+                            placeholder="Enter your Meta Description"
+                            // value={(cData as ISetting)?.social_links?.facebook}
+                            onChange={handleInputChange}
+                          />
+                          <CustomTextField
+                            // name="Meta"
+                            // control={form.control}
+                            label="Mera Keyword"
+                            placeholder="Enter your Meta Keyword"
+                            // value={(cData as ISetting)?.social_links?.facebook}
+                            onChange={handleInputChange}
+                          />
+                          <FormItem className="space-y-3">
+                            <FormLabel>Add Images</FormLabel>
+                            <FileUploader
+                              // value={favIcon ? [favIcon] : []}
+                              onValueChange={(newFiles: any) => {
+                                // setFavIcon(newFiles[0] || null);
+                                handleInputChange({
+                                  target: {
+                                    name: 'fav_icon',
+                                    type: 'file',
+                                    files: newFiles
+                                  }
+                                });
+                              }}
+                              accept={{ 'image/*': [] }}
+                              maxSize={1024 * 1024 * 2}
+                            />{' '}
+                            {/* <>
+                            {typeof (cData as ISetting)?.general?.fav_icon ===
+                              'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as ISetting)?.general
+                                        ?.fav_icon as unknown as string
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </> */}
+                          </FormItem>
+
                           {/* </div> */}
                         </form>
                       </CardContent>
