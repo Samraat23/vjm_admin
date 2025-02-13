@@ -15,6 +15,7 @@ import publishersReducer from './slices/publication/publisherSlice';
 import BookReducer from './slices/publication/bookSlice';
 import PublicationConfigReducer from './slices/publication/configSlice';
 import BookListFaqReducer from './slices/publication/bookListFaqSlice';
+import EnewsListReducer from './slices/publication/enewsSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -34,7 +35,8 @@ export const makeStore = () => {
       publishers: publishersReducer,
       book: BookReducer,
       publicationconfig: PublicationConfigReducer,
-      bookListFaq: BookListFaqReducer
+      bookListFaq: BookListFaqReducer,
+      enews: EnewsListReducer
     }
   });
 };

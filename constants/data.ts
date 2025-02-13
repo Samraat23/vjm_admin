@@ -355,6 +355,18 @@ export const navItems: NavItem[] = [
             icon: 'config'
           }
         ]
+      },
+      {
+        title: 'ENews Letter List',
+        url: '/dashboard/publication/enews',
+        icon: 'pages',
+        items: [
+          {
+            title: 'List',
+            url: '/dashboard/publication/enews/list',
+            icon: 'list'
+          }
+        ]
       }
     ]
   },
