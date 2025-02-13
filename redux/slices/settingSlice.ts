@@ -4,23 +4,32 @@ import { RootState } from '../store';
 import { cloneDeep } from 'lodash';
 import { processNestedFields } from '@/utils/UploadNestedFiles';
 import { fetchApi } from '@/services/utlis/fetchApi';
+import { setNestedProperty } from '@/utils/SetNestedProperty';
 
 export type ISetting = BaseModel & {
+  img: {
+    dark_logo?: string;
+    light_logo?: string;
+    fav_icon?: string;
+    addImage?: string;
+  };
   general: {
-    dark_logo: { type: string };
-    light_logo: { type: String };
-    fav_icon: { type: String };
-    copyright: { type: string };
+    copyright?: string;
   };
   app: {
-    play_store_link: { type: String };
-    app_store_link: { type: String };
+    play_store_link?: string;
+    app_store_link?: string;
   };
   social_links: {
-    facebook: { type: String };
-    instagram: { type: String };
-    youtube: { type: String };
-    x: { type: String };
+    facebook: string;
+    instagram: string;
+    youtube: string;
+    x: string;
+  };
+  seo: {
+    metaTitle: string;
+    metaDescription: string;
+    metaKeyword: string;
   };
 };
 
@@ -39,16 +48,14 @@ export const fetchSetting = createAsyncThunk<
 >('setting/fetchSetting', async (_, { dispatch, rejectWithValue }) => {
   try {
     dispatch(fetchSettingStart());
-    console.log('set 1');
+
     const response = await fetchApi('/setting/getSetting', {
       method: 'GET'
     });
 
-    console.log('set 2', response);
-
     if (response?.success) {
-      dispatch(fetchSettingSuccess(response.setting));
-      return response.setting;
+      dispatch(fetchSettingSuccess(response?.data));
+      return response.data;
     } else {
       const errorMsg = response?.message ?? 'Failed to fetch settings!';
       dispatch(fetchSettingFailure(errorMsg));
@@ -81,31 +88,28 @@ export const addEditSettingPage = createAsyncThunk<
 
     const clonedData = cloneDeep(data);
 
-    console.log('this s a cload data', clonedData);
+    let imagesALl = {};
 
-    console.log('start 1');
+    if (clonedData.img) {
+      imagesALl = await processNestedFields(clonedData.img || {});
 
-    if (clonedData) {
-      console.log('start 2');
-      const uploadedLogos = await processNestedFields(clonedData);
-      console.log('start 3', uploadedLogos);
-      Object.keys(uploadedLogos).forEach((key) => {
-        if (
-          clonedData[key as keyof ISetting] &&
-          typeof clonedData[key as keyof ISetting] === 'object'
-        ) {
-          (clonedData[key as keyof ISetting] as any).logo = uploadedLogos[key];
-        }
-      });
-
-      console.log('start 5');
+      clonedData.img = imagesALl;
     }
-
-    console.log('start 6');
 
     // Prepare FormData
     const formData = new FormData();
-    Object.entries(clonedData).forEach(([key, value]) => {
+    const reqData: any = {
+      img: clonedData.img ? JSON.stringify(clonedData.img) : undefined,
+      general: clonedData.general
+        ? JSON.stringify(clonedData.general)
+        : undefined,
+      app: clonedData.app ? JSON.stringify(clonedData.app) : undefined,
+      social_links: clonedData.social_links
+        ? JSON.stringify(clonedData.social_links)
+        : undefined,
+      seo: clonedData.seo ? JSON.stringify(clonedData.seo) : undefined
+    };
+    Object.entries(reqData).forEach(([key, value]) => {
       if (value !== undefined && value !== null) {
         formData.append(key, value as string | Blob);
       }
@@ -120,7 +124,7 @@ export const addEditSettingPage = createAsyncThunk<
     if (response?.success) {
       dispatch(addEditSettingSuccess());
       dispatch(setSetting(null));
-      // dispatch(fetchSetting(null));
+      dispatch(fetchSetting(null));
       return response;
     } else {
       const errorMsg = response?.data?.message ?? 'Something Went Wrong!';
@@ -160,10 +164,44 @@ const settingSlice = createSlice({
     fetchSettingSuccess(state, action) {
       state.settingState.loading = false;
       state.settingState.data = action.payload;
+      state.settingState.error = null;
     },
     fetchSettingFailure(state, action) {
       state.settingState.loading = false;
       state.settingState.error = action.payload;
+    },
+    updateSetting(state, action) {
+      const oldData = state.settingState.data;
+      const keyFirst = Object.keys(action.payload)[0];
+
+      if (keyFirst.includes('.')) {
+        const newData = { ...oldData };
+        setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+        state.settingState.data = {
+          ...newData,
+          img: newData.img || {
+            dark_logo: '',
+            light_logo: '',
+            fav_icon: '',
+            addImage: ''
+          },
+          general: newData.general || { copyright: '' },
+          app: newData.app || { play_store_link: '', app_store_link: '' },
+          social_links: newData.social_links || {
+            facebook: '',
+            instagram: '',
+            youtube: '',
+            x: ''
+          },
+          seo: newData.seo || {
+            metaTitle: '',
+            metaDescription: '',
+            metaKeyword: ''
+          }
+        };
+      } else {
+        state.settingState.data = { ...oldData, ...action.payload };
+      }
     }
   }
 });
@@ -175,7 +213,8 @@ export const {
   setSetting,
   fetchSettingStart,
   fetchSettingSuccess,
-  fetchSettingFailure
+  fetchSettingFailure,
+  updateSetting
 } = settingSlice.actions;
 
 export default settingSlice.reducer;

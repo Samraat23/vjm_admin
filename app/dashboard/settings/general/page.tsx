@@ -19,7 +19,8 @@ import {
   addEditSettingPage,
   fetchSetting,
   ISetting,
-  setSetting
+  setSetting,
+  updateSetting
 } from '@/redux/slices/settingSlice';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -29,28 +30,23 @@ import { Label } from '@/components/ui/label';
 const Page = () => {
   const dispatch = useAppDispatch();
   const {
-    settingState: { loading, data: cData }
+    settingState: { loading, data: cData = [] }
   } = useAppSelector((state) => state.settings);
 
   const [darkLogo, setDarkLogo] = useState<File | null>(null);
   const [lightLogo, setLightLogo] = useState<File | null>(null);
   const [favIcon, setFavIcon] = useState<File | null>(null);
+  const [addImage, setAllImage] = useState<File | null>(null);
 
   useEffect(() => {
-    if (!cData) {
-      dispatch(fetchSetting(null));
-    }
-  }, [dispatch, cData]);
+    dispatch(fetchSetting(null));
+  }, []);
 
   const form = useForm({
     defaultValues: {
-      copyright: cData?.general?.copyright || '',
-      play_store_link: cData?.app?.play_store_link || '',
-      app_store_link: cData?.app?.app_store_link || '',
-      facebook: cData?.social_links?.facebook || '',
-      instagram: cData?.social_links?.instagram || '',
-      youtube: cData?.social_links?.youtube || '',
-      x: cData?.social_links?.x || ''
+      metaTitle: '',
+      metaDescription: '',
+      metaKeyword: ''
     }
   });
 
@@ -61,10 +57,15 @@ const Page = () => {
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      setSetting({
-        ...cData,
+      updateSetting({
         [name]:
-          type === 'file' ? files[0] : type === 'checkbox' ? checked : value
+          type === 'file'
+            ? files[0]
+            : type === 'checkbox'
+            ? checked
+            : type === 'number'
+            ? Number(value)
+            : value
       })
     );
   };
@@ -77,6 +78,10 @@ const Page = () => {
 
     dispatch(addEditSettingPage(null)).then((response: any) => {
       if (!response?.error) {
+        setAllImage(null);
+        setFavIcon(null);
+        setLightLogo(null);
+        setDarkLogo(null);
         toast.success(response?.payload?.message);
       } else {
         toast.error(response.payload);
@@ -134,6 +139,7 @@ const Page = () => {
                       </CardHeader>
 
                       <div className="space-y-2 p-6 pt-0 ">
+                        {/* Dark Logo */}
                         <FormItem className="space-y-3">
                           <FormLabel>Dark Logo</FormLabel>
                           <FileUploader
@@ -142,7 +148,7 @@ const Page = () => {
                               setDarkLogo(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'dark_logo',
+                                  name: 'img.dark_logo',
                                   type: 'file',
                                   files: newFiles
                                 }
@@ -152,14 +158,13 @@ const Page = () => {
                             maxSize={1024 * 1024 * 2}
                           />{' '}
                           <>
-                            {typeof (cData as ISetting)?.general?.dark_logo ===
+                            {typeof (cData as ISetting)?.img?.dark_logo ===
                               'string' && (
                               <>
                                 <div className="max-h-48 space-y-4">
                                   <FileViewCard
                                     existingImageURL={
-                                      (cData as ISetting)?.general
-                                        ?.dark_logo as unknown as string
+                                      (cData as ISetting)?.img?.dark_logo
                                     }
                                   />
                                 </div>
@@ -167,35 +172,33 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
+
+                        {/* Light Logo */}
                         <FormItem className="space-y-3">
-                          <FormLabel>Light Logo </FormLabel>
+                          <FormLabel>Light Logo</FormLabel>
                           <FileUploader
                             value={lightLogo ? [lightLogo] : []}
                             onValueChange={(newFiles: any) => {
                               setLightLogo(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'light_logo',
+                                  name: 'img.light_logo',
                                   type: 'file',
                                   files: newFiles
                                 }
                               });
                             }}
-                            // onUpload={handleInputChange}
                             accept={{ 'image/*': [] }}
-                            maxFiles={2}
                             maxSize={1024 * 1024 * 2}
-                            // multiple
-                          />
+                          />{' '}
                           <>
-                            {typeof (cData as ISetting)?.general?.light_logo ===
+                            {typeof (cData as ISetting)?.img?.light_logo ===
                               'string' && (
                               <>
                                 <div className="max-h-48 space-y-4">
                                   <FileViewCard
                                     existingImageURL={
-                                      (cData as ISetting)?.general
-                                        ?.light_logo as unknown as string
+                                      (cData as ISetting)?.img?.light_logo
                                     }
                                   />
                                 </div>
@@ -203,6 +206,8 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
+
+                        {/* Fav Icon */}
                         <FormItem className="space-y-3">
                           <FormLabel>Fav Icon</FormLabel>
                           <FileUploader
@@ -211,7 +216,7 @@ const Page = () => {
                               setFavIcon(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'fav_icon',
+                                  name: 'img.fav_icon',
                                   type: 'file',
                                   files: newFiles
                                 }
@@ -221,14 +226,13 @@ const Page = () => {
                             maxSize={1024 * 1024 * 2}
                           />{' '}
                           <>
-                            {typeof (cData as ISetting)?.general?.fav_icon ===
+                            {typeof (cData as ISetting)?.img?.fav_icon ===
                               'string' && (
                               <>
                                 <div className="max-h-48 space-y-4">
                                   <FileViewCard
                                     existingImageURL={
-                                      (cData as ISetting)?.general
-                                        ?.fav_icon as unknown as string
+                                      (cData as ISetting)?.img?.fav_icon
                                     }
                                   />
                                 </div>
@@ -247,10 +251,10 @@ const Page = () => {
                           }
                           onChange={handleInputChange}
                         /> */}
-                        <Label htmlFor="name">Name</Label>
+                        <Label htmlFor="name">Copyright</Label>
                         <Input
                           name="general.copyright"
-                          placeholder="Enter your Tag Name"
+                          placeholder="Enter Copyright Link "
                           value={(cData as ISetting)?.general?.copyright}
                           onChange={handleInputChange}
                         />
@@ -267,26 +271,24 @@ const Page = () => {
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
-                        <form className="space-y-8">
+                        <div className="space-y-1">
                           {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-                          <CustomTextField
-                            name="play_store_link"
-                            // control={form.control}
-                            label="Play Store Link"
-                            placeholder="Enter your Link"
+                          <Label htmlFor="name">Play Store Link</Label>
+                          <Input
+                            name="app.play_store_link"
+                            placeholder="Enter Play Store Link "
                             value={(cData as ISetting)?.app?.play_store_link}
                             onChange={handleInputChange}
                           />
-                          <CustomTextField
-                            name="app_store_link"
-                            // control={form.control}
-                            label="App Store Link"
-                            placeholder="Enter your Link"
+                          <Label htmlFor="name">App Store Link</Label>
+                          <Input
+                            name="app.app_store_link"
+                            placeholder="Enter App Store Link "
                             value={(cData as ISetting)?.app?.app_store_link}
                             onChange={handleInputChange}
                           />
                           {/* </div> */}
-                        </form>
+                        </div>
                       </CardContent>
                     </Card>
                   </TabsContent>
@@ -300,42 +302,38 @@ const Page = () => {
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
-                        <form className="space-y-8">
+                        <div className="space-y-1">
                           {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-                          <CustomTextField
-                            name="facebook"
-                            // control={form.control}
-                            label="Facebook Link"
-                            placeholder="Enter your Link"
+                          <Label htmlFor="name">Facebook Link</Label>
+                          <Input
+                            name="social_links.facebook"
+                            placeholder="Enter Facebook URL Link "
                             value={(cData as ISetting)?.social_links?.facebook}
                             onChange={handleInputChange}
                           />
-                          <CustomTextField
-                            name="instagram"
-                            // control={form.control}
-                            label="Instagram"
-                            placeholder="Enter your Link"
+                          <Label htmlFor="name">Instagran Link</Label>
+                          <Input
+                            name="social_links.instagram"
+                            placeholder="Enter Instagran URL Link "
                             value={(cData as ISetting)?.social_links?.instagram}
                             onChange={handleInputChange}
                           />
-                          <CustomTextField
-                            name="youtube"
-                            // control={form.control}
-                            label="Youtube Link"
-                            placeholder="Enter your Title"
+                          <Label htmlFor="name">Youtube Link</Label>
+                          <Input
+                            name="social_links.youtube"
+                            placeholder="Enter youtube URL Link "
                             value={(cData as ISetting)?.social_links?.youtube}
                             onChange={handleInputChange}
                           />
-                          <CustomTextField
-                            name="x"
-                            // control={form.control}
-                            label="X Link"
-                            placeholder="Enter your Meta Title"
+                          <Label htmlFor="name">x Link</Label>
+                          <Input
+                            name="social_links.x"
+                            placeholder="Enter x URL Link "
                             value={(cData as ISetting)?.social_links?.x}
                             onChange={handleInputChange}
                           />
                           {/* </div> */}
-                        </form>
+                        </div>
                       </CardContent>
                     </Card>
                   </TabsContent>
@@ -347,41 +345,38 @@ const Page = () => {
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
-                        <form className="space-y-8">
+                        <div className="space-y-1">
                           {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-                          <CustomTextField
-                            // name="Meta"
-                            // control={form.control}
-                            label="Mera Title"
-                            placeholder="Enter your Meta Title"
-                            // value={(cData as ISetting)?.social_links?.facebook}
+                          <Label htmlFor="name">Meta Title</Label>
+                          <Input
+                            name="seo.metaTitle"
+                            placeholder="Enter Meta Title "
+                            value={(cData as ISetting)?.seo?.metaTitle}
                             onChange={handleInputChange}
                           />
-                          <CustomTextField
-                            // name="Meta"
-                            // control={form.control}
-                            label="Mera Description"
-                            placeholder="Enter your Meta Description"
-                            // value={(cData as ISetting)?.social_links?.facebook}
+                          <Label htmlFor="name">Meta Description</Label>
+                          <Input
+                            name="seo.metaDescription"
+                            placeholder="Enter Meta Description "
+                            value={(cData as ISetting)?.seo?.metaDescription}
                             onChange={handleInputChange}
                           />
-                          <CustomTextField
-                            // name="Meta"
-                            // control={form.control}
-                            label="Mera Keyword"
-                            placeholder="Enter your Meta Keyword"
-                            // value={(cData as ISetting)?.social_links?.facebook}
+                          <Label htmlFor="name">Meta </Label>
+                          <Input
+                            name="seo.metaKeyword"
+                            placeholder="Enter Meta Keyword"
+                            value={(cData as ISetting)?.seo?.metaKeyword}
                             onChange={handleInputChange}
                           />
                           <FormItem className="space-y-3">
                             <FormLabel>Add Images</FormLabel>
                             <FileUploader
-                              // value={favIcon ? [favIcon] : []}
+                              value={addImage ? [addImage] : []}
                               onValueChange={(newFiles: any) => {
-                                // setFavIcon(newFiles[0] || null);
+                                setAllImage(newFiles[0] || null);
                                 handleInputChange({
                                   target: {
-                                    name: 'fav_icon',
+                                    name: 'img.addImage',
                                     type: 'file',
                                     files: newFiles
                                   }
@@ -390,25 +385,24 @@ const Page = () => {
                               accept={{ 'image/*': [] }}
                               maxSize={1024 * 1024 * 2}
                             />{' '}
-                            {/* <>
-                            {typeof (cData as ISetting)?.general?.fav_icon ===
-                              'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileViewCard
-                                    existingImageURL={
-                                      (cData as ISetting)?.general
-                                        ?.fav_icon as unknown as string
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
-                          </> */}
+                            <>
+                              {typeof (cData as ISetting)?.img?.addImage ===
+                                'string' && (
+                                <>
+                                  <div className="max-h-48 space-y-4">
+                                    <FileViewCard
+                                      existingImageURL={
+                                        (cData as ISetting)?.img?.addImage
+                                      }
+                                    />
+                                  </div>
+                                </>
+                              )}
+                            </>
                           </FormItem>
 
                           {/* </div> */}
-                        </form>
+                        </div>
                       </CardContent>
                     </Card>
                   </TabsContent>
