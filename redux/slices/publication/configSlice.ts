@@ -14,6 +14,9 @@ export type IPublicationConfigPage = {
     web_images: {
       desk_banner_image?: string;
       mob_banner_image?: string;
+      card1_image?: string;
+      card2_image?: string;
+      card3_image?: string;
     };
     desk: {
       title: {
@@ -23,6 +26,38 @@ export type IPublicationConfigPage = {
       description: {
         en: string;
         hi: string;
+      };
+    };
+    section1: {
+      card1: {
+        title: {
+          en: string;
+          hi: string;
+        };
+        shortDescription: {
+          en: string;
+          hi: string;
+        };
+      };
+      card2: {
+        title: {
+          en: string;
+          hi: string;
+        };
+        shortDescription: {
+          en: string;
+          hi: string;
+        };
+      };
+      card3: {
+        title: {
+          en: string;
+          hi: string;
+        };
+        shortDescription: {
+          en: string;
+          hi: string;
+        };
       };
     };
     mob: {

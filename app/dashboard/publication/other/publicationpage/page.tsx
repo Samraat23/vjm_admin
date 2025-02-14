@@ -43,6 +43,9 @@ const Page = () => {
   );
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
+  const [card1Image, setCard1Image] = React.useState<File | null>(null);
+  const [card2Image, setCard2Image] = React.useState<File | null>(null);
+  const [card3Image, setCard3Image] = React.useState<File | null>(null);
 
   console.log('The loading value is:', loading, cData);
 
@@ -64,6 +67,7 @@ const Page = () => {
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
+    console.log('e-value', name, value);
     dispatch(
       updatePublicationConfigPage({
         [name]:
@@ -216,6 +220,7 @@ const Page = () => {
                       </CardHeader>
 
                       <div className="space-y-2 p-6 pt-0 ">
+                        {/* Desk banner */}
                         <FormItem className="space-y-3">
                           <FormLabel>Desktop Banner Image</FormLabel>
                           <FileUploader
@@ -249,6 +254,8 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
+
+                        {/* Mobile Banner */}
                         <FormItem className="space-y-3">
                           <FormLabel>Mobile Banner Image (Web)</FormLabel>
                           <FileUploader
@@ -481,6 +488,341 @@ const Page = () => {
                                   value={
                                     (cData as IPublicationConfigPage)?.web?.mob
                                       ?.description?.hi
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                            </CardContent>
+                          </div>
+                        </TabsContent>
+                      </Tabs>
+
+                      <CardHeader className="flex flex-row items-center justify-center gap-5">
+                        <CardTitle>Section 1 Card's</CardTitle>
+                      </CardHeader>
+
+                      <div className="space-y-2 p-6 pt-0 ">
+                        {/* Card 1 Image */}
+                        <FormItem className="space-y-3">
+                          <FormLabel>Card 1 Image (Web)</FormLabel>
+                          <FileUploader
+                            value={card1Image ? [card1Image] : []}
+                            onValueChange={(newFiles: any) => {
+                              setCard1Image(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'web.web_images.card1_image',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            // onUpload={handleInputChange}
+                            accept={{ 'image/*': [] }}
+                            // maxFiles={2}
+                            maxSize={1024 * 1024 * 2}
+                            // multiple
+                          />
+                          <>
+                            {typeof (cData as IPublicationConfigPage)?.web
+                              ?.web_images?.card1_image === 'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as IPublicationConfigPage)?.web
+                                        ?.web_images.card1_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
+
+                        {/* Card 2 Image */}
+                        <FormItem className="space-y-3">
+                          <FormLabel>Card 2 Image (Web)</FormLabel>
+                          <FileUploader
+                            value={card2Image ? [card2Image] : []}
+                            onValueChange={(newFiles: any) => {
+                              setCard2Image(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'web.web_images.card2_image',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            // onUpload={handleInputChange}
+                            accept={{ 'image/*': [] }}
+                            // maxFiles={2}
+                            maxSize={1024 * 1024 * 2}
+                            // multiple
+                          />
+                          <>
+                            {typeof (cData as IPublicationConfigPage)?.web
+                              ?.web_images?.card2_image === 'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as IPublicationConfigPage)?.web
+                                        ?.web_images.card2_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
+
+                        {/* Crad 3 Image */}
+                        <FormItem className="space-y-3">
+                          <FormLabel>Card 3 Image (Web)</FormLabel>
+                          <FileUploader
+                            value={card3Image ? [card3Image] : []}
+                            onValueChange={(newFiles: any) => {
+                              setCard3Image(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'web.web_images.card3_image',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            // onUpload={handleInputChange}
+                            accept={{ 'image/*': [] }}
+                            // maxFiles={2}
+                            maxSize={1024 * 1024 * 2}
+                            // multiple
+                          />
+                          <>
+                            {typeof (cData as IPublicationConfigPage)?.web
+                              ?.web_images?.card3_image === 'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as IPublicationConfigPage)?.web
+                                        ?.web_images.card3_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
+                      </div>
+
+                      <Tabs defaultValue="English" className="mt-4 w-full">
+                        <TabsList className="flex w-full space-x-2 p-0">
+                          <TabsTrigger
+                            value="English"
+                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                          >
+                            English
+                          </TabsTrigger>
+                          <TabsTrigger
+                            value="Hindi"
+                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                          >
+                            Hindi
+                          </TabsTrigger>
+                        </TabsList>
+
+                        <TabsContent value="English">
+                          <div>
+                            <CardHeader className="flex flex-row items-center justify-between">
+                              <CardTitle>Card-1-WEB-ENGLISH</CardTitle>
+                            </CardHeader>
+
+                            <CardContent className="space-y-2">
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.section1.card1.title.en"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section1?.card1?.title?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Description</Label>
+                                <Input
+                                  name="web.section1.card1.shortDescription.en"
+                                  placeholder="Enter your Description"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section1?.card1?.shortDescription?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                            </CardContent>
+
+                            <CardHeader className="flex flex-row items-center justify-between">
+                              <CardTitle>Card-2-WEB-ENGLISH</CardTitle>
+                            </CardHeader>
+
+                            <CardContent className="space-y-2">
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.section1.card2.title.en"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section1?.card2?.title?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Description</Label>
+                                <Input
+                                  name="web.section1.card2.shortDescription.en"
+                                  placeholder="Enter your Description"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section1?.card2?.shortDescription?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                            </CardContent>
+
+                            <CardHeader className="flex flex-row items-center justify-between">
+                              <CardTitle>Card-3-WEB-ENGLISH</CardTitle>
+                            </CardHeader>
+
+                            <CardContent className="space-y-2">
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.section1.card3.title.en"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section1?.card3?.title?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Description</Label>
+                                <Input
+                                  name="web.section1.card3.shortDescription.en"
+                                  placeholder="Enter your Description"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section1?.card3?.shortDescription?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                            </CardContent>
+                          </div>
+                        </TabsContent>
+
+                        {/* Hindi Content */}
+                        <TabsContent value="Hindi">
+                          <div>
+                            <CardHeader className="flex flex-row items-center justify-between">
+                              <CardTitle>Card-1-WEB-HINDI</CardTitle>
+                            </CardHeader>
+
+                            <CardContent className="space-y-1">
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.section1.card1.title.hi"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section1?.card1?.title?.hi || ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Description</Label>
+                                <Input
+                                  name="web.section1.card1.shortDescription.hi"
+                                  placeholder="Enter your Description"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section1?.card1?.shortDescription?.hi ||
+                                    ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                            </CardContent>
+
+                            <CardHeader className="flex flex-row items-center justify-between">
+                              <CardTitle>Card-2-WEB-HINDI</CardTitle>
+                            </CardHeader>
+
+                            <CardContent className="space-y-2">
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.section1.card2.title.hi"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section1?.card2?.title?.hi || ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Description</Label>
+                                <Input
+                                  name="web.section1.card2.shortDescription.hi"
+                                  placeholder="Enter your Description"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section1?.card2?.shortDescription?.hi ||
+                                    ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                            </CardContent>
+
+                            <CardHeader className="flex flex-row items-center justify-between">
+                              <CardTitle>Card-3-WEB-HINDI</CardTitle>
+                            </CardHeader>
+
+                            <CardContent className="space-y-1">
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Title</Label>
+                                <Input
+                                  name="web.section1.card3.title.hi"
+                                  placeholder="Enter your Title"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section1?.card3?.title?.hi || ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Description</Label>
+                                <Input
+                                  name="web.section1.card3.shortDescription.hi"
+                                  placeholder="Enter your Description"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section1?.card3?.shortDescription?.hi ||
+                                    ''
                                   }
                                   onChange={handleInputChange}
                                 />
