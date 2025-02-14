@@ -323,13 +323,8 @@ export const navItems: NavItem[] = [
         icon: 'awareness',
         items: [
           {
-            title: 'FAQ',
-            url: '/dashboard/publication/jeevan-sanchetna/fq',
-            icon: 'faq'
-          },
-          {
-            title: 'Magazine',
-            url: '/dashboard/publication/jeevan-sanchetna/magazine',
+            title: 'Magazine List',
+            url: '/dashboard/publication/jeevan-sanchetna/list',
             icon: 'newspaper'
           }
         ]
@@ -345,8 +340,8 @@ export const navItems: NavItem[] = [
             icon: 'config'
           },
           {
-            title: 'News Latter',
-            url: '/dashboard/publication/other/newslatter',
+            title: 'News Letter',
+            url: '/dashboard/publication/other/newsletter',
             icon: 'config'
           },
           {
@@ -359,7 +354,7 @@ export const navItems: NavItem[] = [
       {
         title: 'ENews Letter List',
         url: '/dashboard/publication/enews',
-        icon: 'pages',
+        icon: 'newspaper',
         items: [
           {
             title: 'List',
