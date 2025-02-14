@@ -16,6 +16,7 @@ import BookReducer from './slices/publication/bookSlice';
 import PublicationConfigReducer from './slices/publication/configSlice';
 import BookListFaqReducer from './slices/publication/bookListFaqSlice';
 import EnewsListReducer from './slices/publication/enewsSlice';
+import JeevanSanchetnaReducer from './slices/publication/jeevanSanchetnaSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -36,7 +37,8 @@ export const makeStore = () => {
       book: BookReducer,
       publicationconfig: PublicationConfigReducer,
       bookListFaq: BookListFaqReducer,
-      enews: EnewsListReducer
+      enews: EnewsListReducer,
+      jeevansanchetna: JeevanSanchetnaReducer
     }
   });
 };

@@ -12,7 +12,7 @@ interface CustomTextFieldProps {
   name: string;
   label: string;
   placeholder?: string;
-  value?: string | number;
+  value?: any;
   type?: string;
   multiple?: boolean;
   className?: string;
@@ -37,7 +37,11 @@ const CustomTextField = ({
 }: CustomTextFieldProps) => {
   return (
     <FormItem>
-      <FormLabel>{label}{"    "}{required && <span className="text-red-600">*</span>}</FormLabel>
+      <FormLabel>
+        {label}
+        {'    '}
+        {required && <span className="text-red-600">*</span>}
+      </FormLabel>
       <FormControl>
         {multiple ? (
           <Textarea
