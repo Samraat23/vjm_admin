@@ -17,6 +17,8 @@ export type IPublicationConfigPage = {
       card1_image?: string;
       card2_image?: string;
       card3_image?: string;
+      addImage?: string;
+      maharaj_ji_image?: string;
     };
     desk: {
       title: {
@@ -58,6 +60,26 @@ export type IPublicationConfigPage = {
           en: string;
           hi: string;
         };
+      };
+    };
+    section2: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    section3: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
       };
     };
     mob: {
