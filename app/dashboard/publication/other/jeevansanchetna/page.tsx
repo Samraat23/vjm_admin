@@ -44,6 +44,7 @@ const Page = () => {
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
+  const [addImage, setAddImage] = React.useState<File | null>(null);
   const [appThumbnailImage, setAppThumbnailImage] = React.useState<File | null>(
     null
   );
@@ -335,6 +336,42 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
+                        <FormItem className="space-y-3">
+                          <FormLabel>Add Image (Web)</FormLabel>
+                          <FileUploader
+                            value={addImage ? [addImage] : []}
+                            onValueChange={(newFiles: any) => {
+                              setAddImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'web.web_images.addImage',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            // onUpload={handleInputChange}
+                            accept={{ 'image/*': [] }}
+                            // maxFiles={2}
+                            maxSize={1024 * 1024 * 2}
+                            // multiple
+                          />
+                          <>
+                            {typeof (cData as IJeevanSanchetnaConfigPage)?.web
+                              ?.web_images?.addImage === 'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as IJeevanSanchetnaConfigPage)?.web
+                                        ?.web_images.addImage
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
                       </div>
 
                       <Tabs defaultValue="English" className="mt-4 w-full">
@@ -541,6 +578,61 @@ const Page = () => {
                                 />
                               </div>
                             </CardContent>
+
+                            <CardHeader className="flex flex-row items-center justify-between">
+                              <CardTitle>CONTECT-INFO-WEB-ENGLISH</CardTitle>
+                            </CardHeader>
+
+                            <CardContent className="space-y-2">
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Description</Label>
+                                <Input
+                                  name="web.contactUs.shortDescription.en"
+                                  placeholder="Enter your Description"
+                                  value={
+                                    (cData as IJeevanSanchetnaConfigPage)?.web
+                                      ?.contactUs?.shortDescription?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Address</Label>
+                                <Input
+                                  name="web.contactUs.address.en"
+                                  placeholder="Enter your Address"
+                                  value={
+                                    (cData as IJeevanSanchetnaConfigPage)?.web
+                                      ?.contactUs?.address?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Contect Number</Label>
+                                <Input
+                                  name="web.contactUs.contact"
+                                  placeholder="Enter your Contect Info"
+                                  value={
+                                    (cData as IJeevanSanchetnaConfigPage)?.web
+                                      ?.contactUs?.contact
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Email</Label>
+                                <Input
+                                  name="web.contactUs.eMail"
+                                  placeholder="Enter your E-Mail"
+                                  value={
+                                    (cData as IJeevanSanchetnaConfigPage)?.web
+                                      ?.contactUs?.eMail
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                            </CardContent>
                           </div>
                         </TabsContent>
 
@@ -671,6 +763,37 @@ const Page = () => {
                                       }
                                     })
                                   }
+                                />
+                              </div>
+                            </CardContent>
+
+                            <CardHeader className="flex flex-row items-center justify-between">
+                              <CardTitle>CONTECT-INFO-WEB-HINDI</CardTitle>
+                            </CardHeader>
+
+                            <CardContent className="space-y-2">
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Description</Label>
+                                <Input
+                                  name="web.contactUs.shortDescription.hi"
+                                  placeholder="Enter your Description"
+                                  value={
+                                    (cData as IJeevanSanchetnaConfigPage)?.web
+                                      ?.contactUs?.shortDescription?.hi
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Address</Label>
+                                <Input
+                                  name="web.contactUs.address.hi"
+                                  placeholder="Enter your Address"
+                                  value={
+                                    (cData as IJeevanSanchetnaConfigPage)?.web
+                                      ?.contactUs?.address?.hi
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                             </CardContent>

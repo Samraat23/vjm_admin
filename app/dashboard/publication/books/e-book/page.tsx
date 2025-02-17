@@ -45,6 +45,7 @@ const Page = () => {
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
+  const [addImage, setAddImage] = React.useState<File | null>(null);
   const [appThumbnailImage, setAppThumbnailImage] = React.useState<File | null>(
     null
   );
@@ -85,7 +86,6 @@ const Page = () => {
 
   const handleSubmit = () => {
     const requiredFields: (keyof IEbookConfigPage)[] = [
-      'title',
       'metaTitle',
       'metaDescription',
       'metaKeyword'
@@ -97,7 +97,6 @@ const Page = () => {
 
     if (missingFields.length > 0) {
       const fieldLabels: { [key in keyof IEbookConfigPage]?: string } = {
-        title: 'title',
         metaTitle: 'metaTitle',
         metaDescription: 'metaDescription',
         metaKeyword: 'metaKeyword'
@@ -177,14 +176,6 @@ const Page = () => {
                       <CardContent>
                         <form className="space-y-8">
                           {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-                          <CustomTextField
-                            name="title"
-                            // control={form.control}
-                            label="Title"
-                            placeholder="Enter your Title"
-                            value={(cData as IEbookConfigPage)?.title}
-                            onChange={handleInputChange}
-                          />
                           <CustomTextField
                             name="metaTitle"
                             // control={form.control}
@@ -324,6 +315,42 @@ const Page = () => {
                                     existingImageURL={
                                       (cData as IEbookConfigPage)?.web
                                         ?.web_images.thumbnail_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
+                        <FormItem className="space-y-3">
+                          <FormLabel>add Image (Web)</FormLabel>
+                          <FileUploader
+                            value={addImage ? [addImage] : []}
+                            onValueChange={(newFiles: any) => {
+                              setAddImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'web.web_images.addImage',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            // onUpload={handleInputChange}
+                            accept={{ 'image/*': [] }}
+                            // maxFiles={2}
+                            maxSize={1024 * 1024 * 2}
+                            // multiple
+                          />
+                          <>
+                            {typeof (cData as IEbookConfigPage)?.web?.web_images
+                              ?.addImage === 'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as IEbookConfigPage)?.web
+                                        ?.web_images.addImage
                                     }
                                   />
                                 </div>

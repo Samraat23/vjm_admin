@@ -118,6 +118,7 @@ export type ISpiritualConfigPage = {
       desk_banner_image?: string;
       mob_banner_image?: string;
       thumbnail_image?: string;
+      addImage?: string;
     };
     desk: {
       title: {
@@ -186,6 +187,7 @@ export type IEbookConfigPage = {
       desk_banner_image?: string;
       mob_banner_image?: string;
       thumbnail_image?: string;
+      addImage?: string;
     };
     desk: {
       title: {
@@ -254,6 +256,7 @@ export type IJeevanSanchetnaConfigPage = {
       desk_banner_image?: string;
       mob_banner_image?: string;
       thumbnail_image?: string;
+      addImage?: string;
     };
     desk: {
       title: {
@@ -291,6 +294,18 @@ export type IJeevanSanchetnaConfigPage = {
         hi: string;
       };
     };
+    contactUs: {
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+      address: {
+        en: string;
+        hi: string;
+      };
+      contact: string;
+      eMail: string;
+    };
   };
   app?: {
     app_images: {
@@ -322,6 +337,7 @@ export type INewsLatterConfigPage = {
       desk_banner_image?: string;
       mob_banner_image?: string;
       thumbnail_image?: string;
+      addImage?: string;
     };
     desk: {
       title: {

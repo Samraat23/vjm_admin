@@ -44,6 +44,7 @@ const Page = () => {
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
+  const [addImage, setAddImage] = React.useState<File | null>(null);
   const [appThumbnailImage, setAppThumbnailImage] = React.useState<File | null>(
     null
   );
@@ -313,6 +314,42 @@ const Page = () => {
                                     existingImageURL={
                                       (cData as ISpiritualConfigPage)?.web
                                         ?.web_images.thumbnail_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
+                        <FormItem className="space-y-3">
+                          <FormLabel>Add Image (Web)</FormLabel>
+                          <FileUploader
+                            value={addImage ? [addImage] : []}
+                            onValueChange={(newFiles: any) => {
+                              setAddImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'web.web_images.addImage',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            // onUpload={handleInputChange}
+                            accept={{ 'image/*': [] }}
+                            // maxFiles={2}
+                            maxSize={1024 * 1024 * 2}
+                            // multiple
+                          />
+                          <>
+                            {typeof (cData as ISpiritualConfigPage)?.web
+                              ?.web_images?.addImage === 'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as ISpiritualConfigPage)?.web
+                                        ?.web_images.addImage
                                     }
                                   />
                                 </div>
