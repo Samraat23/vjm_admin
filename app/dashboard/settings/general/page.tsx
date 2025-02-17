@@ -240,17 +240,6 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
-                        {/* <CustomTextField
-                          name="copyright"
-                          // control={form.control}
-                          label="Copyright Link"
-                          placeholder="Enter your Link"
-                          value={
-                            (cData as ISetting)?.general
-                              ?.copyright as unknown as string
-                          }
-                          onChange={handleInputChange}
-                        /> */}
                         <Label htmlFor="name">Copyright</Label>
                         <Input
                           name="general.copyright"
@@ -259,6 +248,83 @@ const Page = () => {
                           onChange={handleInputChange}
                         />
                       </div>
+
+                      <CardContent className="space-y-2">
+                        <div className="space-y-1">
+                          <Label htmlFor="name">Contect</Label>
+                          <Input
+                            name="contactUs.contact"
+                            placeholder="Enter your Contact"
+                            value={(cData as ISetting)?.contactUs?.contact}
+                            onChange={handleInputChange}
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <Label htmlFor="name">E-Mail</Label>
+                          <Input
+                            name="contactUs.eMail"
+                            placeholder="Enter your E-Mail"
+                            value={(cData as ISetting)?.contactUs?.eMail}
+                            onChange={handleInputChange}
+                          />
+                        </div>
+                      </CardContent>
+
+                      <CardHeader className="flex flex-row items-center justify-between">
+                        <CardTitle>CONTECT-INFO-WEB-ENGLISH</CardTitle>
+                      </CardHeader>
+
+                      <CardContent className="space-y-2">
+                        <div className="space-y-1">
+                          <Label htmlFor="name">Description</Label>
+                          <Input
+                            name="contactUs.shortDescription.en"
+                            placeholder="Enter your Description"
+                            value={
+                              (cData as ISetting)?.contactUs?.shortDescription
+                                ?.en
+                            }
+                            onChange={handleInputChange}
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <Label htmlFor="name">Address</Label>
+                          <Input
+                            name="contactUs.address.en"
+                            placeholder="Enter your Address"
+                            value={(cData as ISetting)?.contactUs?.address?.en}
+                            onChange={handleInputChange}
+                          />
+                        </div>
+                      </CardContent>
+
+                      <CardHeader className="flex flex-row items-center justify-between">
+                        <CardTitle>CONTECT-INFO-WEB-HINDI</CardTitle>
+                      </CardHeader>
+
+                      <CardContent className="space-y-2">
+                        <div className="space-y-1">
+                          <Label htmlFor="name">Description</Label>
+                          <Input
+                            name="contactUs.shortDescription.hi"
+                            placeholder="Enter your Description"
+                            value={
+                              (cData as ISetting)?.contactUs?.shortDescription
+                                ?.hi
+                            }
+                            onChange={handleInputChange}
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <Label htmlFor="name">Address</Label>
+                          <Input
+                            name="contactUs.address.hi"
+                            placeholder="Enter your Address"
+                            value={(cData as ISetting)?.contactUs?.address?.hi}
+                            onChange={handleInputChange}
+                          />
+                        </div>
+                      </CardContent>
                     </Card>
                   </TabsContent>
 
