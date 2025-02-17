@@ -31,6 +31,18 @@ export type ISetting = BaseModel & {
     metaDescription: string;
     metaKeyword: string;
   };
+  contactUs: {
+    shortDescription: {
+      en: string;
+      hi: string;
+    };
+    address: {
+      en: string;
+      hi: string;
+    };
+    contact: string;
+    eMail: string;
+  };
 };
 
 const initialState = {
@@ -86,6 +98,8 @@ export const addEditSettingPage = createAsyncThunk<
       return rejectWithValue('Please Provide Details');
     }
 
+    console.log('kcbkhabscb', data);
+
     const clonedData = cloneDeep(data);
 
     let imagesALl = {};
@@ -107,7 +121,10 @@ export const addEditSettingPage = createAsyncThunk<
       social_links: clonedData.social_links
         ? JSON.stringify(clonedData.social_links)
         : undefined,
-      seo: clonedData.seo ? JSON.stringify(clonedData.seo) : undefined
+      seo: clonedData.seo ? JSON.stringify(clonedData.seo) : undefined,
+      contactUs: clonedData.contactUs
+        ? JSON.stringify(clonedData.contactUs)
+        : undefined
     };
     Object.entries(reqData).forEach(([key, value]) => {
       if (value !== undefined && value !== null) {
@@ -197,6 +214,12 @@ const settingSlice = createSlice({
             metaTitle: '',
             metaDescription: '',
             metaKeyword: ''
+          },
+          contactUs: newData.contactUs || {
+            shortDescription: { en: '', hi: '' },
+            address: { en: '', hi: '' },
+            contact: '',
+            eMail: ''
           }
         };
       } else {
