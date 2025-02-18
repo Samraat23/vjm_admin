@@ -360,6 +360,18 @@ export const navItems: NavItem[] = [
         ]
       },
       {
+        title: 'ENews Letter',
+        url: '/dashboard/publication/enews',
+        icon: 'newspaper',
+        items: [
+          {
+            title: 'List',
+            url: '/dashboard/publication/enews/list',
+            icon: 'list'
+          }
+        ]
+      },
+      {
         title: 'Other Pages',
         url: '/dashboard/publication/other',
         icon: 'pages',
@@ -378,18 +390,6 @@ export const navItems: NavItem[] = [
             title: 'Jeevan Sanchetna',
             url: '/dashboard/publication/other/jeevansanchetna',
             icon: 'config'
-          }
-        ]
-      },
-      {
-        title: 'ENews Letter List',
-        url: '/dashboard/publication/enews',
-        icon: 'newspaper',
-        items: [
-          {
-            title: 'List',
-            url: '/dashboard/publication/enews/list',
-            icon: 'list'
           }
         ]
       }
