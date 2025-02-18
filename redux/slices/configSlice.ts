@@ -14,6 +14,7 @@ export type IWisdomConfigPage = {
     web_images: {
       desk_banner_image?: string;
       mob_banner_image?: string;
+      advertisement_image?: string;
     };
     desk: {
       title: {
@@ -24,6 +25,7 @@ export type IWisdomConfigPage = {
         en: string;
         hi: string;
       };
+      advertisementLink?: string;
     };
     mob: {
       title: {

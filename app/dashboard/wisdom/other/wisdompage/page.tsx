@@ -43,6 +43,8 @@ const Page = () => {
   );
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
+  const [advertisementImage, setAdvertisementImage] =
+    React.useState<File | null>(null);
 
   console.log('The loading value is:', loading, cData);
 
@@ -284,6 +286,45 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
+                        <FormItem className="space-y-3">
+                          <FormLabel>Advertisement Image (Web)</FormLabel>
+                          <FileUploader
+                            value={
+                              advertisementImage ? [advertisementImage] : []
+                            }
+                            onValueChange={(newFiles: any) => {
+                              setAdvertisementImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'web.web_images.advertisement_image',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            // onUpload={handleInputChange}
+                            accept={{ 'image/*': [] }}
+                            // maxFiles={2}
+                            maxSize={1024 * 1024 * 2}
+                            // multiple
+                          />
+                          <>
+                            {typeof (cData as IWisdomConfigPage)?.web
+                              ?.web_images?.advertisement_image ===
+                              'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as IWisdomConfigPage)?.web
+                                        ?.web_images.advertisement_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
                       </div>
 
                       <Tabs defaultValue="English" className="mt-4 w-full">
@@ -346,6 +387,18 @@ const Page = () => {
                                   value={
                                     (cData as IWisdomConfigPage)?.web?.desk
                                       ?.description?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Advertisement Link</Label>
+                                <Input
+                                  name="web.desk.advertisementLink"
+                                  placeholder="Enter your Advertisement Link"
+                                  value={
+                                    (cData as IWisdomConfigPage)?.web?.desk
+                                      ?.advertisementLink
                                   }
                                   onChange={handleInputChange}
                                 />

@@ -115,12 +115,12 @@ const Page = () => {
                     >
                       WEB
                     </TabsTrigger>
-                    <TabsTrigger
+                    {/* <TabsTrigger
                       value="app"
                       className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
                     >
                       APP
-                    </TabsTrigger>
+                    </TabsTrigger> */}
                   </TabsList>
 
                   {/* Web Tab Content */}
@@ -537,52 +537,13 @@ const Page = () => {
                   </TabsContent>
 
                   {/* App Tab Content */}
-                  <TabsContent value="app">
+                  {/* <TabsContent value="app">
                     <Card>
                       <CardHeader className="flex flex-row items-center justify-center gap-5">
                         <CardTitle className="">
                           WISDOM PAGE CONFIG APPLICATION
                         </CardTitle>
                       </CardHeader>
-
-                      {/* <div className="space-y-2 p-6 pt-0 ">
-                        <FormItem className="space-y-3">
-                          <FormLabel>Application Banner Image</FormLabel>
-                          <FileUploader
-                            value={appBannerImage ? [appBannerImage] : []}
-                            onValueChange={(newFiles: any) => {
-                              setAppBannerImage(newFiles[0] || null);
-                              handleInputChange({
-                                target: {
-                                  name: 'app.app_images.app_banner_image',
-                                  type: 'file',
-                                  files: newFiles
-                                }
-                              });
-                            }}
-                            // onUpload={handleInputChange}
-                            accept={{ 'image/*': [] }}
-                            // maxFiles={2}
-                            maxSize={1024 * 1024 * 2}
-                            // multiple
-                          />
-                          <>
-                            {typeof (cData as IBanner)?.app
-                              ?.app_images?.app_banner_image === 'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileCard
-                                    existingImageURL={
-                                      (cData as IBanner)?.app
-                                        ?.app_images?.app_banner_image
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
-                          </>
-                        </FormItem>
-                      </div> */}
                       <Tabs defaultValue="English" className="mt-4 w-full">
                         <TabsList className="flex w-full space-x-2 p-0">
                           <TabsTrigger
@@ -599,7 +560,6 @@ const Page = () => {
                           </TabsTrigger>
                         </TabsList>
 
-                        {/* English Content */}
                         <TabsContent value="English">
                           <div>
                             <CardHeader className="flex flex-row items-center justify-between">
@@ -642,7 +602,6 @@ const Page = () => {
                           </div>
                         </TabsContent>
 
-                        {/* Hindi Content */}
                         <TabsContent value="Hindi">
                           <div>
                             <CardHeader className="flex flex-row items-center justify-between">
@@ -687,7 +646,7 @@ const Page = () => {
                         </TabsContent>
                       </Tabs>
                     </Card>
-                  </TabsContent>
+                  </TabsContent> */}
                 </Tabs>
               </div>
             </form>
