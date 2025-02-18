@@ -131,6 +131,36 @@ export const navItems: NavItem[] = [
     items: [] // Empty array as there are no child items for Dashboard
   },
   {
+    title: 'Pages',
+    url: '/dashboard/pages',
+    icon: 'dashboard',
+    isActive: false,
+    items: [
+      {
+        title: `Section's`,
+        url: '/dashboard/pages/sections',
+        icon: 'userPen',
+        items: [
+          {
+            title: 'Banner',
+            url: '/dashboard/pages/sections/banner',
+            icon: 'userPen'
+          }
+        ]
+      },
+      {
+        title: `Term & Condition`,
+        url: '/dashboard/Pages/',
+        icon: 'userPen'
+      },
+      {
+        title: `Privacy & Policy`,
+        url: '/dashboard/Pages/',
+        icon: 'userPen'
+      }
+    ] // Empty array as there are no child items for Dashboard
+  },
+  {
     title: 'Employee',
     url: '/dashboard/employee',
     icon: 'user',
