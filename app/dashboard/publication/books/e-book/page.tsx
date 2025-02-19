@@ -358,6 +358,15 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
+                        <Label htmlFor="name">Advertisement Link</Label>
+                        <Input
+                          name="web.advertisementLink"
+                          placeholder="Enter your AdvertisementLink"
+                          value={
+                            (cData as IEbookConfigPage)?.web?.advertisementLink
+                          }
+                          onChange={handleInputChange}
+                        />
                       </div>
 
                       <Tabs defaultValue="English" className="mt-4 w-full">

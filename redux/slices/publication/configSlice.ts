@@ -11,6 +11,7 @@ export type IPublicationConfigPage = {
   metaDescription?: string;
   metaKeyword?: string;
   web?: {
+    advertisementLink?: string;
     web_images: {
       desk_banner_image?: string;
       mob_banner_image?: string;
@@ -156,6 +157,7 @@ export type ISpiritualConfigPage = {
         hi: string;
       };
     };
+    advertisementLink: string;
   };
   app?: {
     app_images: {
@@ -225,6 +227,7 @@ export type IEbookConfigPage = {
         hi: string;
       };
     };
+    advertisementLink?: string;
   };
   app?: {
     app_images: {
@@ -306,6 +309,7 @@ export type IJeevanSanchetnaConfigPage = {
       contact: string;
       eMail: string;
     };
+    advertisementLink: string;
   };
   app?: {
     app_images: {
@@ -375,6 +379,7 @@ export type INewsLatterConfigPage = {
         hi: string;
       };
     };
+    advertisementLink: string;
   };
   app?: {
     app_images: {

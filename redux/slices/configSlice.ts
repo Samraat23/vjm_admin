@@ -10,6 +10,7 @@ export type IWisdomConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
+
   web?: {
     web_images: {
       desk_banner_image?: string;
@@ -25,7 +26,6 @@ export type IWisdomConfigPage = {
         en: string;
         hi: string;
       };
-      advertisementLink?: string;
     };
     mob: {
       title: {
@@ -37,6 +37,8 @@ export type IWisdomConfigPage = {
         hi: string;
       };
     };
+    bannerStatus?: boolean;
+    advertisementLink?: string;
   };
   app?: {
     app_images: {

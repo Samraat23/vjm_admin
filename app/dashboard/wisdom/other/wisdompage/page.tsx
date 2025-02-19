@@ -325,6 +325,35 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
+                        <Label htmlFor="name">Advertisement Link</Label>
+                        <Input
+                          name="web.advertisementLink"
+                          placeholder="Enter your Advertisement Link"
+                          value={
+                            (cData as IWisdomConfigPage)?.web?.advertisementLink
+                          }
+                          onChange={handleInputChange}
+                        />
+                        <CardHeader className="flex flex-row items-center justify-center gap-2">
+                          <CardTitle>WISDOM BANNER WEB STATUS</CardTitle>
+                          <Switch
+                            className="!m-0"
+                            checked={
+                              (cData as IWisdomConfigPage)?.web?.bannerStatus
+                            }
+                            // onCheckedChange={handleToggle}
+                            onCheckedChange={(checked: any) =>
+                              handleInputChange({
+                                target: {
+                                  type: 'checkbox',
+                                  name: 'web.bannerStatus',
+                                  checked
+                                }
+                              })
+                            }
+                            aria-label="Toggle Active Status"
+                          />
+                        </CardHeader>
                       </div>
 
                       <Tabs defaultValue="English" className="mt-4 w-full">
@@ -387,18 +416,6 @@ const Page = () => {
                                   value={
                                     (cData as IWisdomConfigPage)?.web?.desk
                                       ?.description?.en
-                                  }
-                                  onChange={handleInputChange}
-                                />
-                              </div>
-                              <div className="space-y-1">
-                                <Label htmlFor="name">Advertisement Link</Label>
-                                <Input
-                                  name="web.desk.advertisementLink"
-                                  placeholder="Enter your Advertisement Link"
-                                  value={
-                                    (cData as IWisdomConfigPage)?.web?.desk
-                                      ?.advertisementLink
                                   }
                                   onChange={handleInputChange}
                                 />
