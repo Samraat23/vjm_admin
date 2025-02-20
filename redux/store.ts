@@ -18,6 +18,7 @@ import BookListFaqReducer from './slices/publication/bookListFaqSlice';
 import EnewsListReducer from './slices/publication/enewsSlice';
 import JeevanSanchetnaReducer from './slices/publication/jeevanSanchetnaSlice';
 import PagesReducer from './slices/pagesSlice';
+import featuredStoriesReducer from './slices/news/featuredStoriesSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -40,7 +41,8 @@ export const makeStore = () => {
       bookListFaq: BookListFaqReducer,
       enews: EnewsListReducer,
       jeevansanchetna: JeevanSanchetnaReducer,
-      pages: PagesReducer
+      pages: PagesReducer,
+      featuredstories: featuredStoriesReducer
     }
   });
 };

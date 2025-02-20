@@ -396,6 +396,20 @@ export const navItems: NavItem[] = [
     ]
   },
   {
+    title: 'News',
+    url: '/dashboard/news',
+    icon: 'newspaper',
+    isActive: false,
+    items: [
+      {
+        title: 'Featured Stories',
+        url: '/dashboard/news/featuredStories',
+        icon: 'stories',
+        items: []
+      }
+    ]
+  },
+  {
     title: 'Tags',
     url: '/dashboard/tags',
     icon: 'tags',

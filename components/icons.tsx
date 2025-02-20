@@ -41,6 +41,7 @@ import {
   Settings,
   Sprout,
   SunMedium,
+  SquareLibrary,
   Tag,
   Trash,
   Twitter,
@@ -98,6 +99,7 @@ export const Icons = {
   faq: FileQuestion,
   ebook: NotepadText,
   sprout: Sprout,
+  stories: SquareLibrary,
   newspaper: Newspaper,
   gitHub: ({ ...props }: LucideProps) => (
     <svg
