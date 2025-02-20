@@ -406,6 +406,18 @@ export const navItems: NavItem[] = [
         url: '/dashboard/news/featuredStories',
         icon: 'stories',
         items: []
+      },
+      {
+        title: 'Others',
+        url: '/dashboard/news/others',
+        icon: 'stories',
+        items: [
+          {
+            title: 'Featured Stories',
+            url: '/dashboard/news/others/featuredStories',
+            icon: 'settings'
+          }
+        ]
       }
     ]
   },
