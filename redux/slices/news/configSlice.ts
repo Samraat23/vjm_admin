@@ -15,7 +15,7 @@ export type IFeaturedStoriesConfigPage = {
     web_images: {
       desk_banner_image?: string;
       mob_banner_image?: string;
-      advertisementImage?: string;
+      advertisement_image?: string;
     };
     desk: {
       title: {
@@ -46,7 +46,7 @@ export type IFeaturedStoriesConfigPage = {
       };
     };
     advertisement_link?: string;
-    advertisementStatus?: boolean;
+    advertisement_status?: boolean;
   };
   app?: {
     app_images: {
