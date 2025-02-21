@@ -131,16 +131,18 @@ export default function ListForm() {
   const form = useForm({});
 
   useEffect(() => {
-    const title = (wData as IWisdom)?.title;
-    if (title) {
-      const generatedSlug = slugify(title, {
-        lower: true,
-        strict: true,
-        trim: true
-      });
-      dispatch(updateWisdomListData({ ['slug']: generatedSlug }));
+    if (!entityId) {
+      const title = (wData as IWisdom)?.title;
+      if (title) {
+        const generatedSlug = slugify(title, {
+          lower: true,
+          strict: true,
+          trim: true
+        });
+        dispatch(updateWisdomListData({ ['slug']: generatedSlug }));
+      }
     }
-  }, [(wData as IWisdom)?.title]);
+  }, [(wData as IWisdom)?.title, entityId]);
 
   useEffect(() => {
     console.log('The useEffect is Called');

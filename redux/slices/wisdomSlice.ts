@@ -263,6 +263,10 @@ export type IWisdomPodcastEpisode = BaseModel & {
   banner_image?: string;
   episodeLogo_image?: string;
   thumbnail_image?: string;
+  duration?: {
+    en: string;
+    hi: string;
+  };
   web?: {
     title: {
       en?: string;
@@ -917,6 +921,7 @@ export const addEditWisdomPodcastEpisodeList = createAsyncThunk<
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         metaKeywords: data.metaKeywords,
+        duration: data.duration ? JSON.stringify(data.duration) : undefined,
         web: data.web ? JSON.stringify(data.web) : undefined,
         app: data.app ? JSON.stringify(data.app) : undefined,
         banner_image: data.banner_image,
