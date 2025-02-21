@@ -45,7 +45,7 @@ export type IFeaturedStoriesConfigPage = {
         hi: string;
       };
     };
-    advertisementLink?: string;
+    advertisement_link?: string;
     advertisementStatus?: boolean;
   };
   app?: {

@@ -286,8 +286,28 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
-                        <FormItem className="space-y-3">
-                          <FormLabel>Advertisement Image (Web)</FormLabel>
+                        <FormItem className="space-y-3 py-4">
+                          <div className="flex items-center justify-between">
+                            <FormLabel>Advertisement Image (Web)</FormLabel>
+                            <Switch
+                              className="!m-0"
+                              checked={
+                                (cData as IWisdomConfigPage)?.web
+                                  ?.advertisement_status
+                              }
+                              onCheckedChange={(checked: any) =>
+                                handleInputChange({
+                                  target: {
+                                    type: 'checkbox',
+                                    name: 'web.advertisement_status',
+                                    checked
+                                  }
+                                })
+                              }
+                              aria-label="Toggle Active Status"
+                            />
+                          </div>
+
                           <FileUploader
                             value={
                               advertisementImage ? [advertisementImage] : []
@@ -302,35 +322,30 @@ const Page = () => {
                                 }
                               });
                             }}
-                            // onUpload={handleInputChange}
                             accept={{ 'image/*': [] }}
-                            // maxFiles={2}
                             maxSize={1024 * 1024 * 2}
-                            // multiple
                           />
-                          <>
-                            {typeof (cData as IWisdomConfigPage)?.web
-                              ?.web_images?.advertisement_image ===
-                              'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileViewCard
-                                    existingImageURL={
-                                      (cData as IWisdomConfigPage)?.web
-                                        ?.web_images.advertisement_image
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
-                          </>
+
+                          {typeof (cData as IWisdomConfigPage)?.web?.web_images
+                            ?.advertisement_image === 'string' && (
+                            <div className="max-h-48 space-y-4">
+                              <FileViewCard
+                                existingImageURL={
+                                  (cData as IWisdomConfigPage)?.web?.web_images
+                                    .advertisement_image
+                                }
+                              />
+                            </div>
+                          )}
                         </FormItem>
+
                         <Label htmlFor="name">Advertisement Link</Label>
                         <Input
-                          name="web.advertisementLink"
+                          name="web.advertisement_link"
                           placeholder="Enter your Advertisement Link"
                           value={
-                            (cData as IWisdomConfigPage)?.web?.advertisementLink
+                            (cData as IWisdomConfigPage)?.web
+                              ?.advertisement_link
                           }
                           onChange={handleInputChange}
                         />

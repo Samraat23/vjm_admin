@@ -345,11 +345,11 @@ const Page = () => {
 
                         <Label htmlFor="name">Advertisement Link</Label>
                         <Input
-                          name="web.advertisementLink"
-                          placeholder="Enter your AdvertisementLink"
+                          name="web.advertisement_link"
+                          placeholder="Enter your Advertisement Link"
                           value={
                             (cData as IFeaturedStoriesConfigPage)?.web
-                              ?.advertisementLink
+                              ?.advertisement_link
                           }
                           onChange={handleInputChange}
                         />
