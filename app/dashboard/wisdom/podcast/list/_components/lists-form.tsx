@@ -512,7 +512,7 @@ export default function ListForm() {
                                           }
                                         });
                                       }}
-                                      accept={{ 'image/*': [] }}
+                                      accept={{ 'audio/*': [] }}
                                       maxSize={1024 * 1024 * 2}
                                     />{' '}
                                     <>
