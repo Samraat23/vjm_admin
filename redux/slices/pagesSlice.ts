@@ -225,7 +225,7 @@ export const addEditPrivacyPolicysPage = createAsyncThunk<
       const formData = new FormData();
       const reqData: any = {
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
-        app: clonedData.web ? JSON.stringify(clonedData.web) : undefined
+        app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
