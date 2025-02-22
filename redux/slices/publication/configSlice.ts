@@ -11,16 +11,17 @@ export type IPublicationConfigPage = {
   metaDescription?: string;
   metaKeyword?: string;
   web?: {
-    advertisementLink?: string;
     web_images: {
       desk_banner_image?: string;
       mob_banner_image?: string;
       card1_image?: string;
       card2_image?: string;
       card3_image?: string;
-      addImage?: string;
+      advertisement_image?: string;
       maharaj_ji_image?: string;
     };
+    advertisement_link?: string;
+    advertisement_status?: boolean;
     desk: {
       title: {
         en: string;
@@ -119,8 +120,10 @@ export type ISpiritualConfigPage = {
       desk_banner_image?: string;
       mob_banner_image?: string;
       thumbnail_image?: string;
-      addImage?: string;
+      advertisement_image?: string;
     };
+    advertisement_link?: string;
+    advertisement_status?: boolean;
     desk: {
       title: {
         en: string;
@@ -157,7 +160,6 @@ export type ISpiritualConfigPage = {
         hi: string;
       };
     };
-    advertisementLink: string;
   };
   app?: {
     app_images: {
@@ -189,8 +191,10 @@ export type IEbookConfigPage = {
       desk_banner_image?: string;
       mob_banner_image?: string;
       thumbnail_image?: string;
-      addImage?: string;
+      advertisement_image?: string;
     };
+    advertisement_link?: string;
+    advertisement_status?: boolean;
     desk: {
       title: {
         en: string;
@@ -227,7 +231,6 @@ export type IEbookConfigPage = {
         hi: string;
       };
     };
-    advertisementLink?: string;
   };
   app?: {
     app_images: {
@@ -259,8 +262,10 @@ export type IJeevanSanchetnaConfigPage = {
       desk_banner_image?: string;
       mob_banner_image?: string;
       thumbnail_image?: string;
-      addImage?: string;
+      advertisement_image?: string;
     };
+    advertisement_link?: string;
+    advertisement_status?: boolean;
     desk: {
       title: {
         en: string;
@@ -309,7 +314,6 @@ export type IJeevanSanchetnaConfigPage = {
       contact: string;
       eMail: string;
     };
-    advertisementLink: string;
   };
   app?: {
     app_images: {
@@ -341,8 +345,10 @@ export type INewsLatterConfigPage = {
       desk_banner_image?: string;
       mob_banner_image?: string;
       thumbnail_image?: string;
-      addImage?: string;
+      advertisement_image?: string;
     };
+    advertisement_link?: string;
+    advertisement_status?: boolean;
     desk: {
       title: {
         en: string;
@@ -379,7 +385,6 @@ export type INewsLatterConfigPage = {
         hi: string;
       };
     };
-    advertisementLink: string;
   };
   app?: {
     app_images: {

@@ -297,13 +297,13 @@ const Page = () => {
                               className="!m-0"
                               checked={
                                 (cData as IFeaturedStoriesConfigPage)?.web
-                                  ?.advertisementStatus
+                                  ?.advertisement_status
                               }
                               onCheckedChange={(checked: any) =>
                                 handleInputChange({
                                   target: {
                                     type: 'checkbox',
-                                    name: 'web.advertisementStatus',
+                                    name: 'web.advertisement_status',
                                     checked
                                   }
                                 })
@@ -320,7 +320,7 @@ const Page = () => {
                               setAdvertisementImage(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'web.web_images.advertisementImage',
+                                  name: 'web.web_images.advertisement_image',
                                   type: 'file',
                                   files: newFiles
                                 }
@@ -331,12 +331,12 @@ const Page = () => {
                           />
 
                           {typeof (cData as IFeaturedStoriesConfigPage)?.web
-                            ?.web_images?.advertisementImage === 'string' && (
+                            ?.web_images?.advertisement_image === 'string' && (
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
                                   (cData as IFeaturedStoriesConfigPage)?.web
-                                    ?.web_images.advertisementImage
+                                    ?.web_images.advertisement_image
                                 }
                               />
                             </div>
@@ -345,11 +345,11 @@ const Page = () => {
 
                         <Label htmlFor="name">Advertisement Link</Label>
                         <Input
-                          name="web.advertisementLink"
-                          placeholder="Enter your AdvertisementLink"
+                          name="web.advertisement_link"
+                          placeholder="Enter your Advertisement Link"
                           value={
                             (cData as IFeaturedStoriesConfigPage)?.web
-                              ?.advertisementLink
+                              ?.advertisement_link
                           }
                           onChange={handleInputChange}
                         />

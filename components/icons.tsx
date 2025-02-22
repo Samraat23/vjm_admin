@@ -49,7 +49,8 @@ import {
   UserCircle2Icon,
   UserPen,
   UserX2Icon,
-  X
+  X,
+  Youtube
 } from 'lucide-react';
 
 export type Icon = LucideIcon;
@@ -99,6 +100,7 @@ export const Icons = {
   faq: FileQuestion,
   ebook: NotepadText,
   sprout: Sprout,
+  youtube: Youtube,
   stories: SquareLibrary,
   newspaper: Newspaper,
   gitHub: ({ ...props }: LucideProps) => (

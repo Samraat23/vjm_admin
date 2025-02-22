@@ -36,7 +36,7 @@ const Page = () => {
   const [darkLogo, setDarkLogo] = useState<File | null>(null);
   const [lightLogo, setLightLogo] = useState<File | null>(null);
   const [favIcon, setFavIcon] = useState<File | null>(null);
-  const [addImage, setAllImage] = useState<File | null>(null);
+  const [addImage, setAddImage] = useState<File | null>(null);
 
   useEffect(() => {
     dispatch(fetchSetting(null));
@@ -78,7 +78,7 @@ const Page = () => {
 
     dispatch(addEditSettingPage(null)).then((response: any) => {
       if (!response?.error) {
-        setAllImage(null);
+        setAddImage(null);
         setFavIcon(null);
         setLightLogo(null);
         setDarkLogo(null);
@@ -439,10 +439,10 @@ const Page = () => {
                             <FileUploader
                               value={addImage ? [addImage] : []}
                               onValueChange={(newFiles: any) => {
-                                setAllImage(newFiles[0] || null);
+                                setAddImage(newFiles[0] || null);
                                 handleInputChange({
                                   target: {
-                                    name: 'img.addImage',
+                                    name: 'img.advertisement_image',
                                     type: 'file',
                                     files: newFiles
                                   }
@@ -452,13 +452,14 @@ const Page = () => {
                               maxSize={1024 * 1024 * 2}
                             />{' '}
                             <>
-                              {typeof (cData as ISetting)?.img?.addImage ===
-                                'string' && (
+                              {typeof (cData as ISetting)?.img
+                                ?.advertisement_image === 'string' && (
                                 <>
                                   <div className="max-h-48 space-y-4">
                                     <FileViewCard
                                       existingImageURL={
-                                        (cData as ISetting)?.img?.addImage
+                                        (cData as ISetting)?.img
+                                          ?.advertisement_image
                                       }
                                     />
                                   </div>

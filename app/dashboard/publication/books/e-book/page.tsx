@@ -322,48 +322,63 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
-                        <FormItem className="space-y-3">
-                          <FormLabel>add Image (Web)</FormLabel>
+                        <FormItem className="space-y-3 py-4">
+                          <div className="flex items-center justify-between">
+                            <FormLabel>Advertisement Image (Web)</FormLabel>
+                            <Switch
+                              className="!m-0"
+                              checked={
+                                (cData as IEbookConfigPage)?.web
+                                  ?.advertisement_status
+                              }
+                              onCheckedChange={(checked: any) =>
+                                handleInputChange({
+                                  target: {
+                                    type: 'checkbox',
+                                    name: 'web.advertisement_status',
+                                    checked
+                                  }
+                                })
+                              }
+                              aria-label="Toggle Active Status"
+                            />
+                          </div>
+
                           <FileUploader
                             value={addImage ? [addImage] : []}
                             onValueChange={(newFiles: any) => {
                               setAddImage(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'web.web_images.addImage',
+                                  name: 'web.web_images.advertisement_image',
                                   type: 'file',
                                   files: newFiles
                                 }
                               });
                             }}
-                            // onUpload={handleInputChange}
                             accept={{ 'image/*': [] }}
-                            // maxFiles={2}
                             maxSize={1024 * 1024 * 2}
-                            // multiple
                           />
-                          <>
-                            {typeof (cData as IEbookConfigPage)?.web?.web_images
-                              ?.addImage === 'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileViewCard
-                                    existingImageURL={
-                                      (cData as IEbookConfigPage)?.web
-                                        ?.web_images.addImage
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
-                          </>
+
+                          {typeof (cData as IEbookConfigPage)?.web?.web_images
+                            ?.advertisement_image === 'string' && (
+                            <div className="max-h-48 space-y-4">
+                              <FileViewCard
+                                existingImageURL={
+                                  (cData as IEbookConfigPage)?.web?.web_images
+                                    .advertisement_image
+                                }
+                              />
+                            </div>
+                          )}
                         </FormItem>
+
                         <Label htmlFor="name">Advertisement Link</Label>
                         <Input
-                          name="web.advertisementLink"
-                          placeholder="Enter your AdvertisementLink"
+                          name="web.advertisement_link"
+                          placeholder="Enter your Advertisement Link"
                           value={
-                            (cData as IEbookConfigPage)?.web?.advertisementLink
+                            (cData as IEbookConfigPage)?.web?.advertisement_link
                           }
                           onChange={handleInputChange}
                         />

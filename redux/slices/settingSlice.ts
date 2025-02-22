@@ -11,7 +11,7 @@ export type ISetting = BaseModel & {
     dark_logo?: string;
     light_logo?: string;
     fav_icon?: string;
-    addImage?: string;
+    advertisement_image?: string;
   };
   general: {
     copyright?: string;
@@ -200,7 +200,7 @@ const settingSlice = createSlice({
             dark_logo: '',
             light_logo: '',
             fav_icon: '',
-            addImage: ''
+            advertisement_image: ''
           },
           general: newData.general || { copyright: '' },
           app: newData.app || { play_store_link: '', app_store_link: '' },

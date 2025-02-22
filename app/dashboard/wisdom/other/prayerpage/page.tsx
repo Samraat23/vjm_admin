@@ -42,6 +42,8 @@ const Page = () => {
   );
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
+  const [advertisementImage, setAdvertisementImage] =
+    React.useState<File | null>(null);
 
   console.log(
     'The mobBannerImage value is:',
@@ -295,6 +297,69 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
+                        <FormItem className="space-y-3 py-4">
+                          <div className="flex items-center justify-between">
+                            <FormLabel>Advertisement Image (Web)</FormLabel>
+                            <Switch
+                              className="!m-0"
+                              checked={
+                                (cData as IPrayerConfigPage)?.web
+                                  ?.advertisement_status
+                              }
+                              onCheckedChange={(checked: any) =>
+                                handleInputChange({
+                                  target: {
+                                    type: 'checkbox',
+                                    name: 'web.advertisement_status',
+                                    checked
+                                  }
+                                })
+                              }
+                              aria-label="Toggle Active Status"
+                            />
+                          </div>
+
+                          <FileUploader
+                            value={
+                              advertisementImage ? [advertisementImage] : []
+                            }
+                            onValueChange={(newFiles: any) => {
+                              setAdvertisementImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'web.web_images.advertisement_image',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            accept={{ 'image/*': [] }}
+                            maxSize={1024 * 1024 * 2}
+                          />
+
+                          {typeof (cData as IPrayerConfigPage)?.web?.web_images
+                            ?.advertisement_image === 'string' && (
+                            <div className="max-h-48 space-y-4">
+                              <FileViewCard
+                                existingImageURL={
+                                  (cData as IPrayerConfigPage)?.web?.web_images
+                                    .advertisement_image
+                                }
+                              />
+                            </div>
+                          )}
+                        </FormItem>
+
+                        <Label htmlFor="name">Advertisement Link</Label>
+                        <Input
+                          name="web.advertisement_link"
+                          placeholder="Enter your Advertisement Link"
+                          value={
+                            (cData as IPrayerConfigPage)?.web
+                              ?.advertisement_link
+                          }
+                          onChange={handleInputChange}
+                        />
                       </div>
 
                       <Tabs defaultValue="English" className="mt-4 w-full">

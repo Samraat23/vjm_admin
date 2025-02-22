@@ -17,6 +17,8 @@ export type IWisdomConfigPage = {
       mob_banner_image?: string;
       advertisement_image?: string;
     };
+    advertisement_link?: string;
+    advertisement_status?: boolean;
     desk: {
       title: {
         en: string;
@@ -38,7 +40,6 @@ export type IWisdomConfigPage = {
       };
     };
     bannerStatus?: boolean;
-    advertisementLink?: string;
   };
   app?: {
     app_images: {
@@ -63,7 +64,10 @@ export type IPrayerConfigPage = {
     web_images: {
       desk_banner_image?: string;
       mob_banner_image?: string;
+      advertisement_image?: string;
     };
+    advertisement_link?: string;
+    advertisement_status?: boolean;
     desk: {
       title: {
         en: string;
@@ -161,7 +165,10 @@ export type ICategoryConfigPage = {
     web_images: {
       desk_banner_image?: string;
       mob_banner_image?: string;
+      advertisement_image?: string;
     };
+    advertisement_link?: string;
+    advertisement_status?: boolean;
     desk: {
       title: {
         en: string;
@@ -206,7 +213,10 @@ export type IWisdomPodcastConfigPage = {
     web_images: {
       desk_banner_image?: string;
       mob_banner_image?: string;
+      advertisement_image?: string;
     };
+    advertisement_link?: string;
+    advertisement_status?: boolean;
     desk: {
       title: {
         en: string;
@@ -697,8 +707,11 @@ export const fetchWisdomConfigCategory = createAsyncThunk<
       const response = await fetchApi(`/config/getwisdomcategoryconfig`, {
         method: 'GET'
       });
+
       if (response?.success) {
-        dispatch(fetchWisdomConfigCategorySuccess(response?.wisdomPageData));
+        dispatch(
+          fetchWisdomConfigCategorySuccess(response?.wisdomCategoryData)
+        );
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';

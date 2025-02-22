@@ -299,6 +299,18 @@ export type IWisdomPodcastEpisode = BaseModel & {
   };
 };
 
+export type IYoutubeShorts = BaseModel & {
+  _id?: string;
+  title?: {
+    en?: string;
+    hi?: string;
+  };
+  sequence?: string;
+  active?: boolean;
+  youtube_link?: string;
+  thumbnail_image?: string;
+};
+
 const initialState = {
   wisdomCategoryList: {
     data: [],
@@ -320,6 +332,7 @@ const initialState = {
     loading: null,
     error: null
   } as BaseState<IWisdomCategory | null>,
+
   wisdomList: {
     data: [],
     loading: false,
@@ -335,6 +348,7 @@ const initialState = {
     loading: null,
     error: null
   } as BaseState<IWisdom | null>,
+
   wisdomPodcastAlbumList: {
     data: [],
     loading: false,
@@ -350,6 +364,7 @@ const initialState = {
     loading: null,
     error: null
   } as BaseState<IWisdomPodcastAlbum | null>,
+
   wisdomPodcastEpisodeList: {
     data: [],
     loading: false,
@@ -364,8 +379,178 @@ const initialState = {
     data: null,
     loading: null,
     error: null
-  } as BaseState<IWisdomPodcastEpisode | null>
+  } as BaseState<IWisdomPodcastEpisode | null>,
+
+  youtubeShortsList: {
+    data: [],
+    loading: false,
+    error: null,
+    pagination: {
+      page: 1,
+      pageSize: 10,
+      totalCount: 0
+    }
+  } as PaginationState<IYoutubeShorts[]>,
+  singleYoutubeShortsState: {
+    data: null,
+    loading: null,
+    error: null
+  } as BaseState<IYoutubeShorts | null>
 };
+
+export const fetchYoutubeShortsList = createAsyncThunk<
+  any,
+  {
+    page?: number;
+    pageSize?: number;
+    keyword?: string;
+    field?: string;
+    active?: string;
+    exportData?: boolean;
+  } | void,
+  { state: RootState }
+>(
+  'youtubeShorts/fetchYoutubeShortsList',
+  async (input, { dispatch, rejectWithValue, getState }) => {
+    console.log('starte data 1');
+    try {
+      const { page, pageSize, keyword, field, active, exportData } =
+        input || {};
+
+      dispatch(fetchYoutubeShortsListStart());
+
+      const response = await fetchApi(
+        `/wisdom/youtubeShorts/all?page=${page || 1}&limit=${
+          pageSize || 10
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
+        { method: 'GET' }
+      );
+
+      if (response?.success) {
+        if (!input?.exportData) {
+          dispatch(
+            fetchYoutubeShortsListSuccess({
+              data: response.youtubeShortsList,
+              totalCount: response.totalYoutubeShorts
+            })
+          );
+        } else {
+          dispatch(fetchYoutubeShortsLoading(false));
+        }
+
+        // Always return the response data
+        return response;
+      } else {
+        throw new Error('No status or invalid response');
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(fetchYoutubeShortsListFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const addEditYoutubeShorts = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'youtubeShorts/add',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const {
+        wisdom: {
+          singleYoutubeShortsState: { data }
+        }
+      } = getState();
+
+      dispatch(addEditYoutubeShortsStart());
+
+      if (!data) {
+        return rejectWithValue('Please Provide Details');
+      }
+      console.log('youtube link and status updated', data);
+      const formData = new FormData();
+      const reqData: any = {
+        title: data.title ? JSON.stringify(data.title) : undefined,
+        youtube_link: data?.youtube_link,
+        sequence: data?.sequence,
+        active: data?.active,
+        thumbnail_image: data?.thumbnail_image
+      };
+
+      console.log('object 1', entityId);
+
+      Object.entries(reqData).forEach(([key, value]) => {
+        console.log('object 2', key, value);
+        if (value !== undefined && value !== null) {
+          console.log('object 3');
+          formData.append(key, value as string | Blob);
+          console.log('object 4', key, value);
+        }
+      });
+
+      let response;
+      if (!entityId) {
+        response = await fetchApi('/wisdom/youtubeShorts/create', {
+          method: 'POST',
+          body: formData
+        });
+      } else {
+        response = await fetchApi(`/wisdom/youtubeShorts/update/${entityId}`, {
+          method: 'PUT',
+          body: formData
+        });
+      }
+
+      if (response?.success) {
+        dispatch(addEditYoutubeShortsSuccess());
+        dispatch(fetchYoutubeShortsList());
+        return response;
+      } else {
+        const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
+        dispatch(addEditYoutubeShortsFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(addEditYoutubeShortsFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const fetchSingleYoutubeShorts = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'youtubeShorts/getsingleyoutubeShorts',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      dispatch(fetchSingleYoutubeShortsStart());
+      const response = await fetchApi(`/wisdom/youtubeShorts/get/${entityId}`, {
+        method: 'GET'
+      });
+
+      if (response?.success) {
+        dispatch(fetchSingleYoutubeShortsSuccess(response.youtubeShortsData));
+        return response;
+      } else {
+        let errorMsg = response?.data?.message || 'Something Went Wrong';
+        dispatch(fetchSingleYoutubeShortsFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      let errorMsg = error?.message || 'Something Went Wrong';
+      dispatch(fetchSingleYoutubeShortsFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
 
 // Wisdom Category Section
 export const fetchWisdomCategoryList = createAsyncThunk<
@@ -1057,6 +1242,72 @@ const wisdomSlice = createSlice({
   name: 'wisdom',
   initialState,
   reducers: {
+    fetchYoutubeShortsListStart(state) {
+      state.youtubeShortsList.loading = true;
+      state.youtubeShortsList.error = null;
+    },
+    fetchYoutubeShortsListSuccess(state, action) {
+      state.youtubeShortsList.loading = false;
+      const { data, totalCount } = action.payload;
+      state.youtubeShortsList.data = data;
+      state.youtubeShortsList.pagination.totalCount = totalCount;
+      state.youtubeShortsList.error = null;
+    },
+    fetchYoutubeShortsListFailure(state, action) {
+      state.youtubeShortsList.loading = false;
+      state.youtubeShortsList.error = action.payload;
+    },
+    fetchYoutubeShortsLoading(state, action) {
+      state.youtubeShortsList.loading = action.payload;
+    },
+    fetchSingleYoutubeShortsStart(state) {
+      state.singleYoutubeShortsState.loading = true;
+      state.singleYoutubeShortsState.error = null;
+    },
+    fetchSingleYoutubeShortsSuccess(state, action) {
+      state.singleYoutubeShortsState.loading = false;
+      state.singleYoutubeShortsState.data = action.payload;
+      state.singleYoutubeShortsState.error = null;
+    },
+    fetchSingleYoutubeShortsFailure(state, action) {
+      state.singleYoutubeShortsState.loading = false;
+      state.singleYoutubeShortsState.error = action.payload;
+    },
+    addEditYoutubeShortsStart(state) {
+      state.singleYoutubeShortsState.loading = true;
+      state.singleYoutubeShortsState.error = null;
+    },
+    setYoutubeShortsData(state, action) {
+      state.singleYoutubeShortsState.data = action.payload;
+    },
+    addEditYoutubeShortsSuccess(state) {
+      state.singleYoutubeShortsState.loading = false;
+      state.singleYoutubeShortsState.error = null;
+    },
+    addEditYoutubeShortsFailure(state, action) {
+      state.singleYoutubeShortsState.loading = false;
+      state.singleYoutubeShortsState.error = action.payload;
+    },
+    updateYoutubeShortsData(state, action) {
+      console.log('update start 1', state, action);
+      const oldData = state.singleYoutubeShortsState.data;
+      const keyFirst = Object.keys(action.payload)[0];
+      console.log('update start 2', oldData, keyFirst);
+
+      if (keyFirst.includes('.')) {
+        const newData = { ...oldData };
+        console.log('update start 3', newData);
+        setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+        console.log('update start 4', newData, oldData);
+        state.singleYoutubeShortsState.data = newData;
+      } else {
+        console.log('update start 5', oldData);
+        state.singleYoutubeShortsState.data = {
+          ...oldData,
+          ...action.payload
+        };
+      }
+    },
     fetchWisdomCategoryListStart(state) {
       state.wisdomCategoryList.loading = true;
       state.wisdomCategoryList.error = null;
@@ -1342,6 +1593,19 @@ export const {
   fetchWisdomPodcastEpisodeListFailure,
   fetchSingleWisdomPodcastEpisodeStart,
   fetchSingleWisdomPodcastEpisodeSuccess,
-  fetchSingleWisdomPodcastEpisodeFailure
+  fetchSingleWisdomPodcastEpisodeFailure,
+
+  fetchYoutubeShortsListStart,
+  fetchYoutubeShortsListSuccess,
+  fetchYoutubeShortsLoading,
+  fetchYoutubeShortsListFailure,
+  addEditYoutubeShortsStart,
+  addEditYoutubeShortsSuccess,
+  addEditYoutubeShortsFailure,
+  fetchSingleYoutubeShortsStart,
+  fetchSingleYoutubeShortsFailure,
+  fetchSingleYoutubeShortsSuccess,
+  setYoutubeShortsData,
+  updateYoutubeShortsData
 } = wisdomSlice.actions;
 export default wisdomSlice.reducer;

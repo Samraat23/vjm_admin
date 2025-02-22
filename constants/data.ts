@@ -150,12 +150,12 @@ export const navItems: NavItem[] = [
       },
       {
         title: `Term & Condition`,
-        url: '/dashboard/Pages/',
+        url: '/dashboard/pages/termConditions',
         icon: 'userPen'
       },
       {
         title: `Privacy & Policy`,
-        url: '/dashboard/Pages/',
+        url: '/dashboard/pages/privacyPolicys',
         icon: 'userPen'
       }
     ] // Empty array as there are no child items for Dashboard
@@ -247,6 +247,11 @@ export const navItems: NavItem[] = [
         title: 'List (Wisdom)',
         url: '/dashboard/wisdom/list',
         icon: 'list'
+      },
+      {
+        title: "Youtub Short's",
+        url: '/dashboard/wisdom/youtubeShorts',
+        icon: 'youtube'
       },
       {
         title: 'Podcast',
