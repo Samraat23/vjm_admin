@@ -137,6 +137,10 @@ export type ISpiritualConfigPage = {
         en: string;
         hi: string;
       };
+      otherDescription: {
+        en: string;
+        hi: string;
+      };
       configCardDescription: {
         en: string;
         hi: string;
@@ -152,6 +156,10 @@ export type ISpiritualConfigPage = {
         hi: string;
       };
       fulldescription: {
+        en: string;
+        hi: string;
+      };
+      otherDescription: {
         en: string;
         hi: string;
       };
@@ -208,6 +216,10 @@ export type IEbookConfigPage = {
         en: string;
         hi: string;
       };
+      otherDescription: {
+        en: string;
+        hi: string;
+      };
       configCardDescription: {
         en: string;
         hi: string;
@@ -223,6 +235,10 @@ export type IEbookConfigPage = {
         hi: string;
       };
       fulldescription: {
+        en: string;
+        hi: string;
+      };
+      otherDescription: {
         en: string;
         hi: string;
       };
