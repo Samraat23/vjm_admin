@@ -73,6 +73,10 @@ export type IPublicationConfigPage = {
         en: string;
         hi: string;
       };
+      ourBookDescription: {
+        en: string;
+        hi: string;
+      };
     };
     section3: {
       title: {
