@@ -427,6 +427,11 @@ export const navItems: NavItem[] = [
             title: 'Featured Stories',
             url: '/dashboard/news/others/featuredStories',
             icon: 'settings'
+          },
+          {
+            title: 'Press Release',
+            url: '/dashboard/news/others/pressRelease',
+            icon: 'settings'
           }
         ]
       }

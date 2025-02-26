@@ -6,6 +6,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
 export type IFeaturedStories = BaseModel & {
   title?: string;
+  slug?: string;
   sequence?: number;
   metaTitle?: string;
   metaDescription?: string;
@@ -86,6 +87,7 @@ export const addEditFeaturedStoriesList = createAsyncThunk<
       const formData = new FormData();
       const reqData: any = {
         title: data.title,
+        slug: data.slug,
         sequence: data.sequence,
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,

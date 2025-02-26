@@ -32,6 +32,7 @@ import {
   updateFeaturedStoriesListData
 } from '@/redux/slices/news/featuredStoriesSlice';
 import { Checkbox } from '@/components/ui/checkbox';
+import slugify from 'slugify';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -51,6 +52,18 @@ export default function ListForm() {
       dispatch(fetchSingleFeaturedStoriesList(entityId));
     }
   }, [entityId]);
+
+  useEffect(() => {
+    const title = (jData as IFeaturedStories)?.title;
+    if (title) {
+      const generatedSlug = slugify(title, {
+        lower: true,
+        strict: true,
+        trim: true
+      });
+      dispatch(updateFeaturedStoriesListData({ ['slug']: generatedSlug }));
+    }
+  }, [(jData as IFeaturedStories)?.title]);
 
   const handleInputChange = (e: any) => {
     console.log('The handleInput change is called');
@@ -168,6 +181,15 @@ export default function ListForm() {
                               name="title"
                               placeholder="Enter your Title"
                               value={(jData as IFeaturedStories)?.title || ''}
+                              onChange={handleInputChange}
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <Label htmlFor="name">Slug</Label>
+                            <Input
+                              name="slug"
+                              placeholder="Enter your Slug"
+                              value={(jData as IFeaturedStories)?.slug || ''}
                               onChange={handleInputChange}
                             />
                           </div>

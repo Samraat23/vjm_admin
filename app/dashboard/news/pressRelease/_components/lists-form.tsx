@@ -32,6 +32,7 @@ import {
   updatePressReleaseListData
 } from '@/redux/slices/news/pressReleaseSlice';
 import { Checkbox } from '@/components/ui/checkbox';
+import slugify from 'slugify';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -51,6 +52,18 @@ export default function ListForm() {
       dispatch(fetchSinglePressReleaseList(entityId));
     }
   }, [entityId]);
+
+  useEffect(() => {
+    const title = (jData as IPressRelease)?.title;
+    if (title) {
+      const generatedSlug = slugify(title, {
+        lower: true,
+        strict: true,
+        trim: true
+      });
+      dispatch(updatePressReleaseListData({ ['slug']: generatedSlug }));
+    }
+  }, [(jData as IPressRelease)?.title]);
 
   const handleInputChange = (e: any) => {
     console.log('The handleInput change is called');
@@ -168,6 +181,15 @@ export default function ListForm() {
                               name="title"
                               placeholder="Enter your Title"
                               value={(jData as IPressRelease)?.title || ''}
+                              onChange={handleInputChange}
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <Label htmlFor="name">Slug</Label>
+                            <Input
+                              name="slug"
+                              placeholder="Enter your Slug"
+                              value={(jData as IPressRelease)?.slug || ''}
                               onChange={handleInputChange}
                             />
                           </div>
