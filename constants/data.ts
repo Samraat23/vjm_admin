@@ -249,7 +249,7 @@ export const navItems: NavItem[] = [
         icon: 'list'
       },
       {
-        title: "Youtub Short's",
+        title: "Youtube Short's",
         url: '/dashboard/wisdom/youtubeShorts',
         icon: 'youtube'
       },

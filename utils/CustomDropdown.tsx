@@ -4,7 +4,7 @@ import {
   FormItem,
   FormLabel,
   FormControl,
-  FormMessage,
+  FormMessage
 } from '@/components/ui/form';
 import { FieldValues, FieldPath, Control } from 'react-hook-form';
 import {
@@ -12,7 +12,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
+  SelectValue
 } from '@/components/ui/select';
 
 interface CustomDropdownProps<TFieldValues extends FieldValues> {
@@ -20,7 +20,7 @@ interface CustomDropdownProps<TFieldValues extends FieldValues> {
   control?: Control<TFieldValues>;
   label: string;
   placeholder?: string; // Placeholder for the dropdown
-  value?: string; // Current value of the dropdown
+  value?: any; // Current value of the dropdown
   defaultValue?: string; // Default value for the dropdown
   data?: any[]; // Data for dropdown options
   type?: string;
@@ -43,16 +43,19 @@ const CustomDropdown = <TFieldValues extends FieldValues>({
   className,
   errorMsg,
   onChange,
-  loading = false,
+  loading = false
 }: CustomDropdownProps<TFieldValues>) => {
-
   return (
     <FormField
       control={control}
       name={name}
       render={({ field }) => (
         <FormItem className={className}>
-          <FormLabel>{label}{"  "}{required && <span className="text-red-600"> *</span>}</FormLabel>
+          <FormLabel>
+            {label}
+            {'  '}
+            {required && <span className="text-red-600"> *</span>}
+          </FormLabel>
           <Select
             onValueChange={(selectedValue) => {
               field.onChange(selectedValue);
@@ -60,7 +63,7 @@ const CustomDropdown = <TFieldValues extends FieldValues>({
                 onChange({
                   name,
                   value: selectedValue,
-                  type: 'select',
+                  type: 'select'
                 });
               }
             }}
@@ -77,11 +80,13 @@ const CustomDropdown = <TFieldValues extends FieldValues>({
                   {placeholder} {/* Display placeholder as a disabled option */}
                 </SelectItem>
               )}
-              {data && Array.isArray(data) && data.map((item) => (
-                <SelectItem value={item._id} key={item._id}>
-                  {item.name || item.title}
-                </SelectItem>
-              ))}
+              {data &&
+                Array.isArray(data) &&
+                data.map((item) => (
+                  <SelectItem value={item._id} key={item._id}>
+                    {item.name || item.title}
+                  </SelectItem>
+                ))}
             </SelectContent>
           </Select>
           {errorMsg && <FormMessage>{errorMsg}</FormMessage>}

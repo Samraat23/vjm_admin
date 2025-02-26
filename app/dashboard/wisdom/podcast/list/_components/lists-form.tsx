@@ -39,6 +39,7 @@ import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
+import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -190,8 +191,8 @@ export default function ListForm() {
   };
 
   console.log(
-    'The content Type value is:',
-    (wData as IWisdomPodcastEpisode)?.parentAlbum
+    'The WData value is in the Podcast:',
+    wData as IWisdomPodcastEpisode
   );
 
   const languageData = [
@@ -495,45 +496,29 @@ export default function ListForm() {
                             {(wData as IWisdomPodcastEpisode)?.content_type
                               ?.audio && (
                               <div className="space-y-1">
-                                {/* <Label htmlFor="web.description.en">Select Content Type is General/Prayer</Label> */}
-
-                                <div className="space-y-1">
-                                  <FormItem className="space-y-3">
-                                    <FormLabel>Audio File</FormLabel>
-                                    <FileUploader
-                                      value={audioFile ? [audioFile] : []}
-                                      onValueChange={(newFiles: any) => {
-                                        setAudioFile(newFiles[0] || null);
-                                        handleInputChange({
-                                          target: {
-                                            name: 'episodeContent.audio.audiofile',
-                                            type: 'file',
-                                            files: newFiles
-                                          }
-                                        });
-                                      }}
-                                      accept={{ 'audio/*': [] }}
-                                      maxSize={1024 * 1024 * 2}
-                                    />{' '}
-                                    <>
-                                      {typeof (wData as IWisdomPodcastEpisode)
-                                        ?.episodeContent?.audio?.audiofile ===
-                                        'string' && (
-                                        <>
-                                          <div className="max-h-48 space-y-4">
-                                            <FileViewCard
-                                              existingImageURL={
-                                                (wData as IWisdomPodcastEpisode)
-                                                  ?.episodeContent?.audio
-                                                  ?.audiofile
-                                              }
-                                            />
-                                          </div>
-                                        </>
-                                      )}
-                                    </>
-                                  </FormItem>
-                                </div>
+                                <FormItem className="!my-8">
+                                  <FormLabel>Audio File</FormLabel>
+                                  <CustomAudioFileUploader
+                                    value={
+                                      audioFile ||
+                                      (typeof wData?.episodeContent?.audio
+                                        ?.audiofile === 'string'
+                                        ? wData?.episodeContent?.audio
+                                            ?.audiofile
+                                        : null)
+                                    }
+                                    onValueChange={(newFile) => {
+                                      setAudioFile(newFile || null);
+                                      handleInputChange({
+                                        target: {
+                                          name: 'episodeContent.audio.audiofile',
+                                          type: 'file',
+                                          files: newFile ? [newFile] : []
+                                        }
+                                      });
+                                    }}
+                                  />
+                                </FormItem>
                               </div>
                             )}
 

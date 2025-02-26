@@ -40,6 +40,7 @@ import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -63,6 +64,9 @@ export default function ListForm() {
       // pagination: { totalCount }
     }
   } = useAppSelector((state) => state.tags);
+  const [quoteType, setQuoteType] = React.useState<'image' | 'text' | null>(
+    null
+  );
   const [bannerImage, setBannerImage] = React.useState<File | null>(null);
   const [logoImage, setLogoImage] = React.useState<File | null>(null);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
@@ -76,6 +80,18 @@ export default function ListForm() {
   const [videoThumbnailImage, setVideoThumbnailImage] =
     React.useState<File | null>(null);
   const [audioBannerImage, setAudioBannerImage] = React.useState<File | null>(
+    null
+  );
+  const [webQuoteEngImage, setWebQuoteEngImage] = React.useState<File | null>(
+    null
+  );
+  const [webQuoteHiImage, setWebQuoteHiImage] = React.useState<File | null>(
+    null
+  );
+  const [appQuoteEngImage, setAppQuoteEngImage] = React.useState<File | null>(
+    null
+  );
+  const [appQuoteHiImage, setAppQuoteHiImage] = React.useState<File | null>(
     null
   );
   const [audioThumbnailImage, setAudioThumbnailImage] =
@@ -104,6 +120,7 @@ export default function ListForm() {
     debouncedSearchCategory(inputValue);
   };
 
+  console.log('The quotes value is:', quoteType);
   // Code for the Multiple Selection on Search For Tags DropDown
   const [tagQuery, setTagQuery] = React.useState<string>('');
   // Debounced function for searching Tags
@@ -155,7 +172,7 @@ export default function ListForm() {
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-    console.log('The handleInputChangeValue is:', name, value);
+    console.log('The handleInputChangeValue is:', name, value, files);
     dispatch(
       updateWisdomListData({
         [name]:
@@ -207,8 +224,6 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log('The wData value is:', wData);
 
   return (
     <PageContainer scrollable>
@@ -538,40 +553,32 @@ export default function ListForm() {
                                       )}
                                     </>
                                   </FormItem>
-                                  <FormItem className="space-y-3">
+                                  <FormItem className="!my-8">
                                     <FormLabel>Audio File</FormLabel>
-                                    <FileUploader
-                                      value={audioFile ? [audioFile] : []}
-                                      onValueChange={(newFiles: any) => {
-                                        setAudioFile(newFiles[0] || null);
+                                    <CustomAudioFileUploader
+                                      value={
+                                        audioFile ||
+                                        (typeof wData?.general_prayer_content
+                                          ?.audio?.audiofile === 'string'
+                                          ? wData.general_prayer_content.audio
+                                              .audiofile
+                                          : null)
+                                      }
+                                      onValueChange={(newFile) => {
+                                        console.log(
+                                          'The newFile value is:',
+                                          newFile
+                                        );
+                                        setAudioFile(newFile || null);
                                         handleInputChange({
                                           target: {
                                             name: 'general_prayer_content.audio.audiofile',
                                             type: 'file',
-                                            files: newFiles
+                                            files: newFile ? [newFile] : []
                                           }
                                         });
                                       }}
-                                      accept={{ 'audio/*': [] }}
-                                      // maxSize={1024 * 1024 * 2}
-                                    />{' '}
-                                    <>
-                                      {typeof (wData as IWisdom)
-                                        ?.general_prayer_content?.audio
-                                        ?.audiofile === 'string' && (
-                                        <>
-                                          <div className="max-h-48 space-y-4">
-                                            <FileViewCard
-                                              existingImageURL={
-                                                (wData as IWisdom)
-                                                  ?.general_prayer_content
-                                                  ?.audio?.audiofile
-                                              }
-                                            />
-                                          </div>
-                                        </>
-                                      )}
-                                    </>
+                                    />
                                   </FormItem>
                                 </div>
                               )}
@@ -888,6 +895,52 @@ export default function ListForm() {
                             </div>
                           )}
 
+                          {/* Show this only if content_type is "quotes" */}
+                          {(wData as IWisdom)?.content_type === 'quotes' && (
+                            <div className="space-y-2">
+                              <label className="text-sm font-medium text-muted-foreground">
+                                Select Quote Type
+                              </label>
+                              <RadioGroup
+                                className="flex space-x-4"
+                                value={(wData as IWisdom)?.quotes_content || ''}
+                                onValueChange={(value: 'image' | 'text') =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'quotes_content',
+                                      value: value
+                                    }
+                                  })
+                                }
+                              >
+                                <label className="flex cursor-pointer items-center space-x-2">
+                                  <RadioGroupItem value="text" />
+                                  <span>Text Quote</span>
+                                </label>
+                                <label className="flex cursor-pointer items-center space-x-2">
+                                  <RadioGroupItem value="image" />
+                                  <span>Image Quote</span>
+                                </label>
+                              </RadioGroup>
+                              {/* Conditionally render text input or file uploader */}
+                              {/* {quoteType === 'text' && (
+                                <Input
+                                  type="text"
+                                  placeholder="Enter your quote text"
+                                  className="w-full"
+                                  name="quote_text"
+                                />
+                              )}
+                              {quoteType === 'image' && (
+                                <CustomFileUploader
+                                  accept="image/*"
+                                  label="Upload Quote Image"
+                                  name="quote_image"
+                                />
+                              )} */}
+                            </div>
+                          )}
+
                           <CustomTextField
                             name="metaTitle"
                             // control={form.control}
@@ -1124,39 +1177,85 @@ export default function ListForm() {
                                 <h1>CONTENT TYPE QUOTES IS CHECKED</h1>
                                 <CardTitle>WEB-ENGLISH</CardTitle>
                               </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">By</Label>
-                                  <Input
-                                    name="web.quotes.by.en"
-                                    placeholder="Enter Name as Quotes By"
-                                    value={
-                                      (wData as IWisdom)?.web?.quotes?.by?.en
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="web.quotes.quote.en"
-                                    label="Description"
-                                    value={
-                                      (wData as IWisdom)?.web?.quotes?.quote
-                                        ?.en || ''
-                                    }
-                                    required={false}
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'web.quotes.quote.en',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
+                              {(wData as IWisdom)?.quotes_content === 'text' ? (
+                                <CardContent className="space-y-2">
+                                  <div className="space-y-1">
+                                    <Label htmlFor="name">By</Label>
+                                    <Input
+                                      name="web.quotes.text.by.en"
+                                      placeholder="Enter Name as Quotes By"
+                                      value={
+                                        (wData as IWisdom)?.web?.quotes?.text
+                                          ?.by?.en || ''
+                                      }
+                                      onChange={handleInputChange}
+                                    />
+                                  </div>
+                                  <div className="space-y-1">
+                                    <CustomTextEditor
+                                      name="web.quotes.text.quote.en"
+                                      label="Description"
+                                      value={
+                                        (wData as IWisdom)?.web?.quotes?.text
+                                          ?.quote?.en || ''
+                                      }
+                                      required={false}
+                                      onChange={(value) =>
+                                        handleInputChange({
+                                          target: {
+                                            name: 'web.quotes.text.quote.en',
+                                            value: value,
+                                            type: 'text'
+                                          }
+                                        })
+                                      }
+                                    />
+                                  </div>
+                                </CardContent>
+                              ) : (wData as IWisdom)?.quotes_content ===
+                                'image' ? (
+                                <CardContent className="space-y-2">
+                                  <div className="space-y-3">
+                                    <Label>Quotes English Image</Label>
+                                    <FileUploader
+                                      value={
+                                        webQuoteEngImage
+                                          ? [webQuoteEngImage]
+                                          : []
+                                      }
+                                      onValueChange={(newFiles: any) => {
+                                        setWebQuoteEngImage(
+                                          newFiles[0] || null
+                                        );
+                                        handleInputChange({
+                                          target: {
+                                            name: 'web.quotes.quote_image.en',
+                                            type: 'file',
+                                            files: newFiles
+                                          }
+                                        });
+                                      }}
+                                      accept={{ 'image/*': [] }}
+                                      maxSize={1024 * 1024 * 2}
+                                    />{' '}
+                                    <>
+                                      {typeof (wData as IWisdom)?.web?.quotes
+                                        ?.quote_image?.en === 'string' && (
+                                        <>
+                                          <div className="max-h-48 space-y-4">
+                                            <FileViewCard
+                                              existingImageURL={
+                                                (wData as IWisdom).web?.quotes
+                                                  ?.quote_image?.en
+                                              }
+                                            />
+                                          </div>
+                                        </>
+                                      )}
+                                    </>
+                                  </div>
+                                </CardContent>
+                              ) : null}
                             </>
                           )}
 
@@ -1290,39 +1389,81 @@ export default function ListForm() {
                                 <h1>CONTENT TYPE QUOTES IS CHECKED</h1>
                                 <CardTitle>WEB-HINDI</CardTitle>
                               </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">By</Label>
-                                  <Input
-                                    name="web.quotes.by.hi"
-                                    placeholder="Enter Name as Quotes By"
-                                    value={
-                                      (wData as IWisdom)?.web?.quotes?.by?.hi
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="web.quotes.quote.hi"
-                                    label="Quotes"
-                                    value={
-                                      (wData as IWisdom)?.web?.quotes?.quote
-                                        ?.hi || ''
-                                    }
-                                    required={false}
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'web.quotes.quote.hi',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
+                              {(wData as IWisdom)?.quotes_content === 'text' ? (
+                                <CardContent className="space-y-2">
+                                  <div className="space-y-1">
+                                    <Label htmlFor="name">By</Label>
+                                    <Input
+                                      name="web.quotes.text.by.hi"
+                                      placeholder="Enter Name as Quotes By"
+                                      value={
+                                        (wData as IWisdom)?.web?.quotes?.text
+                                          ?.by?.hi || ''
+                                      }
+                                      onChange={handleInputChange}
+                                    />
+                                  </div>
+                                  <div className="space-y-1">
+                                    <CustomTextEditor
+                                      name="web.quotes.text.quote.en"
+                                      label="Description"
+                                      value={
+                                        (wData as IWisdom)?.web?.quotes?.text
+                                          ?.quote?.hi || ''
+                                      }
+                                      required={false}
+                                      onChange={(value) =>
+                                        handleInputChange({
+                                          target: {
+                                            name: 'web.quotes.text.quote.hi',
+                                            value: value,
+                                            type: 'text'
+                                          }
+                                        })
+                                      }
+                                    />
+                                  </div>
+                                </CardContent>
+                              ) : (wData as IWisdom)?.quotes_content ===
+                                'image' ? (
+                                <CardContent className="space-y-2">
+                                  <div className="space-y-3">
+                                    <Label>Quotes Hindi Image</Label>
+                                    <FileUploader
+                                      value={
+                                        webQuoteHiImage ? [webQuoteHiImage] : []
+                                      }
+                                      onValueChange={(newFiles: any) => {
+                                        setWebQuoteHiImage(newFiles[0] || null);
+                                        handleInputChange({
+                                          target: {
+                                            name: 'web.quotes.quote_image.hi',
+                                            type: 'file',
+                                            files: newFiles
+                                          }
+                                        });
+                                      }}
+                                      accept={{ 'image/*': [] }}
+                                      maxSize={1024 * 1024 * 2}
+                                    />{' '}
+                                    <>
+                                      {typeof (wData as IWisdom)?.web?.quotes
+                                        ?.quote_image?.hi === 'string' && (
+                                        <>
+                                          <div className="max-h-48 space-y-4">
+                                            <FileViewCard
+                                              existingImageURL={
+                                                (wData as IWisdom)?.web?.quotes
+                                                  ?.quote_image?.hi
+                                              }
+                                            />
+                                          </div>
+                                        </>
+                                      )}
+                                    </>
+                                  </div>
+                                </CardContent>
+                              ) : null}
                             </>
                           )}
 
@@ -1494,38 +1635,85 @@ export default function ListForm() {
                                 <h1>CONTENT TYPE QUOTES IS CHECKED</h1>
                                 <CardTitle>APP-ENGLISH</CardTitle>
                               </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">By</Label>
-                                  <Input
-                                    name="app.quotes.by.en"
-                                    placeholder="Enter Name as Quotes By"
-                                    value={
-                                      (wData as IWisdom)?.app?.quotes?.by?.en
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="app.quotes.quote.en"
-                                    label="Quotes"
-                                    value={
-                                      (wData as IWisdom)?.app?.quotes?.quote
-                                        ?.en || ''
-                                    }
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'app.quotes.quote.en',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
+                              {(wData as IWisdom)?.quotes_content === 'text' ? (
+                                <CardContent className="space-y-2">
+                                  <div className="space-y-1">
+                                    <Label htmlFor="name">By</Label>
+                                    <Input
+                                      name="app.quotes.text.by.en"
+                                      placeholder="Enter Name as Quotes By"
+                                      value={
+                                        (wData as IWisdom)?.app?.quotes?.text
+                                          ?.by?.en || ''
+                                      }
+                                      onChange={handleInputChange}
+                                    />
+                                  </div>
+                                  <div className="space-y-1">
+                                    <CustomTextEditor
+                                      name="app.quotes.text.quote.en"
+                                      label="Description"
+                                      value={
+                                        (wData as IWisdom)?.app?.quotes?.text
+                                          ?.quote?.en || ''
+                                      }
+                                      required={false}
+                                      onChange={(value) =>
+                                        handleInputChange({
+                                          target: {
+                                            name: 'app.quotes.text.quote.en',
+                                            value: value,
+                                            type: 'text'
+                                          }
+                                        })
+                                      }
+                                    />
+                                  </div>
+                                </CardContent>
+                              ) : (wData as IWisdom)?.quotes_content ===
+                                'image' ? (
+                                <CardContent className="space-y-2">
+                                  <div className="space-y-3">
+                                    <Label>Quotes English Image</Label>
+                                    <FileUploader
+                                      value={
+                                        appQuoteEngImage
+                                          ? [appQuoteEngImage]
+                                          : []
+                                      }
+                                      onValueChange={(newFiles: any) => {
+                                        setAppQuoteEngImage(
+                                          newFiles[0] || null
+                                        );
+                                        handleInputChange({
+                                          target: {
+                                            name: 'app.quotes.quote_image.en',
+                                            type: 'file',
+                                            files: newFiles
+                                          }
+                                        });
+                                      }}
+                                      accept={{ 'image/*': [] }}
+                                      maxSize={1024 * 1024 * 2}
+                                    />{' '}
+                                    <>
+                                      {typeof (wData as IWisdom)?.app?.quotes
+                                        ?.quote_image?.en === 'string' && (
+                                        <>
+                                          <div className="max-h-48 space-y-4">
+                                            <FileViewCard
+                                              existingImageURL={
+                                                (wData as IWisdom)?.app?.quotes
+                                                  ?.quote_image?.en
+                                              }
+                                            />
+                                          </div>
+                                        </>
+                                      )}
+                                    </>
+                                  </div>
+                                </CardContent>
+                              ) : null}
                             </>
                           )}
 
@@ -1658,39 +1846,81 @@ export default function ListForm() {
                                 <h1>CONTENT TYPE QUOTES IS CHECKED</h1>
                                 <CardTitle>APP-HINDI</CardTitle>
                               </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">By</Label>
-                                  <Input
-                                    name="app.quotes.by.hi"
-                                    placeholder="Enter Name as Quotes By"
-                                    value={
-                                      (wData as IWisdom)?.app?.quotes?.by?.hi ||
-                                      ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="app.quotes.quote.hi"
-                                    label="Quotes"
-                                    value={
-                                      (wData as IWisdom)?.app?.quotes?.quote
-                                        ?.hi || ''
-                                    }
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'app.quotes.quote.hi',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
+                              {(wData as IWisdom)?.quotes_content === 'text' ? (
+                                <CardContent className="space-y-2">
+                                  <div className="space-y-1">
+                                    <Label htmlFor="name">By</Label>
+                                    <Input
+                                      name="app.quotes.text.by.hi"
+                                      placeholder="Enter Name as Quotes By"
+                                      value={
+                                        (wData as IWisdom)?.app?.quotes?.text
+                                          ?.by?.hi || ''
+                                      }
+                                      onChange={handleInputChange}
+                                    />
+                                  </div>
+                                  <div className="space-y-1">
+                                    <CustomTextEditor
+                                      name="app.quotes.text.quote.hi"
+                                      label="Description"
+                                      value={
+                                        (wData as IWisdom)?.app?.quotes?.text
+                                          ?.quote?.hi || ''
+                                      }
+                                      required={false}
+                                      onChange={(value) =>
+                                        handleInputChange({
+                                          target: {
+                                            name: 'app.quotes.text.quote.hi',
+                                            value: value,
+                                            type: 'text'
+                                          }
+                                        })
+                                      }
+                                    />
+                                  </div>
+                                </CardContent>
+                              ) : (wData as IWisdom)?.quotes_content ===
+                                'image' ? (
+                                <CardContent className="space-y-2">
+                                  <div className="space-y-3">
+                                    <Label>Quotes Hindi Image</Label>
+                                    <FileUploader
+                                      value={
+                                        appQuoteHiImage ? [appQuoteHiImage] : []
+                                      }
+                                      onValueChange={(newFiles: any) => {
+                                        setAppQuoteHiImage(newFiles[0] || null);
+                                        handleInputChange({
+                                          target: {
+                                            name: 'app.quotes.quote_image.hi',
+                                            type: 'file',
+                                            files: newFiles
+                                          }
+                                        });
+                                      }}
+                                      accept={{ 'image/*': [] }}
+                                      maxSize={1024 * 1024 * 2}
+                                    />{' '}
+                                    <>
+                                      {typeof (wData as IWisdom)?.app?.quotes
+                                        ?.quote_image?.hi === 'string' && (
+                                        <>
+                                          <div className="max-h-48 space-y-4">
+                                            <FileViewCard
+                                              existingImageURL={
+                                                (wData as IWisdom)?.app?.quotes
+                                                  ?.quote_image?.hi
+                                              }
+                                            />
+                                          </div>
+                                        </>
+                                      )}
+                                    </>
+                                  </div>
+                                </CardContent>
+                              ) : null}
                             </>
                           )}
 

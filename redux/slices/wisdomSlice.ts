@@ -86,6 +86,7 @@ export type IWisdom = BaseModel & {
     thumbnail_image?: string;
     jaago_link?: string;
   };
+  quotes_content: 'text' | 'image';
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
@@ -109,13 +110,19 @@ export type IWisdom = BaseModel & {
       };
     };
     quotes?: {
-      by?: {
-        en?: string;
-        hi?: string;
+      text: {
+        by?: {
+          en?: string;
+          hi?: string;
+        };
+        quote?: {
+          en?: string;
+          hi?: string;
+        };
       };
-      quote?: {
-        en?: string;
-        hi?: string;
+      quote_image: {
+        en: string;
+        hi: string;
       };
     };
     jaago?: {
@@ -146,13 +153,19 @@ export type IWisdom = BaseModel & {
       };
     };
     quotes?: {
-      by?: {
-        en?: string;
-        hi?: string;
+      text: {
+        by?: {
+          en?: string;
+          hi?: string;
+        };
+        quote?: {
+          en?: string;
+          hi?: string;
+        };
       };
-      quote?: {
-        en?: string;
-        hi?: string;
+      quote_image: {
+        en: string;
+        hi: string;
       };
     };
     jaago?: {
@@ -739,6 +752,18 @@ export const addEditWisdomList = createAsyncThunk<
         );
       }
 
+      let updatedWebContent = {};
+      if (data?.web) {
+        updatedWebContent = await processNestedFields(data?.web || {});
+      }
+
+      let updatedAppContent = {};
+      if (data?.app) {
+        updatedAppContent = await processNestedFields(data?.app || {});
+      }
+
+      console.log('The updated web content value is:', updatedWebContent);
+
       const formData = new FormData();
       const reqData: any = {
         title: data.title,
@@ -761,11 +786,12 @@ export const addEditWisdomList = createAsyncThunk<
         jaago_content: updatedJaagoContent
           ? JSON.stringify(updatedJaagoContent)
           : undefined,
+        quotes_content: data.quotes_content,
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         metaKeywords: data.metaKeywords,
-        web: data.web ? JSON.stringify(data.web) : undefined,
-        app: data.app ? JSON.stringify(data.app) : undefined,
+        web: data.web ? JSON.stringify(updatedWebContent) : undefined,
+        app: data.app ? JSON.stringify(updatedAppContent) : undefined,
         // logo_image: data.logo_image,
         sequence: data.sequence,
         banner_image: data.banner_image,
