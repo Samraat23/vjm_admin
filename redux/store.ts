@@ -20,6 +20,7 @@ import JeevanSanchetnaReducer from './slices/publication/jeevanSanchetnaSlice';
 import PagesReducer from './slices/pagesSlice';
 import featuredStoriesReducer from './slices/news/featuredStoriesSlice';
 import newsconfigReducer from './slices/news/configSlice';
+import pressReleaseReducer from './slices/news/pressReleaseSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -44,7 +45,8 @@ export const makeStore = () => {
       jeevansanchetna: JeevanSanchetnaReducer,
       pages: PagesReducer,
       featuredstories: featuredStoriesReducer,
-      newsconfig: newsconfigReducer
+      newsconfig: newsconfigReducer,
+      pressrelease: pressReleaseReducer
     }
   });
 };

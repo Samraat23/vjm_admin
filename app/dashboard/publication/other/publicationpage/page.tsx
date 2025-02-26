@@ -860,6 +860,18 @@ const Page = () => {
                                   onChange={handleInputChange}
                                 />
                               </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">Our Description</Label>
+                                <Input
+                                  name="web.section2.ourBookDescription.en"
+                                  placeholder="Enter your Our Book Description"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section2?.ourBookDescription?.en
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
                             </CardContent>
 
                             <CardHeader className="flex flex-row items-center justify-between">
@@ -1019,6 +1031,20 @@ const Page = () => {
                                   value={
                                     (cData as IPublicationConfigPage)?.web
                                       ?.section2?.shortDescription?.hi || ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="name">
+                                  Our Book Description
+                                </Label>
+                                <Input
+                                  name="web.section2.ourBookDescription.hi"
+                                  placeholder="Enter your Description"
+                                  value={
+                                    (cData as IPublicationConfigPage)?.web
+                                      ?.section2?.ourBookDescription?.hi || ''
                                   }
                                   onChange={handleInputChange}
                                 />

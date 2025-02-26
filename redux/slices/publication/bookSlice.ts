@@ -24,6 +24,7 @@ export type IBook = BaseModel & {
   mrp?: number;
   selling_price?: number;
   edition?: string;
+  our_status?: boolean;
   no_of_pages?: number;
   sku_code?: string;
   isbn_code?: string;
@@ -139,6 +140,7 @@ export const addEditBookList = createAsyncThunk<
         selling_price: data.selling_price,
         edition: data.edition,
         no_of_pages: data.no_of_pages,
+        our_status: data.our_status,
         rating: data.rating,
         sku_code: data.sku_code,
         isbn_code: data.isbn_code,

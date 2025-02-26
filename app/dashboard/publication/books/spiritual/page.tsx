@@ -483,6 +483,25 @@ const Page = () => {
                                 />
                               </div>
                               <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="web.desk.otherDescription.en"
+                                  label="Other Description"
+                                  value={
+                                    (cData as ISpiritualConfigPage)?.web?.desk
+                                      ?.otherDescription?.en || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.desk.otherDescription.en',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
+                                />
+                              </div>
+                              <div className="space-y-1">
                                 <Label htmlFor="name">
                                   Config Card Description
                                 </Label>
@@ -559,16 +578,6 @@ const Page = () => {
                                 />
                               </div>
                               <div className="space-y-1">
-                                {/* <Label htmlFor="name">Full Description</Label>
-                                <Input
-                                  name="web.mob.fulldescription.en"
-                                  placeholder="Enter your Title"
-                                  value={
-                                    (cData as ISpiritualConfigPage)?.web?.mob
-                                      ?.fulldescription?.en
-                                  }
-                                  onChange={handleInputChange}
-                                /> */}
                                 <CustomTextEditor
                                   name="web.mob.fulldescription.en"
                                   label="Full Description"
@@ -580,6 +589,25 @@ const Page = () => {
                                     handleInputChange({
                                       target: {
                                         name: 'web.mob.fulldescription.en',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="web.mob.otherDescription.en"
+                                  label="Other Description"
+                                  value={
+                                    (cData as ISpiritualConfigPage)?.web?.mob
+                                      ?.otherDescription?.en || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.mob.otherDescription.en',
                                         value: value,
                                         type: 'text'
                                       }
@@ -656,6 +684,25 @@ const Page = () => {
                                   }
                                 />
                               </div>
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="web.desk.otherDescription.hi"
+                                  label="Other Description"
+                                  value={
+                                    (cData as ISpiritualConfigPage)?.web?.desk
+                                      ?.otherDescription?.hi || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.desk.otherDescription.hi',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
+                                />
+                              </div>
                             </CardContent>
 
                             <CardHeader className="flex flex-row items-center justify-between">
@@ -713,6 +760,25 @@ const Page = () => {
                                     handleInputChange({
                                       target: {
                                         name: 'web.mob.fulldescription.hi',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="web.mob.otherDescription.hi"
+                                  label="Other Description"
+                                  value={
+                                    (cData as ISpiritualConfigPage)?.web?.mob
+                                      ?.otherDescription?.hi || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.mob.otherDescription.hi',
                                         value: value,
                                         type: 'text'
                                       }

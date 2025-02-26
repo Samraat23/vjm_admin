@@ -118,6 +118,33 @@ export default function BookListTable({
       }
     },
     {
+      accessorKey: 'our_status',
+      header: 'OUR STATUS',
+      cell: ({ row }) => {
+        const handleToggle = async (checked: boolean) => {
+          const updatedData = { ...row.original, our_status: checked };
+          try {
+            dispatch(updateBookListData(updatedData));
+            const result = await dispatch(
+              addEditBookList(row.original._id || null)
+            ).unwrap();
+            toast.success('Status Updated Successfully!');
+          } catch (error: any) {
+            console.error('Error updating active status:', error);
+            toast.error('Failed to Update Status');
+          }
+        };
+
+        return (
+          <Switch
+            checked={row.original.our_status}
+            onCheckedChange={handleToggle}
+            aria-label="Toggle Active Status"
+          />
+        );
+      }
+    },
+    {
       header: 'ACTIONS',
       id: 'actions',
       cell: ({ row }) => <CellAction data={row.original} />

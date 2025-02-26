@@ -407,6 +407,12 @@ export const navItems: NavItem[] = [
     isActive: false,
     items: [
       {
+        title: 'Press Release',
+        url: '/dashboard/news/pressRelease',
+        icon: 'stories',
+        items: []
+      },
+      {
         title: 'Featured Stories',
         url: '/dashboard/news/featuredStories',
         icon: 'stories',
