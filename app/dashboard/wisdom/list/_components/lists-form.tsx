@@ -340,6 +340,20 @@ export default function ListForm() {
                             value={(wData as IWisdom)?.categories || []}
                           />
 
+                          <CustomTextField
+                            name="createdAt"
+                            // control={form.control}
+                            label="Publish Date"
+                            type="date"
+                            value={
+                              (wData as IWisdom)?.createdAt
+                                ? new Date((wData as IWisdom).createdAt)
+                                    .toISOString()
+                                    .split('T')[0]
+                                : ''
+                            }
+                            onChange={handleInputChange}
+                          />
                           <CustomDropdown
                             // control={form.control}
                             label="Prefer Language"

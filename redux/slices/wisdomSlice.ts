@@ -55,6 +55,7 @@ export type IWisdom = BaseModel & {
   slug?: string;
   tags?: ITag[];
   categories?: IWisdomCategory[];
+  createdAt?: Date;
   prefered_language?: 'hi' | 'en';
   content_type?: 'general' | 'prayer' | 'quotes' | 'jaago';
   general_prayer_content_type?: {
@@ -774,6 +775,7 @@ export const addEditWisdomList = createAsyncThunk<
           ? data.categories?.map((cat) => cat?._id).join(',')
           : [],
         prefered_language: data.prefered_language,
+        createdAt: data.createdAt,
         content_type: data.content_type,
         general_prayer_content_type: data.general_prayer_content_type
           ? JSON.stringify(data.general_prayer_content_type)
