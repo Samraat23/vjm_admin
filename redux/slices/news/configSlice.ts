@@ -64,12 +64,74 @@ export type IFeaturedStoriesConfigPage = {
   };
 };
 
+export type IPressReleaseConfigPage = {
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeyword?: string;
+
+  web?: {
+    web_images: {
+      desk_banner_image?: string;
+      mob_banner_image?: string;
+      advertisement_image?: string;
+    };
+    desk: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      fulldescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    mob: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      fulldescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    advertisement_link?: string;
+    advertisement_status?: boolean;
+  };
+  app?: {
+    app_images: {
+      app_banner_image?: string;
+      app_thumbnail_image?: string;
+    };
+    title: {
+      en: string;
+      hi: string;
+    };
+    description: {
+      en: string;
+      hi: string;
+    };
+  };
+};
 const initialState = {
   featuredStoriesConfigState: {
     data: null,
     loading: null,
     error: null
-  } as BaseState<IFeaturedStoriesConfigPage | null>
+  } as BaseState<IFeaturedStoriesConfigPage | null>,
+  pressReleaseConfigState: {
+    data: null,
+    loading: null,
+    error: null
+  } as BaseState<IPressReleaseConfigPage | null>
 };
 
 export const addEditFeaturedStoriesConfig = createAsyncThunk<
@@ -180,6 +242,114 @@ export const fetchFeaturedStories = createAsyncThunk<
   }
 );
 
+export const addEditPressReleaseConfig = createAsyncThunk<
+  any,
+  null,
+  { state: RootState }
+>(
+  'news/pressrelease',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const {
+        newsconfig: {
+          pressReleaseConfigState: { data }
+        }
+      } = getState();
+
+      dispatch(addEditPressReleaseStart());
+
+      if (!data) {
+        return rejectWithValue('Please Provide Details');
+      }
+
+      // Create a deep clone of data to avoid mutating the original object
+      const clonedData = cloneDeep(data);
+
+      let updatedWebContent = {};
+      if (clonedData.web?.web_images) {
+        updatedWebContent = await processNestedFields(
+          clonedData.web.web_images || {}
+        );
+        clonedData.web.web_images = updatedWebContent; // Update cloned data
+      }
+
+      let updatedAppContent = {};
+      if (clonedData.app?.app_images) {
+        updatedAppContent = await processNestedFields(
+          clonedData.app.app_images || {}
+        );
+        clonedData.app.app_images = updatedAppContent; // Update cloned data
+      }
+
+      const formData = new FormData();
+      const reqData: any = {
+        metaTitle: clonedData.metaTitle,
+        metaDescription: clonedData.metaDescription,
+        metaKeyword: clonedData.metaKeyword,
+        web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
+        app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
+      };
+
+      Object.entries(reqData).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          formData.append(key, value as string | Blob);
+        }
+      });
+
+      let response = await fetchApi(
+        '/news/pressrelease/config/createorupdate',
+        {
+          method: 'POST',
+          body: formData
+        }
+      );
+      if (response?.success) {
+        dispatch(addEditPressReleaseSuccess());
+        dispatch(setPressRelease(null));
+        dispatch(fetchPressRelease(null));
+        return response;
+      } else {
+        const errorMsg = response?.data?.message ?? 'Something Went Wrong1!!';
+        dispatch(addEditPressReleaseSuccess(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(addEditPressReleaseFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const fetchPressRelease = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'news/pressreleaseconfig',
+  async (input, { dispatch, rejectWithValue, getState }) => {
+    try {
+      dispatch(fetchPressReleaseStart());
+
+      const response = await fetchApi(`/news/pressrelease/config/get`, {
+        method: 'GET'
+      });
+      if (response?.success) {
+        dispatch(fetchPressReleaseSuccess(response?.data));
+        return response;
+      } else {
+        let errorMsg = response?.data?.message || 'Something Went Wrong';
+        dispatch(fetchPressReleaseFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      let errorMsg = error?.message || 'Something Went Wrong';
+      dispatch(fetchPressReleaseFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
 const newsConfigSlice = createSlice({
   name: 'newsConfig',
   initialState,
@@ -227,6 +397,51 @@ const newsConfigSlice = createSlice({
     addEditFeaturedStoriesFailure(state, action) {
       state.featuredStoriesConfigState.loading = false;
       state.featuredStoriesConfigState.error = action.payload;
+    },
+
+    fetchPressReleaseStart(state) {
+      (state.pressReleaseConfigState.loading = true),
+        (state.pressReleaseConfigState.loading = null);
+    },
+    fetchPressReleaseSuccess(state, action) {
+      state.pressReleaseConfigState.loading = false;
+      state.pressReleaseConfigState.data = action.payload;
+      state.pressReleaseConfigState.error = null;
+    },
+    fetchPressReleaseFailure(state, action) {
+      (state.pressReleaseConfigState.loading = false),
+        (state.pressReleaseConfigState.data = action.payload);
+      state.pressReleaseConfigState.error = null;
+    },
+    setPressRelease(state, action) {
+      state.pressReleaseConfigState.data = action.payload;
+    },
+    updatePressRelease(state, action) {
+      const oldData = state.pressReleaseConfigState.data;
+      const keyFirst = Object.keys(action.payload)[0];
+
+      if (keyFirst.includes('.')) {
+        const newData = { ...oldData };
+        setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+        state.pressReleaseConfigState.data = newData;
+      } else {
+        state.pressReleaseConfigState.data = {
+          ...oldData,
+          ...action.payload
+        };
+      }
+    },
+    addEditPressReleaseStart(state) {
+      state.pressReleaseConfigState.loading = true;
+      state.pressReleaseConfigState.error = null;
+    },
+    addEditPressReleaseSuccess(state) {
+      state.pressReleaseConfigState.loading = false;
+      state.pressReleaseConfigState.error = null;
+    },
+    addEditPressReleaseFailure(state, action) {
+      state.pressReleaseConfigState.loading = false;
+      state.pressReleaseConfigState.error = action.payload;
     }
   }
 });
@@ -239,7 +454,16 @@ export const {
   fetchFeaturedStoriesStart,
   fetchFeaturedStoriesSuccess,
   setFeaturedStories,
-  updateFeaturedStories
+  updateFeaturedStories,
+
+  addEditPressReleaseFailure,
+  addEditPressReleaseStart,
+  addEditPressReleaseSuccess,
+  fetchPressReleaseFailure,
+  fetchPressReleaseStart,
+  fetchPressReleaseSuccess,
+  setPressRelease,
+  updatePressRelease
 } = newsConfigSlice.actions;
 
 export default newsConfigSlice.reducer;
