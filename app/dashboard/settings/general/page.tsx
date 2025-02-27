@@ -37,6 +37,7 @@ const Page = () => {
   const [lightLogo, setLightLogo] = useState<File | null>(null);
   const [favIcon, setFavIcon] = useState<File | null>(null);
   const [addImage, setAddImage] = useState<File | null>(null);
+  const [donationImage, setDonationImage] = useState<File | null>(null);
 
   useEffect(() => {
     dispatch(fetchSetting(null));
@@ -240,6 +241,41 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
+
+                        {/* Fav Icon */}
+                        <FormItem className="space-y-3">
+                          <FormLabel>Donation Image</FormLabel>
+                          <FileUploader
+                            value={donationImage ? [donationImage] : []}
+                            onValueChange={(newFiles: any) => {
+                              setDonationImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'img.donation',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            accept={{ 'image/*': [] }}
+                            maxSize={1024 * 1024 * 2}
+                          />{' '}
+                          <>
+                            {typeof (cData as ISetting)?.img?.donation ===
+                              'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (cData as ISetting)?.img?.donation
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
+
                         <Label htmlFor="name">Copyright</Label>
                         <Input
                           name="general.copyright"
@@ -353,6 +389,21 @@ const Page = () => {
                             value={(cData as ISetting)?.app?.app_store_link}
                             onChange={handleInputChange}
                           />
+                          <Label htmlFor="name">Spotify Link</Label>
+                          <Input
+                            name="app.spotify_link"
+                            placeholder="Enter Spotify Link "
+                            value={(cData as ISetting)?.app?.spotify_link}
+                            onChange={handleInputChange}
+                          />
+                          <Label htmlFor="name"> Soundcloud Link</Label>
+                          <Input
+                            name="app.soundcloud_link"
+                            placeholder="Enter App Soundcloud Link "
+                            value={(cData as ISetting)?.app?.soundcloud_link}
+                            onChange={handleInputChange}
+                          />
+
                           {/* </div> */}
                         </div>
                       </CardContent>
