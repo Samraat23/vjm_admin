@@ -131,9 +131,9 @@ export const navItems: NavItem[] = [
     items: [] // Empty array as there are no child items for Dashboard
   },
   {
-    title: 'Pages',
+    title: 'Other Pages',
     url: '/dashboard/pages',
-    icon: 'dashboard',
+    icon: 'config',
     isActive: false,
     items: [
       {
@@ -419,7 +419,7 @@ export const navItems: NavItem[] = [
         items: []
       },
       {
-        title: 'Others',
+        title: 'Other Pages',
         url: '/dashboard/news/others',
         icon: 'stories',
         items: [
@@ -432,6 +432,90 @@ export const navItems: NavItem[] = [
             title: 'Press Release',
             url: '/dashboard/news/others/pressRelease',
             icon: 'settings'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    title: `Yugrishi Pooja Center`,
+    url: `#`,
+    icon: 'moon',
+    isActive: false,
+    items: [
+      {
+        title: 'Category',
+        url: '/dashboard/pooja/category',
+        icon: 'category'
+      },
+      {
+        title: 'Items',
+        url: '/dashboard/pooja/items',
+        icon: 'items',
+        items: [
+          {
+            title: 'Main',
+            url: '/dashboard/pooja/items/main',
+            icon: 'main'
+          },
+          {
+            title: 'Sub',
+            url: '/dashboard/pooja/items/sub',
+            icon: 'sub'
+          }
+        ]
+      },
+      {
+        title: 'List (Pooja)',
+        url: '/dashboard/pooja/list',
+        icon: 'list'
+      },
+      {
+        title: 'Events',
+        url: '/dashboard/pooja/events',
+        icon: 'events'
+      },
+      {
+        title: "FAQ's",
+        url: '/dashboard/pooja/faqs',
+        icon: 'faq'
+      },
+      {
+        title: "Slider's",
+        url: '/dashboard/pooja/slider',
+        icon: 'sliders',
+        items: [
+          {
+            title: 'Hero Slider',
+            url: '/dashboard/pooja/slider/hero',
+            icon: 'pizza'
+          },
+          {
+            title: 'Icons Slider',
+            url: '/dashboard/pooja/slider/icon',
+            icon: 'iconSlider'
+          },
+          {
+            title: 'Activity Slider',
+            url: '/dashboard/pooja/slider/activity',
+            icon: 'activitySlider'
+          }
+        ]
+      },
+      {
+        title: 'Other Pages',
+        url: '/dashboard/pooja/other',
+        icon: 'pages',
+        items: [
+          {
+            title: 'Main Page',
+            url: '/dashboard/pooja/other/main',
+            icon: 'config'
+          },
+          {
+            title: 'Detail Page',
+            url: '/dashboard/pooja/other/detail',
+            icon: 'config'
           }
         ]
       }

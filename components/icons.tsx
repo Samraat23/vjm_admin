@@ -50,7 +50,14 @@ import {
   UserPen,
   UserX2Icon,
   X,
-  Youtube
+  Youtube,
+  ShoppingBasket,
+  Layers2,
+  Layers,
+  CalendarDays,
+  SlidersHorizontal,
+  Radio,
+  BrickWall
 } from 'lucide-react';
 
 export type Icon = LucideIcon;
@@ -103,6 +110,13 @@ export const Icons = {
   youtube: Youtube,
   stories: SquareLibrary,
   newspaper: Newspaper,
+  items: ShoppingBasket,
+  main: Layers2,
+  sub: Layers,
+  events: CalendarDays,
+  sliders: SlidersHorizontal,
+  activitySlider: Radio,
+  iconSlider: BrickWall,
   gitHub: ({ ...props }: LucideProps) => (
     <svg
       aria-hidden="true"
