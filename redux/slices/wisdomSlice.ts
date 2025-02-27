@@ -69,7 +69,6 @@ export type IWisdom = BaseModel & {
     article?: {
       banner_image?: string;
       thumbnail_image?: string;
-      article_content?: string;
     };
     video?: {
       banner_image?: string;

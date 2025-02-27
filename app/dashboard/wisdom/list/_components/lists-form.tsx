@@ -704,25 +704,6 @@ export default function ListForm() {
                               {(wData as IWisdom)?.general_prayer_content_type
                                 ?.article && (
                                 <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="general_prayer_content.article.article_content"
-                                    label="Article Content"
-                                    placeholder="Write Something Here..."
-                                    value={
-                                      (wData as IWisdom)?.general_prayer_content
-                                        ?.article?.article_content || ''
-                                    }
-                                    required={false}
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'general_prayer_content.article.article_content',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
                                   <FormItem className="space-y-3">
                                     <FormLabel>Article Banner Image</FormLabel>
                                     <FileUploader
