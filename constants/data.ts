@@ -486,6 +486,11 @@ export const navItems: NavItem[] = [
         icon: 'sliders',
         items: [
           {
+            title: 'Hero Slider',
+            url: '/dashboard/pooja/slider/hero',
+            icon: 'pizza'
+          },
+          {
             title: 'Icons Slider',
             url: '/dashboard/pooja/slider/icon',
             icon: 'iconSlider'
