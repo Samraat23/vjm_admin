@@ -21,6 +21,7 @@ import PagesReducer from './slices/pagesSlice';
 import featuredStoriesReducer from './slices/news/featuredStoriesSlice';
 import newsconfigReducer from './slices/news/configSlice';
 import pressReleaseReducer from './slices/news/pressReleaseSlice';
+import poojaCategoryReducer from './slices/yugrishi_pooja_center/categorySlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -46,7 +47,8 @@ export const makeStore = () => {
       pages: PagesReducer,
       featuredstories: featuredStoriesReducer,
       newsconfig: newsconfigReducer,
-      pressrelease: pressReleaseReducer
+      pressrelease: pressReleaseReducer,
+      poojaCategory: poojaCategoryReducer
     }
   });
 };
