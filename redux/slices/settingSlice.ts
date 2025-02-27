@@ -12,6 +12,7 @@ export type ISetting = BaseModel & {
     light_logo?: string;
     fav_icon?: string;
     advertisement_image?: string;
+    donation?: string;
   };
   general: {
     copyright?: string;
@@ -19,6 +20,8 @@ export type ISetting = BaseModel & {
   app: {
     play_store_link?: string;
     app_store_link?: string;
+    spotify_link?: string;
+    soundcloud_link?: string;
   };
   social_links: {
     facebook: string;
