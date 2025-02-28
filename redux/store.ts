@@ -23,6 +23,7 @@ import newsconfigReducer from './slices/news/configSlice';
 import pressReleaseReducer from './slices/news/pressReleaseSlice';
 import poojaCategoryReducer from './slices/yugrishi_pooja_center/categorySlice';
 import poojaItemReducer from './slices/yugrishi_pooja_center/itemSlice';
+import yugrishiListFaqReducer from './slices/yugrishi_pooja_center/faqSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -50,7 +51,8 @@ export const makeStore = () => {
       newsconfig: newsconfigReducer,
       pressrelease: pressReleaseReducer,
       poojaCategory: poojaCategoryReducer,
-      poojaItem: poojaItemReducer
+      poojaItem: poojaItemReducer,
+      yugrishiListFaq: yugrishiListFaqReducer
     }
   });
 };
