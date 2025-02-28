@@ -1,9 +1,4 @@
 'use client';
-import {
-  FileCard,
-  FileUploader,
-  FileViewCard
-} from '@/components/file-uploader';
 import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,27 +12,23 @@ import { Form, FormItem, FormLabel } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import slugify from 'slugify';
 import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import {
-  addEditWisdomPodcastAlbumList,
-  fetchSingleWisdomPodcastAlbum,
-  fetchWisdomCategoryList,
-  IWisdomPodcastAlbum,
-  updateWisdomPodcastAlbumData
-} from '@/redux/slices/wisdomSlice';
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
-import CustomDropdown from '@/utils/CustomDropdown';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import {
+  addEditPoojaSubItems,
+  fetchPoojaMainItemList,
+  fetchSinglePoojaSubItem,
+  IPoojaSubItem,
+  updatePoojaSubItemData
+} from '@/redux/slices/yugrishi_pooja_center/itemSlice';
 
 export default function SubItemsForm() {
   const params = useSearchParams();
@@ -45,84 +36,41 @@ export default function SubItemsForm() {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const {
-    singleWisdomPodastAlbumState: { loading, data: cData = [] },
-    wisdomCategoryList: {
-      loading: wisdomCategoryLoading,
-      data: categoryList = []
-      //   pagination: { totalCount }
-    },
-    singleWisdomListState: { data: wData }
-  } = useAppSelector((state) => state.wisdom);
-  const {
-    tagListState: {
-      loading: tagListLoading,
-      data: tagsList = []
-      // pagination: { totalCount }
-    }
-  } = useAppSelector((state) => state.tags);
-  const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(
-    null
-  );
-  const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
-  const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
-  const [trailerThumbnailImage, setTrailerThumbnailImage] =
-    React.useState<File | null>(null);
+    singlePoojaSubItemState: { loading, data: cData = [] },
+    poojaMainItemsList: { loading: mainItemLoading, data: mainItemsList = [] }
+  } = useAppSelector((state) => state.poojaItem);
 
-  const languageData = [
-    { _id: 'hi', name: 'Hindi' },
-    { _id: 'en', name: 'English' }
-  ];
   // Code for the Multiple Selection on Search For Category DropDown
-  const [categoryQuery, setCategoryQuery] = React.useState<string>('');
+  const [mainItemQuery, setMainItemQuery] = React.useState<string>('');
+
   // Debounced function for searching categories
-  const debouncedSearchCategory = React.useCallback(
+  const debouncedSearchMainItem = React.useCallback(
     debounce((query) => {
       if (query) {
-        dispatch(fetchWisdomCategoryList({ field: 'name', keyword: query }));
+        dispatch(
+          fetchPoojaMainItemList({
+            field: 'name',
+            keyword: query,
+            subType: 'yes'
+          })
+        );
       }
     }, 800),
     [dispatch]
   );
+
   // Handle search input change
-  const handleSearchCategory = (inputValue: string) => {
-    setCategoryQuery(inputValue);
-    debouncedSearchCategory(inputValue);
+  const handleSearchMainItem = (inputValue: string) => {
+    setMainItemQuery(inputValue);
+    debouncedSearchMainItem(inputValue);
   };
 
-  // Code for the Multiple Selection on Search For Tags DropDown
-  const [tagQuery, setTagQuery] = React.useState<string>('');
-  // Debounced function for searching Tags
-  const debouncedSearchTags = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchTagList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
-  // Handle search input change
-  const handleSearchTag = (inputValue: string) => {
-    setTagQuery(inputValue);
-    debouncedSearchTags(inputValue);
-  };
-
+  console.log('The main items List value is:', mainItemsList);
   const form = useForm();
 
   useEffect(() => {
-    const title = (cData as IWisdomPodcastAlbum)?.title;
-    if (title) {
-      const generatedSlug = slugify(title, {
-        lower: true,
-        strict: true,
-        trim: true
-      });
-      dispatch(updateWisdomPodcastAlbumData({ ['slug']: generatedSlug }));
-    }
-  }, [(cData as IWisdomPodcastAlbum)?.title]);
-
-  useEffect(() => {
     if (entityId) {
-      dispatch(fetchSingleWisdomPodcastAlbum(entityId));
+      dispatch(fetchSinglePoojaSubItem(entityId));
     }
   }, [entityId]);
 
@@ -131,7 +79,7 @@ export default function SubItemsForm() {
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updateWisdomPodcastAlbumData({
+      updatePoojaSubItemData({
         [name]:
           type === 'file'
             ? files[0]
@@ -145,16 +93,15 @@ export default function SubItemsForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IWisdomPodcastAlbum)[] = ['title', 'slug'];
+    const requiredFields: (keyof IPoojaSubItem)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(cData as IWisdomPodcastAlbum)?.[field]
+      (field) => !(cData as IPoojaSubItem)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IWisdomPodcastAlbum]?: string } = {
-        title: 'Title',
-        slug: 'Slug'
+      const fieldLabels: { [key in keyof IPoojaSubItem]?: string } = {
+        name: 'Name'
       };
 
       const missingFieldLabels = missingFields.map(
@@ -167,17 +114,15 @@ export default function SubItemsForm() {
     }
 
     try {
-      dispatch(addEditWisdomPodcastAlbumList(entityId || null)).then(
-        (response: any) => {
-          console.log('The response value is:', response);
-          if (!response?.error) {
-            router.push('/dashboard/pooja/items/sub');
-            toast.success(response?.payload?.message);
-          } else {
-            toast.error(response.payload);
-          }
+      dispatch(addEditPoojaSubItems(entityId || null)).then((response: any) => {
+        console.log('The response value is:', response);
+        if (!response?.error) {
+          router.push('/dashboard/pooja/items/sub');
+          toast.success(response?.payload?.message);
+        } else {
+          toast.error(response.payload);
         }
-      );
+      });
     } catch (error) {
       toast.error('Something Went Wrong');
     }
@@ -209,24 +154,24 @@ export default function SubItemsForm() {
                       // control={form.control}
                       label="Name"
                       required={true}
-                      placeholder="Enter Your Yugrishi Pooja Main Item Name "
-                      value={(cData as IWisdomPodcastAlbum)?.title}
+                      placeholder="Enter Your Yugrishi Pooja Sub Item Name "
+                      value={(cData as IPoojaSubItem)?.name || ''}
                       onChange={handleInputChange}
                     />
                     <CustomReactSelect
-                      options={tagQuery ? tagsList : []}
+                      options={mainItemQuery ? mainItemsList : []}
                       isMulti
                       label="Select Main Items"
                       getOptionLabel={(option) => option.name}
                       getOptionValue={(option) => option._id}
                       placeholder="Select Main Item For Yugrishi Pooja Sub Type"
-                      onInputChange={handleSearchTag}
+                      onInputChange={handleSearchMainItem}
                       onChange={(e: any) =>
                         handleInputChange({
-                          target: { name: 'tags', value: e }
+                          target: { name: 'mainItems', value: e }
                         })
                       }
-                      value={(cData as IWisdomPodcastAlbum)?.title || []}
+                      value={(cData as IPoojaSubItem)?.mainItems || []}
                     />
                     <CustomTextField
                       name="price"
@@ -234,8 +179,8 @@ export default function SubItemsForm() {
                       label="Price"
                       type="number"
                       required={true}
-                      placeholder="Enter the Price Value of Main Items "
-                      value={(cData as IWisdomPodcastAlbum)?.title}
+                      placeholder="Enter the Price Value of Sub Items "
+                      value={(cData as IPoojaSubItem)?.price}
                       onChange={handleInputChange}
                     />
                     <Card>
@@ -267,10 +212,10 @@ export default function SubItemsForm() {
                             <div className="space-y-1">
                               <Label htmlFor="name">Title</Label>
                               <Input
-                                name="trailer.title.en"
+                                name="content.title.en"
                                 placeholder="Enter your Title"
                                 value={
-                                  (cData as IWisdomPodcastAlbum)?.trailer?.title
+                                  (cData as IPoojaSubItem)?.content?.title
                                     ?.en || ''
                                 }
                                 onChange={handleInputChange}
@@ -281,30 +226,30 @@ export default function SubItemsForm() {
                                 Short Description
                               </Label>
                               <Input
-                                name="trailer.by.en"
+                                name="content.shortDescription.en"
                                 placeholder="Enter Yugrishi Pooja Main Items Short Description"
                                 // aria-controls={form.control}
                                 value={
-                                  (cData as IWisdomPodcastAlbum)?.trailer?.by
-                                    ?.en || ''
+                                  (cData as IPoojaSubItem)?.content
+                                    ?.shortDescription?.en || ''
                                 }
                                 onChange={handleInputChange}
                               />
                             </div>
                             <div className="space-y-1">
                               <CustomTextEditor
-                                name="general_prayer_content.article.article_content"
+                                name="content.description.en"
                                 label="Description"
                                 placeholder="Write Something Here..."
                                 value={
-                                  (wData as IWisdomPodcastAlbum)?.trailer?.by
+                                  (cData as IPoojaSubItem)?.content?.description
                                     ?.en || ''
                                 }
                                 required={false}
                                 onChange={(value) =>
                                   handleInputChange({
                                     target: {
-                                      name: 'general_prayer_content.article.article_content',
+                                      name: 'content.description.en',
                                       value: value,
                                       type: 'text'
                                     }
@@ -325,11 +270,11 @@ export default function SubItemsForm() {
                             <div className="space-y-1">
                               <Label htmlFor="name">Title</Label>
                               <Input
-                                name="trailer.title.en"
+                                name="content.title.hi"
                                 placeholder="Enter your Title"
                                 value={
-                                  (cData as IWisdomPodcastAlbum)?.trailer?.title
-                                    ?.en || ''
+                                  (cData as IPoojaSubItem)?.content?.title
+                                    ?.hi || ''
                                 }
                                 onChange={handleInputChange}
                               />
@@ -339,30 +284,30 @@ export default function SubItemsForm() {
                                 Short Description
                               </Label>
                               <Input
-                                name="trailer.by.en"
-                                placeholder="Enter Yugrishi Pooja Main Items Short Description"
+                                name="content.shortDescription.hi"
+                                placeholder="Enter Yugrishi Pooja Sub Items Short Description"
                                 // aria-controls={form.control}
                                 value={
-                                  (cData as IWisdomPodcastAlbum)?.trailer?.by
-                                    ?.en || ''
+                                  (cData as IPoojaSubItem)?.content
+                                    ?.shortDescription?.hi || ''
                                 }
                                 onChange={handleInputChange}
                               />
                             </div>
                             <div className="space-y-1">
                               <CustomTextEditor
-                                name="general_prayer_content.article.article_content"
+                                name="content.description.hi"
                                 label="Description"
                                 placeholder="Write Something Here..."
                                 value={
-                                  (wData as IWisdomPodcastAlbum)?.trailer?.by
-                                    ?.en || ''
+                                  (cData as IPoojaSubItem)?.content?.description
+                                    ?.hi || ''
                                 }
                                 required={false}
                                 onChange={(value) =>
                                   handleInputChange({
                                     target: {
-                                      name: 'general_prayer_content.article.article_content',
+                                      name: 'content.description.hi',
                                       value: value,
                                       type: 'text'
                                     }

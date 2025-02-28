@@ -22,13 +22,18 @@ import {
   STATUS_OPTIONS,
   usePodcastAlbumTableFilters
 } from './use-items-table-filters';
+import {
+  addEditPoojaSubItems,
+  IPoojaSubItem,
+  updatePoojaSubItemData
+} from '@/redux/slices/yugrishi_pooja_center/itemSlice';
 
 export default function SubItemsListTable({
   data,
   totalData,
   handleSearch
 }: {
-  data: IWisdomPodcastAlbum[];
+  data: IPoojaSubItem[];
   totalData: number;
   handleSearch: any;
 }) {
@@ -45,7 +50,7 @@ export default function SubItemsListTable({
     setSearchQuery
   } = usePodcastAlbumTableFilters();
 
-  const columns: ColumnDef<IWisdomPodcastAlbum>[] = [
+  const columns: ColumnDef<IPoojaSubItem>[] = [
     // {
     //     id: 'select',
     //     header: ({ table }) => (
@@ -66,27 +71,19 @@ export default function SubItemsListTable({
     //     enableHiding: false
     // },
     {
-      accessorKey: 'title',
-      header: 'Title',
+      accessorKey: 'name',
+      header: 'Name',
       size: 500,
       maxSize: 700
     },
+
     {
-      accessorKey: 'slug',
-      header: 'Slug',
-      size: 300
+      accessorKey: 'content.title.en',
+      header: 'Title English'
     },
     {
-      accessorKey: 'metaTitle',
-      header: 'Meta Title'
-    },
-    {
-      accessorKey: 'metaDescription',
-      header: 'Meta Description'
-    },
-    {
-      accessorKey: 'metaKeywords',
-      header: 'Meta Keyword'
+      accessorKey: 'content.title.hi',
+      header: 'Title Hindi'
     },
     {
       accessorKey: 'active',
@@ -95,9 +92,9 @@ export default function SubItemsListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateWisdomPodcastAlbumData(updatedData));
+            dispatch(updatePoojaSubItemData(updatedData));
             const result = await dispatch(
-              addEditWisdomPodcastAlbumList(row.original._id || null)
+              addEditPoojaSubItems(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {
