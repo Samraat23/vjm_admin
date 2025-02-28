@@ -20,6 +20,11 @@ import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import MainItemsListTable from './items-tables';
 import SubItemsListTable from './items-tables';
+import {
+  fetchPoojaSubItemList,
+  IPoojaSubItem,
+  setPoojaSubItemData
+} from '@/redux/slices/yugrishi_pooja_center/itemSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -41,20 +46,20 @@ export default function SubItemsListPage({
   const moduleId = '673f04ecd8f4b9fe9a44598a';
 
   const {
-    wisdomPodcastAlbumList: {
-      loading: wisdomPodcastAlbumListLoading,
+    poojaSubItemsList: {
+      loading: poojaSubItemsListLoading,
       data: cData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.wisdom);
+  } = useAppSelector((state) => state.poojaItem);
 
   useEffect(() => {
-    dispatch(fetchWisdomPodcastAlbumList({ page, pageSize }));
-    dispatch(setWisdomPodcastAlbumData(null));
+    dispatch(fetchPoojaSubItemList({ page, pageSize }));
+    dispatch(setPoojaSubItemData(null));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const wisdomPodcastAlbumList: IWisdomPodcastAlbum[] = cData;
+  const subItemsList: IPoojaSubItem[] = cData;
 
   const handleSearch = () => {
     if (!field || !keyword) {
@@ -62,14 +67,12 @@ export default function SubItemsListPage({
         'Both Keyword and Field is required to Search with Keyword'
       );
     }
-    dispatch(
-      fetchWisdomPodcastAlbumList({ page, pageSize, keyword, field, active })
-    );
+    dispatch(fetchPoojaSubItemList({ page, pageSize, keyword, field, active }));
   };
 
   const handleExport = async () => {
     dispatch(
-      fetchWisdomPodcastAlbumList({
+      fetchPoojaSubItemList({
         page,
         pageSize,
         keyword,
@@ -81,14 +84,14 @@ export default function SubItemsListPage({
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong");
       }
-      const allWisdomPodcastAlbum = response.payload?.wisdomPodcastAlbumList;
+      const allPoojaSubItem = response.payload.poojaSubItemsList;
       const fileType =
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
       const fileName = 'pooja_sub_items';
 
       const ws = XLSX.utils.json_to_sheet(
-        allWisdomPodcastAlbum?.map((row: any) => {
+        allPoojaSubItem?.map((row: any) => {
           const id = row?._id || 'N/A';
           const active = row?.active || 'false';
           const createdAt = row?.createdAt
@@ -101,19 +104,15 @@ export default function SubItemsListPage({
                 hour12: false
               })
             : 'N/A';
-          const wisdomPodcastAlbumName = row?.title || 'N/A';
-          const wisdomPodcastAlbumSlug = row?.slug || 'N/A';
-          const sequence = row?.sequence || `N/A`;
+          const subItemName = row?.name || 'N/A';
+          const subItemEngTitle = row?.content?.title?.en || 'N/A';
+          const subItemHiTitle = row?.content?.title?.hi || `N/A`;
 
           return {
             ID: id,
-            Name: wisdomPodcastAlbumName,
-            Slug: wisdomPodcastAlbumSlug,
-            Active: active,
-            Sequence: sequence,
-            MetaTitle: row?.metaTitle,
-            MetaDescription: row?.metaDescription,
-            MetaKeyword: row?.metaKeywords,
+            Name: subItemName,
+            Eng_Title: subItemEngTitle,
+            Hi_Title: subItemHiTitle,
             Created_At: createdAt,
             Updated_At: updatedAt
           };
@@ -168,7 +167,7 @@ export default function SubItemsListPage({
           </div>
           <Separator />
           <SubItemsListTable
-            data={wisdomPodcastAlbumList}
+            data={subItemsList}
             totalData={totalCount}
             handleSearch={handleSearch}
           />

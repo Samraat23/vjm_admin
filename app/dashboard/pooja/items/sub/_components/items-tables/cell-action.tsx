@@ -8,16 +8,13 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import {
-  IWisdomCategory,
-  IWisdomPodcastAlbum
-} from '@/redux/slices/wisdomSlice';
+import { IPoojaSubItem } from '@/redux/slices/yugrishi_pooja_center/itemSlice';
 import { Edit, MoreHorizontal, Trash } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: IWisdomPodcastAlbum;
+  data: IPoojaSubItem;
 }
 
 export const CellAction: React.FC<CellActionProps> = ({ data }) => {
@@ -48,7 +45,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
 
           <DropdownMenuItem
             onClick={() =>
-              router.push(`/dashboard/wisdom/podcast/album/edit?id=${data._id}`)
+              router.push(`/dashboard/pooja/items/sub/edit?id=${data._id}`)
             }
           >
             <Edit className="mr-2 h-4 w-4" /> Update

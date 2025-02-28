@@ -11,14 +11,14 @@ import { useSearchParams } from 'next/navigation';
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
-import {
-  fetchWisdomPodcastAlbumList,
-  IWisdomPodcastAlbum,
-  setWisdomPodcastAlbumData
-} from '@/redux/slices/wisdomSlice';
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import MainItemsListTable from './items-tables';
+import {
+  fetchPoojaMainItemList,
+  IPoojaMainItem,
+  setPoojaMainItemData
+} from '@/redux/slices/yugrishi_pooja_center/itemSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -40,20 +40,20 @@ export default function MainItemsListPage({
   const moduleId = '673f04ecd8f4b9fe9a44598a';
 
   const {
-    wisdomPodcastAlbumList: {
-      loading: wisdomPodcastAlbumListLoading,
+    poojaMainItemsList: {
+      loading: poojaMainItemsList,
       data: cData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.wisdom);
+  } = useAppSelector((state) => state.poojaItem);
 
   useEffect(() => {
-    dispatch(fetchWisdomPodcastAlbumList({ page, pageSize }));
-    dispatch(setWisdomPodcastAlbumData(null));
+    dispatch(fetchPoojaMainItemList({ page, pageSize }));
+    dispatch(setPoojaMainItemData(null));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const wisdomPodcastAlbumList: IWisdomPodcastAlbum[] = cData;
+  const mainItemslist: IPoojaMainItem[] = cData;
 
   const handleSearch = () => {
     if (!field || !keyword) {
@@ -62,13 +62,13 @@ export default function MainItemsListPage({
       );
     }
     dispatch(
-      fetchWisdomPodcastAlbumList({ page, pageSize, keyword, field, active })
+      fetchPoojaMainItemList({ page, pageSize, keyword, field, active })
     );
   };
 
   const handleExport = async () => {
     dispatch(
-      fetchWisdomPodcastAlbumList({
+      fetchPoojaMainItemList({
         page,
         pageSize,
         keyword,
@@ -80,14 +80,14 @@ export default function MainItemsListPage({
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong");
       }
-      const allWisdomPodcastAlbum = response.payload?.wisdomPodcastAlbumList;
+      const allPoojaMainItem = response.payload?.poojaMainItemsList;
       const fileType =
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
       const fileName = 'pooja_main_items';
 
       const ws = XLSX.utils.json_to_sheet(
-        allWisdomPodcastAlbum?.map((row: any) => {
+        allPoojaMainItem?.map((row: any) => {
           const id = row?._id || 'N/A';
           const active = row?.active || 'false';
           const createdAt = row?.createdAt
@@ -100,19 +100,16 @@ export default function MainItemsListPage({
                 hour12: false
               })
             : 'N/A';
-          const wisdomPodcastAlbumName = row?.title || 'N/A';
-          const wisdomPodcastAlbumSlug = row?.slug || 'N/A';
-          const sequence = row?.sequence || `N/A`;
+          const mainItemName = row?.name || 'N/A';
+          const mainItemEngTitle = row?.content?.title?.en || 'N/A';
+          const mainItemHiTitle = row?.content?.title?.hi || `N/A`;
 
           return {
             ID: id,
-            Name: wisdomPodcastAlbumName,
-            Slug: wisdomPodcastAlbumSlug,
+            Name: mainItemName,
+            Eng_Title: mainItemEngTitle,
+            Hi_Title: mainItemHiTitle,
             Active: active,
-            Sequence: sequence,
-            MetaTitle: row?.metaTitle,
-            MetaDescription: row?.metaDescription,
-            MetaKeyword: row?.metaKeywords,
             Created_At: createdAt,
             Updated_At: updatedAt
           };
@@ -167,7 +164,7 @@ export default function MainItemsListPage({
           </div>
           <Separator />
           <MainItemsListTable
-            data={wisdomPodcastAlbumList}
+            data={mainItemslist}
             totalData={totalCount}
             handleSearch={handleSearch}
           />

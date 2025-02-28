@@ -4,13 +4,7 @@ import { searchParams } from '@/lib/searchparams';
 import { useQueryState } from 'nuqs';
 import { useCallback, useMemo } from 'react';
 import { useDispatch } from 'react-redux';
-export const FIELD_OPTIONS = [
-  { value: 'name', label: 'Name' },
-  { value: 'slug', label: 'Slug' },
-  { value: 'meta_description', label: 'Meta Deacription' },
-  { value: 'meta_title', label: 'Meta Title' },
-  { value: 'metaKeywords', label: 'Meta Keyword' }
-];
+export const FIELD_OPTIONS = [{ value: 'name', label: 'Name' }];
 export const STATUS_OPTIONS = [
   { value: 'true', label: 'True' },
   { value: 'false', label: 'False' }

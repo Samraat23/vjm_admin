@@ -495,14 +495,9 @@ export const addEditYoutubeShorts = createAsyncThunk<
         thumbnail_image: data?.thumbnail_image
       };
 
-      console.log('object 1', entityId);
-
       Object.entries(reqData).forEach(([key, value]) => {
-        console.log('object 2', key, value);
         if (value !== undefined && value !== null) {
-          console.log('object 3');
           formData.append(key, value as string | Blob);
-          console.log('object 4', key, value);
         }
       });
 

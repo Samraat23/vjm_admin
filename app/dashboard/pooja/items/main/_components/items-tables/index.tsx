@@ -1,15 +1,6 @@
 import { DataTable } from '@/components/ui/table/data-table';
-import {
-  addEditWisdomCategory,
-  addEditWisdomPodcastAlbumList,
-  IWisdomCategory,
-  IWisdomPodcastAlbum,
-  updateWisdomCategoryData,
-  updateWisdomPodcastAlbumData
-} from '@/redux/slices/wisdomSlice';
 import { ColumnDef } from '@tanstack/react-table';
 import { useAppDispatch } from '@/redux/hooks';
-import { Checkbox } from '@radix-ui/react-checkbox';
 import { toast } from 'sonner';
 import { CellAction } from './cell-action';
 import { Switch } from '@/components/ui/switch';
@@ -22,13 +13,18 @@ import {
   STATUS_OPTIONS,
   usePodcastAlbumTableFilters
 } from './use-items-table-filters';
+import {
+  addEditPoojaMainItems,
+  IPoojaMainItem,
+  updatePoojaMainItemData
+} from '@/redux/slices/yugrishi_pooja_center/itemSlice';
 
 export default function MainItemsListTable({
   data,
   totalData,
   handleSearch
 }: {
-  data: IWisdomPodcastAlbum[];
+  data: IPoojaMainItem[];
   totalData: number;
   handleSearch: any;
 }) {
@@ -45,7 +41,7 @@ export default function MainItemsListTable({
     setSearchQuery
   } = usePodcastAlbumTableFilters();
 
-  const columns: ColumnDef<IWisdomPodcastAlbum>[] = [
+  const columns: ColumnDef<IPoojaMainItem>[] = [
     // {
     //     id: 'select',
     //     header: ({ table }) => (
@@ -66,27 +62,18 @@ export default function MainItemsListTable({
     //     enableHiding: false
     // },
     {
-      accessorKey: 'title',
-      header: 'Title',
+      accessorKey: 'name',
+      header: 'Name',
       size: 500,
       maxSize: 700
     },
     {
-      accessorKey: 'slug',
-      header: 'Slug',
-      size: 300
+      accessorKey: 'content.title.en',
+      header: 'Title English'
     },
     {
-      accessorKey: 'metaTitle',
-      header: 'Meta Title'
-    },
-    {
-      accessorKey: 'metaDescription',
-      header: 'Meta Description'
-    },
-    {
-      accessorKey: 'metaKeywords',
-      header: 'Meta Keyword'
+      accessorKey: 'content.title.hi',
+      header: 'Title Hindi'
     },
     {
       accessorKey: 'active',
@@ -95,9 +82,9 @@ export default function MainItemsListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateWisdomPodcastAlbumData(updatedData));
+            dispatch(updatePoojaMainItemData(updatedData));
             const result = await dispatch(
-              addEditWisdomPodcastAlbumList(row.original._id || null)
+              addEditPoojaMainItems(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {
