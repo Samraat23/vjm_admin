@@ -4,14 +4,15 @@ import React from 'react';
 import { getCurrentEmployee } from '@/services/utlis/getCurrentEmployee';
 import { getCurrentModulePermission } from '@/services/utlis/getCurrentModulePermission';
 import EmployeeNotAllwoed from '@/components/not-allowed';
-import WisdomPodcastEpisodeListPage from './_components/wisdom-list-page';
+import MainItemsListPage from './_components/items-list';
+import SubItemsListPage from './_components/items-list';
 
 type PageProps = {
   searchParams: SearchParams;
 };
 
 export const metadata = {
-  title: 'Dashboard : Wisdom Podcast Episode List'
+  title: 'Dashboard : Yugrishi Pooja Sub Items List'
 };
 
 export default async function Page({ searchParams }: PageProps) {
@@ -27,8 +28,9 @@ export default async function Page({ searchParams }: PageProps) {
   if (!currentModulePermission) {
     return <EmployeeNotAllwoed />;
   }
+
   return (
-    <WisdomPodcastEpisodeListPage
+    <SubItemsListPage
       currentEmp={currentEmp}
       empPermissions={currentModulePermission}
     />

@@ -8,26 +8,24 @@ import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useAppSelector, useAppDispatch } from '@/redux/hooks';
 import { useSearchParams } from 'next/navigation';
-
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
-import WisdomCategoryTable from './category-tables';
+import {
+  fetchWisdomPodcastAlbumList,
+  IWisdomPodcastAlbum,
+  setWisdomPodcastAlbumData
+} from '@/redux/slices/wisdomSlice';
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
-import PoojaCategoryTable from './category-tables';
-import {
-  fetchPoojaCategoryList,
-  IPoojaCategory,
-  setPoojaCategoryData
-} from '@/redux/slices/yugrishi_pooja_center/categorySlice';
+import MainItemsListTable from './items-tables';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
   empPermissions: TCurrentEmployeePermission;
 };
 
-export default function PoojaCategoryListPage({
+export default function MainItemsListPage({
   currentEmp,
   empPermissions
 }: TEmployeeListingPage) {
@@ -42,33 +40,35 @@ export default function PoojaCategoryListPage({
   const moduleId = '673f04ecd8f4b9fe9a44598a';
 
   const {
-    poojaCategoryList: {
-      loading: poojaCategoryLoading,
+    wisdomPodcastAlbumList: {
+      loading: wisdomPodcastAlbumListLoading,
       data: cData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.poojaCategory);
+  } = useAppSelector((state) => state.wisdom);
 
   useEffect(() => {
-    dispatch(fetchPoojaCategoryList({ page, pageSize }));
-    dispatch(setPoojaCategoryData(null));
+    dispatch(fetchWisdomPodcastAlbumList({ page, pageSize }));
+    dispatch(setWisdomPodcastAlbumData(null));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const poojaCategory: IPoojaCategory[] = cData;
+  const wisdomPodcastAlbumList: IWisdomPodcastAlbum[] = cData;
 
   const handleSearch = () => {
-    if ((!field && keyword) || (!keyword && field)) {
-      alert('Both keyword and field is required to search with keyword');
+    if (!field || !keyword) {
+      toast.warning(
+        'Both Keyword and Field is required to Search with Keyword'
+      );
     }
     dispatch(
-      fetchPoojaCategoryList({ page, pageSize, keyword, field, active })
+      fetchWisdomPodcastAlbumList({ page, pageSize, keyword, field, active })
     );
   };
 
   const handleExport = async () => {
     dispatch(
-      fetchPoojaCategoryList({
+      fetchWisdomPodcastAlbumList({
         page,
         pageSize,
         keyword,
@@ -80,14 +80,14 @@ export default function PoojaCategoryListPage({
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong");
       }
-      const allWisdomCategory = response.payload?.poojaCategoryList;
+      const allWisdomPodcastAlbum = response.payload?.wisdomPodcastAlbumList;
       const fileType =
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
-      const fileName = 'wisdom_category';
+      const fileName = 'pooja_main_items';
 
       const ws = XLSX.utils.json_to_sheet(
-        allWisdomCategory?.map((row: any) => {
+        allWisdomPodcastAlbum?.map((row: any) => {
           const id = row?._id || 'N/A';
           const active = row?.active || 'false';
           const createdAt = row?.createdAt
@@ -100,14 +100,14 @@ export default function PoojaCategoryListPage({
                 hour12: false
               })
             : 'N/A';
-          const wisdomName = row?.name || 'N/A';
-          const wisdomSlug = row?.slug || 'N/A';
+          const wisdomPodcastAlbumName = row?.title || 'N/A';
+          const wisdomPodcastAlbumSlug = row?.slug || 'N/A';
           const sequence = row?.sequence || `N/A`;
 
           return {
             ID: id,
-            Name: wisdomName,
-            Slug: wisdomSlug,
+            Name: wisdomPodcastAlbumName,
+            Slug: wisdomPodcastAlbumSlug,
             Active: active,
             Sequence: sequence,
             MetaTitle: row?.metaTitle,
@@ -146,7 +146,7 @@ export default function PoojaCategoryListPage({
         <div className="space-y-4">
           <div className="flex items-start justify-between">
             <Heading
-              title={`Yugrishi Pooja Center Category (${totalCount})`}
+              title={`Yugrishi Pooja Main Items (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">
@@ -155,7 +155,7 @@ export default function PoojaCategoryListPage({
               </Button>
               {empPermissions.permission.add ? (
                 <Link
-                  href={'/dashboard/pooja/category/add'}
+                  href={'/dashboard/pooja/items/main/add'}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New
@@ -166,8 +166,8 @@ export default function PoojaCategoryListPage({
             </div>
           </div>
           <Separator />
-          <PoojaCategoryTable
-            data={poojaCategory}
+          <MainItemsListTable
+            data={wisdomPodcastAlbumList}
             totalData={totalCount}
             handleSearch={handleSearch}
           />

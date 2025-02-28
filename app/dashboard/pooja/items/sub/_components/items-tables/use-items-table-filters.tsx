@@ -16,7 +16,7 @@ export const STATUS_OPTIONS = [
   { value: 'false', label: 'False' }
 ];
 
-export function useListTableFilters() {
+export function usePodcastAlbumTableFilters() {
   const dispatch = useDispatch();
   const [searchQuery, setSearchQuery] = useQueryState(
     'q',

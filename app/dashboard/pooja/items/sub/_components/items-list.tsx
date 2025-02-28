@@ -18,14 +18,15 @@ import {
 } from '@/redux/slices/wisdomSlice';
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
-import WisdomPodcastAlbumListTable from './album-tables';
+import MainItemsListTable from './items-tables';
+import SubItemsListTable from './items-tables';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
   empPermissions: TCurrentEmployeePermission;
 };
 
-export default function WisdomPodcastAlbumListPage({
+export default function SubItemsListPage({
   currentEmp,
   empPermissions
 }: TEmployeeListingPage) {
@@ -84,7 +85,7 @@ export default function WisdomPodcastAlbumListPage({
       const fileType =
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
-      const fileName = 'wisdom_podcast_album';
+      const fileName = 'pooja_sub_items';
 
       const ws = XLSX.utils.json_to_sheet(
         allWisdomPodcastAlbum?.map((row: any) => {
@@ -146,7 +147,7 @@ export default function WisdomPodcastAlbumListPage({
         <div className="space-y-4">
           <div className="flex items-start justify-between">
             <Heading
-              title={`Wisdom Podcast Album List (${totalCount})`}
+              title={`Yugrishi Pooja Sub Items (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">
@@ -155,7 +156,7 @@ export default function WisdomPodcastAlbumListPage({
               </Button>
               {empPermissions.permission.add ? (
                 <Link
-                  href={'/dashboard/wisdom/podcast/album/add'}
+                  href={'/dashboard/pooja/items/sub/add'}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New
@@ -166,7 +167,7 @@ export default function WisdomPodcastAlbumListPage({
             </div>
           </div>
           <Separator />
-          <WisdomPodcastAlbumListTable
+          <SubItemsListTable
             data={wisdomPodcastAlbumList}
             totalData={totalCount}
             handleSearch={handleSearch}

@@ -1,13 +1,13 @@
 // import { ScrollArea } from '@/components/ui/scroll-area'
 import React from 'react';
-import PodcastAlbumForm from './album-form';
+import MainItemsForm from './items-form';
 
-export default function PodcastAlbumViewPage() {
+export default function MainItemsViewPage() {
   return (
     <>
       {/* <ScrollArea> */}
       <div className="flex-1 space-x-4 p-8">
-        <PodcastAlbumForm />
+        <MainItemsForm />
       </div>
       {/* </ScrollArea> */}
     </>

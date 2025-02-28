@@ -149,7 +149,7 @@ export default function CategoryForm() {
                       value="seo"
                       className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
                     >
-                      GENERAL & SEO
+                      GENERAL
                     </TabsTrigger>
                     <TabsTrigger
                       value="web"

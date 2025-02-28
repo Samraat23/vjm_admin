@@ -142,7 +142,7 @@ export const navItems: NavItem[] = [
         icon: 'userPen',
         items: [
           {
-            title: 'Banner',
+            title: 'Meditation Common',
             url: '/dashboard/pages/sections/banner',
             icon: 'userPen'
           }
@@ -174,13 +174,13 @@ export const navItems: NavItem[] = [
     isActive: false,
     items: [] // No child items
   },
-  {
-    title: 'Wallpaper',
-    url: '/dashboard/wallpaper',
-    icon: 'media',
-    isActive: false,
-    items: [] // No child items
-  },
+  // {
+  //   title: 'Wallpaper',
+  //   url: '/dashboard/wallpaper',
+  //   icon: 'media',
+  //   isActive: false,
+  //   items: [] // No child items
+  // },
   // {
   //   title: `Modules`,
   //   url: '/dashboard/module',

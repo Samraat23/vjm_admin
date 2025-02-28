@@ -8,25 +8,26 @@ import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { useAppSelector, useAppDispatch } from '@/redux/hooks';
 import { useSearchParams } from 'next/navigation';
+
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
-import {
-  fetchWisdomCategoryList,
-  fetchWisdomPodcastEpisodeList,
-  IWisdomPodcastEpisode,
-  setWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
+import WisdomCategoryTable from './category-tables';
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
-import WisdomPodcastEpisodeListTable from './list-tables';
+import PoojaCategoryTable from './category-tables';
+import {
+  fetchPoojaCategoryList,
+  IPoojaCategory,
+  setPoojaCategoryData
+} from '@/redux/slices/yugrishi_pooja_center/categorySlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
   empPermissions: TCurrentEmployeePermission;
 };
 
-export default function WisdomPodcastEpisodeListPage({
+export default function PoojaCategoryListPage({
   currentEmp,
   empPermissions
 }: TEmployeeListingPage) {
@@ -38,38 +39,36 @@ export default function WisdomPodcastEpisodeListPage({
 
   const page = parseInt(searchParams.get('page') ?? '1', 10);
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
+  const moduleId = '673f04ecd8f4b9fe9a44598a';
 
   const {
-    wisdomPodcastEpisodeList: {
-      loading: wisdomPodcastEpisodeLoading,
-      data: wisdomPodcastEpisodeData = [],
+    poojaCategoryList: {
+      loading: poojaCategoryLoading,
+      data: cData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.wisdom);
+  } = useAppSelector((state) => state.poojaCategory);
 
   useEffect(() => {
-    dispatch(fetchWisdomPodcastEpisodeList({ page, pageSize }));
-    dispatch(setWisdomPodcastEpisodeData(null));
+    dispatch(fetchPoojaCategoryList({ page, pageSize }));
+    dispatch(setPoojaCategoryData(null));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const wisdomPodcastEpisodeList: IWisdomPodcastEpisode[] =
-    wisdomPodcastEpisodeData;
+  const poojaCategory: IPoojaCategory[] = cData;
 
   const handleSearch = () => {
-    if (!keyword || !field) {
-      toast.warning(
-        'Both Keyword and Field is required to Search with Keyword'
-      );
+    if ((!field && keyword) || (!keyword && field)) {
+      alert('Both keyword and field is required to search with keyword');
     }
     dispatch(
-      fetchWisdomPodcastEpisodeList({ page, pageSize, keyword, field, active })
+      fetchPoojaCategoryList({ page, pageSize, keyword, field, active })
     );
   };
 
   const handleExport = async () => {
     dispatch(
-      fetchWisdomPodcastEpisodeList({
+      fetchPoojaCategoryList({
         page,
         pageSize,
         keyword,
@@ -81,15 +80,14 @@ export default function WisdomPodcastEpisodeListPage({
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong");
       }
-      const allWisdomPodcastEpisodeList =
-        response.payload?.wisdomPodcastEpisodeList;
+      const allWisdomCategory = response.payload?.poojaCategoryList;
       const fileType =
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
-      const fileName = 'wisdom_podcast_episodes';
+      const fileName = 'pooja_category';
 
       const ws = XLSX.utils.json_to_sheet(
-        allWisdomPodcastEpisodeList?.map((row: any) => {
+        allWisdomCategory?.map((row: any) => {
           const id = row?._id || 'N/A';
           const active = row?.active || 'false';
           const createdAt = row?.createdAt
@@ -102,19 +100,22 @@ export default function WisdomPodcastEpisodeListPage({
                 hour12: false
               })
             : 'N/A';
-          const wisdomPodcastEpisodeName = row?.title || 'N/A';
-          const wisdomPodcastEpisodeSlug = row?.slug || 'N/A';
+          const wisdomName = row?.name || 'N/A';
+          const webEngTitle = row?.web?.title?.en || 'N/A';
+          const webHiTitle = row?.web?.title?.hi || 'N/A';
+          const appEngTitle = row?.app?.title?.en || 'N/A';
+          const appHiTitle = row?.app?.title?.en || 'N/A';
           const sequence = row?.sequence || `N/A`;
 
           return {
             ID: id,
-            Name: wisdomPodcastEpisodeName,
-            Slug: wisdomPodcastEpisodeSlug,
+            Name: wisdomName,
+            Web_Eng_Title: webEngTitle,
+            Web_Hi_Title: webHiTitle,
+            App_Eng_Title: appEngTitle,
+            App_Hi_Title: appHiTitle,
             Active: active,
             Sequence: sequence,
-            MetaTitle: row?.metaTitle,
-            MetaDescription: row?.metaDescription,
-            MetaKeyword: row?.metaKeywords,
             Created_At: createdAt,
             Updated_At: updatedAt
           };
@@ -132,7 +133,6 @@ export default function WisdomPodcastEpisodeListPage({
       a.click();
     });
   };
-
   if (empPermissions?.permission?.view === false) {
     return (
       <EmployeeNotAllwoed
@@ -149,7 +149,7 @@ export default function WisdomPodcastEpisodeListPage({
         <div className="space-y-4">
           <div className="flex items-start justify-between">
             <Heading
-              title={`Wisdom Podcast Episodes List (${totalCount})`}
+              title={`Yugrishi Pooja Center Category (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">
@@ -158,7 +158,7 @@ export default function WisdomPodcastEpisodeListPage({
               </Button>
               {empPermissions.permission.add ? (
                 <Link
-                  href={'/dashboard/wisdom/podcast/list/add'}
+                  href={'/dashboard/pooja/category/add'}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New
@@ -169,8 +169,8 @@ export default function WisdomPodcastEpisodeListPage({
             </div>
           </div>
           <Separator />
-          <WisdomPodcastEpisodeListTable
-            data={wisdomPodcastEpisodeList}
+          <PoojaCategoryTable
+            data={poojaCategory}
             totalData={totalCount}
             handleSearch={handleSearch}
           />

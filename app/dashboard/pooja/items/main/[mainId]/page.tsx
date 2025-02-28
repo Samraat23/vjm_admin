@@ -1,10 +1,10 @@
 import React from 'react';
-import PodcastAlbumViewPage from '../_components/album-view-page';
+import MainItemsViewPage from '../_components/items-view-page';
 
 export default function page() {
   return (
     <div>
-      <PodcastAlbumViewPage />
+      <MainItemsViewPage />
     </div>
   );
 }

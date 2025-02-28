@@ -1,10 +1,10 @@
 import React from 'react';
-import ListViewPage from '../_components/lists-view-page';
+import SubItemsViewPage from '../_components/items-view-page';
 
 export default function page() {
   return (
     <div>
-      <ListViewPage />
+      <SubItemsViewPage />
     </div>
   );
 }

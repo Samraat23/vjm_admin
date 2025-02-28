@@ -1,13 +1,13 @@
 // import { ScrollArea } from '@/components/ui/scroll-area'
 import React from 'react';
-import ListForm from './lists-form';
+import SubItemsForm from './items-form';
 
-export default function ListViewPage() {
+export default function SubItemsViewPage() {
   return (
     <>
       {/* <ScrollArea> */}
       <div className="flex-1 space-x-4 p-8">
-        <ListForm />
+        <SubItemsForm />
       </div>
       {/* </ScrollArea> */}
     </>

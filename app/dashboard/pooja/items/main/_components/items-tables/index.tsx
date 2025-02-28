@@ -1,11 +1,15 @@
 import { DataTable } from '@/components/ui/table/data-table';
 import {
-  addEditWisdomPodcastEpisodeList,
-  IWisdomPodcastEpisode,
-  updateWisdomPodcastEpisodeData
+  addEditWisdomCategory,
+  addEditWisdomPodcastAlbumList,
+  IWisdomCategory,
+  IWisdomPodcastAlbum,
+  updateWisdomCategoryData,
+  updateWisdomPodcastAlbumData
 } from '@/redux/slices/wisdomSlice';
 import { ColumnDef } from '@tanstack/react-table';
 import { useAppDispatch } from '@/redux/hooks';
+import { Checkbox } from '@radix-ui/react-checkbox';
 import { toast } from 'sonner';
 import { CellAction } from './cell-action';
 import { Switch } from '@/components/ui/switch';
@@ -16,15 +20,15 @@ import { DataTableResetFilter } from '@/components/ui/table/data-table-reset-fil
 import {
   FIELD_OPTIONS,
   STATUS_OPTIONS,
-  useListTableFilters
-} from './use-lists-table-filters';
+  usePodcastAlbumTableFilters
+} from './use-items-table-filters';
 
-export default function WisdomPodcastEpisodeListTable({
+export default function MainItemsListTable({
   data,
   totalData,
   handleSearch
 }: {
-  data: IWisdomPodcastEpisode[];
+  data: IWisdomPodcastAlbum[];
   totalData: number;
   handleSearch: any;
 }) {
@@ -39,9 +43,9 @@ export default function WisdomPodcastEpisodeListTable({
     setActiveFilter,
     setPage,
     setSearchQuery
-  } = useListTableFilters();
+  } = usePodcastAlbumTableFilters();
 
-  const columns: ColumnDef<IWisdomPodcastEpisode>[] = [
+  const columns: ColumnDef<IWisdomPodcastAlbum>[] = [
     // {
     //     id: 'select',
     //     header: ({ table }) => (
@@ -73,11 +77,6 @@ export default function WisdomPodcastEpisodeListTable({
       size: 300
     },
     {
-      accessorKey: 'shortDescription',
-      header: 'Short Description',
-      size: 300
-    },
-    {
       accessorKey: 'metaTitle',
       header: 'Meta Title'
     },
@@ -86,15 +85,19 @@ export default function WisdomPodcastEpisodeListTable({
       header: 'Meta Description'
     },
     {
+      accessorKey: 'metaKeywords',
+      header: 'Meta Keyword'
+    },
+    {
       accessorKey: 'active',
       header: 'ACTIVE',
       cell: ({ row }) => {
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateWisdomPodcastEpisodeData(updatedData));
+            dispatch(updateWisdomPodcastAlbumData(updatedData));
             const result = await dispatch(
-              addEditWisdomPodcastEpisodeList(row.original._id || null)
+              addEditWisdomPodcastAlbumList(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {

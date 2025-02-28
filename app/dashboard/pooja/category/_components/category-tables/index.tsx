@@ -19,6 +19,11 @@ import { DataTableSearch } from '@/components/ui/table/data-table-search';
 import { DataTableFilterBox } from '@/components/ui/table/data-table-filter-box';
 import { Button } from '@/components/ui/button';
 import { DataTableResetFilter } from '@/components/ui/table/data-table-reset-filter';
+import {
+  addEditPoojaCategory,
+  IPoojaCategory,
+  updatePoojaCategoryData
+} from '@/redux/slices/yugrishi_pooja_center/categorySlice';
 
 export default function PoojaCategoryTable({
   data,
@@ -42,7 +47,7 @@ export default function PoojaCategoryTable({
     setSearchQuery
   } = useCategoryTableFilters();
 
-  const columns: ColumnDef<IWisdomCategory>[] = [
+  const columns: ColumnDef<IPoojaCategory>[] = [
     // {
     //     id: 'select',
     //     header: ({ table }) => (
@@ -69,17 +74,16 @@ export default function PoojaCategoryTable({
       maxSize: 700
     },
     {
-      accessorKey: 'slug',
-      header: 'Slug',
-      size: 300
+      accessorKey: 'web.title.en',
+      header: 'WEB-ENG TITLE'
     },
     {
-      accessorKey: 'metaTitle',
-      header: 'Meta Title'
+      accessorKey: 'app.title.en',
+      header: 'APP-ENG TITLE'
     },
     {
-      accessorKey: 'metaDescription',
-      header: 'Meta Description'
+      accessorKey: 'sequence',
+      header: 'SEQUENCE'
     },
     {
       accessorKey: 'active',
@@ -88,9 +92,9 @@ export default function PoojaCategoryTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateWisdomCategoryData(updatedData));
+            dispatch(updatePoojaCategoryData(updatedData));
             const result = await dispatch(
-              addEditWisdomCategory(row.original._id || null)
+              addEditPoojaCategory(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {

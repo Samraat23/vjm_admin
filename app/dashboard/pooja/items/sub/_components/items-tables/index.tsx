@@ -21,9 +21,9 @@ import {
   FIELD_OPTIONS,
   STATUS_OPTIONS,
   usePodcastAlbumTableFilters
-} from './use-album-table-filters';
+} from './use-items-table-filters';
 
-export default function WisdomPodcastAlbumListTable({
+export default function SubItemsListTable({
   data,
   totalData,
   handleSearch

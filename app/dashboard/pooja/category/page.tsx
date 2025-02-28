@@ -4,8 +4,7 @@ import React from 'react';
 import { getCurrentEmployee } from '@/services/utlis/getCurrentEmployee';
 import { getCurrentModulePermission } from '@/services/utlis/getCurrentModulePermission';
 import EmployeeNotAllwoed from '@/components/not-allowed';
-import WisdomCategoryListPage from './_components/wisdom-category-list';
-import PoojaCategoryListPage from './_components/wisdom-category-list';
+import PoojaCategoryListPage from './_components/pooja-category-list';
 
 type PageProps = {
   searchParams: SearchParams;

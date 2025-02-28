@@ -126,7 +126,6 @@ export const addEditPoojaCategory = createAsyncThunk<
     } = getState();
 
     dispatch(addEditPoojaCategoryStart());
-    console.log('This is are Data', data);
 
     if (!data) {
       return rejectWithValue('Please Provide Details');
@@ -136,7 +135,7 @@ export const addEditPoojaCategory = createAsyncThunk<
     const reqData: any = {
       name: data.name,
       sequence: data.sequence,
-      tags: data.tags ? data.tags?.map((tag: ITag) => tag?._id).join(',') : [],
+      tags: data.tags ? data.tags?.map((tag: any) => tag?._id).join(',') : [],
       web: data.web ? JSON.stringify(data.web) : undefined,
       app: data.app ? JSON.stringify(data.app) : undefined,
       active: data.active
