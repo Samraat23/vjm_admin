@@ -631,7 +631,7 @@ export default function ListForm() {
                           />
 
                           <FormItem className="space-y-3">
-                            <FormLabel>Desk Banner Image</FormLabel>
+                            <FormLabel>Desktop Banner Image</FormLabel>
                             <FileUploader
                               value={deskBannerImage ? [deskBannerImage] : []}
                               onValueChange={(newFiles: any) => {
