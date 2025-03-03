@@ -151,14 +151,14 @@ export default function ListForm() {
                     />
 
                     <FormItem className="space-y-3">
-                      <FormLabel>Icon Image</FormLabel>
+                      <FormLabel>Banner Image</FormLabel>
                       <FileUploader
                         value={iconImg ? [iconImg] : []}
                         onValueChange={(newFiles: any) => {
                           setIconImg(newFiles[0] || null);
                           handleInputChange({
                             target: {
-                              name: 'icon_image',
+                              name: 'banner_image',
                               type: 'file',
                               files: newFiles
                             }
@@ -171,13 +171,13 @@ export default function ListForm() {
                         // multiple
                       />
                       <>
-                        {typeof (jData as IHeroSliders)?.icon_image ===
+                        {typeof (jData as IHeroSliders)?.banner_image ===
                           'string' && (
                           <>
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
-                                  (jData as IHeroSliders)?.icon_image
+                                  (jData as IHeroSliders)?.banner_image
                                 }
                               />
                             </div>
