@@ -54,7 +54,6 @@ export default function ListForm() {
   }, [entityId]);
 
   const handleInputChange = (e: any) => {
-    console.log('The handleInput change is called');
     const { name, value, type, files, checked } = e.target;
     dispatch(
       updateHeroSlidersListData({
@@ -152,14 +151,14 @@ export default function ListForm() {
                     />
 
                     <FormItem className="space-y-3">
-                      <FormLabel>Icon Image</FormLabel>
+                      <FormLabel>Banner Image</FormLabel>
                       <FileUploader
                         value={iconImg ? [iconImg] : []}
                         onValueChange={(newFiles: any) => {
                           setIconImg(newFiles[0] || null);
                           handleInputChange({
                             target: {
-                              name: 'icon_img',
+                              name: 'banner_image',
                               type: 'file',
                               files: newFiles
                             }
@@ -172,13 +171,13 @@ export default function ListForm() {
                         // multiple
                       />
                       <>
-                        {typeof (jData as IHeroSliders)?.icon_img ===
+                        {typeof (jData as IHeroSliders)?.banner_image ===
                           'string' && (
                           <>
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
-                                  (jData as IHeroSliders)?.icon_img
+                                  (jData as IHeroSliders)?.banner_image
                                 }
                               />
                             </div>
