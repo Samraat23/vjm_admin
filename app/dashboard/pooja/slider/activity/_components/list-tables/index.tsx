@@ -1,8 +1,8 @@
 import { DataTable } from '@/components/ui/table/data-table';
 import {
-  addEditIconSlidersList,
-  IIconSliders,
-  updateIconSlidersListData
+  addEditActivitySlidersList,
+  IActivitySliders,
+  updateActivitySlidersListData
 } from '@/redux/slices/yugrishi_pooja_center/sliderSlice';
 import { ColumnDef } from '@tanstack/react-table';
 import { useAppDispatch } from '@/redux/hooks';
@@ -81,9 +81,9 @@ export default function IconSliderListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateIconSlidersListData(updatedData));
+            dispatch(updateActivitySlidersListData(updatedData));
             const result = await dispatch(
-              addEditIconSlidersList(row.original._id || null)
+              addEditActivitySlidersList(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {
