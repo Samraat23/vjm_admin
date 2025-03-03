@@ -19,7 +19,7 @@ export default async function Page({ searchParams }: PageProps) {
   const moduleId = `677f75d96ced725ddacb85d0`;
   const currentEmp = await getCurrentEmployee();
   if (!currentEmp) {
-    return <div>No employee found. Please log in.</div>; // Handle missing employee case
+    return <div>No employee found. Please log in.</div>;
   }
 
   const currentModulePermission = await getCurrentModulePermission(moduleId);
