@@ -26,7 +26,7 @@ type TEmployeeListingPage = {
   empPermissions: TCurrentEmployeePermission;
 };
 
-export default function SliderIconListPage({
+export default function SliderActivityListPage({
   currentEmp,
   empPermissions
 }: TEmployeeListingPage) {
@@ -40,9 +40,9 @@ export default function SliderIconListPage({
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
 
   const {
-    iconSlidersList: {
-      loading: iconSlidersListLoading,
-      data: iconSlidersData = [],
+    activitySlidersList: {
+      loading: activitySlidersListLoading,
+      data: activitySlidersData = [],
       pagination: { totalCount }
     }
   } = useAppSelector((state) => state.sliders);
@@ -52,7 +52,7 @@ export default function SliderIconListPage({
     dispatch(setActivitySlidersListData(null));
   }, [dispatch, page, pageSize]);
 
-  const iconSlidersList: IActivitySliders[] = iconSlidersData;
+  const activitySlidersList: IActivitySliders[] = activitySlidersData;
 
   const handleSearch = () => {
     if (!field || !keyword) {
@@ -79,14 +79,14 @@ export default function SliderIconListPage({
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong");
       }
-      const allIconSlidersList = response.payload?.iconSlidersData;
+      const allActivitySlidersList = response.payload?.activitySlidersData;
       const fileType =
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
-      const fileName = 'IconSliders_list';
+      const fileName = 'ActivitySliders_list';
 
       const ws = XLSX.utils.json_to_sheet(
-        allIconSlidersList?.map((row: any) => {
+        allActivitySlidersList?.map((row: any) => {
           const id = row?._id || 'N/A';
           const active = row?.active || 'false';
           const title = row?.title || 'N/A';
@@ -128,7 +128,7 @@ export default function SliderIconListPage({
         <div className="space-y-4">
           <div className="flex items-start justify-between">
             <Heading
-              title={`Icon Sliders List (${totalCount})`}
+              title={`Activity Sliders List (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">
@@ -137,7 +137,7 @@ export default function SliderIconListPage({
               </Button>
               {empPermissions.permission.add ? (
                 <Link
-                  href={'/dashboard/pooja/slider/icon/add'}
+                  href={'/dashboard/pooja/slider/activity/add'}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New
@@ -149,7 +149,7 @@ export default function SliderIconListPage({
           </div>
           <Separator />
           <ActivitySliderListTable
-            data={iconSlidersList}
+            data={activitySlidersList}
             totalData={totalCount}
             handleSearch={handleSearch}
           />

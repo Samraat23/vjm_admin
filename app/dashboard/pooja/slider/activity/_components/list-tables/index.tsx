@@ -20,7 +20,7 @@ import { DataTableFilterBox } from '@/components/ui/table/data-table-filter-box'
 import { Button } from '@/components/ui/button';
 import { DataTableResetFilter } from '@/components/ui/table/data-table-reset-filter';
 
-export default function IconSliderListTable({
+export default function ActivitySliderListTable({
   data,
   totalData,
   handleSearch

@@ -159,7 +159,7 @@ export default function IconListForm() {
                           setIconImg(newFiles[0] || null);
                           handleInputChange({
                             target: {
-                              name: 'icon_img',
+                              name: 'icon_image',
                               type: 'file',
                               files: newFiles
                             }
@@ -172,13 +172,13 @@ export default function IconListForm() {
                         // multiple
                       />
                       <>
-                        {typeof (jData as IIconSliders)?.icon_img ===
+                        {typeof (jData as IIconSliders)?.icon_image ===
                           'string' && (
                           <>
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
-                                  (jData as IIconSliders)?.icon_img
+                                  (jData as IIconSliders)?.icon_image
                                 }
                               />
                             </div>

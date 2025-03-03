@@ -19,7 +19,7 @@ export type IIconSliders = BaseModel & {
   name?: string;
   sequence?: number;
   active?: boolean;
-  icon_img?: File[] | string;
+  icon_image?: File[] | string;
   title?: {
     en?: string;
     hi?: string;
@@ -30,7 +30,7 @@ export type IActivitySliders = BaseModel & {
   name?: string;
   sequence?: number;
   active?: boolean;
-  icon_img?: File[] | string;
+  activity_image?: File[] | string;
   title?: {
     en?: string;
     hi?: string;
@@ -260,7 +260,7 @@ export const addEditIconSlidersList = createAsyncThunk<
         name: data.name,
         sequence: data.sequence,
         active: data.active,
-        icon_img: data.icon_img,
+        icon_image: data.icon_image,
         title: data.title ? JSON.stringify(data.title) : undefined
       };
 
@@ -406,7 +406,7 @@ export const addEditActivitySlidersList = createAsyncThunk<
         name: data.name,
         sequence: data.sequence,
         active: data.active,
-        icon_img: data.icon_img,
+        activity_image: data.activity_image,
         title: data.title ? JSON.stringify(data.title) : undefined
       };
 

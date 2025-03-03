@@ -34,16 +34,16 @@ import {
 import { Checkbox } from '@/components/ui/checkbox';
 import slugify from 'slugify';
 
-export default function IconListForm() {
+export default function ActivityListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
   const dispatch = useAppDispatch();
-  const router = useRouter(); // Ref for file input
+  const router = useRouter();
 
   const {
     singleActivitySlidersState: { data: jData }
   } = useAppSelector((state) => state.sliders);
-  const [iconImg, setIconImg] = React.useState<File | null>(null);
+  const [ActivityImg, setActivityImg] = React.useState<File | null>(null);
 
   const form = useForm({});
 
@@ -95,7 +95,7 @@ export default function IconListForm() {
       dispatch(addEditActivitySlidersList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push('/dashboard/pooja/slider/icon');
+            router.push('/dashboard/pooja/slider/activity');
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -135,7 +135,7 @@ export default function IconListForm() {
                       // control={form.control}
                       label="Name"
                       required={true}
-                      placeholder="Enter Icon Name "
+                      placeholder="Enter Activity Name "
                       value={(jData as IActivitySliders)?.name}
                       onChange={handleInputChange}
                     />
@@ -152,11 +152,11 @@ export default function IconListForm() {
                     />
 
                     <FormItem className="space-y-3">
-                      <FormLabel>Icon Image</FormLabel>
+                      <FormLabel>Activity Image</FormLabel>
                       <FileUploader
-                        value={iconImg ? [iconImg] : []}
+                        value={ActivityImg ? [ActivityImg] : []}
                         onValueChange={(newFiles: any) => {
-                          setIconImg(newFiles[0] || null);
+                          setActivityImg(newFiles[0] || null);
                           handleInputChange({
                             target: {
                               name: 'activity_image',
@@ -172,13 +172,13 @@ export default function IconListForm() {
                         // multiple
                       />
                       <>
-                        {typeof (jData as IActivitySliders)?.icon_img ===
+                        {typeof (jData as IActivitySliders)?.activity_image ===
                           'string' && (
                           <>
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
-                                  (jData as IActivitySliders)?.icon_img
+                                  (jData as IActivitySliders)?.activity_image
                                 }
                               />
                             </div>
