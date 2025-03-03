@@ -8,7 +8,7 @@ export type IHeroSliders = BaseModel & {
   name?: string;
   sequence?: number;
   active?: boolean;
-  icon_img?: File[] | string;
+  icon_image?: File[] | string;
   title?: {
     en?: string;
     hi?: string;
@@ -58,7 +58,7 @@ export const addEditHeroSlidersList = createAsyncThunk<
         name: data.name,
         sequence: data.sequence,
         active: data.active,
-        icon_img: data.icon_img,
+        icon_image: data.icon_image,
         title: data.title ? JSON.stringify(data.title) : undefined
       };
 
