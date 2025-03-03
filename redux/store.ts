@@ -25,6 +25,7 @@ import poojaCategoryReducer from './slices/yugrishi_pooja_center/categorySlice';
 import poojaItemReducer from './slices/yugrishi_pooja_center/itemSlice';
 import yugrishiListFaqReducer from './slices/yugrishi_pooja_center/faqSlice';
 import slidersReducer from './slices/yugrishi_pooja_center/sliderSlice';
+import poojaConfigReducer from './slices/yugrishi_pooja_center/configSlide';
 
 export const makeStore = () => {
   return configureStore({
@@ -54,7 +55,8 @@ export const makeStore = () => {
       poojaCategory: poojaCategoryReducer,
       poojaItem: poojaItemReducer,
       yugrishiListFaq: yugrishiListFaqReducer,
-      sliders: slidersReducer
+      sliders: slidersReducer,
+      poojaConfig: poojaConfigReducer
     }
   });
 };
