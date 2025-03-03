@@ -15,6 +15,17 @@ export type IHeroSliders = BaseModel & {
   };
 };
 
+export type IIconSliders = BaseModel & {
+  name?: string;
+  sequence?: number;
+  active?: boolean;
+  icon_img?: File[] | string;
+  title?: {
+    en?: string;
+    hi?: string;
+  };
+};
+
 const initialState = {
   heroSlidersList: {
     data: [],
@@ -30,7 +41,23 @@ const initialState = {
     data: null,
     loading: null,
     error: null
-  } as BaseState<IHeroSliders | null>
+  } as BaseState<IHeroSliders | null>,
+
+  iconSlidersList: {
+    data: [],
+    loading: false,
+    error: null,
+    pagination: {
+      page: 1,
+      pageSize: 10,
+      totalCount: 0
+    }
+  } as PaginationState<IIconSliders[]>,
+  singleIconSlidersState: {
+    data: null,
+    loading: null,
+    error: null
+  } as BaseState<IIconSliders | null>
 };
 
 export const addEditHeroSlidersList = createAsyncThunk<
@@ -179,6 +206,154 @@ export const fetchSingleHeroSlidersList = createAsyncThunk<
   }
 );
 
+// Icon
+
+export const addEditIconSlidersList = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'pooja/addEditList',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const {
+        sliders: {
+          singleIconSlidersState: { data }
+        }
+      } = getState();
+
+      dispatch(addEditIconSlidersListStart());
+
+      if (!data) {
+        return rejectWithValue('Please Provide Details');
+      }
+
+      const formData = new FormData();
+      const reqData: any = {
+        name: data.name,
+        sequence: data.sequence,
+        active: data.active,
+        icon_img: data.icon_img,
+        title: data.title ? JSON.stringify(data.title) : undefined
+      };
+
+      Object.entries(reqData).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          formData.append(key, value as string | Blob);
+        }
+      });
+
+      let response;
+      if (!entityId) {
+        response = await fetchApi('/pooja/sliderIcon/create', {
+          method: 'POST',
+          body: formData
+        });
+      } else {
+        response = await fetchApi(`/pooja/sliderIcon/update/${entityId}`, {
+          method: 'PUT',
+          body: formData
+        });
+      }
+
+      if (response?.success) {
+        dispatch(addEditIconSlidersListSuccess());
+        dispatch(fetchIconSlidersList());
+        return response;
+      } else {
+        const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
+        dispatch(addEditIconSlidersListFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(addEditIconSlidersListFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const fetchIconSlidersList = createAsyncThunk<
+  any,
+  {
+    page?: number;
+    pageSize?: number;
+    keyword?: string;
+    field?: string;
+    active?: string;
+    exportData?: boolean;
+  } | void,
+  { state: RootState }
+>(
+  'pooja/fetchIconSlidersList',
+  async (input, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const { page, pageSize, keyword, field, active, exportData } =
+        input || {};
+
+      dispatch(fetchIconSlidersListStart());
+
+      console.log('pooja keyword dsearch', field);
+      const response = await fetchApi(
+        `/pooja/sliderIcon/all?page=${page || 1}&limit=${pageSize || 5}&field=${
+          field || ''
+        }&text=${keyword || ''}&active=${active || ''}&exportData=${
+          exportData || false
+        }`,
+        { method: 'GET' }
+      );
+      if (response?.success) {
+        if (!input?.exportData) {
+          dispatch(
+            fetchIconSlidersListSuccess({
+              data: response.iconSlidersData,
+              totalCount: response.totalCount
+            })
+          );
+        } else {
+          dispatch(fetchIconExportLoading(false));
+        }
+        // Always return the response data
+        return response;
+      } else {
+        throw new Error('No status or invalid response');
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(fetchIconSlidersListFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const fetchSingleIconSlidersList = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'pooja/fetchSingleIconSliders',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      dispatch(fetchSingleIconSlidersListStart());
+      const response = await fetchApi(`/pooja/sliderIcon/get/${entityId}`, {
+        method: 'GET'
+      });
+      if (response?.success) {
+        dispatch(fetchSingleIconSlidersListSuccess(response.iconSlidersData));
+        return response;
+      } else {
+        let errorMsg = response?.data?.message || 'Something Went Wrong';
+        dispatch(fetchSingleIconSlidersListFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      let errorMsg = error?.message || 'Something Went Wrong';
+      dispatch(fetchSingleIconSlidersListFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
 const heroSlidersSlice = createSlice({
   name: 'featuredstories',
   initialState,
@@ -243,6 +418,68 @@ const heroSlidersSlice = createSlice({
           ...action.payload
         };
       }
+    },
+
+    setIconSlidersListData(state, action) {
+      state.singleIconSlidersState.data = action.payload;
+    },
+    addEditIconSlidersListStart(state) {
+      state.singleIconSlidersState.loading = true;
+      state.singleIconSlidersState.error = null;
+    },
+    addEditIconSlidersListSuccess(state) {
+      state.singleIconSlidersState.loading = false;
+      state.singleIconSlidersState.error = null;
+    },
+    addEditIconSlidersListFailure(state, action) {
+      state.singleIconSlidersState.loading = false;
+      state.singleIconSlidersState.error = action.payload;
+    },
+    fetchIconSlidersListStart(state) {
+      state.iconSlidersList.loading = true;
+      state.iconSlidersList.error = null;
+    },
+    fetchIconSlidersListSuccess(state, action) {
+      state.iconSlidersList.loading = false;
+      const { data, totalCount } = action.payload;
+      state.iconSlidersList.data = data;
+      state.iconSlidersList.pagination.totalCount = totalCount;
+      state.iconSlidersList.error = null;
+    },
+    fetchIconSlidersListFailure(state, action) {
+      state.iconSlidersList.loading = false;
+      state.iconSlidersList.error = action.payload;
+    },
+    fetchSingleIconSlidersListStart(state) {
+      state.singleIconSlidersState.loading = true;
+      state.singleIconSlidersState.error = null;
+    },
+    fetchSingleIconSlidersListSuccess(state, action) {
+      state.singleIconSlidersState.loading = false;
+      state.singleIconSlidersState.data = action.payload;
+      state.singleIconSlidersState.error = null;
+    },
+    fetchSingleIconSlidersListFailure(state, action) {
+      state.singleIconSlidersState.loading = false;
+      state.singleIconSlidersState.error = action.payload;
+    },
+    fetchIconExportLoading(state, action) {
+      state.iconSlidersList.loading = action.payload;
+    },
+    updateIconSlidersListData(state, action) {
+      const oldData = state.singleIconSlidersState.data;
+      const keyFirst = Object.keys(action.payload)[0];
+
+      if (keyFirst.includes('.')) {
+        const newData = { ...oldData };
+        setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+        state.singleIconSlidersState.data = newData;
+      } else {
+        state.singleIconSlidersState.data = {
+          ...oldData,
+          ...action.payload
+        };
+      }
     }
   }
 });
@@ -259,6 +496,19 @@ export const {
   fetchSingleHeroSlidersListStart,
   fetchSingleHeroSlidersListSuccess,
   fetchSingleHeroSlidersListFailure,
-  fetchHeroExportLoading
+  fetchHeroExportLoading,
+
+  setIconSlidersListData,
+  addEditIconSlidersListStart,
+  addEditIconSlidersListSuccess,
+  updateIconSlidersListData,
+  addEditIconSlidersListFailure,
+  fetchIconSlidersListStart,
+  fetchIconSlidersListSuccess,
+  fetchIconSlidersListFailure,
+  fetchSingleIconSlidersListStart,
+  fetchSingleIconSlidersListSuccess,
+  fetchSingleIconSlidersListFailure,
+  fetchIconExportLoading
 } = heroSlidersSlice.actions;
 export default heroSlidersSlice.reducer;
