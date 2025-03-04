@@ -4,13 +4,16 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
+import { IPoojaMainItem, IPoojaSubItem } from './itemSlice';
 
 export type IPoojaList = BaseModel & {
   title?: string;
   slug?: string;
   shortDescription?: string;
   sequence?: number;
-  categories?: IPoojaCategory[];
+  categories?: IPoojaCategory;
+  mainItems?: IPoojaMainItem[];
+  subItems?: IPoojaSubItem[];
   metaTitle?: string;
   metaKeywords?: string;
   metaDescription?: string;
@@ -153,9 +156,11 @@ export const addEditPoojaList = createAsyncThunk<
         desk_banner_image: data.desk_banner_image,
         mob_banner_image: data.mob_banner_image,
         thumbnail_image: data.thumbnail_image,
-        categories: data?.categories
-          ? data?.categories?.map((cat) => cat._id)
+        categories: data?.categories ? data?.categories?._id : '',
+        mainItems: data?.mainItems
+          ? data?.mainItems?.map((item) => item._id)
           : [],
+        subItems: data?.subItems ? data?.subItems?.map((item) => item._id) : [],
         app: data.app ? JSON.stringify(data.app) : undefined,
         web: data.web ? JSON.stringify(data.web) : undefined,
         active: data.active

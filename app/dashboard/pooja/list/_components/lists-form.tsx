@@ -39,6 +39,11 @@ import {
   IPoojaList,
   updatePoojaListData
 } from '@/redux/slices/yugrishi_pooja_center/poojaListSlice';
+import {
+  fetchPoojaMainItemList,
+  fetchPoojaSubItemList,
+  fetchPoojaSubItemListBasedOnSelectedMainItems
+} from '@/redux/slices/yugrishi_pooja_center/itemSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -56,6 +61,18 @@ export default function ListForm() {
       // pagination: { totalCount }
     }
   } = useAppSelector((state) => state.poojaCategory);
+  const {
+    poojaMainItemsList: {
+      data: mainItemsList = []
+      // pagination: { totalCount }
+    }
+  } = useAppSelector((state) => state.poojaItem);
+  const {
+    poojaSubItemsList: {
+      data: subItemsList = []
+      // pagination: { totalCount }
+    }
+  } = useAppSelector((state) => state.poojaItem);
   const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(
     null
   );
@@ -79,22 +96,57 @@ export default function ListForm() {
     debouncedSearchCategory(inputValue);
   };
 
-  // Code for the Multiple Selection on Search For Tags DropDown
-  const [tagQuery, setTagQuery] = React.useState<string>('');
-  // Debounced function for searching Tags
-  const debouncedSearchTags = React.useCallback(
+  // Code for the Multiple Selection on Search For Pooja Main Items DropDown
+  const [poojaMainItemQuery, setPoojaMainItemQuery] =
+    React.useState<string>('');
+  // Debounced function for searching Main Item Query
+  const debouncedSearchMainItem = React.useCallback(
     debounce((query) => {
       if (query) {
-        dispatch(fetchTagList({ field: 'name', keyword: query }));
+        dispatch(
+          fetchPoojaMainItemList({
+            field: 'name',
+            keyword: query,
+            active: true
+          })
+        );
       }
     }, 800),
     [dispatch]
   );
   // Handle search input change
-  const handleSearchTag = (inputValue: string) => {
-    setTagQuery(inputValue);
-    debouncedSearchTags(inputValue);
+  const handleSearchMainItem = (inputValue: string) => {
+    setPoojaMainItemQuery(inputValue);
+    debouncedSearchMainItem(inputValue);
   };
+
+  // Code for the Multiple Selection on Search For Pooja Main Items DropDown
+  const [poojaSubItemQuery, setPoojaSubItemQuery] = React.useState<string>('');
+  // Debounced function for searching Main Item Query
+  const debouncedSearchSubItem = React.useCallback(
+    debounce((query) => {
+      if (query) {
+        dispatch(
+          fetchPoojaSubItemListBasedOnSelectedMainItems({
+            field: 'name',
+            keyword: query,
+            active: true
+          })
+        );
+      }
+    }, 800),
+    [dispatch]
+  );
+
+  // Handle search input change
+  const handleSearchSubItem = (inputValue: string) => {
+    setPoojaSubItemQuery(inputValue);
+    debouncedSearchSubItem(inputValue);
+  };
+
+  useEffect(() => {
+    dispatch(fetchPoojaSubItemListBasedOnSelectedMainItems());
+  }, [(cData as IPoojaList)?.mainItems]);
 
   const form = useForm();
 
@@ -261,26 +313,8 @@ export default function ListForm() {
                               value={(cData as IPoojaList)?.sequence || ''}
                               onChange={handleInputChange}
                             />
-                            {/* <CustomReactSelect
-                              options={tagQuery ? tagsList : []}
-                              isMulti
-                              label="Tags"
-                              getOptionLabel={(option) => option.name}
-                              getOptionValue={(option) => option._id}
-                              placeholder="Select Tags For Wisdom List"
-                              onInputChange={handleSearchTag}
-                              onChange={(e: any) =>
-                                handleInputChange({
-                                  target: { name: 'tags', value: e }
-                                })
-                              }
-                              value={
-                                (cData as IPoojaList)?.tags || []
-                              }
-                            /> */}
                             <CustomReactSelect
                               options={categoryQuery ? categoriesList : []}
-                              isMulti
                               label="Category"
                               getOptionLabel={(option) => option.name}
                               getOptionValue={(option) => option._id}
@@ -292,6 +326,37 @@ export default function ListForm() {
                                 })
                               }
                               value={(cData as IPoojaList)?.categories || []}
+                            />
+
+                            <CustomReactSelect
+                              options={poojaMainItemQuery ? mainItemsList : []}
+                              isMulti
+                              label="Pooja Main Items"
+                              getOptionLabel={(option) => option.name}
+                              getOptionValue={(option) => option._id}
+                              placeholder="Select Yugrishi Pooja Main Items"
+                              onInputChange={handleSearchMainItem}
+                              onChange={(e: any) =>
+                                handleInputChange({
+                                  target: { name: 'mainItems', value: e }
+                                })
+                              }
+                              value={(cData as IPoojaList)?.mainItems || []}
+                            />
+                            <CustomReactSelect
+                              isMulti
+                              options={subItemsList || []}
+                              label="Pooja Sub Item"
+                              getOptionLabel={(option) => option.name}
+                              getOptionValue={(option) => option._id}
+                              placeholder="Select Yugrishi Pooja Sub Item"
+                              // onInputChange={handleSearchSubItem}
+                              onChange={(e: any) =>
+                                handleInputChange({
+                                  target: { name: 'subItems', value: e }
+                                })
+                              }
+                              value={(cData as IPoojaList)?.subItems || []}
                             />
                             <CustomTextField
                               name="metaTitle"
@@ -481,15 +546,22 @@ export default function ListForm() {
                                 />
                               </div>
                               <div className="space-y-1">
-                                <Label htmlFor="name">Short Description</Label>
-                                <Input
+                                <CustomTextEditor
                                   name="web.shortDescription.en"
-                                  placeholder="Enter your Short Description"
+                                  label="Short Description"
                                   value={
                                     (cData as IPoojaList)?.web?.shortDescription
                                       ?.en || ''
                                   }
-                                  onChange={handleInputChange}
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.shortDescription.en',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
                                 />
                               </div>
                               <div className="space-y-1">
@@ -534,15 +606,22 @@ export default function ListForm() {
                                 />
                               </div>
                               <div className="space-y-1">
-                                <Label htmlFor="name">Short Description</Label>
-                                <Input
+                                <CustomTextEditor
                                   name="web.shortDescription.hi"
-                                  placeholder="Enter your Short Description"
+                                  label="Short Description"
                                   value={
                                     (cData as IPoojaList)?.web?.shortDescription
                                       ?.hi || ''
                                   }
-                                  onChange={handleInputChange}
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'web.shortDescription.hi',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
                                 />
                               </div>
                               <div className="space-y-1">
@@ -628,15 +707,22 @@ export default function ListForm() {
                                 />
                               </div>
                               <div className="space-y-1">
-                                <Label htmlFor="name">Short Description</Label>
-                                <Input
+                                <CustomTextEditor
                                   name="app.shortDescription.en"
-                                  placeholder="Enter your Short Description"
+                                  label="Short Description"
                                   value={
                                     (cData as IPoojaList)?.app?.shortDescription
                                       ?.en || ''
                                   }
-                                  onChange={handleInputChange}
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'app.shortDescription.en',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
                                 />
                               </div>
                               <div className="space-y-1">
@@ -681,15 +767,22 @@ export default function ListForm() {
                                 />
                               </div>
                               <div className="space-y-1">
-                                <Label htmlFor="name">Short Description</Label>
-                                <Input
+                                <CustomTextEditor
                                   name="app.shortDescription.hi"
-                                  placeholder="Enter your Short Description"
+                                  label="Short Description"
                                   value={
                                     (cData as IPoojaList)?.app?.shortDescription
                                       ?.hi || ''
                                   }
-                                  onChange={handleInputChange}
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'app.shortDescription.hi',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
                                 />
                               </div>
                               <div className="space-y-1">

@@ -10,6 +10,7 @@ export type IPoojaCategory = BaseModel & {
   name?: string;
   sequence?: number;
   tags?: ITag[];
+  type?: 'reference' | 'occasion';
   active?: boolean;
   web?: {
     title: {
@@ -135,6 +136,7 @@ export const addEditPoojaCategory = createAsyncThunk<
     const reqData: any = {
       name: data.name,
       sequence: data.sequence,
+      type: data.type,
       tags: data.tags ? data.tags?.map((tag: any) => tag?._id).join(',') : [],
       web: data.web ? JSON.stringify(data.web) : undefined,
       app: data.app ? JSON.stringify(data.app) : undefined,
