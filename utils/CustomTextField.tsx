@@ -49,7 +49,7 @@ const CustomTextField = ({
             placeholder={placeholder}
             value={value}
             className={`textarea-class ${className}`}
-            rows={4}
+            rows={2}
             onChange={(e) => {
               if (onChange) onChange(e);
             }}
