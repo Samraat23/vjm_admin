@@ -76,7 +76,7 @@ export default function PoojaFAQListPage() {
           />
           <div className="flex gap-5">
             <Link
-              href={'/dashboard/pooja/list/add'}
+              href={'/dashboard/pooja/list/faq/add'}
               className={buttonVariants({ variant: 'default' })}
             >
               <Plus className="mr-2 h-4 w-4" /> Add New

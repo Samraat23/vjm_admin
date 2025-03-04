@@ -35,6 +35,7 @@ import {
   IPoojaCategory,
   updatePoojaCategoryData
 } from '@/redux/slices/yugrishi_pooja_center/categorySlice';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 export default function CategoryForm() {
   const params = useSearchParams();
@@ -206,6 +207,34 @@ export default function CategoryForm() {
                               value={(cData as IPoojaCategory)?.sequence || ''}
                               onChange={handleInputChange}
                             />
+                            <div className="space-y-2">
+                              <label className="text-sm font-medium text-muted-foreground">
+                                Select Category Type
+                              </label>
+                              <RadioGroup
+                                className="flex space-x-4"
+                                value={(cData as IPoojaCategory)?.type || ''}
+                                onValueChange={(
+                                  value: 'reference' | 'occasion'
+                                ) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'type',
+                                      value: value
+                                    }
+                                  })
+                                }
+                              >
+                                <label className="flex cursor-pointer items-center space-x-2">
+                                  <RadioGroupItem value="reference" />
+                                  <span>Pooja By Reference</span>
+                                </label>
+                                <label className="flex cursor-pointer items-center space-x-2">
+                                  <RadioGroupItem value="occasion" />
+                                  <span>Pooja By Occasion</span>
+                                </label>
+                              </RadioGroup>
+                            </div>
                             <CustomReactSelect
                               options={tagQuery ? tagsList : []}
                               isMulti

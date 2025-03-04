@@ -88,7 +88,7 @@ export const fetchPoojaMainItemList = createAsyncThunk<
     keyword?: string;
     subType?: string;
     field?: string;
-    active?: string;
+    active?: boolean;
     exportData?: boolean;
   } | void,
   { state: RootState }
@@ -226,7 +226,7 @@ export const fetchPoojaSubItemList = createAsyncThunk<
     pageSize?: number;
     keyword?: string;
     field?: string;
-    active?: string;
+    active?: boolean;
     exportData?: boolean;
   } | void,
   { state: RootState }
@@ -265,6 +265,74 @@ export const fetchPoojaSubItemList = createAsyncThunk<
     } catch (error: any) {
       const errorMsg = error?.message ?? 'Something Went Wrong!!';
       dispatch(fetchPoojaSubItemListFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const fetchPoojaSubItemListBasedOnSelectedMainItems = createAsyncThunk<
+  any,
+  {
+    keyword?: string;
+    field?: string;
+    active?: boolean;
+    exportData?: boolean;
+  } | void,
+  { state: RootState }
+>(
+  'pooja/fetchPoojaSubItemListBasedOnMainItem',
+  async (input, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const { keyword, field, active, exportData } = input || {};
+
+      const {
+        poojaList: {
+          singlePoojaListState: { data }
+        }
+      } = getState();
+
+      let mainItemIds = null;
+
+      console.log('The basedonmain item value is:', data);
+      if (data?.mainItems) {
+        mainItemIds = data?.mainItems?.map((mainItem) => mainItem?._id);
+      }
+      dispatch(fetchPoojaSubItemListBasedMainItemStart());
+      const reqData = {
+        mainItems: mainItemIds
+      };
+      console.log('Test 1', reqData);
+      const response = await fetchApi(
+        `/pooja/subitems/mainitems?field=${field || ''}&text=${
+          keyword || ''
+        }&active=${active || ''}&exportData=${exportData || false}`,
+        {
+          method: 'POST',
+          body: reqData
+        }
+      );
+
+      console.log('The response value is:', response);
+
+      if (response?.success) {
+        if (!input?.exportData) {
+          dispatch(
+            fetchPoojaSubItemListBasedMainItemSuccess({
+              data: response.poojaSubItemsList,
+              totalCount: response.totalPoojaSubItems
+            })
+          );
+        } else {
+          dispatch(fetchPoojaItemLoading(false));
+        }
+        // Always return the response data
+        return response;
+      } else {
+        throw new Error('No status or invalid response');
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(fetchPoojaSubItemListBasedMainItemFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
@@ -447,6 +515,21 @@ const poojaItemSlice = createSlice({
       state.poojaSubItemsList.loading = false;
       state.poojaSubItemsList.error = action.payload;
     },
+    fetchPoojaSubItemListBasedMainItemStart(state) {
+      state.poojaSubItemsList.loading = true;
+      state.poojaSubItemsList.error = null;
+    },
+    fetchPoojaSubItemListBasedMainItemSuccess(state, action) {
+      state.poojaSubItemsList.loading = false;
+      const { data, totalCount } = action.payload;
+      state.poojaSubItemsList.data = data;
+      state.poojaSubItemsList.pagination.totalCount = totalCount;
+      state.poojaSubItemsList.error = null;
+    },
+    fetchPoojaSubItemListBasedMainItemFailure(state, action) {
+      state.poojaSubItemsList.loading = false;
+      state.poojaSubItemsList.error = action.payload;
+    },
     fetchSinglePoojaSubItemStart(state) {
       state.singlePoojaSubItemState.loading = true;
       state.singlePoojaSubItemState.error = null;
@@ -510,6 +593,9 @@ export const {
   fetchPoojaSubItemListStart,
   fetchPoojaSubItemListSuccess,
   fetchPoojaSubItemListFailure,
+  fetchPoojaSubItemListBasedMainItemStart,
+  fetchPoojaSubItemListBasedMainItemSuccess,
+  fetchPoojaSubItemListBasedMainItemFailure,
   addEditPoojaSubItemStart,
   addEditPoojaSubItemSuccess,
   addEditPoojaSubItemFailure,
