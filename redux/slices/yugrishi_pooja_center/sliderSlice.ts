@@ -272,12 +272,12 @@ export const addEditIconSlidersList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja/sliderIcon/create', {
+        response = await fetchApi('/pooja/icon/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/pooja/sliderIcon/update/${entityId}`, {
+        response = await fetchApi(`/pooja/icon/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -322,7 +322,7 @@ export const fetchIconSlidersList = createAsyncThunk<
 
       console.log('pooja keyword dsearch', field);
       const response = await fetchApi(
-        `/pooja/sliderIcon/all?page=${page || 1}&limit=${pageSize || 5}&field=${
+        `/pooja/icon/all?page=${page || 1}&limit=${pageSize || 5}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -333,8 +333,8 @@ export const fetchIconSlidersList = createAsyncThunk<
         if (!input?.exportData) {
           dispatch(
             fetchIconSlidersListSuccess({
-              data: response.iconSlidersData,
-              totalCount: response.totalCount
+              data: response.SliderIconList,
+              totalCount: response.totalIconSlider
             })
           );
         } else {
@@ -362,11 +362,11 @@ export const fetchSingleIconSlidersList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleIconSlidersListStart());
-      const response = await fetchApi(`/pooja/sliderIcon/get/${entityId}`, {
+      const response = await fetchApi(`/pooja/icon/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
-        dispatch(fetchSingleIconSlidersListSuccess(response.iconSlidersData));
+        dispatch(fetchSingleIconSlidersListSuccess(response.SliderIconData));
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';
@@ -479,8 +479,8 @@ export const fetchActivitySlidersList = createAsyncThunk<
         if (!input?.exportData) {
           dispatch(
             fetchActivitySlidersListSuccess({
-              data: response.activitySlidersData,
-              totalCount: response.totalCount
+              data: response.SliderActivityList,
+              totalCount: response.totalActivitySlider
             })
           );
         } else {
@@ -513,7 +513,7 @@ export const fetchSingleActivitySlidersList = createAsyncThunk<
       });
       if (response?.success) {
         dispatch(
-          fetchSingleActivitySlidersListSuccess(response.activitySlidersData)
+          fetchSingleActivitySlidersListSuccess(response.SliderActivityData)
         );
         return response;
       } else {
