@@ -516,6 +516,11 @@ export const navItems: NavItem[] = [
             title: 'Detail Page',
             url: '/dashboard/pooja/other/detail',
             icon: 'config'
+          },
+          {
+            title: 'List Page',
+            url: '/dashboard/pooja/other/list',
+            icon: 'config'
           }
         ]
       }

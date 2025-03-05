@@ -30,7 +30,7 @@ import {
   fetchMainConfigPage,
   IMainConfigPage,
   updateMainConfigPage
-} from '@/redux/slices/yugrishi_pooja_center/configSlide';
+} from '@/redux/slices/yugrishi_pooja_center/configSlice';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 
 const Page = () => {
