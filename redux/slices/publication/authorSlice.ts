@@ -54,12 +54,11 @@ export const fetchAuthorList = createAsyncThunk<
 >(
   'author/fetchAuthorList',
   async (input, { dispatch, rejectWithValue, getState }) => {
-    console.log('starte data 1');
     try {
       const { page, pageSize, keyword, field, active, exportData } =
         input || {};
       dispatch(fetchAuthorListStart());
-      console.log('starte data 2');
+
       const response = await fetchApi(
         `/publication/author/all?page=${page || 1}&limit=${
           pageSize || 10
@@ -68,27 +67,18 @@ export const fetchAuthorList = createAsyncThunk<
         }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
-      console.log('starte data 3');
-
-      console.log('Fect all data in Author', response);
 
       if (response?.success) {
-        console.log('starte data 4');
         if (!input?.exportData) {
-          console.log('starte data 5');
           dispatch(
             fetchAuthorListSuccess({
               data: response.authorList,
               totalCount: response.totalAuthor
             })
           );
-          console.log('starte data 6');
         } else {
-          console.log('starte data 7');
           dispatch(fetchAuthorLoading(false));
         }
-        console.log('starte data 8');
-        console.log('data repose in author', response);
         // Always return the response data
         return response;
       } else {
@@ -115,7 +105,6 @@ export const addEditAuthor = createAsyncThunk<
     } = getState();
 
     dispatch(addEditAuthorStart());
-    console.log('This is are Data', data);
 
     if (!data) {
       return rejectWithValue('Please Provide Details');
@@ -130,7 +119,7 @@ export const addEditAuthor = createAsyncThunk<
       banner_image: data.banner_image,
       thumbnail_image: data.thumbnail_image
     };
-    console.log('Start Data', reqData);
+
     Object.entries(reqData).forEach(([key, value]) => {
       if (value !== undefined && value !== null) {
         formData.append(key, value as string | Blob);
@@ -178,7 +167,6 @@ export const fetchSingleAuthor = createAsyncThunk<
         method: 'GET'
       });
 
-      console.log('rest data', response);
       if (response?.success) {
         dispatch(fetchSingleAuthorSuccess(response.authorData));
         return response;
@@ -246,10 +234,8 @@ const authorSlice = createSlice({
       state.singleAuthorState.error = action.payload;
     },
     updateAuthorData(state, action) {
-      console.log('Update State Data', state, action);
       const oldData = state.singleAuthorState.data;
       const keyFirst = Object.keys(action.payload)[0];
-      console.log('Update State Data 2', oldData, keyFirst);
 
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };

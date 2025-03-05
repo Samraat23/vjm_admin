@@ -54,7 +54,6 @@ export default function ActivityListForm() {
   }, [entityId]);
 
   const handleInputChange = (e: any) => {
-    console.log('The handleInput change is called');
     const { name, value, type, files, checked } = e.target;
     dispatch(
       updateActivitySlidersListData({
@@ -106,8 +105,6 @@ export default function ActivityListForm() {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log('The jData value is:', jData);
 
   return (
     <PageContainer scrollable>

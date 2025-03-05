@@ -109,8 +109,6 @@ export const addEditTag = createAsyncThunk<
       return rejectWithValue('Please Provide Details');
     }
 
-    console.log('this is a data', data);
-
     const formData = new FormData();
     const reqData: any = {
       name: data.name,
@@ -118,17 +116,13 @@ export const addEditTag = createAsyncThunk<
       active: data.active,
       title: data.title ? JSON.stringify(data.title) : null
     };
-    console.log('kbchbasb', reqData);
+
     // Append only defined fields to FormData
     Object.entries(reqData).forEach(([key, value]) => {
-      console.log('reqData', key, value);
       if (value !== undefined && value !== null) {
-        console.log('reqData 2');
         formData.append(key, value as string | Blob);
-        console.log('reqData 3', formData);
       }
     });
-    console.log('kbchbasb 2', formData);
 
     let response;
     if (!entityId) {
@@ -239,11 +233,11 @@ const tagSlice = createSlice({
       const oldData = state.singleTagState.data;
 
       const keyFirst = Object.keys(action.payload)[0];
-      console.log('jnckjan', keyFirst);
+
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };
         setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
-        console.log('jnckjan 3', newData);
+
         state.singleTagState.data = newData;
       } else {
         state.singleTagState.data = { ...oldData, ...action.payload };

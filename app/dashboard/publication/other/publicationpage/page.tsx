@@ -49,12 +49,10 @@ const Page = () => {
   const [addImage, setAddImage] = React.useState<File | null>(null);
   const [maharajJiImage, setMaharajJIImage] = React.useState<File | null>(null);
 
-  console.log('The loading value is:', loading, cData);
-
   useEffect(() => {
     dispatch(fetchPublicationConfigPage(null));
   }, []);
-  console.log('The cData value is:', cData);
+
   const form = useForm({
     defaultValues: {
       name: '',
@@ -69,7 +67,7 @@ const Page = () => {
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-    console.log('e-value', name, value);
+
     dispatch(
       updatePublicationConfigPage({
         [name]:
@@ -126,8 +124,6 @@ const Page = () => {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log('The bannerImage type value is:', cData);
 
   return (
     <PageContainer scrollable>

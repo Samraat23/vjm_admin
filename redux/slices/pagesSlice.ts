@@ -127,7 +127,6 @@ export const addEditBannerPage = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
-      console.log('this is a data from pages', data);
       // Create a deep clone of data to avoid mutating the original object
       const clonedData = cloneDeep(data);
 
@@ -304,7 +303,6 @@ export const addEditTermConditionsPage = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
-      console.log('kasbckabsc', data);
       const clonedData = cloneDeep(data);
 
       const formData = new FormData();
@@ -313,18 +311,11 @@ export const addEditTermConditionsPage = createAsyncThunk<
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };
 
-      console.log('web clonedData data', reqData);
-      console.log('pop1');
       Object.entries(reqData).forEach(([key, value]) => {
-        console.log('pop2', key, value);
         if (value !== undefined && value !== null) {
-          console.log('pop3');
           formData.append(key, value as string | Blob);
         }
-        console.log('pop4');
       });
-
-      console.log('ljcnan', formData);
 
       let response = await fetchApi('/pages/termconditions/create', {
         method: 'POST',

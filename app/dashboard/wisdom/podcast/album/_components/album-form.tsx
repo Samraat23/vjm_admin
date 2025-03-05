@@ -125,8 +125,6 @@ export default function PodcastAlbumForm() {
     }
   }, [entityId]);
 
-  console.log('The cData value is:', cData);
-
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
@@ -168,7 +166,6 @@ export default function PodcastAlbumForm() {
     try {
       dispatch(addEditWisdomPodcastAlbumList(entityId || null)).then(
         (response: any) => {
-          console.log('The response value is:', response);
           if (!response?.error) {
             router.push('/dashboard/wisdom/podcast/album');
             toast.success(response?.payload?.message);

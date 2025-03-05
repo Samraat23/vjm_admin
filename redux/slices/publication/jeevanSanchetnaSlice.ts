@@ -225,7 +225,6 @@ const jeevanSanchetnaSlice = createSlice({
       state.singleJeevanSanchetnaState.data = action.payload;
     },
     updateJeevanSanchetnaListData(state, action) {
-      console.log('The state and action value is:', state, action);
       const oldData = state.singleJeevanSanchetnaState.data;
       const keyFirst = Object.keys(action.payload)[0];
 

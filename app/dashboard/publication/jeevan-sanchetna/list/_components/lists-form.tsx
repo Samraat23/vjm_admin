@@ -52,7 +52,6 @@ export default function ListForm() {
   }, [entityId]);
 
   const handleInputChange = (e: any) => {
-    console.log('The handleInput change is called');
     const { name, value, type, files, checked } = e.target;
     dispatch(
       updateJeevanSanchetnaListData({
@@ -108,8 +107,6 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log('The jData value is:', jData);
 
   return (
     <PageContainer scrollable>

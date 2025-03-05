@@ -115,8 +115,6 @@ const Page = () => {
     }
   };
 
-  console.log('The bannerImage type value is:', cData);
-
   return (
     <PageContainer scrollable>
       <Card className="mx-auto mb-16 w-full">

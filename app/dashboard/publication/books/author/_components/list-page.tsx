@@ -43,8 +43,6 @@ export default function AuthorListPage() {
     }
   } = useAppSelector((state) => state.author);
 
-  console.log('state');
-
   useEffect(() => {
     dispatch(fetchAuthorList({ page, pageSize }));
     dispatch(setAuthorData(null));
@@ -52,7 +50,6 @@ export default function AuthorListPage() {
 
   const authorList: IAuthor[] = authorData;
 
-  console.log('set From data', authorList);
   const handleSearch = () => {
     if (!field || !keyword) {
       toast.warning(

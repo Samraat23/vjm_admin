@@ -66,7 +66,6 @@ export default function ListForm() {
   }, [(jData as IPressRelease)?.title]);
 
   const handleInputChange = (e: any) => {
-    console.log('The handleInput change is called');
     const { name, value, type, files, checked } = e.target;
     dispatch(
       updatePressReleaseListData({
@@ -124,8 +123,6 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log('The jData value is:', jData);
 
   return (
     <PageContainer scrollable>

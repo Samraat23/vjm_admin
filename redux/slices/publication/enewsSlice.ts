@@ -184,7 +184,7 @@ export const fetchSingleEnewsList = createAsyncThunk<
       const response = await fetchApi(`/publication/enews/get/${entityId}`, {
         method: 'GET'
       });
-      console.log('this is a Publication data', response);
+
       if (response?.success) {
         dispatch(fetchSingleWisdomEnewsListSuccess(response.wisdomEnewsData));
         return response;

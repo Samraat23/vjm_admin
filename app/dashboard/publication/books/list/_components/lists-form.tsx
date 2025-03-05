@@ -109,9 +109,6 @@ export default function ListForm() {
     });
   };
 
-  console.log('The bData value is:', bData);
-
-  console.log('The existing Image URL value is:', existingImagesURL);
   // Code for the Multiple Selection on Search For Category DropDown
   const [categoryQuery, setCategoryQuery] = React.useState<string>('');
   // Debounced function for searching categories
@@ -209,7 +206,7 @@ export default function ListForm() {
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-    console.log('The handleInputChangeValue is:', name, value);
+
     dispatch(
       updateBookListData({
         [name]:
@@ -272,9 +269,6 @@ export default function ListForm() {
       setOtherImages(bData?.other_images?.map((img: any) => img) || []);
     }
   }, [bData]);
-
-  console.log('The other_images URL value is:', otherImages);
-  console.log('The existingImage URL value is:', existingImagesURL);
 
   return (
     <PageContainer scrollable>

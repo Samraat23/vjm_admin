@@ -425,7 +425,6 @@ export const fetchYoutubeShortsList = createAsyncThunk<
 >(
   'youtubeShorts/fetchYoutubeShortsList',
   async (input, { dispatch, rejectWithValue, getState }) => {
-    console.log('starte data 1');
     try {
       const { page, pageSize, keyword, field, active, exportData } =
         input || {};
@@ -485,7 +484,7 @@ export const addEditYoutubeShorts = createAsyncThunk<
       if (!data) {
         return rejectWithValue('Please Provide Details');
       }
-      console.log('youtube link and status updated', data);
+
       const formData = new FormData();
       const reqData: any = {
         title: data.title ? JSON.stringify(data.title) : undefined,
@@ -626,7 +625,6 @@ export const addEditWisdomCategory = createAsyncThunk<
     } = getState();
 
     dispatch(addEditWisdomCategoryStart());
-    console.log('This is are Data', data);
 
     if (!data) {
       return rejectWithValue('Please Provide Details');
@@ -695,7 +693,7 @@ export const fetchSingleWisdomCategory = createAsyncThunk<
       const response = await fetchApi(`/wisdom/category/get/${entityId}`, {
         method: 'GET'
       });
-      console.log('rest data', response);
+
       if (response?.success) {
         dispatch(fetchSingleWisdomCategorySuccess(response.categoryData));
         return response;
@@ -756,8 +754,6 @@ export const addEditWisdomList = createAsyncThunk<
       if (data?.app) {
         updatedAppContent = await processNestedFields(data?.app || {});
       }
-
-      console.log('The updated web content value is:', updatedWebContent);
 
       const formData = new FormData();
       const reqData: any = {
@@ -1311,19 +1307,16 @@ const wisdomSlice = createSlice({
       state.singleYoutubeShortsState.error = action.payload;
     },
     updateYoutubeShortsData(state, action) {
-      console.log('update start 1', state, action);
       const oldData = state.singleYoutubeShortsState.data;
       const keyFirst = Object.keys(action.payload)[0];
-      console.log('update start 2', oldData, keyFirst);
 
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };
-        console.log('update start 3', newData);
+
         setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
-        console.log('update start 4', newData, oldData);
+
         state.singleYoutubeShortsState.data = newData;
       } else {
-        console.log('update start 5', oldData);
         state.singleYoutubeShortsState.data = {
           ...oldData,
           ...action.payload

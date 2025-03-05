@@ -50,7 +50,7 @@ const Page = () => {
   useEffect(() => {
     dispatch(fetchWisdomConfigDetails(null));
   }, []);
-  console.log('The cData value is:', cData);
+
   const form = useForm({
     defaultValues: {
       name: '',
@@ -121,8 +121,6 @@ const Page = () => {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log('The bannerImage type value is:', cData);
 
   return (
     <PageContainer scrollable>

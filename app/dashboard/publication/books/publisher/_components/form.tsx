@@ -47,9 +47,7 @@ export default function PublisherForm() {
     }
   });
   React.useEffect(() => {
-    console.log('come 1', entityId);
     if (entityId) {
-      console.log('come');
       dispatch(fetchSinglePublisher(entityId));
     }
   }, [entityId]);
@@ -63,8 +61,6 @@ export default function PublisherForm() {
   // Handle Input Change
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-
-    console.log('title hindi and engis :', name, value, type);
 
     dispatch(
       updatePublisherData({
@@ -93,7 +89,6 @@ export default function PublisherForm() {
   }, [(bData as IPublisher)?.name]);
 
   function onSubmit() {
-    console.log('Testing 1');
     dispatch(addEditPublisher(entityId || null))
       .then((response: any) => {
         if (response.payload.success) {

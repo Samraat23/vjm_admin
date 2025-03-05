@@ -172,7 +172,6 @@ export const fetchHeroSlidersList = createAsyncThunk<
 
       dispatch(fetchHeroSlidersListStart());
 
-      console.log('featcher stores keyword dsearch', field);
       const response = await fetchApi(
         `/pooja/hero/all?page=${page || 1}&limit=${pageSize || 5}&field=${
           field || ''
@@ -320,7 +319,6 @@ export const fetchIconSlidersList = createAsyncThunk<
 
       dispatch(fetchIconSlidersListStart());
 
-      console.log('pooja keyword dsearch', field);
       const response = await fetchApi(
         `/pooja/icon/all?page=${page || 1}&limit=${pageSize || 5}&field=${
           field || ''
@@ -466,7 +464,6 @@ export const fetchActivitySlidersList = createAsyncThunk<
 
       dispatch(fetchActivitySlidersListStart());
 
-      console.log('featcher stores keyword dsearch', field);
       const response = await fetchApi(
         `/pooja/activity/all?page=${page || 1}&limit=${pageSize || 5}&field=${
           field || ''

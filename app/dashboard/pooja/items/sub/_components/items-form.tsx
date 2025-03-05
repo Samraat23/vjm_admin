@@ -65,7 +65,6 @@ export default function SubItemsForm() {
     debouncedSearchMainItem(inputValue);
   };
 
-  console.log('The main items List value is:', mainItemsList);
   const form = useForm();
 
   useEffect(() => {
@@ -73,8 +72,6 @@ export default function SubItemsForm() {
       dispatch(fetchSinglePoojaSubItem(entityId));
     }
   }, [entityId]);
-
-  console.log('The cData value is:', cData);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
@@ -115,7 +112,6 @@ export default function SubItemsForm() {
 
     try {
       dispatch(addEditPoojaSubItems(entityId || null)).then((response: any) => {
-        console.log('The response value is:', response);
         if (!response?.error) {
           router.push('/dashboard/pooja/items/sub');
           toast.success(response?.payload?.message);

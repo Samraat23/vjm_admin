@@ -60,7 +60,7 @@ export default function ListForm() {
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-    console.log('The handleInputChangeValue is:', name, value);
+
     dispatch(
       updateYoutubeShortsData({
         [name]:
@@ -99,11 +99,9 @@ export default function ListForm() {
     try {
       dispatch(addEditYoutubeShorts(entityId || null)).then((response: any) => {
         if (!response?.error) {
-          console.log('Start 5');
           router.push('/dashboard/wisdom/youtubeShorts');
           toast.success(response?.payload?.message);
         } else {
-          console.log('Start 6');
           toast.error(response.payload);
         }
       });

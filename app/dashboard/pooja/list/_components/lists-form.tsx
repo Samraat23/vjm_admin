@@ -187,7 +187,6 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    console.log('The handleSubmit Button is Called');
     const requiredFields: (keyof IPoojaList)[] = ['title', 'slug'];
 
     const missingFields = requiredFields.filter(
@@ -211,7 +210,6 @@ export default function ListForm() {
 
     try {
       dispatch(addEditPoojaList(entityId || null)).then((response: any) => {
-        console.log('The response value is:', response);
         if (!response?.error) {
           router.push('/dashboard/pooja/list');
           toast.success(response?.payload?.message);
@@ -223,8 +221,6 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log('The cData value is in the PoojaList:', cData as IPoojaList);
 
   return (
     <PageContainer scrollable>

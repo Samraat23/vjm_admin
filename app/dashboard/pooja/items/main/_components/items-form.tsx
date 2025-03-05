@@ -54,8 +54,6 @@ export default function MainItemsForm() {
     }
   }, [entityId]);
 
-  console.log('The cData value is:', cData);
-
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(

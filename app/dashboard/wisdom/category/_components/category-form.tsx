@@ -71,7 +71,6 @@ export default function CategoryForm() {
     debouncedSearchTags(inputValue);
   };
 
-  console.log('The cData value is:', cData);
   const form = useForm({
     defaultValues: {
       name: '',

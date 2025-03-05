@@ -293,7 +293,6 @@ export const fetchPoojaSubItemListBasedOnSelectedMainItems = createAsyncThunk<
 
       let mainItemIds = null;
 
-      console.log('The basedonmain item value is:', data);
       if (data?.mainItems) {
         mainItemIds = data?.mainItems?.map((mainItem) => mainItem?._id);
       }
@@ -301,7 +300,7 @@ export const fetchPoojaSubItemListBasedOnSelectedMainItems = createAsyncThunk<
       const reqData = {
         mainItems: mainItemIds
       };
-      console.log('Test 1', reqData);
+
       const response = await fetchApi(
         `/pooja/subitems/mainitems?field=${field || ''}&text=${
           keyword || ''
@@ -311,8 +310,6 @@ export const fetchPoojaSubItemListBasedOnSelectedMainItems = createAsyncThunk<
           body: reqData
         }
       );
-
-      console.log('The response value is:', response);
 
       if (response?.success) {
         if (!input?.exportData) {

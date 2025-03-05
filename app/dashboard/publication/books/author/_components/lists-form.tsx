@@ -55,7 +55,6 @@ export default function ListForm() {
   const form = useForm({});
 
   useEffect(() => {
-    console.log('The useEffect is Called', entityId);
     if (entityId) {
       dispatch(fetchSingleAuthor(entityId));
     }
@@ -63,7 +62,7 @@ export default function ListForm() {
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-    console.log('The handleInputChangeValue is:', name, value);
+
     dispatch(
       updateAuthorData({
         [name]:
@@ -90,10 +89,9 @@ export default function ListForm() {
     }
   }, [(cData as IAuthor)?.name]);
 
-  console.log('The WData value is:', cData);
   const handleSubmit = () => {
     const requiredFields: (keyof IAuthor)[] = ['name', 'slug'];
-    console.log('State 1', requiredFields);
+
     const missingFields = requiredFields.filter(
       (field) => !(cData as IAuthor)?.[field]
     );
@@ -113,18 +111,12 @@ export default function ListForm() {
       return;
     }
 
-    console.log('State 2');
-
     try {
-      console.log('State 3');
       dispatch(addEditAuthor(entityId || null)).then((response: any) => {
-        console.log('State 4', response);
         if (!response?.error) {
-          console.log('Start 5');
           router.push('/dashboard/publication/books/author');
           toast.success(response?.payload?.message);
         } else {
-          console.log('Start 6');
           toast.error(response.payload);
         }
       });

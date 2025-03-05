@@ -155,7 +155,6 @@ export const fetchPressReleaseList = createAsyncThunk<
 
       dispatch(fetchPressReleaseListStart());
 
-      console.log('featcher stores keyword dsearch', field);
       const response = await fetchApi(
         `/news/pressrelease/all?page=${page || 1}&limit=${
           pageSize || 5

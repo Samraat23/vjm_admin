@@ -91,7 +91,6 @@ export default function PoojaEventListTable({
       accessorKey: 'dateTime',
       header: 'DATE & TIME',
       cell: ({ row }) => {
-        console.log('the row value is:', row?.original?.dateTime);
         return <>{moment(row.original.dateTime).format('YYYY-MM-DDTHH:mm')}</>;
       }
     },

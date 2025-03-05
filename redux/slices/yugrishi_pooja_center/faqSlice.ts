@@ -72,8 +72,6 @@ export const addEditListFaq = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
-      console.log('data', data);
-
       const formData = new FormData();
       const reqData: any = {
         name: data.name,
@@ -83,8 +81,6 @@ export const addEditListFaq = createAsyncThunk<
         app: data.app ? JSON.stringify(data.app) : undefined,
         active: data.active
       };
-
-      console.log('reqData', reqData);
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {

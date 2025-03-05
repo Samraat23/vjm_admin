@@ -58,7 +58,6 @@ export const fetchPublisherList = createAsyncThunk<
       const { page, pageSize, keyword, field, active, exportData } =
         input || {};
 
-      console.log('The page and pageSize value is:', page, pageSize);
       dispatch(fetchPublisherStart());
       const response = await fetchApi(
         `/publication/publisher/all?page=${page || 1}&limit=${
@@ -112,8 +111,6 @@ export const addEditPublisher = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
-      console.log('this is a data', data);
-
       const formData = new FormData();
       const reqData: any = {
         name: data.name,
@@ -121,17 +118,13 @@ export const addEditPublisher = createAsyncThunk<
         active: data.active,
         title: data.title ? JSON.stringify(data.title) : null
       };
-      console.log('kbchbasb', reqData);
+
       // Append only defined fields to FormData
       Object.entries(reqData).forEach(([key, value]) => {
-        console.log('reqData', key, value);
         if (value !== undefined && value !== null) {
-          console.log('reqData 2');
           formData.append(key, value as string | Blob);
-          console.log('reqData 3', formData);
         }
       });
-      console.log('kbchbasb 2', formData);
 
       let response;
       if (!entityId) {
@@ -145,7 +138,7 @@ export const addEditPublisher = createAsyncThunk<
           body: formData
         });
       }
-      console.log('opData', response);
+
       if (response?.success) {
         dispatch(addEditPublisherSuccess());
         dispatch(fetchPublisherList());
@@ -250,11 +243,11 @@ const publisherSlice = createSlice({
       const oldData = state.singlePublisherState.data;
 
       const keyFirst = Object.keys(action.payload)[0];
-      console.log('jnckjan', keyFirst);
+
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };
         setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
-        console.log('jnckjan 3', newData);
+
         state.singlePublisherState.data = newData;
       } else {
         state.singlePublisherState.data = { ...oldData, ...action.payload };

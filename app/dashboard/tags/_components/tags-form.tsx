@@ -62,8 +62,6 @@ export default function TagForm() {
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
 
-    console.log('title hindi and engis :', name, value, type);
-
     dispatch(
       updateTagData({
         [name]:

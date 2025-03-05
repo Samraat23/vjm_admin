@@ -155,7 +155,6 @@ export const fetchFeaturedStoriesList = createAsyncThunk<
 
       dispatch(fetchFeaturedStoriesListStart());
 
-      console.log('featcher stores keyword dsearch', field);
       const response = await fetchApi(
         `/news/featuredstories/all?page=${page || 1}&limit=${
           pageSize || 5

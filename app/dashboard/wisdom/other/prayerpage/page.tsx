@@ -45,17 +45,10 @@ const Page = () => {
   const [advertisementImage, setAdvertisementImage] =
     React.useState<File | null>(null);
 
-  console.log(
-    'The mobBannerImage value is:',
-    deskBannerImage,
-    mobBannerImage,
-    appBannerImage
-  );
-
   useEffect(() => {
     dispatch(fetchWisdomConfigPrayer(null));
   }, []);
-  console.log('The cData value is:', cData);
+
   const form = useForm({
     defaultValues: {
       // title: '',
@@ -127,8 +120,6 @@ const Page = () => {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log('The bannerImage type value is:', cData);
 
   return (
     <PageContainer scrollable>

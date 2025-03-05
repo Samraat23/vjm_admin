@@ -120,8 +120,6 @@ export const addEditBookList = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
-      console.log('The otherImages value is:', data?.other_images);
-
       const existingUrls = (data.other_images || []).filter(
         (item: any) => typeof item === 'string'
       ); // Keep existing URLs
@@ -276,7 +274,7 @@ export const fetchSingleBookList = createAsyncThunk<
       const response = await fetchApi(`/publication/book/get/${entityId}`, {
         method: 'GET'
       });
-      console.log('this is a Publication data', response);
+
       if (response?.success) {
         dispatch(fetchSingleWisdomListSuccess(response.wisdomBookData));
         return response;

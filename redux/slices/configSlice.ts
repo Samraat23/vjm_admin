@@ -316,7 +316,7 @@ export const addEditWisdomConfigPage = createAsyncThunk<
         updatedWebContent = await processNestedFields(
           clonedData.web.web_images || {}
         );
-        console.log('The updatedWebContent Value is:', updatedWebContent);
+
         clonedData.web.web_images = updatedWebContent; // Update cloned data
       }
 
@@ -325,7 +325,7 @@ export const addEditWisdomConfigPage = createAsyncThunk<
         updatedAppContent = await processNestedFields(
           clonedData.app.app_images || {}
         );
-        console.log('The updatedAppContent Value is:', updatedWebContent);
+
         clonedData.app.app_images = updatedAppContent; // Update cloned data
       }
 
@@ -343,8 +343,6 @@ export const addEditWisdomConfigPage = createAsyncThunk<
           formData.append(key, value as string | Blob);
         }
       });
-
-      console.log('The data value is in the add Edit List State is:', data);
 
       let response = await fetchApi('/config/createorupdatewisdompage', {
         method: 'POST',
@@ -416,7 +414,6 @@ export const addEditWisdomConfigPrayer = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
-      console.log('Mine data', data);
       // Create a deep clone of data to avoid mutating the original object
       const clonedData = cloneDeep(data);
 
@@ -425,7 +422,7 @@ export const addEditWisdomConfigPrayer = createAsyncThunk<
         updatedWebContent = await processNestedFields(
           clonedData.web.web_images || {}
         );
-        console.log('The updatedWebContent Value is:', updatedWebContent);
+
         clonedData.web.web_images = updatedWebContent; // Update cloned data
       }
 
@@ -434,7 +431,7 @@ export const addEditWisdomConfigPrayer = createAsyncThunk<
         updatedAppContent = await processNestedFields(
           clonedData.app.app_images || {}
         );
-        console.log('The updatedAppContent Value is:', updatedWebContent);
+
         clonedData.app.app_images = updatedAppContent; // Update cloned data
       }
 
@@ -452,8 +449,6 @@ export const addEditWisdomConfigPrayer = createAsyncThunk<
           formData.append(key, value as string | Blob);
         }
       });
-
-      console.log('The data value is in the add Edit List State is:', data);
 
       let response = await fetchApi('/config/createorupdatewisdomprayer', {
         method: 'POST',
@@ -525,7 +520,6 @@ export const addEditWisdomConfigDetails = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
-      console.log('Mine data', data);
       // Create a deep clone of data to avoid mutating the original object
       const clonedData = cloneDeep(data);
 
@@ -534,7 +528,7 @@ export const addEditWisdomConfigDetails = createAsyncThunk<
         updatedWebContent = await processNestedFields(
           clonedData.web.web_images || {}
         );
-        console.log('The updatedWebContent Value is:', updatedWebContent);
+
         clonedData.web.web_images = updatedWebContent; // Update cloned data
       }
 
@@ -543,7 +537,7 @@ export const addEditWisdomConfigDetails = createAsyncThunk<
         updatedAppContent = await processNestedFields(
           clonedData.app.app_images || {}
         );
-        console.log('The updatedAppContent Value is:', updatedWebContent);
+
         clonedData.app.app_images = updatedAppContent; // Update cloned data
       }
 
@@ -561,8 +555,6 @@ export const addEditWisdomConfigDetails = createAsyncThunk<
           formData.append(key, value as string | Blob);
         }
       });
-
-      console.log('The data value is in the add Edit List State is:', data);
 
       let response = await fetchApi('/config/createorupdatewisdomdetails', {
         method: 'POST',
@@ -634,7 +626,6 @@ export const addEditWisdomConfigCategory = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
-      console.log('Mine data', data);
       // Create a deep clone of data to avoid mutating the original object
       const clonedData = cloneDeep(data);
 
@@ -643,7 +634,7 @@ export const addEditWisdomConfigCategory = createAsyncThunk<
         updatedWebContent = await processNestedFields(
           clonedData.web.web_images || {}
         );
-        console.log('The updatedWebContent Value is:', updatedWebContent);
+
         clonedData.web.web_images = updatedWebContent; // Update cloned data
       }
 
@@ -652,7 +643,7 @@ export const addEditWisdomConfigCategory = createAsyncThunk<
         updatedAppContent = await processNestedFields(
           clonedData.app.app_images || {}
         );
-        console.log('The updatedAppContent Value is:', updatedWebContent);
+
         clonedData.app.app_images = updatedAppContent; // Update cloned data
       }
 
@@ -670,8 +661,6 @@ export const addEditWisdomConfigCategory = createAsyncThunk<
           formData.append(key, value as string | Blob);
         }
       });
-
-      console.log('The data value is in the add Edit List State is:', data);
 
       let response = await fetchApi('/config/createorupdatewisdomcategory', {
         method: 'POST',
@@ -754,7 +743,7 @@ export const addEditWisdomPodcastConfigPage = createAsyncThunk<
         updatedWebContent = await processNestedFields(
           clonedData.web.web_images || {}
         );
-        console.log('The updatedWebContent Value is:', updatedWebContent);
+
         clonedData.web.web_images = updatedWebContent;
       }
 
@@ -763,7 +752,7 @@ export const addEditWisdomPodcastConfigPage = createAsyncThunk<
         updatedAppContent = await processNestedFields(
           clonedData.app.app_images || {}
         );
-        console.log('The updatedAppContent Value is:', updatedWebContent);
+
         clonedData.app.app_images = updatedAppContent;
       }
 
@@ -781,8 +770,6 @@ export const addEditWisdomPodcastConfigPage = createAsyncThunk<
           formData.append(key, value as string | Blob);
         }
       });
-
-      console.log('The data value is in the add Edit List State is:', data);
 
       let response = await fetchApi(
         '/config/createorupdatewisdompodcastconfig',

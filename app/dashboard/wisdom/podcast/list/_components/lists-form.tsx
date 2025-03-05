@@ -146,7 +146,6 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    console.log('The handleSubmit Button is Called');
     const requiredFields: (keyof IWisdomPodcastEpisode)[] = [
       'title',
       'slug',
@@ -176,7 +175,6 @@ export default function ListForm() {
     try {
       dispatch(addEditWisdomPodcastEpisodeList(entityId || null)).then(
         (response: any) => {
-          console.log('The response value is:', response);
           if (!response?.error) {
             router.push('/dashboard/wisdom/podcast/list');
             toast.success(response?.payload?.message);
@@ -189,11 +187,6 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log(
-    'The WData value is in the Podcast:',
-    wData as IWisdomPodcastEpisode
-  );
 
   const languageData = [
     { _id: 'hi', name: 'Hindi' },

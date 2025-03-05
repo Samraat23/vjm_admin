@@ -142,7 +142,6 @@ export const addEditPublicationCategory = createAsyncThunk<
       if (!data) {
         return rejectWithValue('Please Provide Details');
       }
-      console.log('Testing FomrData 1', data);
 
       const formData = new FormData();
       const reqData: any = {
@@ -160,17 +159,12 @@ export const addEditPublicationCategory = createAsyncThunk<
         active: data?.active,
         thumbnail_image: data?.thumbnail_image
       };
-      console.log('Testing FomrData 2', reqData);
 
       Object.entries(reqData).forEach(([key, value]) => {
-        console.log('Testing FomrData 3', key);
         if (value !== undefined && value !== null) {
-          console.log('Testing FomrData 4', key, value);
           formData.append(key, value as string | Blob);
         }
-        console.log('Testing FomrData 5', formData);
       });
-      console.log('Testing FomrData', formData);
 
       let response;
       if (!entityId) {

@@ -38,7 +38,7 @@ const Page = () => {
   const {
     ebookConfigState: { loading, data: cData = [] }
   } = useAppSelector((state) => state.publicationconfig);
-  console.log('c data is ', cData);
+
   const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(
     null
   );
@@ -54,7 +54,6 @@ const Page = () => {
     dispatch(fetchEbook(null));
   }, []);
 
-  console.log('The cData value is:', cData);
   const form = useForm({
     defaultValues: {
       title: '',
@@ -126,8 +125,6 @@ const Page = () => {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log('The bannerImage type value is:', cData);
 
   return (
     <PageContainer scrollable>

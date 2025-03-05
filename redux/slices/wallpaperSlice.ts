@@ -45,7 +45,6 @@ export const fetchWallpaperList = createAsyncThunk<
       const { page, pageSize } = input || {};
       dispatch(fetchWallpaperStart());
       const response = await fetchApi(`/wallpapers`, { method: 'GET' });
-      console.log('Respose data', response);
 
       if (response?.success) {
         dispatch(
@@ -117,7 +116,7 @@ export const addEditWallpaper = createAsyncThunk<
 
       // Debugging the FormData
       // for (const [key, value] of formData.entries()) {
-      //   console.log(key, value);
+      //
       // }
 
       let response;

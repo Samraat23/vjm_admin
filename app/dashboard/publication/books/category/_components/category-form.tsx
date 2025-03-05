@@ -50,7 +50,6 @@ export default function CategoryForm() {
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
   const [tagQuery, setTagQuery] = React.useState<string>('');
 
-  console.log('The cData value is:', cData);
   const form = useForm({
     defaultValues: {
       name: '',

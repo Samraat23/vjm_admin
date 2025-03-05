@@ -37,9 +37,20 @@ import CustomDropdown from '@/utils/CustomDropdown';
 import CustomRadioSelector from '@/utils/CustomRadioSelector';
 import { handleReduxResponse } from '@/utils/HandleReduxResponse';
 import { useEffect } from 'react';
-import { fetchDepartmentList, IDepartment, ModulePermission } from '@/redux/slices/departmentSlice';
+import {
+  fetchDepartmentList,
+  IDepartment,
+  ModulePermission
+} from '@/redux/slices/departmentSlice';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from '@/components/ui/table';
 import { Checkbox } from '@/components/ui/checkbox';
 import { fetchModuleList } from '@/redux/slices/moduleSlice';
 import { toast } from 'sonner';
@@ -106,9 +117,13 @@ export default function EmployeeForm() {
       pagination: { totalCount }
     }
   } = useAppSelector((state) => state.department);
-  const { moduleListState: { loading: mLoading, data: mData = {} } } = useAppSelector((state) => state.module);
+  const {
+    moduleListState: { loading: mLoading, data: mData = {} }
+  } = useAppSelector((state) => state.module);
   const [files, setFiles] = React.useState<File[]>([]);
-  const [modulePermissions, setModulePermissions] = React.useState<ModulePermission[]>([]);
+  const [modulePermissions, setModulePermissions] = React.useState<
+    ModulePermission[]
+  >([]);
 
   const form = useForm<IEmployee>({
     // resolver: zodResolver(formSchema),
@@ -125,7 +140,6 @@ export default function EmployeeForm() {
       role: 'employee'
     }
   });
-
 
   React.useEffect(() => {
     if (entityId) {
@@ -155,10 +169,7 @@ export default function EmployeeForm() {
       form.setValue('name', eData.name || '');
       form.setValue('phone', eData.phone || '');
       form.setValue('department', (eData as IEmployee)?.department);
-      form.setValue(
-        'departmentId',
-        ((eData as IEmployee)?.departmentId || '')
-      );
+      form.setValue('departmentId', (eData as IEmployee)?.departmentId || '');
       form.setValue('countryCode', eData.countryCode || '');
       form.setValue('password', eData.password || '');
       form.setValue('bio', eData.bio || '');
@@ -179,7 +190,6 @@ export default function EmployeeForm() {
     }
   }, [eData, entityId, form]);
 
-
   // Handle Input Change
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
@@ -190,10 +200,10 @@ export default function EmployeeForm() {
           type === 'file'
             ? files?.[0]
             : type === 'checkbox'
-              ? checked
-              : type === 'number'
-                ? Number(value)
-                : value
+            ? checked
+            : type === 'number'
+            ? Number(value)
+            : value
       })
     );
   };
@@ -219,7 +229,6 @@ export default function EmployeeForm() {
       })
     );
   };
-
 
   // Handle Dropdown Change
   const handleDropdownChange = (e: any) => {
@@ -252,10 +261,9 @@ export default function EmployeeForm() {
 
   useEffect(() => {
     dispatch(fetchDepartmentList({ page: 1, pageSize: 1000 }));
-    dispatch(fetchModuleList({ page: 1, pageSize: 500 }))
+    dispatch(fetchModuleList({ page: 1, pageSize: 500 }));
   }, [dispatch]);
 
-  console.log("The eData value is:", eData)
   return (
     <PageContainer scrollable>
       <Card className="mx-auto mb-16 w-full">
@@ -289,7 +297,6 @@ export default function EmployeeForm() {
                   data={departmentData}
                   onChange={handleDropdownChange}
                 />
-
 
                 <CustomTextField
                   name="email"
@@ -358,8 +365,8 @@ export default function EmployeeForm() {
                 />
               </div>
 
-              {
-                (eData as IEmployee)?.permissionType === "custom" ? <>
+              {(eData as IEmployee)?.permissionType === 'custom' ? (
+                <>
                   <Table>
                     <TableHeader>
                       <TableRow>
@@ -380,7 +387,10 @@ export default function EmployeeForm() {
                           {/* Permissions checkboxes */}
                           {['add', 'view', 'edit', 'delete', 'download'].map(
                             (permission) => (
-                              <TableCell key={permission} className="text-center">
+                              <TableCell
+                                key={permission}
+                                className="text-center"
+                              >
                                 <Checkbox
                                   checked={Boolean(
                                     module[permission as keyof ModulePermission]
@@ -389,11 +399,11 @@ export default function EmployeeForm() {
                                     handlePermissionChange(
                                       module.id,
                                       permission as
-                                      | 'add'
-                                      | 'view'
-                                      | 'edit'
-                                      | 'delete'
-                                      | 'download',
+                                        | 'add'
+                                        | 'view'
+                                        | 'edit'
+                                        | 'delete'
+                                        | 'download',
                                       checked
                                     )
                                   }
@@ -404,8 +414,11 @@ export default function EmployeeForm() {
                         </TableRow>
                       ))}
                     </TableBody>
-                  </Table></> : ''
-              }
+                  </Table>
+                </>
+              ) : (
+                ''
+              )}
               <CustomTextField
                 label="Bio"
                 name="bio"
@@ -425,7 +438,7 @@ export default function EmployeeForm() {
                   accept={{ 'image/*': [] }}
                   // maxFiles={2}
                   maxSize={1024 * 1024 * 2}
-                // multiple
+                  // multiple
                 />
               </FormItem>
 

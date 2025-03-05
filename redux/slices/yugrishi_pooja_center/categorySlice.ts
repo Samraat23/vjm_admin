@@ -189,7 +189,7 @@ export const fetchSinglePoojaCategory = createAsyncThunk<
       const response = await fetchApi(`/pooja/category/get/${entityId}`, {
         method: 'GET'
       });
-      console.log('rest data', response);
+
       if (response?.success) {
         dispatch(fetchSinglePoojaCategorySuccess(response.categoryData));
         return response;

@@ -43,8 +43,6 @@ export default function YoutubeShortsListPage() {
     }
   } = useAppSelector((state) => state.wisdom);
 
-  console.log('state');
-
   useEffect(() => {
     dispatch(fetchYoutubeShortsList({ page, pageSize }));
     dispatch(setYoutubeShortsData(null));
@@ -52,7 +50,6 @@ export default function YoutubeShortsListPage() {
 
   const youtubeShortsList: IYoutubeShorts[] = youtubeShortsData;
 
-  console.log('set From data', youtubeShortsList);
   const handleSearch = () => {
     if (!field || !keyword) {
       toast.warning(

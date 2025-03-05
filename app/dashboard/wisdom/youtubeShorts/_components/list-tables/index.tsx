@@ -64,9 +64,8 @@ export default function YoutubeShortsListTable({
       header: 'ACTIVE',
       cell: ({ row }) => {
         const handleToggle = async (checked: boolean) => {
-          console.log('checked value if on', checked);
           const updatedData = { ...row.original, active: checked };
-          console.log('checked value if on 2', updatedData);
+
           try {
             dispatch(updateYoutubeShortsData(updatedData));
             const result = await dispatch(
@@ -74,7 +73,6 @@ export default function YoutubeShortsListTable({
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {
-            console.error('Error updating active status:', error);
             toast.error('Failed to Update Status');
           }
         };

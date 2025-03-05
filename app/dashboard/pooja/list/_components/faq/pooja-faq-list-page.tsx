@@ -115,10 +115,6 @@ export default function PoojaFAQListPage() {
     singlePoojaFAQListState: { data: faqData = [] }
   } = useAppSelector((state) => state.poojaList);
 
-  console.log('The entityId value is:', entityId);
-
-  // console.log("The isUpdate value is:", isUpdate)
-
   useEffect(() => {
     if (entityId) {
       dispatch(fetchSinglePoojaList(entityId));
@@ -137,17 +133,13 @@ export default function PoojaFAQListPage() {
 
   const poojaFAQList: IPoojaFAQList[] = poojaFAQListData;
 
-  console.log('The faqData value is:', faqData);
   // const handleSave = () => {
   //   setOpen(false);
   // };
 
   const onSubmit = () => {
-    console.log('The handleSubmit Button is Called');
-
     try {
       dispatch(addPoojaFAQList(entityId || null)).then((response: any) => {
-        console.log('The response value is:', response);
         if (!response?.error) {
           setOpen(false);
           setIsUpdated(false);
@@ -163,10 +155,8 @@ export default function PoojaFAQListPage() {
   };
 
   const onUpdate = () => {
-    console.log('The handleUpdate Button is Called');
     try {
       dispatch(editPoojaFAQList(entityId || null)).then((response: any) => {
-        console.log('The response value is:', response);
         if (!response?.error) {
           setOpen(false);
           setIsUpdated(false);
@@ -182,7 +172,6 @@ export default function PoojaFAQListPage() {
   };
 
   const handleInputChange = (e: any) => {
-    console.log('The handle Input Change is Called');
     const { name, value, type, files, checked } = e.target;
     dispatch(
       updatePoojaFAQListData({

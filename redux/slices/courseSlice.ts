@@ -48,11 +48,9 @@ export const fetchCourseList = createAsyncThunk<
   'course/fetchCourseList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      console.log('tex1');
       const { page, pageSize } = input || {};
       dispatch(fetchCourseStart());
       const response = await fetchApi(`/courses`, { method: 'GET' });
-      // console.log('Test ##3', response);
 
       if (response?.success) {
         dispatch(
@@ -103,7 +101,6 @@ export const addEditCourse = createAsyncThunk<
       web_hin_audio: data.web_hin_audio
     };
 
-    console.log('this is a request data', reqData);
     // formData.append('web_eng_title', reqData.web_eng_title);
 
     // formData.append('web_eng_text', reqData.web_eng_text);
@@ -123,27 +120,22 @@ export const addEditCourse = createAsyncThunk<
         if (key === 'web_eng_img' && Array.isArray(value)) {
           // If the key is 'image' and the value is an array, append each file
           value.forEach((file: File) => {
-            console.log('The if value is:', value, key);
             formData.append(`web_eng_img`, file); // Use indexed keys if multiple images
           });
         } else if (key === 'web_eng_audio' && Array.isArray(value)) {
-          console.log('The else if value is:', value, key);
           value.forEach((file: File) => {
             formData.append(`web_eng_audio`, file); // Use indexed keys if multiple images
           });
         } else if (key === 'web_hin_audio' && Array.isArray(value)) {
-          console.log('The else if value is:', value, key);
           value.forEach((file: File) => {
             formData.append(`web_hin_audio`, file); // Use indexed keys if multiple images
           });
         } else if (key === 'web_hin_audio' && Array.isArray(value)) {
-          console.log('The else if value is:', value, key);
           value.forEach((file: File) => {
             formData.append(`web_hin_audio`, file); // Use indexed keys if multiple images
           });
         } else {
           // Append other values as strings
-          console.log('The else value is:', value, key);
 
           formData.append(key, value as string | Blob);
         }

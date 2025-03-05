@@ -120,7 +120,6 @@ export default function ListForm() {
     debouncedSearchCategory(inputValue);
   };
 
-  console.log('The quotes value is:', quoteType);
   // Code for the Multiple Selection on Search For Tags DropDown
   const [tagQuery, setTagQuery] = React.useState<string>('');
   // Debounced function for searching Tags
@@ -162,17 +161,14 @@ export default function ListForm() {
   }, [(wData as IWisdom)?.title, entityId]);
 
   useEffect(() => {
-    console.log('The useEffect is Called');
     if (entityId) {
       dispatch(fetchSingleWisdomList(entityId));
     }
   }, [entityId]);
 
-  console.log('The audioFiles value is:', audioFile);
-
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-    console.log('The handleInputChangeValue is:', name, value, files);
+
     dispatch(
       updateWisdomListData({
         [name]:
@@ -187,7 +183,6 @@ export default function ListForm() {
     );
   };
 
-  console.log('The WData value is:', wData);
   const handleSubmit = () => {
     const requiredFields: (keyof IWisdom)[] = ['title', 'slug', 'content_type'];
 
@@ -579,10 +574,6 @@ export default function ListForm() {
                                           : null)
                                       }
                                       onValueChange={(newFile) => {
-                                        console.log(
-                                          'The newFile value is:',
-                                          newFile
-                                        );
                                         setAudioFile(newFile || null);
                                         handleInputChange({
                                           target: {

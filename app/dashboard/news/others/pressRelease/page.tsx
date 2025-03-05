@@ -51,7 +51,6 @@ const Page = () => {
     dispatch(fetchPressRelease(null));
   }, []);
 
-  console.log('The cData value is:', cData);
   const form = useForm({
     defaultValues: {
       title: '',

@@ -92,7 +92,6 @@ export default function ListForm() {
   }, [entityId]);
 
   const handleInputChange = (e: any) => {
-    console.log('The handle Input Change is Called');
     const { name, value, type, files, checked } = e.target;
     dispatch(
       updatePoojaEventListData({
@@ -144,8 +143,6 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log('The cData value is in the Pooja Event:', cData as IPoojaEvent);
 
   return (
     <PageContainer scrollable>

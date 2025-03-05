@@ -101,8 +101,6 @@ export const addEditSettingPage = createAsyncThunk<
       return rejectWithValue('Please Provide Details');
     }
 
-    console.log('kcbkhabscb', data);
-
     const clonedData = cloneDeep(data);
 
     let imagesALl = {};
@@ -135,7 +133,6 @@ export const addEditSettingPage = createAsyncThunk<
       }
     });
 
-    console.log('this is formData ', formData);
     let response = await fetchApi('/setting/createOrUpdateSetting', {
       method: 'POST',
       body: formData

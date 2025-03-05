@@ -77,7 +77,6 @@ export const fetchEventList = createAsyncThunk<
           })
         );
       } else {
-        console.log('false lol');
         throw new Error('No status or invalid response');
       }
     } catch (error: any) {
@@ -102,10 +101,7 @@ export const addEditEvent = createAsyncThunk<
 
     dispatch(addEditEventStart());
 
-    console.log('Ths is the Data', data);
-
     if (!data) {
-      console.log(`!data reject`);
       return rejectWithValue('Please Provide Details');
     }
 
@@ -121,8 +117,6 @@ export const addEditEvent = createAsyncThunk<
       eventSchedule: data.eventSchedule,
       image: data.image
     };
-
-    console.log(`this is data Requre ${reqData}`);
 
     // Iterate through reqData and append each key-value pair to formData
     Object.entries(reqData).forEach(([key, value]) => {

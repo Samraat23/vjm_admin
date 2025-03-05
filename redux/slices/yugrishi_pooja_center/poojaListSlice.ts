@@ -355,7 +355,6 @@ export const addPoojaFAQList = createAsyncThunk<
       });
 
       if (response?.success) {
-        console.log('The entity Id value is:', entityId);
         dispatch(addPoojaFAQListSuccess());
         if (entityId) {
           dispatch(fetchPoojaFAQList({ entityId }));
@@ -397,7 +396,6 @@ export const editPoojaFAQList = createAsyncThunk<
       // const formData = new FormData();
 
       const faqId = data?._id;
-      console.log('The entity Id value is:', entityId, faqId);
 
       const reqData: any = {
         regards: data.regards,

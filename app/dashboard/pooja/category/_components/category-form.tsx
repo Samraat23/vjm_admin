@@ -71,7 +71,6 @@ export default function CategoryForm() {
 
   const form = useForm({});
 
-  console.log('The cData value is:', cData);
   useEffect(() => {
     if (entityId) {
       dispatch(fetchSinglePoojaCategory(entityId));

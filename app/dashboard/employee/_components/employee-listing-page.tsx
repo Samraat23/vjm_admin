@@ -7,28 +7,51 @@ import { Separator } from '@/components/ui/separator';
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import EmployeeTable from './employee-tables';
-import { fetchCurrentModulePermission, fetchEmployeeList, IEmployee, setEmployeeData } from '@/redux/slices/employeeSlice';
+import {
+  fetchCurrentModulePermission,
+  fetchEmployeeList,
+  IEmployee,
+  setEmployeeData
+} from '@/redux/slices/employeeSlice';
 import { useAppSelector, useAppDispatch } from '@/redux/hooks';
 import { useSearchParams } from 'next/navigation';
 import { ModulePermission } from '@/redux/slices/departmentSlice';
 import { IModule } from '@/redux/slices/moduleSlice';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle
+} from '@/components/ui/card';
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger
+} from '@/components/ui/alert-dialog';
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
 
-
 type TEmployeeListingPage = {
-  currentEmp: TCurrentEmployee
-  empPermissions: TCurrentEmployeePermission
+  currentEmp: TCurrentEmployee;
+  empPermissions: TCurrentEmployeePermission;
 };
 
-export default function EmployeeListingPage({ currentEmp, empPermissions }: TEmployeeListingPage) {
+export default function EmployeeListingPage({
+  currentEmp,
+  empPermissions
+}: TEmployeeListingPage) {
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
-  const page = parseInt(searchParams.get("page") ?? '1', 10);
-  const pageSize = parseInt(searchParams.get("limit") ?? '5', 10);
+  const page = parseInt(searchParams.get('page') ?? '1', 10);
+  const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
   const moduleId = '673f04ecd8f4b9fe9a44598a';
 
   const {
@@ -38,7 +61,6 @@ export default function EmployeeListingPage({ currentEmp, empPermissions }: TEmp
       pagination: { totalCount }
     }
   } = useAppSelector((state) => state.employee);
-
 
   // UseEffect To fetch the Employee Permission
   // useEffect(() => {
@@ -53,12 +75,15 @@ export default function EmployeeListingPage({ currentEmp, empPermissions }: TEmp
   // You can safely assume `eData` is populated now
   const employee: IEmployee[] = eData;
 
-
-  console.log("The Emp Permission Value is:", empPermissions)
-
   if (empPermissions?.permission?.view === false) {
     return (
-      <EmployeeNotAllwoed cardTitle={"Access Denied"} cardDescription={"You do not have permission to view this page"} cardContent={"If you believe this is an error, please contact your administrator or support team."} />
+      <EmployeeNotAllwoed
+        cardTitle={'Access Denied'}
+        cardDescription={'You do not have permission to view this page'}
+        cardContent={
+          'If you believe this is an error, please contact your administrator or support team.'
+        }
+      />
     );
   } else {
     return (
@@ -66,14 +91,16 @@ export default function EmployeeListingPage({ currentEmp, empPermissions }: TEmp
         <div className="space-y-4">
           <div className="flex items-start justify-between">
             <Heading title={`Employee (${totalCount})`} description="" />
-            {empPermissions.permission.add ? <Link
-              href={'/dashboard/employee/add'}
-              className={buttonVariants({ variant: 'default' })}
-            >
-              <Plus className="mr-2 h-4 w-4" /> Add New
-            </Link> :
+            {empPermissions.permission.add ? (
+              <Link
+                href={'/dashboard/employee/add'}
+                className={buttonVariants({ variant: 'default' })}
+              >
+                <Plus className="mr-2 h-4 w-4" /> Add New
+              </Link>
+            ) : (
               <EmployeeNotAllowedToAdd />
-            }
+            )}
           </div>
           <Separator />
           <EmployeeTable data={employee} totalData={totalCount} />
