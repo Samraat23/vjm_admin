@@ -88,7 +88,7 @@ export const fetchPoojaMainItemList = createAsyncThunk<
     keyword?: string;
     subType?: string;
     field?: string;
-    active?: boolean;
+    active?: boolean | string;
     exportData?: boolean;
   } | void,
   { state: RootState }

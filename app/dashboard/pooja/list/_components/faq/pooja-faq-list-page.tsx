@@ -9,12 +9,18 @@ import { useAppSelector, useAppDispatch } from '@/redux/hooks';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
 import {
+  addPoojaFAQList,
   addEditPoojaList,
+  fetchPoojaFAQList,
   fetchPoojaList,
   fetchSinglePoojaList,
+  IPoojaFAQList,
   IPoojaList,
+  setPoojaFAQListData,
   setPoojaListData,
-  updatePoojaListData
+  updatePoojaFAQListData,
+  updatePoojaListData,
+  editPoojaFAQList
 } from '@/redux/slices/yugrishi_pooja_center/poojaListSlice';
 import {
   Dialog,
@@ -24,10 +30,7 @@ import {
   DialogTitle,
   DialogTrigger
 } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { CardContent } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
 import { Form } from '@/components/ui/form';
 import { useForm } from 'react-hook-form';
@@ -41,7 +44,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { QuestionMarkCircledIcon } from '@radix-ui/react-icons';
 import { Switch } from '@/components/ui/switch';
 
 export default function PoojaFAQListPage() {
@@ -52,8 +54,16 @@ export default function PoojaFAQListPage() {
   const field = searchParams.get('field') || '';
   const entityId = searchParams.get('id') || '';
   const [open, setOpen] = useState(false);
-  const [faqTitle, setFaqTitle] = useState('');
   const [alertOpen, setAlertOpen] = useState(false);
+  const [isUpdated, setIsUpdated] = useState(false);
+
+  const handleEdit = (data: IPoojaFAQList) => {
+    setOpen(true);
+    setIsUpdated(true);
+    if (data) {
+      dispatch(setPoojaFAQListData(data));
+    }
+  };
 
   // Component For Cell Action
   interface CellActionProps {
@@ -61,7 +71,6 @@ export default function PoojaFAQListPage() {
   }
 
   const CellAction: React.FC<CellActionProps> = ({ data }) => {
-    console.log('The selected Data value is:', data);
     const onConfirm = async () => {};
 
     return (
@@ -81,7 +90,7 @@ export default function PoojaFAQListPage() {
 
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-            <DropdownMenuItem onClick={() => setOpen(true)}>
+            <DropdownMenuItem onClick={() => handleEdit(data)}>
               <Edit className="mr-2 h-4 w-4" /> Update
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -94,6 +103,22 @@ export default function PoojaFAQListPage() {
     singlePoojaListState: { data: cData = [] }
   } = useAppSelector((state) => state.poojaList);
 
+  const {
+    poojaFAQList: {
+      loading: poojaFAQListLoading,
+      data: poojaFAQListData = [],
+      pagination: { totalCount }
+    }
+  } = useAppSelector((state) => state.poojaList);
+
+  const {
+    singlePoojaFAQListState: { data: faqData = [] }
+  } = useAppSelector((state) => state.poojaList);
+
+  console.log('The entityId value is:', entityId);
+
+  // console.log("The isUpdate value is:", isUpdate)
+
   useEffect(() => {
     if (entityId) {
       dispatch(fetchSinglePoojaList(entityId));
@@ -103,44 +128,80 @@ export default function PoojaFAQListPage() {
   const page = parseInt(searchParams.get('page') ?? '1', 10);
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
 
-  const {
-    poojaList: {
-      loading: poojaListLoading,
-      data: poojaListData = [],
-      pagination: { totalCount }
-    }
-  } = useAppSelector((state) => state.poojaList);
-
   const form = useForm();
+
   useEffect(() => {
-    dispatch(fetchPoojaList({ page, pageSize }));
-    dispatch(setPoojaListData(null));
-  }, [page, pageSize]);
+    dispatch(fetchPoojaFAQList({ page, pageSize, entityId }));
+    dispatch(setPoojaFAQListData(null));
+  }, [page, pageSize, entityId]);
 
-  const poojaList: IPoojaList[] = poojaListData;
+  const poojaFAQList: IPoojaFAQList[] = poojaFAQListData;
 
-  const handleSearch = () => {
-    if (!keyword || !field) {
-      toast.warning(
-        'Both Keyword and Field is required to Search with Keyword'
-      );
-    }
-    dispatch(fetchPoojaList({ page, pageSize, keyword, field, active }));
-  };
-
-  const handleSave = () => {
-    console.log('Saving FAQ:', faqTitle);
-    setOpen(false);
-  };
+  console.log('The faqData value is:', faqData);
+  // const handleSave = () => {
+  //   setOpen(false);
+  // };
 
   const onSubmit = () => {
-    console.log('Handle Submit is Called');
+    console.log('The handleSubmit Button is Called');
+
+    try {
+      dispatch(addPoojaFAQList(entityId || null)).then((response: any) => {
+        console.log('The response value is:', response);
+        if (!response?.error) {
+          setOpen(false);
+          setIsUpdated(false);
+          setPoojaFAQListData(null);
+          toast.success(response?.payload?.message);
+        } else {
+          toast.error(response.payload);
+        }
+      });
+    } catch (error) {
+      toast.error('Something Went Wrong');
+    }
   };
 
-  const columns: ColumnDef<IPoojaList>[] = [
+  const onUpdate = () => {
+    console.log('The handleUpdate Button is Called');
+    try {
+      dispatch(editPoojaFAQList(entityId || null)).then((response: any) => {
+        console.log('The response value is:', response);
+        if (!response?.error) {
+          setOpen(false);
+          setIsUpdated(false);
+          setPoojaFAQListData(null);
+          toast.success(response?.payload?.message);
+        } else {
+          toast.error(response.payload);
+        }
+      });
+    } catch (error) {
+      toast.error('Something Went Wrong');
+    }
+  };
+
+  const handleInputChange = (e: any) => {
+    console.log('The handle Input Change is Called');
+    const { name, value, type, files, checked } = e.target;
+    dispatch(
+      updatePoojaFAQListData({
+        [name]:
+          type === 'file'
+            ? files[0]
+            : type === 'checkbox'
+            ? checked
+            : type === 'number'
+            ? Number(value)
+            : value
+      })
+    );
+  };
+
+  const columns: ColumnDef<IPoojaFAQList>[] = [
     {
-      accessorKey: 'title',
-      header: 'Title',
+      accessorKey: 'regards',
+      header: 'REGARDING',
       size: 500,
       maxSize: 700
     },
@@ -151,9 +212,9 @@ export default function PoojaFAQListPage() {
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updatePoojaListData(updatedData));
+            dispatch(updatePoojaFAQListData(updatedData));
             const result = await dispatch(
-              addEditPoojaList(row.original._id || null)
+              editPoojaFAQList(row.original.pooja || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {
@@ -197,21 +258,36 @@ export default function PoojaFAQListPage() {
               </DialogTrigger>
               <DialogContent className="sm:max-w-[700px]">
                 <DialogHeader>
-                  <DialogTitle>Add FAQ</DialogTitle>
+                  <DialogTitle>
+                    {isUpdated ? 'UPDATE FAQ FORM' : 'ADD FAQ-FORM'}
+                  </DialogTitle>
                 </DialogHeader>
                 <>
                   <Form {...form}>
-                    <form
-                      onSubmit={form.handleSubmit(onSubmit)}
-                      className="space-y-8"
-                    >
-                      <div className="grid gap-4 py-4">
-                        <CustomTextField
-                          name="regarding"
-                          label="Regarding"
-                          value="Regarding Text"
-                          placeholder="Enter this FAQ is Regarding"
-                        />
+                    <form className="space-y-8">
+                      <div className="grid gap-2 py-4">
+                        <div className="grid grid-cols-12 gap-2">
+                          <div className="col-span-8">
+                            <CustomTextField
+                              name="regards"
+                              label="Regarding"
+                              value={(faqData as IPoojaFAQList)?.regards || ''}
+                              onChange={handleInputChange}
+                              placeholder="Enter this FAQ is Regarding"
+                            />
+                          </div>
+                          <div className="col-span-4">
+                            <CustomTextField
+                              name="sequence"
+                              label="Sequence"
+                              type="number"
+                              value={(faqData as IPoojaFAQList)?.sequence || ''}
+                              onChange={handleInputChange}
+                              placeholder="Enter FAQ Sequence"
+                            />
+                          </div>
+                        </div>
+
                         <Tabs defaultValue="English" className="mt-4 w-full">
                           <TabsList className="flex w-full space-x-2 p-0">
                             <TabsTrigger
@@ -234,11 +310,14 @@ export default function PoojaFAQListPage() {
                                 {/* <Label htmlFor="name">Question</Label> */}
                                 <CustomTextField
                                   label="Question"
-                                  name="web.question.en"
+                                  name="faq.question.en"
                                   multiple
                                   placeholder="Enter Your Question"
-                                  // value={(bData as IFaq)?.web?.question?.en || ''}
-                                  // onChange={handleInputChange}
+                                  value={
+                                    (faqData as IPoojaFAQList)?.faq?.question
+                                      ?.en || ''
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-1">
@@ -246,10 +325,12 @@ export default function PoojaFAQListPage() {
                                 <CustomTextField
                                   label="Answer"
                                   multiple
-                                  name="web.answer.en"
+                                  name="faq.answer.en"
                                   placeholder="Enter Your Answer"
-                                  // value={(bData as IFaq)?.web?.answer?.en}
-                                  // onChange={handleInputChange}
+                                  value={
+                                    (faqData as IPoojaFAQList)?.faq?.answer?.en
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                             </>
@@ -262,10 +343,13 @@ export default function PoojaFAQListPage() {
                                 <CustomTextField
                                   multiple
                                   label="Question"
-                                  name="web.question.hi"
+                                  name="faq.question.hi"
                                   placeholder="Enter Your Question"
-                                  // value={(bData as IFaq)?.web?.question?.hi || ''}
-                                  // onChange={handleInputChange}
+                                  value={
+                                    (faqData as IPoojaFAQList)?.faq?.question
+                                      ?.hi || ''
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                               <div className="space-y-2">
@@ -273,11 +357,12 @@ export default function PoojaFAQListPage() {
                                 <CustomTextField
                                   multiple
                                   label="Answer"
-                                  name="web.answer.hi"
+                                  name="faq.answer.hi"
                                   placeholder="Enter Your Answer"
-                                  // aria-controls={form.control}
-                                  // value={(bData as IFaq)?.web?.answer?.hi}
-                                  // onChange={handleInputChange}
+                                  value={
+                                    (faqData as IPoojaFAQList)?.faq?.answer?.hi
+                                  }
+                                  onChange={handleInputChange}
                                 />
                               </div>
                             </>
@@ -288,8 +373,11 @@ export default function PoojaFAQListPage() {
                   </Form>
                 </>
                 <DialogFooter>
-                  <Button type="button" onClick={handleSave}>
-                    Save changes
+                  <Button
+                    type="button"
+                    onClick={isUpdated ? onUpdate : onSubmit}
+                  >
+                    {isUpdated ? 'Update FAQ' : 'Add FAQ'}
                   </Button>
                 </DialogFooter>
               </DialogContent>
@@ -301,7 +389,7 @@ export default function PoojaFAQListPage() {
           <div className="w-full">
             <DataTable
               columns={columns}
-              data={poojaList}
+              data={poojaFAQList}
               totalItems={totalCount}
             />
           </div>

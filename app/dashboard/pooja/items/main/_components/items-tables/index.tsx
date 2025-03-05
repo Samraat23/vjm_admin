@@ -68,6 +68,13 @@ export default function MainItemsListTable({
       maxSize: 700
     },
     {
+      accessorKey: 'subType',
+      header: 'SUB TYPE',
+      cell: ({ row }) => {
+        return <>{row.original.subType === 'yes' ? 'Yes' : 'No'}</>;
+      }
+    },
+    {
       accessorKey: 'content.title.en',
       header: 'Title English'
     },

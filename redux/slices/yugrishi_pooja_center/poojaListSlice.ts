@@ -53,6 +53,23 @@ export type IPoojaList = BaseModel & {
   };
 };
 
+export type IPoojaFAQList = BaseModel & {
+  regards?: string;
+  pooja?: IPoojaList;
+  sequence?: number;
+  faq?: {
+    question: {
+      en: string;
+      hi: string;
+    };
+    answer: {
+      en: string;
+      hi: string;
+    };
+  };
+  active?: boolean;
+};
+
 const initialState = {
   poojaList: {
     data: [],
@@ -68,7 +85,22 @@ const initialState = {
     data: null,
     loading: null,
     error: null
-  } as BaseState<IPoojaList | null>
+  } as BaseState<IPoojaList | null>,
+  poojaFAQList: {
+    data: [],
+    loading: false,
+    error: null,
+    pagination: {
+      page: 0,
+      pageSize: 10,
+      totalCount: 0
+    }
+  } as PaginationState<IPoojaFAQList[]>,
+  singlePoojaFAQListState: {
+    data: null,
+    loading: null,
+    error: null
+  } as BaseState<IPoojaFAQList | null>
 };
 
 export const fetchPoojaList = createAsyncThunk<
@@ -230,6 +262,202 @@ export const fetchSinglePoojaList = createAsyncThunk<
   }
 );
 
+export const fetchPoojaFAQList = createAsyncThunk<
+  any,
+  {
+    page?: number;
+    pageSize?: number;
+    entityId?: string;
+    field?: string;
+    active?: string;
+    exportData?: boolean;
+  } | void,
+  { state: RootState }
+>(
+  'pooja/fetchPoojaFAQList',
+  async (input, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const { page, pageSize, entityId, field, active, exportData } =
+        input || {};
+      dispatch(fetchPoojaFAQListStart());
+      const response = await fetchApi(
+        `/pooja/poojafaq/all/${entityId}?page=${page || 1}&limit=${
+          pageSize || 10
+        }&field=${field || ''}&active=${active || ''}&exportData=${
+          exportData || false
+        }`,
+        { method: 'GET' }
+      );
+
+      if (response?.success) {
+        if (!input?.exportData) {
+          dispatch(
+            fetchPoojaFAQListSuccess({
+              data: response.poojaSpecificFAQList,
+              totalCount: response.totalPoojaFaq
+            })
+          );
+        } else {
+          dispatch(fetchPoojaFAQListLoading(false));
+        }
+
+        // Always return the response data
+        return response;
+      } else {
+        throw new Error('No status or invalid response');
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(fetchPoojaFAQListFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const addPoojaFAQList = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'pooja/addPoojaFAQList',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const {
+        poojaList: {
+          singlePoojaFAQListState: { data }
+        }
+      } = getState();
+
+      dispatch(addPoojaFAQListStart());
+
+      if (!data) {
+        return rejectWithValue('Please Provide Details');
+      }
+
+      // const formData = new FormData();
+
+      const reqData: any = {
+        regards: data.regards,
+        sequence: data.sequence,
+        faq: data.faq ? JSON.stringify(data.faq) : undefined,
+        active: data.active
+      };
+
+      // Object.entries(reqData)?.forEach(([key, value]) => {
+      //   if (value !== undefined && value !== null) {
+      //     formData.append(key, value as string | Blob);
+      //   }
+      // });
+
+      let response = await fetchApi(`/pooja/poojafaq/create/${entityId}`, {
+        method: 'POST',
+        body: reqData
+      });
+
+      if (response?.success) {
+        console.log('The entity Id value is:', entityId);
+        dispatch(addPoojaFAQListSuccess());
+        if (entityId) {
+          dispatch(fetchPoojaFAQList({ entityId }));
+        }
+        return response;
+      } else {
+        const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
+        dispatch(addPoojaFAQListFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(addPoojaFAQListFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const editPoojaFAQList = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'pooja/updatePoojaFAQList',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const {
+        poojaList: {
+          singlePoojaFAQListState: { data }
+        }
+      } = getState();
+
+      dispatch(editPoojaFAQListStart());
+
+      if (!data) {
+        return rejectWithValue('Please Provide Details');
+      }
+
+      // const formData = new FormData();
+
+      const faqId = data?._id;
+      console.log('The entity Id value is:', entityId, faqId);
+
+      const reqData: any = {
+        regards: data.regards,
+        sequence: data.sequence,
+        faq: data.faq ? JSON.stringify(data.faq) : undefined,
+        active: data.active
+      };
+
+      let response = await fetchApi(`/pooja/poojafaq/update/${faqId}`, {
+        method: 'PUT',
+        body: reqData
+      });
+
+      if (response?.success) {
+        dispatch(editPoojaFAQListSuccess());
+        if (entityId) {
+          dispatch(fetchPoojaFAQList({ entityId }));
+        }
+        return response;
+      } else {
+        const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
+        dispatch(editPoojaFAQListFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(editPoojaFAQListFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const fetchSinglePoojaFAQList = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'category/getsinglepoojafaqlist',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      dispatch(fetchSinglePoojaFAQListStart());
+      const response = await fetchApi(`/pooja/poojafaq/get/${entityId}`, {
+        method: 'GET'
+      });
+      if (response?.success) {
+        dispatch(fetchSinglePoojaFAQListSuccess(response.YugrishiPoojaFAQData));
+        return response;
+      } else {
+        let errorMsg = response?.data?.message || 'Something Went Wrong';
+        dispatch(fetchSinglePoojaFAQListFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      let errorMsg = error?.message || 'Something Went Wrong';
+      dispatch(fetchSinglePoojaFAQListFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
 const poojaListSlice = createSlice({
   name: 'poojaList',
   initialState,
@@ -295,6 +523,80 @@ const poojaListSlice = createSlice({
           ...action.payload
         };
       }
+    },
+    fetchPoojaFAQListStart(state) {
+      state.poojaFAQList.loading = true;
+      state.poojaFAQList.error = null;
+    },
+    fetchPoojaFAQListSuccess(state, action) {
+      state.poojaFAQList.loading = false;
+      const { data, totalCount } = action.payload;
+      state.poojaFAQList.data = data;
+      state.poojaFAQList.pagination.totalCount = totalCount;
+      state.poojaFAQList.error = null;
+    },
+    fetchPoojaFAQListFailure(state, action) {
+      state.poojaFAQList.loading = false;
+      state.poojaFAQList.error = action.payload;
+    },
+    fetchPoojaFAQListLoading(state, action) {
+      state.poojaFAQList.loading = action.payload;
+    },
+    fetchSinglePoojaFAQListStart(state) {
+      state.singlePoojaFAQListState.loading = true;
+      state.singlePoojaFAQListState.error = null;
+    },
+    fetchSinglePoojaFAQListSuccess(state, action) {
+      state.singlePoojaFAQListState.loading = false;
+      state.singlePoojaFAQListState.data = action.payload;
+      state.singlePoojaFAQListState.error = null;
+    },
+    fetchSinglePoojaFAQListFailure(state, action) {
+      state.singlePoojaFAQListState.loading = false;
+      state.singlePoojaFAQListState.error = action.payload;
+    },
+    addPoojaFAQListStart(state) {
+      state.singlePoojaFAQListState.loading = true;
+      state.singlePoojaFAQListState.error = null;
+    },
+    addPoojaFAQListSuccess(state) {
+      state.singlePoojaFAQListState.loading = false;
+      state.singlePoojaFAQListState.error = null;
+    },
+    addPoojaFAQListFailure(state, action) {
+      state.singlePoojaFAQListState.loading = false;
+      state.singlePoojaFAQListState.error = action.payload;
+    },
+    editPoojaFAQListStart(state) {
+      state.singlePoojaFAQListState.loading = true;
+      state.singlePoojaFAQListState.error = null;
+    },
+    editPoojaFAQListSuccess(state) {
+      state.singlePoojaFAQListState.loading = false;
+      state.singlePoojaFAQListState.error = null;
+    },
+    editPoojaFAQListFailure(state, action) {
+      state.singlePoojaFAQListState.loading = false;
+      state.singlePoojaFAQListState.error = action.payload;
+    },
+    setPoojaFAQListData(state, action) {
+      state.singlePoojaFAQListState.data = action.payload;
+    },
+    updatePoojaFAQListData(state, action) {
+      const oldData = state.singlePoojaFAQListState.data;
+      const keyFirst = Object.keys(action.payload)[0];
+
+      if (keyFirst.includes('.')) {
+        const newData = { ...oldData };
+
+        setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+        state.singlePoojaFAQListState.data = newData;
+      } else {
+        state.singlePoojaFAQListState.data = {
+          ...oldData,
+          ...action.payload
+        };
+      }
     }
   }
 });
@@ -311,6 +613,21 @@ export const {
   updatePoojaListData,
   fetchSinglePoojaListStart,
   fetchSinglePoojaListSuccess,
-  fetchSinglePoojaListFailure
+  fetchSinglePoojaListFailure,
+  fetchPoojaFAQListStart,
+  fetchPoojaFAQListSuccess,
+  fetchPoojaFAQListFailure,
+  fetchPoojaFAQListLoading,
+  addPoojaFAQListStart,
+  addPoojaFAQListSuccess,
+  addPoojaFAQListFailure,
+  editPoojaFAQListStart,
+  editPoojaFAQListSuccess,
+  editPoojaFAQListFailure,
+  setPoojaFAQListData,
+  updatePoojaFAQListData,
+  fetchSinglePoojaFAQListStart,
+  fetchSinglePoojaFAQListSuccess,
+  fetchSinglePoojaFAQListFailure
 } = poojaListSlice.actions;
 export default poojaListSlice.reducer;
