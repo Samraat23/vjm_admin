@@ -128,7 +128,7 @@ const Page = () => {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            List Page
+            Yugrishi Pooja List Page
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -208,7 +208,8 @@ const Page = () => {
                     <Card>
                       <CardHeader className="flex flex-row items-center justify-center gap-5">
                         <CardTitle>
-                          LIST PAGE CONFIG DESKTOP AND MOBILE (WEBSITE)
+                          YUGRISHI POOJA LIST PAGE CONFIG DESKTOP AND MOBILE
+                          (WEBSITE)
                         </CardTitle>
                       </CardHeader>
 
@@ -345,7 +346,9 @@ const Page = () => {
                           onChange={handleInputChange}
                         />
                         <CardHeader className="flex flex-row items-center justify-center gap-2">
-                          <CardTitle>LIST BANNER WEB STATUS</CardTitle>
+                          <CardTitle>
+                            YUGRISHI POOJA LIST BANNER WEB STATUS
+                          </CardTitle>
                           <Switch
                             className="!m-0"
                             checked={
@@ -592,7 +595,7 @@ const Page = () => {
                     <Card>
                       <CardHeader className="flex flex-row items-center justify-center gap-5">
                         <CardTitle className="">
-                          LIST PAGE CONFIG APPLICATION
+                          YUGRISHI POOJA LIST PAGE CONFIG APPLICATION
                         </CardTitle>
                       </CardHeader>
 
