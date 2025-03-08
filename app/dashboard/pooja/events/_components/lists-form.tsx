@@ -143,6 +143,7 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
+  console.log('The Event Data value is:', cData as IPoojaEvent);
 
   return (
     <PageContainer scrollable>
@@ -379,6 +380,18 @@ export default function ListForm() {
                                 }
                               />
                             </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Event Location</Label>
+                              <Input
+                                name="content.location.en"
+                                placeholder="Enter your Event Location"
+                                // aria-controls={form.control}
+                                value={
+                                  (cData as IPoojaEvent)?.content?.location?.en
+                                }
+                                onChange={handleInputChange}
+                              />
+                            </div>
                           </CardContent>
                         </Card>
                       </TabsContent>
@@ -432,6 +445,18 @@ export default function ListForm() {
                                     }
                                   })
                                 }
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <Label htmlFor="name">Event Location</Label>
+                              <Input
+                                name="content.location.hi"
+                                placeholder="Enter your Event Location"
+                                // aria-controls={form.control}
+                                value={
+                                  (cData as IPoojaEvent)?.content?.location?.hi
+                                }
+                                onChange={handleInputChange}
                               />
                             </div>
                           </CardContent>

@@ -542,9 +542,23 @@ export default function ListForm() {
                                 />
                               </div>
                               <div className="space-y-1">
+                                <Label htmlFor="cardShortDescription">
+                                  Card Short Description for List{' '}
+                                </Label>
+                                <Input
+                                  name="web.cardShortDescription.en"
+                                  placeholder="Enter your Card Short Description for List"
+                                  value={
+                                    (cData as IPoojaList)?.web
+                                      ?.cardShortDescription?.en || ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
                                 <CustomTextEditor
                                   name="web.shortDescription.en"
-                                  label="Short Description"
+                                  label="Detail Page Short Description"
                                   value={
                                     (cData as IPoojaList)?.web?.shortDescription
                                       ?.en || ''
@@ -597,6 +611,20 @@ export default function ListForm() {
                                   placeholder="Enter your Title"
                                   value={
                                     (cData as IPoojaList)?.web?.title?.hi || ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="cardShortDescription">
+                                  Card Short Description for List{' '}
+                                </Label>
+                                <Input
+                                  name="web.cardShortDescription.hi"
+                                  placeholder="Enter your Card Short Description for List"
+                                  value={
+                                    (cData as IPoojaList)?.web
+                                      ?.cardShortDescription?.hi || ''
                                   }
                                   onChange={handleInputChange}
                                 />
@@ -703,6 +731,20 @@ export default function ListForm() {
                                 />
                               </div>
                               <div className="space-y-1">
+                                <Label htmlFor="cardShortDescription">
+                                  Card Short Description for List{' '}
+                                </Label>
+                                <Input
+                                  name="app.cardShortDescription.en"
+                                  placeholder="Enter your Card Short Description for List"
+                                  value={
+                                    (cData as IPoojaList)?.app
+                                      ?.cardShortDescription?.en || ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
                                 <CustomTextEditor
                                   name="app.shortDescription.en"
                                   label="Short Description"
@@ -758,6 +800,20 @@ export default function ListForm() {
                                   placeholder="Enter your Title"
                                   value={
                                     (cData as IPoojaList)?.app?.title?.hi || ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="space-y-1">
+                                <Label htmlFor="cardShortDescription">
+                                  Card Short Description for List{' '}
+                                </Label>
+                                <Input
+                                  name="app.cardShortDescription.hi"
+                                  placeholder="Enter your Card Short Description for List"
+                                  value={
+                                    (cData as IPoojaList)?.app
+                                      ?.cardShortDescription?.hi || ''
                                   }
                                   onChange={handleInputChange}
                                 />

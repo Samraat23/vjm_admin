@@ -28,6 +28,7 @@ import poojaListReducer from './slices/yugrishi_pooja_center/poojaListSlice';
 import poojaEventListReducer from './slices/yugrishi_pooja_center/eventSlice';
 import slidersReducer from './slices/yugrishi_pooja_center/sliderSlice';
 import poojaConfigReducer from './slices/yugrishi_pooja_center/configSlice';
+import poojaPurnimaReducer from './slices/yugrishi_pooja_center/purnimaSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -60,7 +61,8 @@ export const makeStore = () => {
       poojaEventList: poojaEventListReducer,
       yugrishiListFaq: yugrishiListFaqReducer,
       sliders: slidersReducer,
-      poojaConfig: poojaConfigReducer
+      poojaConfig: poojaConfigReducer,
+      poojaPurnima: poojaPurnimaReducer
     }
   });
 };

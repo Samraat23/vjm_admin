@@ -27,6 +27,10 @@ export type IPoojaEvent = BaseModel & {
       en: string;
       hi: string;
     };
+    location: {
+      en: string;
+      hi: string;
+    };
     active: boolean;
   };
 };

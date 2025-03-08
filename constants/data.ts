@@ -476,6 +476,11 @@ export const navItems: NavItem[] = [
         icon: 'events'
       },
       {
+        title: 'Purnima List',
+        url: '/dashboard/pooja/purnima',
+        icon: 'moon'
+      },
+      {
         title: "FAQ's",
         url: '/dashboard/pooja/faqs',
         icon: 'faq'
@@ -512,11 +517,11 @@ export const navItems: NavItem[] = [
             url: '/dashboard/pooja/other/main',
             icon: 'config'
           },
-          {
-            title: 'Detail Page',
-            url: '/dashboard/pooja/other/detail',
-            icon: 'config'
-          },
+          // {
+          //   title: 'Detail Page',
+          //   url: '/dashboard/pooja/other/detail',
+          //   icon: 'config'
+          // },
           {
             title: 'List Page',
             url: '/dashboard/pooja/other/list',

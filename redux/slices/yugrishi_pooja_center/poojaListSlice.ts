@@ -34,6 +34,10 @@ export type IPoojaList = BaseModel & {
       en: string;
       hi: string;
     };
+    cardShortDescription: {
+      en: string;
+      hi: string;
+    };
     active: boolean;
   };
   app?: {
@@ -46,6 +50,10 @@ export type IPoojaList = BaseModel & {
       hi: string;
     };
     description: {
+      en: string;
+      hi: string;
+    };
+    cardShortDescription: {
       en: string;
       hi: string;
     };
