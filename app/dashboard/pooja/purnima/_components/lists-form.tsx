@@ -27,6 +27,7 @@ import {
   IPoojaPurnima,
   updatePoojaPurnimaListData
 } from '@/redux/slices/yugrishi_pooja_center/purnimaSlice';
+import moment from 'moment';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -166,6 +167,21 @@ export default function ListForm() {
                       placeholder="Enter your Sequence"
                       type="number"
                       value={(cData as IPoojaPurnima)?.sequence || ''}
+                      onChange={handleInputChange}
+                    />
+                    <CustomTextField
+                      name="date"
+                      // control={form.control}
+                      label="Purnima Date"
+                      placeholder="Enter your Sequence"
+                      type="date"
+                      value={
+                        (cData as IPoojaPurnima)?.date
+                          ? moment((cData as IPoojaPurnima)?.date).format(
+                              'YYYY-MM-DD'
+                            )
+                          : ''
+                      }
                       onChange={handleInputChange}
                     />
                     <CustomReactSelect

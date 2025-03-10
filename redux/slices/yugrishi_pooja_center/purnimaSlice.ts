@@ -9,6 +9,7 @@ export type IPoojaPurnima = BaseModel & {
   name?: string;
   sequence?: number;
   pooja?: IPoojaList;
+  date?: Date;
   content?: {
     title: {
       en: string;
@@ -125,6 +126,7 @@ export const addEditPoojaPurnimaList = createAsyncThunk<
       const reqData: any = {
         name: data.name,
         sequence: data.sequence,
+        date: data.date && new Date(data.date).getTime(),
         pooja: data.pooja && data.pooja?._id,
         content: data.content ? JSON.stringify(data.content) : undefined,
         active: data.active
