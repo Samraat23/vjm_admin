@@ -1,9 +1,4 @@
 'use client';
-import {
-  FileCard,
-  FileUploader,
-  FileViewCard
-} from '@/components/file-uploader';
 import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import {
@@ -15,7 +10,6 @@ import {
 } from '@/components/ui/card';
 import { Form, FormItem, FormLabel } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import slugify from 'slugify';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
@@ -24,19 +18,15 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
-import CustomTextEditor from '@/utils/CustomTextEditor';
-import { fetchPoojaCategoryList } from '@/redux/slices/yugrishi_pooja_center/categorySlice';
-import {
-  addEditPoojaEventList,
-  fetchSinglePoojaEventList,
-  IPoojaEvent,
-  updatePoojaEventListData
-} from '@/redux/slices/yugrishi_pooja_center/eventSlice';
 import { fetchPoojaList } from '@/redux/slices/yugrishi_pooja_center/poojaListSlice';
-import moment from 'moment';
+import {
+  addEditPoojaPurnimaList,
+  fetchSinglePoojaPurnimaList,
+  IPoojaPurnima,
+  updatePoojaPurnimaListData
+} from '@/redux/slices/yugrishi_pooja_center/purnimaSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -53,18 +43,12 @@ export default function ListForm() {
   } = useAppSelector((state) => state.poojaList);
 
   const {
-    singlePoojaEventListState: {
-      loading: poojaEventListLoading,
+    singlePoojaPurnimaListState: {
+      loading: poojaPurnimaLoading,
       data: cData = []
       // pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.poojaEventList);
-
-  const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(
-    null
-  );
-  const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
-  const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
+  } = useAppSelector((state) => state.poojaPurnima);
 
   // Code for the Single Selection on Search For Pooja DropDown
   const [poojaQuery, setPoojaQuery] = React.useState<string>('');
@@ -87,14 +71,14 @@ export default function ListForm() {
 
   useEffect(() => {
     if (entityId) {
-      dispatch(fetchSinglePoojaEventList(entityId));
+      dispatch(fetchSinglePoojaPurnimaList(entityId));
     }
   }, [entityId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updatePoojaEventListData({
+      updatePoojaPurnimaListData({
         [name]:
           type === 'file'
             ? files[0]
@@ -108,15 +92,15 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IPoojaEvent)[] = ['title'];
+    const requiredFields: (keyof IPoojaPurnima)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(cData as IPoojaEvent)?.[field]
+      (field) => !(cData as IPoojaPurnima)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IPoojaEvent]?: string } = {
-        title: 'Title'
+      const fieldLabels: { [key in keyof IPoojaPurnima]?: string } = {
+        name: 'Name'
       };
 
       const missingFieldLabels = missingFields.map(
@@ -129,10 +113,10 @@ export default function ListForm() {
     }
 
     try {
-      dispatch(addEditPoojaEventList(entityId || null)).then(
+      dispatch(addEditPoojaPurnimaList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push('/dashboard/pooja/events');
+            router.push('/dashboard/pooja/purnima');
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -143,7 +127,7 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-  console.log('The Event Data value is:', cData as IPoojaEvent);
+  console.log('The Purnima Data value is:', cData as IPoojaPurnima);
 
   return (
     <PageContainer scrollable>
@@ -172,7 +156,7 @@ export default function ListForm() {
                       label="Name"
                       required={true}
                       placeholder="Enter your Yugrishi Pooja Purnima Name"
-                      value={(cData as IPoojaEvent)?.title}
+                      value={(cData as IPoojaPurnima)?.name}
                       onChange={handleInputChange}
                     />
                     <CustomTextField
@@ -181,7 +165,7 @@ export default function ListForm() {
                       label="Sequence"
                       placeholder="Enter your Sequence"
                       type="number"
-                      value={(cData as IPoojaEvent)?.sequence || ''}
+                      value={(cData as IPoojaPurnima)?.sequence || ''}
                       onChange={handleInputChange}
                     />
                     <CustomReactSelect
@@ -196,7 +180,7 @@ export default function ListForm() {
                           target: { name: 'pooja', value: e }
                         })
                       }
-                      value={(cData as IPoojaEvent)?.pooja || []}
+                      value={(cData as IPoojaPurnima)?.pooja || []}
                     />
                     <Tabs defaultValue="English" className="mt-4 w-full">
                       <TabsList className="flex w-full space-x-2 p-0">
@@ -226,8 +210,8 @@ export default function ListForm() {
                                 name="content.title.en"
                                 placeholder="Enter your Purnima Tithi Title"
                                 value={
-                                  (cData as IPoojaEvent)?.content?.title?.en ||
-                                  ''
+                                  (cData as IPoojaPurnima)?.content?.title
+                                    ?.en || ''
                                 }
                                 onChange={handleInputChange}
                               />
@@ -238,7 +222,7 @@ export default function ListForm() {
                                 name="content.date.en"
                                 placeholder="Enter Purnima Tithi Date"
                                 value={
-                                  (cData as IPoojaEvent)?.content?.date?.en ||
+                                  (cData as IPoojaPurnima)?.content?.date?.en ||
                                   ''
                                 }
                                 onChange={handleInputChange}
@@ -251,7 +235,7 @@ export default function ListForm() {
                                 placeholder="Enter Purnima Tithi Time"
                                 // aria-controls={form.control}
                                 value={
-                                  (cData as IPoojaEvent)?.content?.time?.en
+                                  (cData as IPoojaPurnima)?.content?.time?.en
                                 }
                                 onChange={handleInputChange}
                               />
@@ -263,7 +247,7 @@ export default function ListForm() {
                                 placeholder="Enter Purnima Vrat Name List"
                                 // aria-controls={form.control}
                                 value={
-                                  (cData as IPoojaEvent)?.content?.vrat?.en
+                                  (cData as IPoojaPurnima)?.content?.vrat?.en
                                 }
                                 onChange={handleInputChange}
                               />
@@ -284,8 +268,8 @@ export default function ListForm() {
                                 name="content.title.hi"
                                 placeholder="Enter your Purnima Tithi Title"
                                 value={
-                                  (cData as IPoojaEvent)?.content?.title?.hi ||
-                                  ''
+                                  (cData as IPoojaPurnima)?.content?.title
+                                    ?.hi || ''
                                 }
                                 onChange={handleInputChange}
                               />
@@ -296,7 +280,7 @@ export default function ListForm() {
                                 name="content.date.hi"
                                 placeholder="Enter Purnima Tithi Date"
                                 value={
-                                  (cData as IPoojaEvent)?.content?.date?.hi ||
+                                  (cData as IPoojaPurnima)?.content?.date?.hi ||
                                   ''
                                 }
                                 onChange={handleInputChange}
@@ -309,7 +293,7 @@ export default function ListForm() {
                                 placeholder="Enter Purnima Tithi Time"
                                 // aria-controls={form.control}
                                 value={
-                                  (cData as IPoojaEvent)?.content?.time?.hi
+                                  (cData as IPoojaPurnima)?.content?.time?.hi
                                 }
                                 onChange={handleInputChange}
                               />
@@ -321,7 +305,7 @@ export default function ListForm() {
                                 placeholder="Enter Purnima Vrat Name List"
                                 // aria-controls={form.control}
                                 value={
-                                  (cData as IPoojaEvent)?.content?.vrat?.hi
+                                  (cData as IPoojaPurnima)?.content?.vrat?.hi
                                 }
                                 onChange={handleInputChange}
                               />

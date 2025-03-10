@@ -23,6 +23,10 @@ import {
   IPoojaList,
   updatePoojaListData
 } from '@/redux/slices/yugrishi_pooja_center/poojaListSlice';
+import {
+  addEditPoojaPurnimaList,
+  updatePoojaPurnimaListData
+} from '@/redux/slices/yugrishi_pooja_center/purnimaSlice';
 
 export default function PoojaListTable({
   data,
@@ -60,9 +64,9 @@ export default function PoojaListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updatePoojaListData(updatedData));
+            dispatch(updatePoojaPurnimaListData(updatedData));
             const result = await dispatch(
-              addEditPoojaList(row.original._id || null)
+              addEditPoojaPurnimaList(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {

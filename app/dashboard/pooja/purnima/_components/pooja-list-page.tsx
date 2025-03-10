@@ -15,10 +15,10 @@ import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import PoojaListTable from './list-tables';
 import {
-  fetchPoojaList,
-  IPoojaList,
-  setPoojaListData
-} from '@/redux/slices/yugrishi_pooja_center/poojaListSlice';
+  fetchPoojaPurnimaList,
+  IPoojaPurnima,
+  setPoojaPurnimaListData
+} from '@/redux/slices/yugrishi_pooja_center/purnimaSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -39,20 +39,20 @@ export default function PoojaListPage({
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
 
   const {
-    poojaList: {
-      loading: poojaListLoading,
-      data: poojaListData = [],
+    poojaPurnimaList: {
+      loading: poojaPurnimaLoading,
+      data: purnimaListData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.poojaList);
+  } = useAppSelector((state) => state.poojaPurnima);
 
   useEffect(() => {
-    dispatch(fetchPoojaList({ page, pageSize }));
-    dispatch(setPoojaListData(null));
+    dispatch(fetchPoojaPurnimaList({ page, pageSize }));
+    dispatch(setPoojaPurnimaListData(null));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const poojaList: IPoojaList[] = poojaListData;
+  const purnimaList: IPoojaPurnima[] = purnimaListData;
 
   const handleSearch = () => {
     if (!keyword || !field) {
@@ -60,12 +60,12 @@ export default function PoojaListPage({
         'Both Keyword and Field is required to Search with Keyword'
       );
     }
-    dispatch(fetchPoojaList({ page, pageSize, keyword, field, active }));
+    dispatch(fetchPoojaPurnimaList({ page, pageSize, keyword, field, active }));
   };
 
   const handleExport = async () => {
     dispatch(
-      fetchPoojaList({
+      fetchPoojaPurnimaList({
         page,
         pageSize,
         keyword,
@@ -77,14 +77,14 @@ export default function PoojaListPage({
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong");
       }
-      const allPoojaList = response.payload?.poojaList;
+      const allPurnimaList = response.payload?.purnimaList;
       const fileType =
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
-      const fileName = 'pooja_list_data';
+      const fileName = 'purnima_list_data';
 
       const ws = XLSX.utils.json_to_sheet(
-        allPoojaList?.map((row: any) => {
+        allPurnimaList?.map((row: any) => {
           const id = row?._id || 'N/A';
           const active = row?.active || 'false';
           const createdAt = row?.createdAt
@@ -97,21 +97,16 @@ export default function PoojaListPage({
                 hour12: false
               })
             : 'N/A';
-          const title = row?.title || 'N/A';
-          const slug = row?.slug || 'N/A';
-          const shortDescription = row?.shortDescription || 'N/A';
+          const name = row?.name || 'N/A';
+          const pooja = row?.pooja?.title || 'N/A';
           const sequence = row?.sequence || `N/A`;
 
           return {
             ID: id,
-            Title: title,
-            Slug: slug,
-            ShortDescription: shortDescription,
+            Name: name,
+            Pooja: pooja,
             Active: active,
             Sequence: sequence,
-            MetaTitle: row?.metaTitle,
-            MetaDescription: row?.metaDescription,
-            MetaKeyword: row?.metaKeywords,
             Created_At: createdAt,
             Updated_At: updatedAt
           };
@@ -167,7 +162,7 @@ export default function PoojaListPage({
           </div>
           <Separator />
           <PoojaListTable
-            data={poojaList}
+            data={purnimaList}
             totalData={totalCount}
             handleSearch={handleSearch}
           />
