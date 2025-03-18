@@ -2,7 +2,7 @@ import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
-import { processNestedFields } from '@/utils/UploadNestedFiles';
+import { processNestedAWSFields } from '@/utils/UploadNestedFiles';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { cloneDeep } from 'lodash';
 
@@ -159,7 +159,7 @@ export const addEditFeaturedStoriesConfig = createAsyncThunk<
 
       let updatedWebContent = {};
       if (clonedData.web?.webImages) {
-        updatedWebContent = await processNestedFields(
+        updatedWebContent = await processNestedAWSFields(
           clonedData.web.webImages || {}
         );
         clonedData.web.webImages = updatedWebContent; // Update cloned data
@@ -167,7 +167,7 @@ export const addEditFeaturedStoriesConfig = createAsyncThunk<
 
       let updatedAppContent = {};
       if (clonedData.app?.appImages) {
-        updatedAppContent = await processNestedFields(
+        updatedAppContent = await processNestedAWSFields(
           clonedData.app.appImages || {}
         );
         clonedData.app.appImages = updatedAppContent; // Update cloned data
@@ -267,7 +267,7 @@ export const addEditPressReleaseConfig = createAsyncThunk<
 
       let updatedWebContent = {};
       if (clonedData.web?.webImages) {
-        updatedWebContent = await processNestedFields(
+        updatedWebContent = await processNestedAWSFields(
           clonedData.web.webImages || {}
         );
         clonedData.web.webImages = updatedWebContent; // Update cloned data
@@ -275,7 +275,7 @@ export const addEditPressReleaseConfig = createAsyncThunk<
 
       let updatedAppContent = {};
       if (clonedData.app?.appImages) {
-        updatedAppContent = await processNestedFields(
+        updatedAppContent = await processNestedAWSFields(
           clonedData.app.appImages || {}
         );
         clonedData.app.appImages = updatedAppContent; // Update cloned data
