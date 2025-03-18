@@ -124,6 +124,8 @@ export default function ListForm() {
     }
   };
 
+  console.log('The Press Release List Value is:', jData);
+
   return (
     <PageContainer scrollable>
       <Card className="mx-auto mb-16 w-full">
@@ -226,7 +228,7 @@ export default function ListForm() {
                                 setThumbnailImage(newFiles[0] || null);
                                 handleInputChange({
                                   target: {
-                                    name: 'thumbnail_image',
+                                    name: 'thumbnailImage',
                                     type: 'file',
                                     files: newFiles
                                   }
@@ -240,13 +242,12 @@ export default function ListForm() {
                             />
                             <>
                               {typeof (jData as IPressRelease)
-                                ?.thumbnail_image === 'string' && (
+                                ?.thumbnailImage === 'string' && (
                                 <>
                                   <div className="max-h-48 space-y-4">
                                     <FileViewCard
                                       existingImageURL={
-                                        (jData as IPressRelease)
-                                          ?.thumbnail_image
+                                        (jData as IPressRelease)?.thumbnailImage
                                       }
                                     />
                                   </div>
