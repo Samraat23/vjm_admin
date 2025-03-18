@@ -80,6 +80,8 @@ const Page = () => {
     );
   };
 
+  console.log('The cData FeatureStories value is:', cData);
+
   const handleSubmit = () => {
     const requiredFields: (keyof IFeaturedStoriesConfigPage)[] = [
       'metaTitle',
@@ -228,7 +230,7 @@ const Page = () => {
                               setDeskBannerImage(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'web.web_images.desk_banner_image',
+                                  name: 'web.webImages.deskBannerImage',
                                   type: 'file',
                                   files: newFiles
                                 }
@@ -239,13 +241,13 @@ const Page = () => {
                           />{' '}
                           <>
                             {typeof (cData as IFeaturedStoriesConfigPage)?.web
-                              ?.web_images?.desk_banner_image === 'string' && (
+                              ?.webImages?.deskBannerImage === 'string' && (
                               <>
                                 <div className="max-h-48 space-y-4">
                                   <FileViewCard
                                     existingImageURL={
                                       (cData as IFeaturedStoriesConfigPage)?.web
-                                        ?.web_images?.desk_banner_image
+                                        ?.webImages?.deskBannerImage
                                     }
                                   />
                                 </div>
@@ -261,7 +263,7 @@ const Page = () => {
                               setMobBannerImage(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'web.web_images.mob_banner_image',
+                                  name: 'web.webImages.mobBannerImage',
                                   type: 'file',
                                   files: newFiles
                                 }
@@ -275,13 +277,13 @@ const Page = () => {
                           />
                           <>
                             {typeof (cData as IFeaturedStoriesConfigPage)?.web
-                              ?.web_images?.mob_banner_image === 'string' && (
+                              ?.webImages?.mobBannerImage === 'string' && (
                               <>
                                 <div className="max-h-48 space-y-4">
                                   <FileViewCard
                                     existingImageURL={
                                       (cData as IFeaturedStoriesConfigPage)?.web
-                                        ?.web_images.mob_banner_image
+                                        ?.webImages.mobBannerImage
                                     }
                                   />
                                 </div>
@@ -296,13 +298,13 @@ const Page = () => {
                               className="!m-0"
                               checked={
                                 (cData as IFeaturedStoriesConfigPage)?.web
-                                  ?.advertisement_status
+                                  ?.advertisementStatus
                               }
                               onCheckedChange={(checked: any) =>
                                 handleInputChange({
                                   target: {
                                     type: 'checkbox',
-                                    name: 'web.advertisement_status',
+                                    name: 'web.advertisementStatus',
                                     checked
                                   }
                                 })
@@ -319,7 +321,7 @@ const Page = () => {
                               setAdvertisementImage(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'web.web_images.advertisement_image',
+                                  name: 'web.webImages.advertisementImage',
                                   type: 'file',
                                   files: newFiles
                                 }
@@ -330,12 +332,12 @@ const Page = () => {
                           />
 
                           {typeof (cData as IFeaturedStoriesConfigPage)?.web
-                            ?.web_images?.advertisement_image === 'string' && (
+                            ?.webImages?.advertisementImage === 'string' && (
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
                                   (cData as IFeaturedStoriesConfigPage)?.web
-                                    ?.web_images.advertisement_image
+                                    ?.webImages.advertisementImage
                                 }
                               />
                             </div>
@@ -344,11 +346,11 @@ const Page = () => {
 
                         <Label htmlFor="name">Advertisement Link</Label>
                         <Input
-                          name="web.advertisement_link"
+                          name="web.advertisementLink"
                           placeholder="Enter your Advertisement Link"
                           value={
                             (cData as IFeaturedStoriesConfigPage)?.web
-                              ?.advertisement_link
+                              ?.advertisementLink
                           }
                           onChange={handleInputChange}
                         />
@@ -404,16 +406,16 @@ const Page = () => {
 
                               <div className="space-y-1">
                                 <CustomTextEditor
-                                  name="web.desk.fulldescription.en"
+                                  name="web.desk.fullDescription.en"
                                   label="Full Description"
                                   value={
                                     (cData as IFeaturedStoriesConfigPage)?.web
-                                      ?.desk?.fulldescription?.en || ''
+                                      ?.desk?.fullDescription?.en || ''
                                   }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'web.desk.fulldescription.en',
+                                        name: 'web.desk.fullDescription.en',
                                         value: value,
                                         type: 'text'
                                       }
@@ -454,16 +456,16 @@ const Page = () => {
                               </div>
                               <div className="space-y-1">
                                 <CustomTextEditor
-                                  name="web.mob.fulldescription.en"
+                                  name="web.mob.fullDescription.en"
                                   label="Full Description"
                                   value={
                                     (cData as IFeaturedStoriesConfigPage)?.web
-                                      ?.mob?.fulldescription?.en || ''
+                                      ?.mob?.fullDescription?.en || ''
                                   }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'web.mob.fulldescription.en',
+                                        name: 'web.mob.fullDescription.en',
                                         value: value,
                                         type: 'text'
                                       }
@@ -509,16 +511,16 @@ const Page = () => {
                               </div>
                               <div className="space-y-1">
                                 <CustomTextEditor
-                                  name="web.desk.fulldescription.hi"
+                                  name="web.desk.fullDescription.hi"
                                   label="Full Description"
                                   value={
                                     (cData as IFeaturedStoriesConfigPage)?.web
-                                      ?.desk?.fulldescription?.hi || ''
+                                      ?.desk?.fullDescription?.hi || ''
                                   }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'web.desk.fulldescription.hi',
+                                        name: 'web.desk.fullDescription.hi',
                                         value: value,
                                         type: 'text'
                                       }
@@ -559,16 +561,16 @@ const Page = () => {
                               </div>
                               <div className="space-y-1">
                                 <CustomTextEditor
-                                  name="web.mob.fulldescription.hi"
+                                  name="web.mob.fullDescription.hi"
                                   label="Full Description"
                                   value={
                                     (cData as IFeaturedStoriesConfigPage)?.web
-                                      ?.mob?.fulldescription?.hi || ''
+                                      ?.mob?.fullDescription?.hi || ''
                                   }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'web.mob.fulldescription.hi',
+                                        name: 'web.mob.fullDescription.hi',
                                         value: value,
                                         type: 'text'
                                       }
@@ -601,7 +603,7 @@ const Page = () => {
                               setAppBannerImage(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'app.app_images.app_banner_image',
+                                  name: 'app.appImages.appBannerImage',
                                   type: 'file',
                                   files: newFiles
                                 }
@@ -615,13 +617,13 @@ const Page = () => {
                           />
                           <>
                             {typeof (cData as IFeaturedStoriesConfigPage)?.app
-                              ?.app_images?.app_banner_image === 'string' && (
+                              ?.appImages?.appBannerImage === 'string' && (
                               <>
                                 <div className="max-h-48 space-y-4">
                                   <FileCard
                                     existingImageURL={
                                       (cData as IFeaturedStoriesConfigPage)?.app
-                                        ?.app_images?.app_banner_image
+                                        ?.appImages?.appBannerImage
                                     }
                                   />
                                 </div>
@@ -637,7 +639,7 @@ const Page = () => {
                               setAppThumbnailImage(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'app.app_images.app_thumbnail_image',
+                                  name: 'app.appImages.appThumbnailImage',
                                   type: 'file',
                                   files: newFiles
                                 }
@@ -651,14 +653,13 @@ const Page = () => {
                           />
                           <>
                             {typeof (cData as IFeaturedStoriesConfigPage)?.app
-                              ?.app_images?.app_thumbnail_image ===
-                              'string' && (
+                              ?.appImages?.appThumbnailImage === 'string' && (
                               <>
                                 <div className="max-h-48 space-y-4">
                                   <FileCard
                                     existingImageURL={
                                       (cData as IFeaturedStoriesConfigPage)?.app
-                                        ?.app_images?.app_thumbnail_image
+                                        ?.appImages?.appThumbnailImage
                                     }
                                   />
                                 </div>

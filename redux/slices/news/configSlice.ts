@@ -12,10 +12,10 @@ export type IFeaturedStoriesConfigPage = {
   metaKeyword?: string;
 
   web?: {
-    web_images: {
-      desk_banner_image?: string;
-      mob_banner_image?: string;
-      advertisement_image?: string;
+    webImages: {
+      deskBannerImage?: string;
+      mobBannerImage?: string;
+      advertisementImage?: string;
     };
     desk: {
       title: {
@@ -26,7 +26,7 @@ export type IFeaturedStoriesConfigPage = {
         en: string;
         hi: string;
       };
-      fulldescription: {
+      fullDescription: {
         en: string;
         hi: string;
       };
@@ -40,18 +40,18 @@ export type IFeaturedStoriesConfigPage = {
         en: string;
         hi: string;
       };
-      fulldescription: {
+      fullDescription: {
         en: string;
         hi: string;
       };
     };
-    advertisement_link?: string;
-    advertisement_status?: boolean;
+    advertisementLink?: string;
+    advertisementStatus?: boolean;
   };
   app?: {
-    app_images: {
-      app_banner_image?: string;
-      app_thumbnail_image?: string;
+    appImages: {
+      appBannerImage?: string;
+      appThumbnailImage?: string;
     };
     title: {
       en: string;
@@ -70,10 +70,10 @@ export type IPressReleaseConfigPage = {
   metaKeyword?: string;
 
   web?: {
-    web_images: {
-      desk_banner_image?: string;
-      mob_banner_image?: string;
-      advertisement_image?: string;
+    webImages: {
+      deskBannerImage?: string;
+      mobBannerImage?: string;
+      advertisementImage?: string;
     };
     desk: {
       title: {
@@ -84,7 +84,7 @@ export type IPressReleaseConfigPage = {
         en: string;
         hi: string;
       };
-      fulldescription: {
+      fullDescription: {
         en: string;
         hi: string;
       };
@@ -98,18 +98,18 @@ export type IPressReleaseConfigPage = {
         en: string;
         hi: string;
       };
-      fulldescription: {
+      fullDescription: {
         en: string;
         hi: string;
       };
     };
-    advertisement_link?: string;
-    advertisement_status?: boolean;
+    advertisementLink?: string;
+    advertisementStatus?: boolean;
   };
   app?: {
-    app_images: {
-      app_banner_image?: string;
-      app_thumbnail_image?: string;
+    appImages: {
+      appBannerImage?: string;
+      appThumbnailImage?: string;
     };
     title: {
       en: string;
@@ -158,19 +158,19 @@ export const addEditFeaturedStoriesConfig = createAsyncThunk<
       const clonedData = cloneDeep(data);
 
       let updatedWebContent = {};
-      if (clonedData.web?.web_images) {
+      if (clonedData.web?.webImages) {
         updatedWebContent = await processNestedFields(
-          clonedData.web.web_images || {}
+          clonedData.web.webImages || {}
         );
-        clonedData.web.web_images = updatedWebContent; // Update cloned data
+        clonedData.web.webImages = updatedWebContent; // Update cloned data
       }
 
       let updatedAppContent = {};
-      if (clonedData.app?.app_images) {
+      if (clonedData.app?.appImages) {
         updatedAppContent = await processNestedFields(
-          clonedData.app.app_images || {}
+          clonedData.app.appImages || {}
         );
-        clonedData.app.app_images = updatedAppContent; // Update cloned data
+        clonedData.app.appImages = updatedAppContent; // Update cloned data
       }
 
       const formData = new FormData();
@@ -189,7 +189,7 @@ export const addEditFeaturedStoriesConfig = createAsyncThunk<
       });
 
       let response = await fetchApi(
-        '/news/featuredstories/config/createorupdate',
+        '/featured-stories/config/create-or-update',
         {
           method: 'POST',
           body: formData
@@ -223,7 +223,7 @@ export const fetchFeaturedStories = createAsyncThunk<
     try {
       dispatch(fetchFeaturedStoriesStart());
 
-      const response = await fetchApi(`/news/featuredstories/config/get`, {
+      const response = await fetchApi(`/featured-stories/config/get`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -266,19 +266,19 @@ export const addEditPressReleaseConfig = createAsyncThunk<
       const clonedData = cloneDeep(data);
 
       let updatedWebContent = {};
-      if (clonedData.web?.web_images) {
+      if (clonedData.web?.webImages) {
         updatedWebContent = await processNestedFields(
-          clonedData.web.web_images || {}
+          clonedData.web.webImages || {}
         );
-        clonedData.web.web_images = updatedWebContent; // Update cloned data
+        clonedData.web.webImages = updatedWebContent; // Update cloned data
       }
 
       let updatedAppContent = {};
-      if (clonedData.app?.app_images) {
+      if (clonedData.app?.appImages) {
         updatedAppContent = await processNestedFields(
-          clonedData.app.app_images || {}
+          clonedData.app.appImages || {}
         );
-        clonedData.app.app_images = updatedAppContent; // Update cloned data
+        clonedData.app.appImages = updatedAppContent; // Update cloned data
       }
 
       const formData = new FormData();
@@ -296,13 +296,10 @@ export const addEditPressReleaseConfig = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi(
-        '/news/pressrelease/config/createorupdate',
-        {
-          method: 'POST',
-          body: formData
-        }
-      );
+      let response = await fetchApi('/press-release/config/create-or-update', {
+        method: 'POST',
+        body: formData
+      });
       if (response?.success) {
         dispatch(addEditPressReleaseSuccess());
         dispatch(setPressRelease(null));
@@ -331,7 +328,7 @@ export const fetchPressRelease = createAsyncThunk<
     try {
       dispatch(fetchPressReleaseStart());
 
-      const response = await fetchApi(`/news/pressrelease/config/get`, {
+      const response = await fetchApi(`/press-release/config/get`, {
         method: 'GET'
       });
       if (response?.success) {

@@ -13,7 +13,7 @@ export type IPressRelease = BaseModel & {
   metaKeyword?: string;
   active?: boolean;
   readMore?: boolean;
-  thumbnail_image?: File[] | string;
+  thumbnailImage?: File[] | string;
   web?: {
     title: {
       en?: string;
@@ -94,7 +94,7 @@ export const addEditPressReleaseList = createAsyncThunk<
         readMore: data.readMore,
         metaKeyword: data.metaKeyword,
         active: data.active,
-        thumbnail_image: data.thumbnail_image,
+        thumbnailImage: data.thumbnailImage,
         web: data.web ? JSON.stringify(data.web) : undefined,
         app: data.app ? JSON.stringify(data.app) : undefined
       };

@@ -53,6 +53,7 @@ export default function ListForm() {
     }
   }, [entityId]);
 
+  console.log('The jData FeaturedStories value is:', jData);
   useEffect(() => {
     const title = (jData as IFeaturedStories)?.title;
     if (title) {
@@ -228,7 +229,7 @@ export default function ListForm() {
                                 setThumbnailImage(newFiles[0] || null);
                                 handleInputChange({
                                   target: {
-                                    name: 'thumbnail_image',
+                                    name: 'thumbnailImage',
                                     type: 'file',
                                     files: newFiles
                                   }
@@ -242,13 +243,13 @@ export default function ListForm() {
                             />
                             <>
                               {typeof (jData as IFeaturedStories)
-                                ?.thumbnail_image === 'string' && (
+                                ?.thumbnailImage === 'string' && (
                                 <>
                                   <div className="max-h-48 space-y-4">
                                     <FileViewCard
                                       existingImageURL={
                                         (jData as IFeaturedStories)
-                                          ?.thumbnail_image
+                                          ?.thumbnailImage
                                       }
                                     />
                                   </div>

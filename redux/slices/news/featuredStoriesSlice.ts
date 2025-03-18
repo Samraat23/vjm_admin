@@ -13,7 +13,7 @@ export type IFeaturedStories = BaseModel & {
   metaKeyword?: string;
   active?: boolean;
   readMore?: boolean;
-  thumbnail_image?: File[] | string;
+  thumbnailImage?: File[] | string;
   web?: {
     title: {
       en?: string;
@@ -94,7 +94,7 @@ export const addEditFeaturedStoriesList = createAsyncThunk<
         readMore: data.readMore,
         metaKeyword: data.metaKeyword,
         active: data.active,
-        thumbnail_image: data.thumbnail_image,
+        thumbnailImage: data.thumbnailImage,
         web: data.web ? JSON.stringify(data.web) : undefined,
         app: data.app ? JSON.stringify(data.app) : undefined
       };
@@ -107,12 +107,12 @@ export const addEditFeaturedStoriesList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/news/featuredstories/create', {
+        response = await fetchApi('/featured-stories/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/news/featuredstories/update/${entityId}`, {
+        response = await fetchApi(`/featured-stories/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -156,11 +156,11 @@ export const fetchFeaturedStoriesList = createAsyncThunk<
       dispatch(fetchFeaturedStoriesListStart());
 
       const response = await fetchApi(
-        `/news/featuredstories/all?page=${page || 1}&limit=${
-          pageSize || 5
-        }&field=${field || ''}&text=${keyword || ''}&active=${
-          active || ''
-        }&exportData=${exportData || false}`,
+        `/featured-stories/all?page=${page || 1}&limit=${pageSize || 5}&field=${
+          field || ''
+        }&text=${keyword || ''}&active=${active || ''}&exportData=${
+          exportData || false
+        }`,
         { method: 'GET' }
       );
       if (response?.success) {
@@ -196,7 +196,7 @@ export const fetchSingleFeaturedStoriesList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleFeaturedStoriesListStart());
-      const response = await fetchApi(`/news/featuredstories/get/${entityId}`, {
+      const response = await fetchApi(`/featured-stories/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
