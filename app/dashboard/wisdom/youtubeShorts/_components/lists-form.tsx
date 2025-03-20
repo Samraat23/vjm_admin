@@ -39,6 +39,7 @@ import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
+import { Loader, Loader2 } from 'lucide-react';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -46,7 +47,7 @@ export default function ListForm() {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const {
-    singleYoutubeShortsState: { loading, data: cData = [] }
+    singleYoutubeShortsState: { addEditLoading, data: cData = [] }
   } = useAppSelector((state) => state.wisdom);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
 
@@ -204,7 +205,15 @@ export default function ListForm() {
                 </Card>
               </div>
 
-              <Button type="submit">Submit</Button>
+              <Button type="submit">
+                {addEditLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Submit...
+                  </>
+                ) : (
+                  'Submit'
+                )}
+              </Button>
             </form>
           </Form>
         </CardContent>

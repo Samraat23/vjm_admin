@@ -37,6 +37,7 @@ import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import CustomDropdown from '@/utils/CustomDropdown';
+import { Loader2 } from 'lucide-react';
 
 export default function PodcastAlbumForm() {
   const params = useSearchParams();
@@ -44,7 +45,7 @@ export default function PodcastAlbumForm() {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const {
-    singleWisdomPodastAlbumState: { loading, data: cData = [] },
+    singleWisdomPodastAlbumState: { addEditLoading, data: cData = [] },
     wisdomCategoryList: {
       loading: wisdomCategoryLoading,
       data: categoryList = []
@@ -657,7 +658,7 @@ export default function PodcastAlbumForm() {
                                   ?.thumbnail_image === 'string' && (
                                   <>
                                     <div className="max-h-48 space-y-4">
-                                      <FileCard
+                                      <FileViewCard
                                         existingImageURL={
                                           (cData as IWisdomPodcastAlbum)
                                             ?.thumbnail_image
@@ -1006,8 +1007,18 @@ export default function PodcastAlbumForm() {
             marginBottom: '1rem'
           }}
         >
-          <Button type="submit" onClick={() => handleSubmit()}>
-            Submit
+          <Button
+            type="submit"
+            onClick={() => handleSubmit()}
+            disabled={!!addEditLoading}
+          >
+            {addEditLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Submit...{' '}
+              </>
+            ) : (
+              'Submit'
+            )}
           </Button>
         </CardFooter>
       </Card>

@@ -4,7 +4,10 @@ import { RootState } from '../store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
 import { ITag } from './tagsSlice';
-import { processNestedFields } from '@/utils/UploadNestedFiles';
+import {
+  processNestedAWSFields,
+  processNestedFields
+} from '@/utils/UploadNestedFiles';
 
 export type IWisdomCategory = BaseModel & {
   name?: string;
@@ -86,7 +89,7 @@ export type IWisdom = BaseModel & {
     thumbnail_image?: string;
     jaago_link?: string;
   };
-  quotes_content: 'text' | 'image';
+  quotes_content?: 'text' | 'image';
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
@@ -410,6 +413,7 @@ const initialState = {
   } as PaginationState<IYoutubeShorts[]>,
   singleYoutubeShortsState: {
     data: null,
+    addEditLoading: null,
     loading: null,
     error: null
   } as BaseState<IYoutubeShorts | null>
@@ -436,11 +440,11 @@ export const fetchYoutubeShortsList = createAsyncThunk<
       dispatch(fetchYoutubeShortsListStart());
 
       const response = await fetchApi(
-        `/wisdom/youtubeShorts/all?page=${page || 1}&limit=${
-          pageSize || 10
-        }&field=${field || ''}&text=${keyword || ''}&active=${
-          active || ''
-        }&exportData=${exportData || false}`,
+        `/youtube-short/all?page=${page || 1}&limit=${pageSize || 10}&field=${
+          field || ''
+        }&text=${keyword || ''}&active=${active || ''}&exportData=${
+          exportData || false
+        }`,
         { method: 'GET' }
       );
 
@@ -506,12 +510,12 @@ export const addEditYoutubeShorts = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/wisdom/youtubeShorts/create', {
+        response = await fetchApi('/youtube-short/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/wisdom/youtubeShorts/update/${entityId}`, {
+        response = await fetchApi(`/youtube-short/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -543,7 +547,7 @@ export const fetchSingleYoutubeShorts = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleYoutubeShortsStart());
-      const response = await fetchApi(`/wisdom/youtubeShorts/get/${entityId}`, {
+      const response = await fetchApi(`/youtube-short/get/${entityId}`, {
         method: 'GET'
       });
 
@@ -738,25 +742,25 @@ export const addEditWisdomList = createAsyncThunk<
       // Process nested fields for general_prayer_content and jaago_content
       let updatedGeneralPrayerContent = {};
       if (data.general_prayer_content) {
-        updatedGeneralPrayerContent = await processNestedFields(
+        updatedGeneralPrayerContent = await processNestedAWSFields(
           data.general_prayer_content || {}
         );
       }
       let updatedJaagoContent = {};
       if (data.jaago_content) {
-        updatedJaagoContent = await processNestedFields(
+        updatedJaagoContent = await processNestedAWSFields(
           data.jaago_content || {}
         );
       }
 
       let updatedWebContent = {};
       if (data?.web) {
-        updatedWebContent = await processNestedFields(data?.web || {});
+        updatedWebContent = await processNestedAWSFields(data?.web || {});
       }
 
       let updatedAppContent = {};
       if (data?.app) {
-        updatedAppContent = await processNestedFields(data?.app || {});
+        updatedAppContent = await processNestedAWSFields(data?.app || {});
       }
 
       const formData = new FormData();
@@ -935,7 +939,7 @@ export const fetchWisdomPodcastAlbumList = createAsyncThunk<
 
       dispatch(fetchWisdomPodcastAlbumListStart());
       const response = await fetchApi(
-        `/wisdom/podcast/album/all?page=${page}&limit=${pageSize}&field=${
+        `/podcast-album/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -1020,12 +1024,12 @@ export const addEditWisdomPodcastAlbumList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/wisdom/podcast/album/create', {
+        response = await fetchApi('/podcast-album/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/wisdom/podcast/album/update/${entityId}`, {
+        response = await fetchApi(`/podcast-album/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -1057,7 +1061,7 @@ export const fetchSingleWisdomPodcastAlbum = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleWisdomPodcastAlbumStart());
-      const response = await fetchApi(`/wisdom/podcast/album/get/${entityId}`, {
+      const response = await fetchApi(`/podcast-album/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -1102,7 +1106,7 @@ export const addEditWisdomPodcastEpisodeList = createAsyncThunk<
       // Process nested fields for Episode Content
       let updatedEpisodeContent = {};
       if (data.episodeContent) {
-        updatedEpisodeContent = await processNestedFields(
+        updatedEpisodeContent = await processNestedAWSFields(
           data.episodeContent || {}
         );
       }
@@ -1145,18 +1149,15 @@ export const addEditWisdomPodcastEpisodeList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/wisdom/podcast/album/list/create', {
+        response = await fetchApi('/podcast-episode/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(
-          `/wisdom/podcast/album/episode/update/${entityId}`,
-          {
-            method: 'PUT',
-            body: formData
-          }
-        );
+        response = await fetchApi(`/podcast-episode/update/${entityId}`, {
+          method: 'PUT',
+          body: formData
+        });
       }
 
       if (response?.success) {
@@ -1196,7 +1197,7 @@ export const fetchWisdomPodcastEpisodeList = createAsyncThunk<
 
       dispatch(fetchWisdomPodcastEpisodeListStart());
       const response = await fetchApi(
-        `/wisdom/podcast/album/list/all?page=${page}&limit=${pageSize}&field=${
+        `/podcast-episode/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -1238,12 +1239,9 @@ export const fetchSingleWisdomPodcastEpisodeList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleWisdomPodcastEpisodeStart());
-      const response = await fetchApi(
-        `/wisdom/podcast/album/list/get/${entityId}`,
-        {
-          method: 'GET'
-        }
-      );
+      const response = await fetchApi(`/podcast-episode/get/${entityId}`, {
+        method: 'GET'
+      });
       if (response?.success) {
         dispatch(fetchSingleWisdomPodcastEpisodeSuccess(response.listData));
         return response;
@@ -1296,18 +1294,18 @@ const wisdomSlice = createSlice({
       state.singleYoutubeShortsState.error = action.payload;
     },
     addEditYoutubeShortsStart(state) {
-      state.singleYoutubeShortsState.loading = true;
+      state.singleYoutubeShortsState.addEditLoading = true;
       state.singleYoutubeShortsState.error = null;
     },
     setYoutubeShortsData(state, action) {
       state.singleYoutubeShortsState.data = action.payload;
     },
     addEditYoutubeShortsSuccess(state) {
-      state.singleYoutubeShortsState.loading = false;
+      state.singleYoutubeShortsState.addEditLoading = false;
       state.singleYoutubeShortsState.error = null;
     },
     addEditYoutubeShortsFailure(state, action) {
-      state.singleYoutubeShortsState.loading = false;
+      state.singleYoutubeShortsState.addEditLoading = false;
       state.singleYoutubeShortsState.error = action.payload;
     },
     updateYoutubeShortsData(state, action) {
@@ -1476,15 +1474,15 @@ const wisdomSlice = createSlice({
       state.singleWisdomPodastAlbumState.error = action.payload;
     },
     addEditWisdomPodcastAlbumStart(state) {
-      state.singleWisdomPodastAlbumState.loading = true;
+      state.singleWisdomPodastAlbumState.addEditLoading = true;
       state.singleWisdomPodastAlbumState.error = null;
     },
     addEditWisdomPodcastAlbumSuccess(state) {
-      state.singleWisdomPodastAlbumState.loading = false;
+      state.singleWisdomPodastAlbumState.addEditLoading = false;
       state.singleWisdomPodastAlbumState.error = null;
     },
     addEditWisdomPodcastAlbumFailure(state, action) {
-      state.singleWisdomPodastAlbumState.loading = false;
+      state.singleWisdomPodastAlbumState.addEditLoading = false;
       state.singleWisdomPodastAlbumState.error = action.payload;
     },
     setWisdomPodcastAlbumData(state, action) {
@@ -1525,15 +1523,15 @@ const wisdomSlice = createSlice({
       }
     },
     addEditWisdomPodcastEpisodeStart(state) {
-      state.singleWisdomPodcastEpisode.loading = true;
+      state.singleWisdomPodcastEpisode.addEditLoading = true;
       state.singleWisdomPodcastEpisode.error = null;
     },
     addEditWisdomPodcastEpisodeSuccess(state) {
-      state.singleWisdomPodcastEpisode.loading = false;
+      state.singleWisdomPodcastEpisode.addEditLoading = false;
       state.singleWisdomPodcastEpisode.error = null;
     },
     addEditWisdomPodcastEpisodeFailure(state, action) {
-      state.singleWisdomPodcastEpisode.loading = false;
+      state.singleWisdomPodcastEpisode.addEditLoading = false;
       state.singleWisdomPodcastEpisode.error = action.payload;
     },
     fetchWisdomPodcastEpisodeListStart(state) {

@@ -40,6 +40,7 @@ import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
+import { Loader2 } from 'lucide-react';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -50,7 +51,7 @@ export default function ListForm() {
     singleWisdomCategoryState: { data: cData = [] },
     wisdomCategoryList: { data: categoryList = [] },
     wisdomPodcastAlbumList: { data: podcastAlbumList = [] },
-    singleWisdomPodcastEpisode: { data: wData }
+    singleWisdomPodcastEpisode: { addEditLoading, data: wData }
   } = useAppSelector((state) => state.wisdom);
 
   const {
@@ -1110,8 +1111,19 @@ export default function ListForm() {
             marginBottom: '1rem'
           }}
         >
-          <Button type="submit" onClick={() => handleSubmit()}>
-            Submit
+          <Button
+            type="submit"
+            onClick={() => handleSubmit()}
+            disabled={!!addEditLoading}
+          >
+            {addEditLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Submit...
+              </>
+            ) : (
+              'Submit'
+            )}
           </Button>
         </CardFooter>
       </Card>
