@@ -4,7 +4,7 @@ import { fetchApi } from '@/services/utlis/fetchApi';
 import cloneDeep from 'lodash/cloneDeep';
 import { BaseState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
-import { processNestedFields } from '@/utils/UploadNestedFiles';
+import { processNestedAWSFields } from '@/utils/UploadNestedFiles';
 // Define the type for the Wisdom Config Page schema
 export type IWisdomConfigPage = {
   metaTitle?: string;
@@ -289,6 +289,7 @@ const initialState = {
   } as BaseState<IWisdomPodcastConfigPage | null>
 };
 
+// wisdom page slice
 export const addEditWisdomConfigPage = createAsyncThunk<
   any,
   null,
@@ -313,7 +314,7 @@ export const addEditWisdomConfigPage = createAsyncThunk<
 
       let updatedWebContent = {};
       if (clonedData.web?.web_images) {
-        updatedWebContent = await processNestedFields(
+        updatedWebContent = await processNestedAWSFields(
           clonedData.web.web_images || {}
         );
 
@@ -322,7 +323,7 @@ export const addEditWisdomConfigPage = createAsyncThunk<
 
       let updatedAppContent = {};
       if (clonedData.app?.app_images) {
-        updatedAppContent = await processNestedFields(
+        updatedAppContent = await processNestedAWSFields(
           clonedData.app.app_images || {}
         );
 
@@ -344,7 +345,7 @@ export const addEditWisdomConfigPage = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/config/createorupdatewisdompage', {
+      let response = await fetchApi('/wisdom-page/create-or-update', {
         method: 'POST',
         body: formData
       });
@@ -375,7 +376,7 @@ export const fetchWisdomConfigPage = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchWisdomConfigPageStart());
-      const response = await fetchApi(`/config/getwisdompageconfig`, {
+      const response = await fetchApi(`/wisdom-page/get`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -394,6 +395,7 @@ export const fetchWisdomConfigPage = createAsyncThunk<
   }
 );
 
+//wisdom prayer slice
 export const addEditWisdomConfigPrayer = createAsyncThunk<
   any,
   null,
@@ -419,7 +421,7 @@ export const addEditWisdomConfigPrayer = createAsyncThunk<
 
       let updatedWebContent = {};
       if (clonedData.web?.web_images) {
-        updatedWebContent = await processNestedFields(
+        updatedWebContent = await processNestedAWSFields(
           clonedData.web.web_images || {}
         );
 
@@ -428,7 +430,7 @@ export const addEditWisdomConfigPrayer = createAsyncThunk<
 
       let updatedAppContent = {};
       if (clonedData.app?.app_images) {
-        updatedAppContent = await processNestedFields(
+        updatedAppContent = await processNestedAWSFields(
           clonedData.app.app_images || {}
         );
 
@@ -450,7 +452,7 @@ export const addEditWisdomConfigPrayer = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/config/createorupdatewisdomprayer', {
+      let response = await fetchApi('/wisdom-prayer/create-or-update', {
         method: 'POST',
         body: formData
       });
@@ -481,7 +483,7 @@ export const fetchWisdomConfigPrayer = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchWisdomConfigPrayerStart());
-      const response = await fetchApi(`/config/getwisdomprayerconfig`, {
+      const response = await fetchApi(`/wisdom-prayer/get`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -500,6 +502,7 @@ export const fetchWisdomConfigPrayer = createAsyncThunk<
   }
 );
 
+//wisdom detail  slice
 export const addEditWisdomConfigDetails = createAsyncThunk<
   any,
   null,
@@ -525,7 +528,7 @@ export const addEditWisdomConfigDetails = createAsyncThunk<
 
       let updatedWebContent = {};
       if (clonedData.web?.web_images) {
-        updatedWebContent = await processNestedFields(
+        updatedWebContent = await processNestedAWSFields(
           clonedData.web.web_images || {}
         );
 
@@ -534,7 +537,7 @@ export const addEditWisdomConfigDetails = createAsyncThunk<
 
       let updatedAppContent = {};
       if (clonedData.app?.app_images) {
-        updatedAppContent = await processNestedFields(
+        updatedAppContent = await processNestedAWSFields(
           clonedData.app.app_images || {}
         );
 
@@ -606,6 +609,7 @@ export const fetchWisdomConfigDetails = createAsyncThunk<
   }
 );
 
+//wisdom category slice
 export const addEditWisdomConfigCategory = createAsyncThunk<
   any,
   null,
@@ -631,7 +635,7 @@ export const addEditWisdomConfigCategory = createAsyncThunk<
 
       let updatedWebContent = {};
       if (clonedData.web?.web_images) {
-        updatedWebContent = await processNestedFields(
+        updatedWebContent = await processNestedAWSFields(
           clonedData.web.web_images || {}
         );
 
@@ -640,7 +644,7 @@ export const addEditWisdomConfigCategory = createAsyncThunk<
 
       let updatedAppContent = {};
       if (clonedData.app?.app_images) {
-        updatedAppContent = await processNestedFields(
+        updatedAppContent = await processNestedAWSFields(
           clonedData.app.app_images || {}
         );
 
@@ -740,7 +744,7 @@ export const addEditWisdomPodcastConfigPage = createAsyncThunk<
 
       let updatedWebContent = {};
       if (clonedData.web?.web_images) {
-        updatedWebContent = await processNestedFields(
+        updatedWebContent = await processNestedAWSFields(
           clonedData.web.web_images || {}
         );
 
@@ -749,7 +753,7 @@ export const addEditWisdomPodcastConfigPage = createAsyncThunk<
 
       let updatedAppContent = {};
       if (clonedData.app?.app_images) {
-        updatedAppContent = await processNestedFields(
+        updatedAppContent = await processNestedAWSFields(
           clonedData.app.app_images || {}
         );
 
@@ -771,13 +775,10 @@ export const addEditWisdomPodcastConfigPage = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi(
-        '/config/createorupdatewisdompodcastconfig',
-        {
-          method: 'POST',
-          body: formData
-        }
-      );
+      let response = await fetchApi('/wisdom-podcast-page/create-or-update', {
+        method: 'POST',
+        body: formData
+      });
       if (response?.success) {
         dispatch(addEditWisdomPodcastConfigPageSuccess());
         dispatch(setWisdomPodcastConfigPage(null));
@@ -805,7 +806,7 @@ export const fetchWisdomPodcastConfigPage = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchWisdomPodcastConfigPageStart());
-      const response = await fetchApi(`/config/getwisdompodcastconfig`, {
+      const response = await fetchApi(`/wisdom-podcast-page/get`, {
         method: 'GET'
       });
       if (response?.success) {
