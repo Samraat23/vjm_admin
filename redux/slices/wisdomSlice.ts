@@ -338,6 +338,7 @@ const initialState = {
   singleWisdomCategoryState: {
     data: null,
     loading: null,
+    addEditLoading: null,
     error: null
   } as BaseState<IWisdomCategory | null>,
   currentWisdomCategoryState: {
@@ -359,6 +360,7 @@ const initialState = {
   singleWisdomListState: {
     data: null,
     loading: null,
+    addEditLoading: null,
     error: null
   } as BaseState<IWisdom | null>,
 
@@ -375,6 +377,7 @@ const initialState = {
   singleWisdomPodastAlbumState: {
     data: null,
     loading: null,
+    addEditLoading: null,
     error: null
   } as BaseState<IWisdomPodcastAlbum | null>,
 
@@ -391,6 +394,7 @@ const initialState = {
   singleWisdomPodcastEpisode: {
     data: null,
     loading: null,
+    addEditLoading: null,
     error: null
   } as BaseState<IWisdomPodcastEpisode | null>,
 
@@ -579,7 +583,7 @@ export const fetchWisdomCategoryList = createAsyncThunk<
         input || {};
       dispatch(fetchWisdomCategoryListStart());
       const response = await fetchApi(
-        `/wisdom/category/all?page=${page}&limit=${pageSize}&field=${
+        `/wisdom-category/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -654,12 +658,12 @@ export const addEditWisdomCategory = createAsyncThunk<
 
     let response;
     if (!entityId) {
-      response = await fetchApi('/wisdom/category/create', {
+      response = await fetchApi('/wisdom-category/create', {
         method: 'POST',
         body: formData
       });
     } else {
-      response = await fetchApi(`/wisdom/category/update/${entityId}`, {
+      response = await fetchApi(`/wisdom-category/update/${entityId}`, {
         method: 'PUT',
         body: formData
       });
@@ -690,7 +694,7 @@ export const fetchSingleWisdomCategory = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleWisdomCategoryStart());
-      const response = await fetchApi(`/wisdom/category/get/${entityId}`, {
+      const response = await fetchApi(`/wisdom-category/get/${entityId}`, {
         method: 'GET'
       });
 
@@ -799,12 +803,12 @@ export const addEditWisdomList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/wisdom/list/create', {
+        response = await fetchApi('/wisdom-list/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/wisdom/list/update/${entityId}`, {
+        response = await fetchApi(`/wisdom-list/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -847,7 +851,7 @@ export const fetchWisdomList = createAsyncThunk<
 
       dispatch(fetchWisdomListStart());
       const response = await fetchApi(
-        `/wisdom/list/all?page=${page}&limit=${pageSize}&field=${
+        `/wisdom-list/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -889,7 +893,7 @@ export const fetchSingleWisdomList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleWisdomCategoryStart());
-      const response = await fetchApi(`/wisdom/list/get/${entityId}`, {
+      const response = await fetchApi(`/wisdom-list/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -1355,15 +1359,15 @@ const wisdomSlice = createSlice({
       state.singleWisdomCategoryState.error = action.payload;
     },
     addEditWisdomCategoryStart(state) {
-      state.singleWisdomCategoryState.loading = true;
+      state.singleWisdomCategoryState.addEditLoading = true;
       state.singleWisdomCategoryState.error = null;
     },
     addEditWisdomCategorySuccess(state) {
-      state.singleWisdomCategoryState.loading = false;
+      state.singleWisdomCategoryState.addEditLoading = false;
       state.singleWisdomCategoryState.error = null;
     },
     addEditWisdomCategoryFailure(state, action) {
-      state.singleWisdomCategoryState.loading = false;
+      state.singleWisdomCategoryState.addEditLoading = false;
       state.singleWisdomCategoryState.error = action.payload;
     },
     setWisdomCategoryData(state, action) {
@@ -1404,15 +1408,15 @@ const wisdomSlice = createSlice({
       }
     },
     addEditWisdomListStart(state) {
-      state.singleWisdomListState.loading = true;
+      state.singleWisdomListState.addEditLoading = true;
       state.singleWisdomListState.error = null;
     },
     addEditWisdomListSuccess(state) {
-      state.singleWisdomListState.loading = false;
+      state.singleWisdomListState.addEditLoading = false;
       state.singleWisdomListState.error = null;
     },
     addEditWisdomListFailure(state, action) {
-      state.singleWisdomListState.loading = false;
+      state.singleWisdomListState.addEditLoading = false;
       state.singleWisdomListState.error = action.payload;
     },
     fetchWisdomListStart(state) {
