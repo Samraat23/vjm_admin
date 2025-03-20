@@ -559,7 +559,7 @@ export const addEditWisdomConfigDetails = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/config/createorupdatewisdomdetails', {
+      let response = await fetchApi('/wisdom-detail/create-or-update', {
         method: 'POST',
         body: formData
       });
@@ -590,7 +590,7 @@ export const fetchWisdomConfigDetails = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchWisdomConfigDetailsStart());
-      const response = await fetchApi(`/config/getwisdomdetailsconfig`, {
+      const response = await fetchApi(`/wisdom-detail/get`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -666,7 +666,7 @@ export const addEditWisdomConfigCategory = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/config/createorupdatewisdomcategory', {
+      let response = await fetchApi('/wisdom-category/create-or-update', {
         method: 'POST',
         body: formData
       });
@@ -697,7 +697,7 @@ export const fetchWisdomConfigCategory = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchWisdomConfigCategoryStart());
-      const response = await fetchApi(`/config/getwisdomcategoryconfig`, {
+      const response = await fetchApi(`/wisdom-category/get`, {
         method: 'GET'
       });
 
