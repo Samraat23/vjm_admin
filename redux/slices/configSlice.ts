@@ -666,7 +666,7 @@ export const addEditWisdomConfigCategory = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/wisdom-category/create-or-update', {
+      let response = await fetchApi('/wisdom-category-page/create-or-update', {
         method: 'POST',
         body: formData
       });
@@ -697,7 +697,7 @@ export const fetchWisdomConfigCategory = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchWisdomConfigCategoryStart());
-      const response = await fetchApi(`/wisdom-category/get`, {
+      const response = await fetchApi(`/wisdom-category-page/get`, {
         method: 'GET'
       });
 
