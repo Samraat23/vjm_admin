@@ -39,6 +39,7 @@ import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
+import { Loader2 } from 'lucide-react';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -46,7 +47,7 @@ export default function ListForm() {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const {
-    singleAuthorState: { loading, data: cData = [] }
+    singleAuthorState: { addEditLoading, data: cData = [] }
   } = useAppSelector((state) => state.author);
   const [bannerImage, setBannerImage] = React.useState<File | null>(null);
   const [authorImage, setAuthorImage] = React.useState<File | null>(null);
@@ -334,8 +335,16 @@ export default function ListForm() {
                   </TabsContent>
                 </Tabs>
               </div>
-
-              <Button type="submit">Submit</Button>
+              <Button type="submit">
+                {addEditLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Sumbit...
+                  </>
+                ) : (
+                  'Submit'
+                )}
+              </Button>
             </form>
           </Form>
         </CardContent>

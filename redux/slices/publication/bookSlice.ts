@@ -3,7 +3,7 @@ import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
-import { processNestedFields, uploadFile } from '@/utils/UploadNestedFiles';
+import { processNestedFields, uploadAWSFile } from '@/utils/UploadNestedFiles';
 import { RootState } from '@/redux/store';
 import { ITag } from '../tagsSlice';
 import { IAuthor } from './authorSlice';
@@ -94,6 +94,7 @@ const initialState = {
   } as PaginationState<IBook[]>,
   singleBookListState: {
     data: null,
+    addEditLoading: null,
     loading: null,
     error: null
   } as BaseState<IBook | null>
@@ -126,7 +127,7 @@ export const addEditBookList = createAsyncThunk<
       const newFiles = (data.other_images || []).filter(
         (item: any) => item instanceof File
       ); // Identify new files
-      const uploadedUrls = await Promise.all(newFiles.map(uploadFile));
+      const uploadedUrls = await Promise.all(newFiles.map(uploadAWSFile));
       const updatedOtherImages = [...existingUrls, ...uploadedUrls];
 
       const formData = new FormData();
@@ -182,12 +183,12 @@ export const addEditBookList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/publication/book/create', {
+        response = await fetchApi('/book/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/publication/book/update/${entityId}`, {
+        response = await fetchApi(`/book/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -230,7 +231,7 @@ export const fetchBookList = createAsyncThunk<
 
       dispatch(fetchBookListStart());
       const response = await fetchApi(
-        `/publication/book/all?page=${page || 1}&limit=${pageSize || 5}&field=${
+        `/book/all?page=${page || 1}&limit=${pageSize || 5}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -271,7 +272,7 @@ export const fetchSingleBookList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleWisdomListStart());
-      const response = await fetchApi(`/publication/book/get/${entityId}`, {
+      const response = await fetchApi(`/book/get/${entityId}`, {
         method: 'GET'
       });
 
@@ -314,15 +315,15 @@ const bookSlice = createSlice({
       }
     },
     addEditBookListStart(state) {
-      state.singleBookListState.loading = true;
+      state.singleBookListState.addEditLoading = true;
       state.singleBookListState.error = null;
     },
     addEditBookListSuccess(state) {
-      state.singleBookListState.loading = false;
+      state.singleBookListState.addEditLoading = false;
       state.singleBookListState.error = null;
     },
     addEditBookListFailure(state, action) {
-      state.singleBookListState.loading = false;
+      state.singleBookListState.addEditLoading = false;
       state.singleBookListState.error = action.payload;
     },
     fetchBookListStart(state) {

@@ -35,6 +35,7 @@ import { toast } from 'sonner';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { debounce } from 'lodash';
 import CustomReactSelect from '@/utils/CustomReactSelect';
+import { Loader2 } from 'lucide-react';
 
 export default function CategoryForm() {
   const params = useSearchParams();
@@ -42,7 +43,7 @@ export default function CategoryForm() {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const {
-    singlePublicationCategoryState: { loading, data: cData = [] }
+    singlePublicationCategoryState: { addEditLoading, data: cData = [] }
   } = useAppSelector((state) => state.publicationcategory);
   const [files, setFiles] = React.useState<File[]>([]);
   const [bannerImage, setBannerImage] = React.useState<File | null>(null);
@@ -386,7 +387,7 @@ export default function CategoryForm() {
                                   ?.thumbnail_image === 'string' && (
                                   <>
                                     <div className="max-h-48 space-y-4">
-                                      <FileCard
+                                      <FileViewCard
                                         existingImageURL={
                                           (cData as IPublicationCategory)
                                             ?.thumbnail_image
@@ -737,8 +738,19 @@ export default function CategoryForm() {
             marginBottom: '1rem'
           }}
         >
-          <Button type="submit" onClick={() => handleSubmit()}>
-            Submit
+          <Button
+            type="submit"
+            onClick={() => handleSubmit()}
+            disabled={!!addEditLoading}
+          >
+            {addEditLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Sumbit...
+              </>
+            ) : (
+              'Submit'
+            )}
           </Button>
         </CardFooter>
       </Card>

@@ -13,8 +13,8 @@ export type IAuthor = {
   name: string;
   slug: string;
   title: {
-    en: String;
-    hi: String;
+    en: string;
+    hi: string;
   };
   banner_image: string;
   thumbnail_image: string;
@@ -36,6 +36,7 @@ const initialState = {
   singleAuthorState: {
     data: null,
     loading: null,
+    addEditLoading: null,
     error: null
   } as BaseState<IAuthor | null>
 };
@@ -60,11 +61,11 @@ export const fetchAuthorList = createAsyncThunk<
       dispatch(fetchAuthorListStart());
 
       const response = await fetchApi(
-        `/publication/author/all?page=${page || 1}&limit=${
-          pageSize || 10
-        }&field=${field || ''}&text=${keyword || ''}&active=${
-          active || ''
-        }&exportData=${exportData || false}`,
+        `/author/all?page=${page || 1}&limit=${pageSize || 10}&field=${
+          field || ''
+        }&text=${keyword || ''}&active=${active || ''}&exportData=${
+          exportData || false
+        }`,
         { method: 'GET' }
       );
 
@@ -127,12 +128,12 @@ export const addEditAuthor = createAsyncThunk<
     });
     let response;
     if (!entityId) {
-      response = await fetchApi('/publication/author/create', {
+      response = await fetchApi('/author/create', {
         method: 'POST',
         body: formData
       });
     } else {
-      response = await fetchApi(`/publication/author/update/${entityId}`, {
+      response = await fetchApi(`/author/update/${entityId}`, {
         method: 'PUT',
         body: formData
       });
@@ -163,7 +164,7 @@ export const fetchSingleAuthor = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleAuthorStart());
-      const response = await fetchApi(`/publication/author/get/${entityId}`, {
+      const response = await fetchApi(`/author/get/${entityId}`, {
         method: 'GET'
       });
 
@@ -219,18 +220,18 @@ const authorSlice = createSlice({
       state.singleAuthorState.error = action.payload;
     },
     addEditAuthorStart(state) {
-      state.singleAuthorState.loading = true;
+      state.singleAuthorState.addEditLoading = true;
       state.singleAuthorState.error = null;
     },
     setAuthorData(state, action) {
       state.singleAuthorState.data = action.payload;
     },
     addEditAuthorSuccess(state) {
-      state.singleAuthorState.loading = false;
+      state.singleAuthorState.addEditLoading = false;
       state.singleAuthorState.error = null;
     },
     addEditAuthorFailure(state, action) {
-      state.singleAuthorState.loading = false;
+      state.singleAuthorState.addEditLoading = false;
       state.singleAuthorState.error = action.payload;
     },
     updateAuthorData(state, action) {

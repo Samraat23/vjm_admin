@@ -40,7 +40,7 @@ import {
 import { fetchPublicationCategoryList } from '@/redux/slices/publication/categorySlice';
 import { fetchAuthorList } from '@/redux/slices/publication/authorSlice';
 import { fetchPublisherList } from '@/redux/slices/publication/publisherSlice';
-import { X } from 'lucide-react';
+import { Loader2, X } from 'lucide-react';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -49,7 +49,7 @@ export default function ListForm() {
   const router = useRouter(); // Ref for file input
 
   const {
-    singleEnewsListState: { data: bData }
+    singleEnewsListState: { addEditLoading, data: bData }
   } = useAppSelector((state) => state.enews);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
   const [downloadFile, setDownloadFile] = React.useState<File | null>(null);
@@ -450,8 +450,19 @@ export default function ListForm() {
             marginBottom: '1rem'
           }}
         >
-          <Button type="submit" onClick={(e: any) => handleSubmit(e)}>
-            Submit
+          <Button
+            type="submit"
+            onClick={(e: any) => handleSubmit(e)}
+            disabled={!!addEditLoading}
+          >
+            {addEditLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Submit...
+              </>
+            ) : (
+              'Submit'
+            )}
           </Button>
         </CardFooter>
       </Card>

@@ -61,6 +61,7 @@ const initialState = {
   } as PaginationState<IPublicationCategory[]>,
   singlePublicationCategoryState: {
     data: null,
+    addEditLoading: null,
     loading: null,
     error: null
   } as BaseState<IPublicationCategory | null>,
@@ -90,7 +91,7 @@ export const fetchPublicationCategoryList = createAsyncThunk<
         input || {};
       dispatch(fetchPublicationCategoryListStart());
       const response = await fetchApi(
-        `/publication/category/all?page=${page}&limit=${pageSize}&field=${
+        `/publication-category/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -168,12 +169,12 @@ export const addEditPublicationCategory = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/publication/category/create', {
+        response = await fetchApi('/publication-category/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/publication/category/update/${entityId}`, {
+        response = await fetchApi(`/publication-category/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -205,7 +206,7 @@ export const fetchSinglePublicationCategory = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePublicationCategoryStart());
-      const response = await fetchApi(`/publication/category/get/${entityId}`, {
+      const response = await fetchApi(`/publication-category/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -260,15 +261,15 @@ const publicationSlice = createSlice({
       state.singlePublicationCategoryState.error = action.payload;
     },
     addEditPublicationCategoryStart(state) {
-      state.singlePublicationCategoryState.loading = true;
+      state.singlePublicationCategoryState.addEditLoading = true;
       state.singlePublicationCategoryState.error = null;
     },
     addEditPublicationCategorySuccess(state) {
-      state.singlePublicationCategoryState.loading = false;
+      state.singlePublicationCategoryState.addEditLoading = false;
       state.singlePublicationCategoryState.error = null;
     },
     addEditPublicationCategoryFailure(state, action) {
-      state.singlePublicationCategoryState.loading = false;
+      state.singlePublicationCategoryState.addEditLoading = false;
       state.singlePublicationCategoryState.error = action.payload;
     },
     setPublicationCategoryData(state, action) {

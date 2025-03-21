@@ -30,6 +30,7 @@ const initialState = {
   } as PaginationState<IPublisher[]>,
   singlePublisherState: {
     data: null,
+    addEditLoading: null,
     loading: null,
     error: null
   } as BaseState<IPublisher | null>,
@@ -60,11 +61,11 @@ export const fetchPublisherList = createAsyncThunk<
 
       dispatch(fetchPublisherStart());
       const response = await fetchApi(
-        `/publication/publisher/all?page=${page || 1}&limit=${
-          pageSize || 10
-        }&text=${keyword || ''}&field=${field || ''}&active=${
-          active || ''
-        }&exportData=${exportData || false}`,
+        `/publisher/all?page=${page || 1}&limit=${pageSize || 10}&text=${
+          keyword || ''
+        }&field=${field || ''}&active=${active || ''}&exportData=${
+          exportData || false
+        }`,
         { method: 'GET' }
       );
       // Check if the API response is valid and has the expected data
@@ -128,12 +129,12 @@ export const addEditPublisher = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/publication/publisher/new', {
+        response = await fetchApi('/publisher/new', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/publication/publisher/update/${entityId}`, {
+        response = await fetchApi(`/publisher/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -164,12 +165,9 @@ export const fetchSinglePublisher = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePublisherStart());
-      const response = await fetchApi(
-        `/publication/publisher/single/${entityId}`,
-        {
-          method: 'GET'
-        }
-      );
+      const response = await fetchApi(`/publisher/single/${entityId}`, {
+        method: 'GET'
+      });
       if (response?.success) {
         dispatch(fetchSinglePublisherSuccess(response?.publisherdata));
         return response;
@@ -193,7 +191,7 @@ export const deletePublisher = createAsyncThunk<
 >('publisher/delete', async (id, { dispatch }) => {
   dispatch(deletePublisherStart());
   try {
-    const response = await fetchApi(`/publication/publisher/delete/${id}`, {
+    const response = await fetchApi(`/publisher/delete/${id}`, {
       method: 'DELETE'
     });
     if (response.success) {
@@ -241,28 +239,25 @@ const publisherSlice = createSlice({
     },
     updatePublisherData(state, action) {
       const oldData = state.singlePublisherState.data;
-
       const keyFirst = Object.keys(action.payload)[0];
-
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };
         setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
-
         state.singlePublisherState.data = newData;
       } else {
         state.singlePublisherState.data = { ...oldData, ...action.payload };
       }
     },
     addEditPublisherStart(state) {
-      state.singlePublisherState.loading = true;
+      state.singlePublisherState.addEditLoading = true;
       state.singlePublisherState.error = null;
     },
     addEditPublisherSuccess(state) {
-      state.singlePublisherState.loading = false;
+      state.singlePublisherState.addEditLoading = false;
       state.singlePublisherState.error = null;
     },
     addEditPublisherFailure(state, action) {
-      state.singlePublisherState.loading = false;
+      state.singlePublisherState.addEditLoading = false;
       state.singlePublisherState.error = action.payload;
     },
     fetchSinglePublisherStart(state) {

@@ -47,6 +47,7 @@ const initialState = {
   } as PaginationState<IEnews[]>,
   singleEnewsListState: {
     data: null,
+    addEditLoading: null,
     loading: null,
     error: null
   } as BaseState<IEnews | null>
@@ -92,12 +93,12 @@ export const addEditEnewsList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/publication/enews/create', {
+        response = await fetchApi('/enews-list/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/publication/enews/update/${entityId}`, {
+        response = await fetchApi(`/enews-list/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -140,11 +141,11 @@ export const fetchEnewsList = createAsyncThunk<
 
       dispatch(fetchEnewsListStart());
       const response = await fetchApi(
-        `/publication/enews/all?page=${page || 1}&limit=${
-          pageSize || 5
-        }&field=${field || ''}&text=${keyword || ''}&active=${
-          active || ''
-        }&exportData=${exportData || false}`,
+        `/enews-list/all?page=${page || 1}&limit=${pageSize || 5}&field=${
+          field || ''
+        }&text=${keyword || ''}&active=${active || ''}&exportData=${
+          exportData || false
+        }`,
         { method: 'GET' }
       );
       if (response?.success) {
@@ -181,7 +182,7 @@ export const fetchSingleEnewsList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleWisdomListStart());
-      const response = await fetchApi(`/publication/enews/get/${entityId}`, {
+      const response = await fetchApi(`/enews-list/get/${entityId}`, {
         method: 'GET'
       });
 
@@ -224,15 +225,15 @@ const enewsSlice = createSlice({
       }
     },
     addEditEnewsListStart(state) {
-      state.singleEnewsListState.loading = true;
+      state.singleEnewsListState.addEditLoading = true;
       state.singleEnewsListState.error = null;
     },
     addEditEnewsListSuccess(state) {
-      state.singleEnewsListState.loading = false;
+      state.singleEnewsListState.addEditLoading = false;
       state.singleEnewsListState.error = null;
     },
     addEditEnewsListFailure(state, action) {
-      state.singleEnewsListState.loading = false;
+      state.singleEnewsListState.addEditLoading = false;
       state.singleEnewsListState.error = action.payload;
     },
     fetchEnewsListStart(state) {

@@ -31,6 +31,7 @@ import {
   IJeevanSanchetna,
   updateJeevanSanchetnaListData
 } from '@/redux/slices/publication/jeevanSanchetnaSlice';
+import { Loader2 } from 'lucide-react';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -39,7 +40,7 @@ export default function ListForm() {
   const router = useRouter(); // Ref for file input
 
   const {
-    singleJeevanSanchetnaState: { data: jData }
+    singleJeevanSanchetnaState: { addEditLoading, data: jData }
   } = useAppSelector((state) => state.jeevansanchetna);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
 
@@ -606,8 +607,19 @@ export default function ListForm() {
             marginBottom: '1rem'
           }}
         >
-          <Button type="submit" onClick={(e: any) => handleSubmit(e)}>
-            Submit
+          <Button
+            type="submit"
+            onClick={(e: any) => handleSubmit(e)}
+            disabled={!!addEditLoading}
+          >
+            {addEditLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Submit...
+              </>
+            ) : (
+              'Submit'
+            )}
           </Button>
         </CardFooter>
       </Card>

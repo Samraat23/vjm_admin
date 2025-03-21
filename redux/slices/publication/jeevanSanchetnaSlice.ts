@@ -64,6 +64,7 @@ const initialState = {
   singleJeevanSanchetnaState: {
     data: null,
     loading: null,
+    addEditLoading: null,
     error: null
   } as BaseState<IJeevanSanchetna | null>
 };
@@ -108,12 +109,12 @@ export const addEditJeevanSanchetnaList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/publication/jeevan/create', {
+        response = await fetchApi('/jeevan-sanchetna-list/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/publication/jeevan/update/${entityId}`, {
+        response = await fetchApi(`/jeevan-sanchetna-list/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -156,7 +157,7 @@ export const fetchJeevanSanchetnaList = createAsyncThunk<
 
       dispatch(fetchJeevanSanchetnaListStart());
       const response = await fetchApi(
-        `/publication/jeevan/all?page=${page || 1}&limit=${
+        `/jeevan-sanchetna-list/all?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''
@@ -196,9 +197,12 @@ export const fetchSingleJeevanSanchetnaList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleJeevanSanchetnaListStart());
-      const response = await fetchApi(`/publication/jeevan/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/jeevan-sanchetna-list/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(
           fetchSingleJeevanSanchetnaListSuccess(response.jeevanSanchetnaData)
@@ -240,15 +244,15 @@ const jeevanSanchetnaSlice = createSlice({
       }
     },
     addEditJeevanSanchetnaListStart(state) {
-      state.singleJeevanSanchetnaState.loading = true;
+      state.singleJeevanSanchetnaState.addEditLoading = true;
       state.singleJeevanSanchetnaState.error = null;
     },
     addEditJeevanSanchetnaListSuccess(state) {
-      state.singleJeevanSanchetnaState.loading = false;
+      state.singleJeevanSanchetnaState.addEditLoading = false;
       state.singleJeevanSanchetnaState.error = null;
     },
     addEditJeevanSanchetnaListFailure(state, action) {
-      state.singleJeevanSanchetnaState.loading = false;
+      state.singleJeevanSanchetnaState.addEditLoading = false;
       state.singleJeevanSanchetnaState.error = action.payload;
     },
     fetchJeevanSanchetnaListStart(state) {

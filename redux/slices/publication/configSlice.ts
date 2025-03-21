@@ -2,7 +2,7 @@ import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
-import { processNestedFields } from '@/utils/UploadNestedFiles';
+import { processNestedAWSFields } from '@/utils/UploadNestedFiles';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { cloneDeep } from 'lodash';
 
@@ -482,7 +482,7 @@ export const addEditPublicationConfigPage = createAsyncThunk<
 
       let updatedWebContent = {};
       if (clonedData.web?.web_images) {
-        updatedWebContent = await processNestedFields(
+        updatedWebContent = await processNestedAWSFields(
           clonedData.web.web_images || {}
         );
         clonedData.web.web_images = updatedWebContent; // Update cloned data
@@ -490,11 +490,17 @@ export const addEditPublicationConfigPage = createAsyncThunk<
 
       let updatedAppContent = {};
       if (clonedData.app?.app_images) {
-        updatedAppContent = await processNestedFields(
+        updatedAppContent = await processNestedAWSFields(
           clonedData.app.app_images || {}
         );
         clonedData.app.app_images = updatedAppContent; // Update cloned data
       }
+
+      console.log(
+        'The Updated web and app content value is:',
+        updatedWebContent,
+        updatedAppContent
+      );
 
       const formData = new FormData();
       const reqData: any = {
@@ -511,13 +517,10 @@ export const addEditPublicationConfigPage = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi(
-        '/publication/config/createorupdatepublicationpageconfig',
-        {
-          method: 'POST',
-          body: formData
-        }
-      );
+      let response = await fetchApi('/publication-main/create-or-update', {
+        method: 'POST',
+        body: formData
+      });
       if (response?.success) {
         dispatch(addEditPublicationConfigPageSuccess());
         dispatch(setPublicationConfigPage(null));
@@ -545,12 +548,9 @@ export const fetchPublicationConfigPage = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchPublicationConfigPageStart());
-      const response = await fetchApi(
-        `/publication/config/getpublicationpageconfig`,
-        {
-          method: 'GET'
-        }
-      );
+      const response = await fetchApi(`/publication-main/get`, {
+        method: 'GET'
+      });
       if (response?.success) {
         dispatch(
           fetchPublicationConfigPageSuccess(response?.publicationPageData)
@@ -593,7 +593,7 @@ export const addEditPublicationConfigSpiritual = createAsyncThunk<
 
       let updatedWebContent = {};
       if (clonedData.web?.web_images) {
-        updatedWebContent = await processNestedFields(
+        updatedWebContent = await processNestedAWSFields(
           clonedData.web.web_images || {}
         );
         clonedData.web.web_images = updatedWebContent; // Update cloned data
@@ -601,7 +601,7 @@ export const addEditPublicationConfigSpiritual = createAsyncThunk<
 
       let updatedAppContent = {};
       if (clonedData.app?.app_images) {
-        updatedAppContent = await processNestedFields(
+        updatedAppContent = await processNestedAWSFields(
           clonedData.app.app_images || {}
         );
         clonedData.app.app_images = updatedAppContent; // Update cloned data
@@ -702,7 +702,7 @@ export const addEditPublicationConfigEbook = createAsyncThunk<
 
       let updatedWebContent = {};
       if (clonedData.web?.web_images) {
-        updatedWebContent = await processNestedFields(
+        updatedWebContent = await processNestedAWSFields(
           clonedData.web.web_images || {}
         );
         clonedData.web.web_images = updatedWebContent; // Update cloned data
@@ -710,7 +710,7 @@ export const addEditPublicationConfigEbook = createAsyncThunk<
 
       let updatedAppContent = {};
       if (clonedData.app?.app_images) {
-        updatedAppContent = await processNestedFields(
+        updatedAppContent = await processNestedAWSFields(
           clonedData.app.app_images || {}
         );
         clonedData.app.app_images = updatedAppContent; // Update cloned data
@@ -731,13 +731,10 @@ export const addEditPublicationConfigEbook = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi(
-        '/publication/ebook/createorupdatepublictionebook',
-        {
-          method: 'POST',
-          body: formData
-        }
-      );
+      let response = await fetchApi('/ebook/create-or-update', {
+        method: 'POST',
+        body: formData
+      });
       if (response?.success) {
         dispatch(addEditEbookSuccess());
         dispatch(setEbook(null));
@@ -766,10 +763,7 @@ export const fetchEbook = createAsyncThunk<
     try {
       dispatch(fetchEbookStart());
 
-      const response = await fetchApi(
-        `/publication/ebook/getpublictionebookconfig`,
-        { method: 'GET' }
-      );
+      const response = await fetchApi(`/ebook/get`, { method: 'GET' });
       if (response?.success) {
         dispatch(fetchEbookSuccess(response?.data));
         return response;
@@ -811,7 +805,7 @@ export const addEditPublicationConfigNewsLatter = createAsyncThunk<
 
       let updatedWebContent = {};
       if (clonedData.web?.web_images) {
-        updatedWebContent = await processNestedFields(
+        updatedWebContent = await processNestedAWSFields(
           clonedData.web.web_images || {}
         );
 
@@ -820,7 +814,7 @@ export const addEditPublicationConfigNewsLatter = createAsyncThunk<
 
       let updatedAppContent = {};
       if (clonedData.app?.app_images) {
-        updatedAppContent = await processNestedFields(
+        updatedAppContent = await processNestedAWSFields(
           clonedData.app.app_images || {}
         );
 
@@ -842,13 +836,10 @@ export const addEditPublicationConfigNewsLatter = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi(
-        '/publication/newslatter/createorupdatepublictionnewslatter',
-        {
-          method: 'POST',
-          body: formData
-        }
-      );
+      let response = await fetchApi('/news-letter/create-or-update', {
+        method: 'POST',
+        body: formData
+      });
       if (response?.success) {
         dispatch(addEditNewsLatterSuccess());
         dispatch(setNewsLatter(null));
@@ -877,10 +868,7 @@ export const fetchNewsLatter = createAsyncThunk<
     try {
       dispatch(fetchNewsLatterStart());
 
-      const response = await fetchApi(
-        `/publication/newslatter/getpublictionnewslatterconfig`,
-        { method: 'GET' }
-      );
+      const response = await fetchApi(`/news-letter/get`, { method: 'GET' });
 
       if (response?.success) {
         dispatch(fetchNewsLatterSuccess(response?.data));
@@ -923,7 +911,7 @@ export const addEditPublicationConfigJeevanSanchetna = createAsyncThunk<
 
       let updatedWebContent = {};
       if (clonedData.web?.web_images) {
-        updatedWebContent = await processNestedFields(
+        updatedWebContent = await processNestedAWSFields(
           clonedData.web.web_images || {}
         );
         clonedData.web.web_images = updatedWebContent; // Update cloned data
@@ -931,7 +919,7 @@ export const addEditPublicationConfigJeevanSanchetna = createAsyncThunk<
 
       let updatedAppContent = {};
       if (clonedData.app?.app_images) {
-        updatedAppContent = await processNestedFields(
+        updatedAppContent = await processNestedAWSFields(
           clonedData.app.app_images || {}
         );
         clonedData.app.app_images = updatedAppContent; // Update cloned data
@@ -952,13 +940,10 @@ export const addEditPublicationConfigJeevanSanchetna = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi(
-        '/publication/jeevansanchetna/createorupdatepublictionjeevansanchetna',
-        {
-          method: 'POST',
-          body: formData
-        }
-      );
+      let response = await fetchApi('/jeevan-sanchetna/create-or-update', {
+        method: 'POST',
+        body: formData
+      });
       if (response?.success) {
         dispatch(addEditJeevanSanchetnaSuccess());
         dispatch(setJeevanSanchetna(null));
@@ -987,10 +972,9 @@ export const fetchJeevanSanchetna = createAsyncThunk<
     try {
       dispatch(fetchJeevanSanchetnaStart());
 
-      const response = await fetchApi(
-        `/publication/jeevansanchetna/getpublictionjeevansanchetnaconfig`,
-        { method: 'GET' }
-      );
+      const response = await fetchApi(`/jeevan-sanchetna/get`, {
+        method: 'GET'
+      });
       if (response?.success) {
         dispatch(fetchJeevanSanchetnaSuccess(response?.data));
         return response;
