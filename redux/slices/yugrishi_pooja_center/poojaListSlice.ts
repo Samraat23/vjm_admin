@@ -91,6 +91,7 @@ const initialState = {
   } as PaginationState<IPoojaList[]>,
   singlePoojaListState: {
     data: null,
+    addEditLoading: null,
     loading: null,
     error: null
   } as BaseState<IPoojaList | null>,
@@ -130,7 +131,7 @@ export const fetchPoojaList = createAsyncThunk<
         input || {};
       dispatch(fetchPoojaListStart());
       const response = await fetchApi(
-        `/pooja/list/all?page=${page || 1}&limit=${pageSize || 10}&field=${
+        `/pooja-list/all?page=${page || 1}&limit=${pageSize || 10}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -214,12 +215,12 @@ export const addEditPoojaList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja/list/create', {
+        response = await fetchApi('/pooja-list/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/pooja/list/update/${entityId}`, {
+        response = await fetchApi(`/pooja-list/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -251,7 +252,7 @@ export const fetchSinglePoojaList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePoojaListStart());
-      const response = await fetchApi(`/pooja/list/get/${entityId}`, {
+      const response = await fetchApi(`/pooja-list/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -289,7 +290,7 @@ export const fetchPoojaFAQList = createAsyncThunk<
         input || {};
       dispatch(fetchPoojaFAQListStart());
       const response = await fetchApi(
-        `/pooja/poojafaq/all/${entityId}?page=${page || 1}&limit=${
+        `/pooja-list/faq/all/${entityId}?page=${page || 1}&limit=${
           pageSize || 10
         }&field=${field || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -357,7 +358,7 @@ export const addPoojaFAQList = createAsyncThunk<
       //   }
       // });
 
-      let response = await fetchApi(`/pooja/poojafaq/create/${entityId}`, {
+      let response = await fetchApi(`/pooja-list/faq/create/${entityId}`, {
         method: 'POST',
         body: reqData
       });
@@ -412,7 +413,7 @@ export const editPoojaFAQList = createAsyncThunk<
         active: data.active
       };
 
-      let response = await fetchApi(`/pooja/poojafaq/update/${faqId}`, {
+      let response = await fetchApi(`/pooja-list/faq/update/${faqId}`, {
         method: 'PUT',
         body: reqData
       });
@@ -445,7 +446,7 @@ export const fetchSinglePoojaFAQList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePoojaFAQListStart());
-      const response = await fetchApi(`/pooja/poojafaq/get/${entityId}`, {
+      const response = await fetchApi(`/pooja-list/faq/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -500,15 +501,15 @@ const poojaListSlice = createSlice({
       state.singlePoojaListState.error = action.payload;
     },
     addEditPoojaListStart(state) {
-      state.singlePoojaListState.loading = true;
+      state.singlePoojaListState.addEditLoading = true;
       state.singlePoojaListState.error = null;
     },
     addEditPoojaListSuccess(state) {
-      state.singlePoojaListState.loading = false;
+      state.singlePoojaListState.addEditLoading = false;
       state.singlePoojaListState.error = null;
     },
     addEditPoojaListFailure(state, action) {
-      state.singlePoojaListState.loading = false;
+      state.singlePoojaListState.addEditLoading = false;
       state.singlePoojaListState.error = action.payload;
     },
     setPoojaListData(state, action) {

@@ -100,7 +100,7 @@ export const fetchPoojaMainItemList = createAsyncThunk<
         input || {};
       dispatch(fetchPoojaMainItemListStart());
       const response = await fetchApi(
-        `/pooja/mainitem/all?page=${page}&limit=${pageSize}&field=${
+        `/pooja-items/main/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -162,12 +162,12 @@ export const addEditPoojaMainItems = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja/mainitem/create', {
+        response = await fetchApi('/pooja-items/main/create', {
           method: 'POST',
           body: reqData
         });
       } else {
-        response = await fetchApi(`/pooja/mainitem/update/${entityId}`, {
+        response = await fetchApi(`/pooja-items/main/update/${entityId}`, {
           method: 'PUT',
           body: reqData
         });
@@ -199,7 +199,7 @@ export const fetchSinglePoojaMainItem = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePoojaMainItemStart());
-      const response = await fetchApi(`/pooja/mainitem/get/${entityId}`, {
+      const response = await fetchApi(`/pooja-items/main/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -238,7 +238,7 @@ export const fetchPoojaSubItemList = createAsyncThunk<
         input || {};
       dispatch(fetchPoojaSubItemListStart());
       const response = await fetchApi(
-        `/pooja/subitem/all?page=${page}&limit=${pageSize}&field=${
+        `/pooja-items/sub/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -302,7 +302,7 @@ export const fetchPoojaSubItemListBasedOnSelectedMainItems = createAsyncThunk<
       };
 
       const response = await fetchApi(
-        `/pooja/subitems/mainitems?field=${field || ''}&text=${
+        `/pooja-items/sub/main-items?field=${field || ''}&text=${
           keyword || ''
         }&active=${active || ''}&exportData=${exportData || false}`,
         {
@@ -375,12 +375,12 @@ export const addEditPoojaSubItems = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja/subitem/create', {
+        response = await fetchApi('/pooja-items/sub/create', {
           method: 'POST',
           body: reqData
         });
       } else {
-        response = await fetchApi(`/pooja/subitem/update/${entityId}`, {
+        response = await fetchApi(`/pooja-items/sub/update/${entityId}`, {
           method: 'PUT',
           body: reqData
         });
@@ -412,7 +412,7 @@ export const fetchSinglePoojaSubItem = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePoojaSubItemStart());
-      const response = await fetchApi(`/pooja/subitem/get/${entityId}`, {
+      const response = await fetchApi(`/pooja-items/sub/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {

@@ -91,13 +91,13 @@ export const addEditListFaq = createAsyncThunk<
       let response;
       if (!entityId) {
         // Create API
-        response = await fetchApi('/pooja/faq/create', {
+        response = await fetchApi('/pooja-faq/create', {
           method: 'POST',
           body: formData
         });
       } else {
         // Update API
-        response = await fetchApi(`/pooja/faq/update/${entityId}`, {
+        response = await fetchApi(`/pooja-faq/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -139,7 +139,7 @@ export const fetchListFaq = createAsyncThunk<
         input || {};
       dispatch(fetchListFaqStart());
       const response = await fetchApi(
-        `/pooja/faq/all?page=${page || 1}&limit=${pageSize || 5}&field=${
+        `/pooja-faq/all?page=${page || 1}&limit=${pageSize || 5}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -179,7 +179,7 @@ export const fetchSingleListFaq = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleListFaqStart());
-      const response = await fetchApi(`/pooja/faq/get/${entityId}`, {
+      const response = await fetchApi(`/pooja-faq/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {

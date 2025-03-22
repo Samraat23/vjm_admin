@@ -82,7 +82,7 @@ export const fetchPoojaCategoryList = createAsyncThunk<
         input || {};
       dispatch(fetchPoojaCategoryListStart());
       const response = await fetchApi(
-        `/pooja/category/all?page=${page}&limit=${pageSize}&field=${
+        `/pooja-category/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -150,12 +150,12 @@ export const addEditPoojaCategory = createAsyncThunk<
 
     let response;
     if (!entityId) {
-      response = await fetchApi('/pooja/category/create', {
+      response = await fetchApi('/pooja-category/create', {
         method: 'POST',
         body: reqData
       });
     } else {
-      response = await fetchApi(`/pooja/category/update/${entityId}`, {
+      response = await fetchApi(`/pooja-category/update/${entityId}`, {
         method: 'PUT',
         body: reqData
       });
@@ -186,7 +186,7 @@ export const fetchSinglePoojaCategory = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePoojaCategoryStart());
-      const response = await fetchApi(`/pooja/category/get/${entityId}`, {
+      const response = await fetchApi(`/pooja-category/get/${entityId}`, {
         method: 'GET'
       });
 

@@ -44,6 +44,7 @@ import {
   fetchPoojaSubItemList,
   fetchPoojaSubItemListBasedOnSelectedMainItems
 } from '@/redux/slices/yugrishi_pooja_center/itemSlice';
+import { Loader2 } from 'lucide-react';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -51,7 +52,7 @@ export default function ListForm() {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const {
-    singlePoojaListState: { data: cData = [] }
+    singlePoojaListState: { addEditLoading, data: cData = [] }
   } = useAppSelector((state) => state.poojaList);
 
   const {
@@ -874,8 +875,19 @@ export default function ListForm() {
             marginBottom: '1rem'
           }}
         >
-          <Button type="submit" onClick={() => handleSubmit()}>
-            Submit
+          <Button
+            type="submit"
+            onClick={() => handleSubmit()}
+            disabled={!!addEditLoading}
+          >
+            {addEditLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Submit...
+              </>
+            ) : (
+              'Submit'
+            )}
           </Button>
         </CardFooter>
       </Card>

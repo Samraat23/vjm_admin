@@ -37,6 +37,7 @@ import {
 } from '@/redux/slices/yugrishi_pooja_center/eventSlice';
 import { fetchPoojaList } from '@/redux/slices/yugrishi_pooja_center/poojaListSlice';
 import moment from 'moment';
+import { Loader2 } from 'lucide-react';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -54,6 +55,7 @@ export default function ListForm() {
 
   const {
     singlePoojaEventListState: {
+      addEditLoading,
       loading: poojaEventListLoading,
       data: cData = []
       // pagination: { totalCount }
@@ -476,8 +478,19 @@ export default function ListForm() {
             marginBottom: '1rem'
           }}
         >
-          <Button type="submit" onClick={() => handleSubmit()}>
-            Submit
+          <Button
+            type="submit"
+            onClick={() => handleSubmit()}
+            disabled={!!addEditLoading}
+          >
+            {addEditLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Submit...
+              </>
+            ) : (
+              'Submit'
+            )}
           </Button>
         </CardFooter>
       </Card>

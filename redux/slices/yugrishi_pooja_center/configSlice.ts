@@ -2,7 +2,7 @@ import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
-import { processNestedFields } from '@/utils/UploadNestedFiles';
+import { processNestedAWSFields } from '@/utils/UploadNestedFiles';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { cloneDeep } from 'lodash';
 
@@ -146,7 +146,7 @@ export const addEditMainConfigPage = createAsyncThunk<
 
     let updatedWebContent = {};
     if (clonedData.web?.web_images) {
-      updatedWebContent = await processNestedFields(
+      updatedWebContent = await processNestedAWSFields(
         clonedData.web.web_images || {}
       );
       clonedData.web.web_images = updatedWebContent;
@@ -166,7 +166,7 @@ export const addEditMainConfigPage = createAsyncThunk<
       }
     });
 
-    let response = await fetchApi('/config/pooja/main/create', {
+    let response = await fetchApi('/config/pooja-config/main/create', {
       method: 'POST',
       body: formData
     });
@@ -212,7 +212,7 @@ export const addEditListConfigPage = createAsyncThunk<
 
     let updatedWebContent = {};
     if (clonedData.web?.web_images) {
-      updatedWebContent = await processNestedFields(
+      updatedWebContent = await processNestedAWSFields(
         clonedData.web.web_images || {}
       );
       clonedData.web.web_images = updatedWebContent;
@@ -220,7 +220,7 @@ export const addEditListConfigPage = createAsyncThunk<
 
     let updatedAppContent = {};
     if (clonedData.app?.app_images) {
-      updatedAppContent = await processNestedFields(
+      updatedAppContent = await processNestedAWSFields(
         clonedData.app.app_images || {}
       );
       clonedData.app.app_images = updatedAppContent;
@@ -241,7 +241,7 @@ export const addEditListConfigPage = createAsyncThunk<
       }
     });
 
-    let response = await fetchApi('/config/pooja/list/create', {
+    let response = await fetchApi('/config/pooja-config/list/create', {
       method: 'POST',
       body: formData
     });
@@ -271,7 +271,7 @@ export const fetchMainConfigPage = createAsyncThunk<
 >('main/mainconfigpage', async (_, { dispatch, rejectWithValue }) => {
   try {
     dispatch(fetchMainConfigPageStart());
-    const response = await fetchApi(`/config/pooja/main/get`, {
+    const response = await fetchApi(`/config/pooja-config/main/get`, {
       method: 'GET'
     });
 
@@ -298,7 +298,7 @@ export const fetchListConfigPage = createAsyncThunk<
 >('list/listconfigpage', async (_, { dispatch, rejectWithValue }) => {
   try {
     dispatch(fetchListConfigPageStart());
-    const response = await fetchApi(`/config/pooja/list/get`, {
+    const response = await fetchApi(`/config/pooja-config/list/get`, {
       method: 'GET'
     });
 

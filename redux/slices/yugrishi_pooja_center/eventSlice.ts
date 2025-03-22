@@ -48,6 +48,7 @@ const initialState = {
   } as PaginationState<IPoojaEvent[]>,
   singlePoojaEventListState: {
     data: null,
+    addEditLoading: null,
     loading: null,
     error: null
   } as BaseState<IPoojaEvent | null>
@@ -72,7 +73,7 @@ export const fetchPoojaEventList = createAsyncThunk<
         input || {};
       dispatch(fetchPoojaEventListStart());
       const response = await fetchApi(
-        `/pooja/event/all?page=${page || 1}&limit=${pageSize || 10}&field=${
+        `/pooja-event/all?page=${page || 1}&limit=${pageSize || 10}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -147,12 +148,12 @@ export const addEditPoojaEventList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja/event/create', {
+        response = await fetchApi('/pooja-event/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/pooja/event/update/${entityId}`, {
+        response = await fetchApi(`/pooja-event/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -184,7 +185,7 @@ export const fetchSinglePoojaEventList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePoojaEventListStart());
-      const response = await fetchApi(`/pooja/event/get/${entityId}`, {
+      const response = await fetchApi(`/pooja-event/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -239,15 +240,15 @@ const poojaEventSlice = createSlice({
       state.singlePoojaEventListState.error = action.payload;
     },
     addEditPoojaEventListStart(state) {
-      state.singlePoojaEventListState.loading = true;
+      state.singlePoojaEventListState.addEditLoading = true;
       state.singlePoojaEventListState.error = null;
     },
     addEditPoojaEventListSuccess(state) {
-      state.singlePoojaEventListState.loading = false;
+      state.singlePoojaEventListState.addEditLoading = false;
       state.singlePoojaEventListState.error = null;
     },
     addEditPoojaEventListFailure(state, action) {
-      state.singlePoojaEventListState.loading = false;
+      state.singlePoojaEventListState.addEditLoading = false;
       state.singlePoojaEventListState.error = action.payload;
     },
     setPoojaEventListData(state, action) {

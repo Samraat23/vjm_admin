@@ -124,12 +124,12 @@ export const addEditHeroSlidersList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja/hero/create', {
+        response = await fetchApi('/pooja-slider/hero/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/pooja/hero/update/${entityId}`, {
+        response = await fetchApi(`/pooja-slider/hero/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -173,11 +173,11 @@ export const fetchHeroSlidersList = createAsyncThunk<
       dispatch(fetchHeroSlidersListStart());
 
       const response = await fetchApi(
-        `/pooja/hero/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/pooja-slider/hero/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
@@ -213,7 +213,7 @@ export const fetchSingleHeroSlidersList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleHeroSlidersListStart());
-      const response = await fetchApi(`/pooja/hero/get/${entityId}`, {
+      const response = await fetchApi(`/pooja-slider/hero/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -271,12 +271,12 @@ export const addEditIconSlidersList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja/icon/create', {
+        response = await fetchApi('/pooja-slider/icon/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/pooja/icon/update/${entityId}`, {
+        response = await fetchApi(`/pooja-slider/icon/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -320,11 +320,11 @@ export const fetchIconSlidersList = createAsyncThunk<
       dispatch(fetchIconSlidersListStart());
 
       const response = await fetchApi(
-        `/pooja/icon/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/pooja-slider/icon/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
@@ -360,7 +360,7 @@ export const fetchSingleIconSlidersList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleIconSlidersListStart());
-      const response = await fetchApi(`/pooja/icon/get/${entityId}`, {
+      const response = await fetchApi(`/pooja-slider/icon/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -416,12 +416,12 @@ export const addEditActivitySlidersList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja/activity/create', {
+        response = await fetchApi('/pooja-slider/activity/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/pooja/activity/update/${entityId}`, {
+        response = await fetchApi(`/pooja-slider/activity/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -465,11 +465,11 @@ export const fetchActivitySlidersList = createAsyncThunk<
       dispatch(fetchActivitySlidersListStart());
 
       const response = await fetchApi(
-        `/pooja/activity/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/pooja-slider/activity/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
@@ -505,9 +505,12 @@ export const fetchSingleActivitySlidersList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleActivitySlidersListStart());
-      const response = await fetchApi(`/pooja/activity/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/pooja-slider/activity/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(
           fetchSingleActivitySlidersListSuccess(response.SliderActivityData)
