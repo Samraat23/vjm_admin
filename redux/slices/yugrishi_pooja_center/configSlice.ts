@@ -166,7 +166,7 @@ export const addEditMainConfigPage = createAsyncThunk<
       }
     });
 
-    let response = await fetchApi('/config/pooja-config/main/create', {
+    let response = await fetchApi('/pooja-config/main/create', {
       method: 'POST',
       body: formData
     });
@@ -241,7 +241,7 @@ export const addEditListConfigPage = createAsyncThunk<
       }
     });
 
-    let response = await fetchApi('/config/pooja-config/list/create', {
+    let response = await fetchApi('/pooja-config/list/create', {
       method: 'POST',
       body: formData
     });
@@ -271,7 +271,7 @@ export const fetchMainConfigPage = createAsyncThunk<
 >('main/mainconfigpage', async (_, { dispatch, rejectWithValue }) => {
   try {
     dispatch(fetchMainConfigPageStart());
-    const response = await fetchApi(`/config/pooja-config/main/get`, {
+    const response = await fetchApi(`/pooja-config/main/get`, {
       method: 'GET'
     });
 
@@ -298,7 +298,7 @@ export const fetchListConfigPage = createAsyncThunk<
 >('list/listconfigpage', async (_, { dispatch, rejectWithValue }) => {
   try {
     dispatch(fetchListConfigPageStart());
-    const response = await fetchApi(`/config/pooja-config/list/get`, {
+    const response = await fetchApi(`/pooja-config/list/get`, {
       method: 'GET'
     });
 
