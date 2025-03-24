@@ -2,7 +2,7 @@ import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { RootState } from '../store';
 import { cloneDeep } from 'lodash';
-import { processNestedFields } from '@/utils/UploadNestedFiles';
+import { processNestedAWSFields } from '@/utils/UploadNestedFiles';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
 
@@ -51,6 +51,7 @@ export type ISetting = BaseModel & {
 const initialState = {
   settingState: {
     data: null,
+    addEditLoading: null,
     loading: null,
     error: null
   } as BaseState<ISetting | null>
@@ -64,7 +65,7 @@ export const fetchSetting = createAsyncThunk<
   try {
     dispatch(fetchSettingStart());
 
-    const response = await fetchApi('/setting/getSetting', {
+    const response = await fetchApi('/setting/get', {
       method: 'GET'
     });
 
@@ -106,8 +107,7 @@ export const addEditSettingPage = createAsyncThunk<
     let imagesALl = {};
 
     if (clonedData.img) {
-      imagesALl = await processNestedFields(clonedData.img || {});
-
+      imagesALl = await processNestedAWSFields(clonedData.img || {});
       clonedData.img = imagesALl;
     }
 
@@ -133,7 +133,7 @@ export const addEditSettingPage = createAsyncThunk<
       }
     });
 
-    let response = await fetchApi('/setting/createOrUpdateSetting', {
+    let response = await fetchApi('/setting/create-or-update', {
       method: 'POST',
       body: formData
     });
@@ -160,15 +160,15 @@ const settingSlice = createSlice({
   initialState,
   reducers: {
     addEditSettingPageStart(state) {
-      state.settingState.loading = true;
+      state.settingState.addEditLoading = true;
       state.settingState.error = null;
     },
     addEditSettingSuccess(state) {
-      state.settingState.loading = false;
+      state.settingState.addEditLoading = false;
       state.settingState.error = null;
     },
     addEditSettingFailure(state, action) {
-      state.settingState.loading = false;
+      state.settingState.addEditLoading = false;
       state.settingState.error = action.payload;
     },
     setSetting(state, action) {

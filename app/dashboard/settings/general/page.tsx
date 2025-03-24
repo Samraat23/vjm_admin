@@ -26,11 +26,12 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { Label } from '@/components/ui/label';
+import { Loader2 } from 'lucide-react';
 
 const Page = () => {
   const dispatch = useAppDispatch();
   const {
-    settingState: { loading, data: cData = [] }
+    settingState: { addEditLoading, data: cData = [] }
   } = useAppSelector((state) => state.settings);
 
   const [darkLogo, setDarkLogo] = useState<File | null>(null);
@@ -78,6 +79,7 @@ const Page = () => {
     }
 
     dispatch(addEditSettingPage(null)).then((response: any) => {
+      console.log('The response value is:', response);
       if (!response?.error) {
         setAddImage(null);
         setFavIcon(null);
@@ -536,8 +538,19 @@ const Page = () => {
             marginBottom: '1rem'
           }}
         >
-          <Button type="submit" onClick={() => handleSubmit()}>
-            Submit
+          <Button
+            type="submit"
+            onClick={() => handleSubmit()}
+            disabled={!!addEditLoading}
+          >
+            {addEditLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Submit...
+              </>
+            ) : (
+              'Submit'
+            )}
           </Button>
         </CardFooter>
       </Card>
