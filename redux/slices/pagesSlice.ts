@@ -2,7 +2,7 @@ import { BaseModel, BaseState } from '@/types/globals';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { RootState } from '../store';
 import { cloneDeep } from 'lodash';
-import { processNestedFields } from '@/utils/UploadNestedFiles';
+import { processNestedAWSFields } from '@/utils/UploadNestedFiles';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
 
@@ -132,7 +132,7 @@ export const addEditBannerPage = createAsyncThunk<
 
       let updatedWebContent = {};
       if (clonedData.web?.web_images) {
-        updatedWebContent = await processNestedFields(
+        updatedWebContent = await processNestedAWSFields(
           clonedData.web.web_images || {}
         );
         clonedData.web.web_images = updatedWebContent; // Update cloned data
@@ -149,7 +149,7 @@ export const addEditBannerPage = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/pages/createorupdatebanner', {
+      let response = await fetchApi('/banner/create-or-update', {
         method: 'POST',
         body: formData
       });
@@ -180,7 +180,7 @@ export const fetchBannerPage = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchBannerPageStart());
-      const response = await fetchApi(`/pages/getbanner`, {
+      const response = await fetchApi(`/banner/get`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -199,6 +199,7 @@ export const fetchBannerPage = createAsyncThunk<
   }
 );
 
+//Privacy Policy Slice
 export const addEditPrivacyPolicysPage = createAsyncThunk<
   any,
   null,
@@ -233,7 +234,7 @@ export const addEditPrivacyPolicysPage = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/pages/privacypolicys/create', {
+      let response = await fetchApi('/privacy-policy/create-or-update', {
         method: 'POST',
         body: formData
       });
@@ -264,7 +265,7 @@ export const fetchPrivacyPolicysPage = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchPrivacyPolicysPageStart());
-      const response = await fetchApi(`/pages/privacypolicys/get`, {
+      const response = await fetchApi(`/privacy-policy/get`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -283,6 +284,7 @@ export const fetchPrivacyPolicysPage = createAsyncThunk<
   }
 );
 
+//terms and conditions slice
 export const addEditTermConditionsPage = createAsyncThunk<
   any,
   null,
@@ -297,27 +299,34 @@ export const addEditTermConditionsPage = createAsyncThunk<
         }
       } = getState();
 
+      console.log('addEdit data', data);
+
       dispatch(addEditTermConditionsPageStart());
 
       if (!data) {
         return rejectWithValue('Please Provide Details');
       }
 
-      const clonedData = cloneDeep(data);
+      // const clonedData = cloneDeep(data);
 
       const formData = new FormData();
       const reqData: any = {
-        web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
-        app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
+        web: data.web ? JSON.stringify(data.web) : undefined,
+        app: data.app ? JSON.stringify(data.app) : undefined
       };
 
+      console.log('reqData', reqData);
+      console.log('start 1');
       Object.entries(reqData).forEach(([key, value]) => {
+        console.log('start 2', key, value);
         if (value !== undefined && value !== null) {
+          console.log('start 3');
           formData.append(key, value as string | Blob);
+          console.log('start 4', formData);
         }
       });
 
-      let response = await fetchApi('/pages/termconditions/create', {
+      let response = await fetchApi('/terms-conditions/create-or-update', {
         method: 'POST',
         body: formData
       });
@@ -348,11 +357,12 @@ export const fetchTermConditionsPage = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchTermConditionsPageStart());
-      const response = await fetchApi(`/pages/termconditions/get`, {
+      const response = await fetchApi(`/terms-conditions/get`, {
         method: 'GET'
       });
       if (response?.success) {
         dispatch(fetchTermConditionsPageSuccess(response?.data));
+        console.log('resp', response);
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';
