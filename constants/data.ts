@@ -532,6 +532,39 @@ export const navItems: NavItem[] = [
     ]
   },
   {
+    title: `Authentication`,
+    url: `#`,
+    icon: 'moon',
+    isActive: false,
+    items: [
+      {
+        title: 'Login',
+        url: '/dashboard/auth/login',
+        icon: 'category'
+      },
+      {
+        title: 'Register',
+        url: '/dashboard/auth/register',
+        icon: 'category'
+      },
+      {
+        title: 'OTP',
+        url: '/dashboard/auth/otp',
+        icon: 'category'
+      },
+      {
+        title: 'Forgot-Password',
+        url: '/dashboard/auth/forgot-password',
+        icon: 'category'
+      },
+      {
+        title: 'Reset-Password',
+        url: '/dashboard/auth/reset-password',
+        icon: 'category'
+      }
+    ]
+  },
+  {
     title: 'Tags',
     url: '/dashboard/tags',
     icon: 'tags',
