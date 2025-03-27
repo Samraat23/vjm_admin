@@ -61,10 +61,8 @@ export const addEditLoginPage = createAsyncThunk<
       dispatch(addEditLoginStart());
 
       if (!data) {
-        return rejectWithValue('Please Provide Login Configuration Details');
+        return rejectWithValue('Please Provide Login Details');
       }
-
-      console.log('data is comming', data);
 
       const clonedData = cloneDeep(data);
 

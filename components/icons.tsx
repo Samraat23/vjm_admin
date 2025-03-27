@@ -57,7 +57,8 @@ import {
   CalendarDays,
   SlidersHorizontal,
   Radio,
-  BrickWall
+  BrickWall,
+  KeyRound
 } from 'lucide-react';
 
 export type Icon = LucideIcon;
@@ -117,6 +118,7 @@ export const Icons = {
   sliders: SlidersHorizontal,
   activitySlider: Radio,
   iconSlider: BrickWall,
+  KeyRound: KeyRound,
   gitHub: ({ ...props }: LucideProps) => (
     <svg
       aria-hidden="true"

@@ -30,6 +30,10 @@ import slidersReducer from './slices/yugrishi_pooja_center/sliderSlice';
 import poojaConfigReducer from './slices/yugrishi_pooja_center/configSlice';
 import poojaPurnimaReducer from './slices/yugrishi_pooja_center/purnimaSlice';
 import authLoginReducer from './slices/auth/loginSlice';
+import authRegisterReducer from './slices/auth/registerSlice';
+import authOTPReducer from './slices/auth/otpSlice';
+import authForgotReducer from './slices/auth/forgot-passwordSlice';
+import authResetReducer from './slices/auth/reset-passwordSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -64,7 +68,11 @@ export const makeStore = () => {
       sliders: slidersReducer,
       poojaConfig: poojaConfigReducer,
       poojaPurnima: poojaPurnimaReducer,
-      authLogin: authLoginReducer
+      authLogin: authLoginReducer,
+      authRegister: authRegisterReducer,
+      authOTP: authOTPReducer,
+      authForgot: authForgotReducer,
+      authReset: authResetReducer
     }
   });
 };
