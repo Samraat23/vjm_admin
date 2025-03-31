@@ -49,6 +49,7 @@ import {
   UserCircle2Icon,
   UserPen,
   UserX2Icon,
+  Gem,
   X,
   Youtube,
   ShoppingBasket,
@@ -117,6 +118,7 @@ export const Icons = {
   events: CalendarDays,
   sliders: SlidersHorizontal,
   activitySlider: Radio,
+  special: Gem,
   iconSlider: BrickWall,
   KeyRound: KeyRound,
   gitHub: ({ ...props }: LucideProps) => (

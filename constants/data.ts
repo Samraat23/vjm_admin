@@ -1,3 +1,4 @@
+import { useAppSelector } from '@/redux/hooks';
 import { IEmployee } from '@/redux/slices/employeeSlice';
 import { NavItem } from '@/types';
 
@@ -9,6 +10,7 @@ export type User = {
   verified: boolean;
   status: string;
 };
+
 export const users: User[] = [
   {
     id: 1,
@@ -226,9 +228,72 @@ export const navItems: NavItem[] = [
     isActive: false,
     items: [
       {
-        title: 'List',
-        url: '/dashboard/events',
-        icon: 'userPen'
+        title: 'Monthly',
+        url: '/dashboard/events/monthly',
+        icon: 'events',
+        items: [
+          {
+            title: 'List',
+            url: '/dashboard/events/monthly/list',
+            icon: 'listAlbum'
+          }
+          // {
+          //   title: 'Page Details',
+          //   url: '/dashboard/events/monthly/pagedetail',
+          //   icon: 'config'
+          // }
+        ]
+      },
+      {
+        title: 'Annually',
+        url: '/dashboard/wisdom/podcast',
+        icon: 'events',
+        items: [
+          {
+            title: 'List',
+            url: '/dashboard/wisdom/podcast/list',
+            icon: 'listAlbum'
+          }
+          // {
+          //   title: 'Page Details',
+          //   url: '/dashboard/wisdom/podcast/pagedetail',
+          //   icon: 'config'
+          // }
+        ]
+      },
+      {
+        title: 'Special',
+        url: '/dashboard/wisdom/podcast',
+        icon: 'events',
+        items: [
+          {
+            title: 'List',
+            url: '/dashboard/wisdom/podcast/list',
+            icon: 'listAlbum'
+          }
+          // {
+          //   title: 'Page Details',
+          //   url: '/dashboard/wisdom/podcast/pagedetail',
+          //   icon: 'config'
+          // }
+        ]
+      },
+      {
+        title: 'Meditation',
+        url: '/dashboard/wisdom/podcast',
+        icon: 'events',
+        items: [
+          {
+            title: 'List',
+            url: '/dashboard/wisdom/podcast/list',
+            icon: 'listAlbum'
+          }
+          // {
+          //   title: 'Page Details',
+          //   url: '/dashboard/wisdom/podcast/pagedetail',
+          //   icon: 'config'
+          // }
+        ]
       }
     ]
   },

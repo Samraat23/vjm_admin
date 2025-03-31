@@ -203,7 +203,9 @@ export default function PoojaFAQListPage() {
           try {
             dispatch(updatePoojaFAQListData(updatedData));
             const result = await dispatch(
-              editPoojaFAQList(row.original.pooja || null)
+              editPoojaFAQList(
+                (row.original.pooja as unknown as string) || null
+              )
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {
