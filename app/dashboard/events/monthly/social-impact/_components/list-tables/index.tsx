@@ -22,12 +22,10 @@ import {
 export default function EventListTable({
   data,
   totalData,
-  handleSearch,
   eventId
 }: {
   data: IWisdomPodcastEpisode[];
   totalData: number;
-  handleSearch: any;
   eventId: any;
 }) {
   const dispatch = useAppDispatch();
@@ -70,22 +68,9 @@ export default function EventListTable({
       maxSize: 700
     },
     {
-      accessorKey: 'slug',
-      header: 'Slug',
+      accessorKey: 'sequence',
+      header: 'Sequence',
       size: 300
-    },
-    {
-      accessorKey: 'shortDescription',
-      header: 'Short Description',
-      size: 300
-    },
-    {
-      accessorKey: 'metaTitle',
-      header: 'Meta Title'
-    },
-    {
-      accessorKey: 'metaDescription',
-      header: 'Meta Description'
     },
     {
       accessorKey: 'active',
@@ -123,35 +108,6 @@ export default function EventListTable({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-4">
-        <DataTableSearch
-          searchKey="name"
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-          setPage={setPage}
-        />
-        <DataTableFilterBox
-          filterKey="field"
-          title="Filter By Field"
-          options={FIELD_OPTIONS}
-          setFilterValue={setFieldFilter}
-          filterValue={fieldFilter}
-        />
-        <DataTableFilterBox
-          filterKey="status"
-          title="Filter By Status"
-          options={STATUS_OPTIONS}
-          setFilterValue={setActiveFilter}
-          filterValue={activeFilter}
-        />
-        <Button variant="default" onClick={handleSearch}>
-          Search
-        </Button>
-        <DataTableResetFilter
-          isFilterActive={isAnyFilterActive}
-          onReset={resetFilters}
-        />
-      </div>
       <div className="w-full">
         <DataTable columns={columns} data={data} totalItems={totalData} />
       </div>

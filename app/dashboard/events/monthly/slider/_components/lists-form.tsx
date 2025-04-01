@@ -61,11 +61,7 @@ export default function ListForm() {
       // pagination: { totalCount }
     }
   } = useAppSelector((state) => state.tags);
-  const [files, setFiles] = React.useState<File[]>([]);
   const [bannerImage, setBannerImage] = React.useState<File | null>(null);
-  const [logoImage, setLogoImage] = React.useState<File | null>(null);
-  const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
-  const [audioFile, setAudioFile] = React.useState<File | null>(null);
 
   const contentSubType = ['audio', 'video'];
 
@@ -109,20 +105,6 @@ export default function ListForm() {
   }, []);
 
   const form = useForm();
-
-  useEffect(() => {
-    if (!entityId) {
-      const title = (wData as IWisdomPodcastEpisode)?.title;
-      if (title) {
-        const generatedSlug = slugify(title, {
-          lower: true,
-          strict: true,
-          trim: true
-        });
-        dispatch(updateWisdomPodcastEpisodeData({ ['slug']: generatedSlug }));
-      }
-    }
-  }, [(wData as IWisdomPodcastEpisode)?.title, entityId]);
 
   useEffect(() => {
     if (entityId) {
@@ -199,7 +181,7 @@ export default function ListForm() {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Monthly Event List
+            Monthly Event Slider List
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -209,33 +191,27 @@ export default function ListForm() {
               className="space-y-8"
             >
               <div className="flex items-center space-x-2">
-                <Tabs defaultValue="seo" className="mt-4 w-full">
+                <Tabs defaultValue="english" className="mt-4 w-full">
                   <TabsList className="flex w-full space-x-1 p-0">
                     <TabsTrigger
-                      value="seo"
+                      value="english"
                       className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
                     >
-                      GENERAL & SEO
-                    </TabsTrigger>
-                    {/* <TabsTrigger
-                      value="web"
-                      className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                    >
-                      WEB
+                      English
                     </TabsTrigger>
                     <TabsTrigger
-                      value="app"
+                      value="hindi"
                       className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
                     >
-                      APP
-                    </TabsTrigger> */}
+                      Hindi
+                    </TabsTrigger>
                   </TabsList>
 
-                  <TabsContent value="seo">
+                  <TabsContent value="english">
                     <Card className="mx-auto mb-16 w-full">
                       <CardHeader>
                         <CardTitle className="text-left text-lg font-bold">
-                          GENERAL & SEO DETAILS
+                          English Slider Content
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
@@ -255,24 +231,80 @@ export default function ListForm() {
                               onChange={handleInputChange}
                             />
                             <CustomTextField
-                              required={true}
-                              name="slug"
+                              name="sequence"
                               // control={form.control}
-                              label="Slug"
-                              placeholder="Enter your Slug"
-                              value={(wData as IWisdomPodcastEpisode)?.slug}
+                              label="Sequence"
+                              placeholder="Enter your Sequence"
+                              type="number"
+                              value={
+                                (wData as IWisdomPodcastEpisode)?.sequence || ''
+                              }
                               onChange={handleInputChange}
                             />
+
+                            <FormItem className="space-y-3">
+                              <FormLabel>Banner Image</FormLabel>
+                              <FileUploader
+                                value={bannerImage ? [bannerImage] : []}
+                                onValueChange={(newFiles: any) => {
+                                  setBannerImage(newFiles[0] || null);
+                                  handleInputChange({
+                                    target: {
+                                      name: 'banner_image',
+                                      type: 'file',
+                                      files: newFiles
+                                    }
+                                  });
+                                }}
+                                // onUpload={handleInputChange}
+                                accept={{ 'image/*': [] }}
+                                // maxFiles={2}
+                                maxSize={1024 * 1024 * 2}
+                                // multiple
+                              />
+                              <>
+                                {typeof (wData as IWisdomPodcastEpisode)
+                                  ?.banner_image === 'string' && (
+                                  <>
+                                    <div className="max-h-48 space-y-4">
+                                      <FileViewCard
+                                        existingImageURL={
+                                          (wData as IWisdomPodcastEpisode)
+                                            ?.banner_image
+                                        }
+                                      />
+                                    </div>
+                                  </>
+                                )}
+                              </>
+                            </FormItem>
+                          </form>
+                        </Form>
+                      </CardContent>
+                    </Card>
+                  </TabsContent>
+                  {/* Web Tab Content */}
+                  <TabsContent value="hindi">
+                    <Card className="mx-auto mb-16 w-full">
+                      <CardHeader>
+                        <CardTitle className="text-left text-lg font-bold">
+                          Hindi Slider Content
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <Form {...form}>
+                          <form
+                            onSubmit={form.handleSubmit(handleSubmit)}
+                            className="space-y-8"
+                          >
+                            {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
                             <CustomTextField
-                              name="shortDescription"
+                              name="title"
                               // control={form.control}
-                              label="Short Description"
+                              label="Title"
                               required={true}
-                              placeholder="Enter your Wisdom Podcast Episode Short Description"
-                              value={
-                                (wData as IWisdomPodcastEpisode)
-                                  ?.shortDescription
-                              }
+                              placeholder="Enter your monthly event title"
+                              value={(wData as IWisdomPodcastEpisode)?.title}
                               onChange={handleInputChange}
                             />
                             <CustomTextField
@@ -286,509 +318,46 @@ export default function ListForm() {
                               }
                               onChange={handleInputChange}
                             />
-                            <CustomTextField
-                              name="createdAt"
-                              // control={form.control}
-                              label="Start Date"
-                              type="date"
-                              value={
-                                (wData as IWisdom)?.createdAt
-                                  ? new Date((wData as IWisdom).createdAt)
-                                      .toISOString()
-                                      .split('T')[0]
-                                  : ''
-                              }
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
-                              name="createdAt"
-                              // control={form.control}
-                              label="End Date"
-                              type="date"
-                              value={
-                                (wData as IWisdom)?.createdAt
-                                  ? new Date((wData as IWisdom).createdAt)
-                                      .toISOString()
-                                      .split('T')[0]
-                                  : ''
-                              }
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
-                              name="eventLocation"
-                              // control={form.control}
-                              label="Event Location"
-                              placeholder="Enter event location"
-                              value={
-                                (wData as IWisdomPodcastEpisode)?.metaTitle
-                              }
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
-                              name="eventTime"
-                              // control={form.control}
-                              label="Event Time"
-                              placeholder="Enter event time"
-                              value={
-                                (wData as IWisdomPodcastEpisode)?.metaTitle
-                              }
-                              onChange={handleInputChange}
-                            />
 
-                            <CustomTextField
-                              name="metaTitle"
-                              // control={form.control}
-                              label="Meta Title"
-                              placeholder="Enter your Meta Title"
-                              value={
-                                (wData as IWisdomPodcastEpisode)?.metaTitle
-                              }
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
-                              name="metaDescription"
-                              // control={form.control}
-                              label="Meta Description"
-                              placeholder="Enter your Meta Description"
-                              value={
-                                (wData as IWisdomPodcastEpisode)
-                                  ?.metaDescription
-                              }
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
-                              name="metaKeywords"
-                              // control={form.control}
-                              label="Meta keywords"
-                              placeholder="Enter your Meta Keywords"
-                              value={
-                                (wData as IWisdomPodcastEpisode)
-                                  ?.metaKeywords || ''
-                              }
-                              onChange={handleInputChange}
-                            />
+                            <FormItem className="space-y-3">
+                              <FormLabel>Banner Image</FormLabel>
+                              <FileUploader
+                                value={bannerImage ? [bannerImage] : []}
+                                onValueChange={(newFiles: any) => {
+                                  setBannerImage(newFiles[0] || null);
+                                  handleInputChange({
+                                    target: {
+                                      name: 'banner_image',
+                                      type: 'file',
+                                      files: newFiles
+                                    }
+                                  });
+                                }}
+                                // onUpload={handleInputChange}
+                                accept={{ 'image/*': [] }}
+                                // maxFiles={2}
+                                maxSize={1024 * 1024 * 2}
+                                // multiple
+                              />
+                              <>
+                                {typeof (wData as IWisdomPodcastEpisode)
+                                  ?.banner_image === 'string' && (
+                                  <>
+                                    <div className="max-h-48 space-y-4">
+                                      <FileViewCard
+                                        existingImageURL={
+                                          (wData as IWisdomPodcastEpisode)
+                                            ?.banner_image
+                                        }
+                                      />
+                                    </div>
+                                  </>
+                                )}
+                              </>
+                            </FormItem>
                           </form>
                         </Form>
                       </CardContent>
-                    </Card>
-                  </TabsContent>
-                  {/* Web Tab Content */}
-                  <TabsContent value="web">
-                    <Card>
-                      <CardHeader className="flex flex-row items-center justify-center gap-5">
-                        <CardTitle>MONTHLY EVENT WEB STATUS</CardTitle>
-                        <Switch
-                          className="!m-0"
-                          checked={
-                            (wData as IWisdomPodcastEpisode)?.web?.active
-                          }
-                          // onCheckedChange={handleToggle}
-                          onCheckedChange={(checked: any) =>
-                            handleInputChange({
-                              target: {
-                                type: 'checkbox',
-                                name: 'web.active',
-                                checked
-                              }
-                            })
-                          }
-                          aria-label="Toggle Active Status"
-                        />
-                      </CardHeader>
-                      <Tabs defaultValue="English" className="mt-4 w-full">
-                        <TabsList className="flex w-full space-x-2 p-0">
-                          <TabsTrigger
-                            value="English"
-                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                          >
-                            English
-                          </TabsTrigger>
-                          <TabsTrigger
-                            value="Hindi"
-                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                          >
-                            Hindi
-                          </TabsTrigger>
-                        </TabsList>
-
-                        <TabsContent value="English">
-                          {(wData as IWisdomPodcastEpisode)?.content_type
-                            ?.audio ||
-                          (wData as IWisdomPodcastEpisode)?.content_type
-                            ?.video ? (
-                            <>
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>
-                                  Content Type{' '}
-                                  {(wData as IWisdomPodcastEpisode)
-                                    ?.content_type?.audio
-                                    ? 'Audio'
-                                    : ''}
-                                  {(wData as IWisdomPodcastEpisode)
-                                    ?.content_type?.audio &&
-                                  (wData as IWisdomPodcastEpisode)?.content_type
-                                    ?.video
-                                    ? ' & '
-                                    : ''}
-                                  {(wData as IWisdomPodcastEpisode)
-                                    ?.content_type?.video
-                                    ? 'Video'
-                                    : ''}{' '}
-                                  is Checked
-                                </h1>
-                                <CardTitle>WEB-ENGLISH</CardTitle>
-                              </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">Title</Label>
-                                  <Input
-                                    name="web.title.en"
-                                    placeholder="Enter your Title"
-                                    value={
-                                      (wData as IWisdomPodcastEpisode)?.web
-                                        ?.title?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">
-                                    Short Description
-                                  </Label>
-                                  <Input
-                                    name="web.shortDescription.en"
-                                    placeholder="Enter your Short Description"
-                                    value={
-                                      (wData as IWisdomPodcastEpisode)?.web
-                                        ?.shortDescription?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="web.description.en"
-                                    label="Description"
-                                    value={
-                                      (wData as IWisdomPodcastEpisode)?.web
-                                        ?.description?.en || ''
-                                    }
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'web.description.en',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          ) : (
-                            <h1 className="m-5 p-5 text-center font-bold">
-                              Select the Content Type First To Fill the Content
-                              Details
-                            </h1>
-                          )}
-                        </TabsContent>
-
-                        {/* Hindi Content */}
-                        <TabsContent value="Hindi">
-                          {(wData as IWisdomPodcastEpisode)?.content_type
-                            ?.audio ||
-                          (wData as IWisdomPodcastEpisode)?.content_type
-                            ?.video ? (
-                            <>
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>
-                                  Content Type{' '}
-                                  {(wData as IWisdomPodcastEpisode)
-                                    ?.content_type?.audio
-                                    ? 'Audio'
-                                    : ''}
-                                  {(wData as IWisdomPodcastEpisode)
-                                    ?.content_type?.audio &&
-                                  (wData as IWisdomPodcastEpisode)?.content_type
-                                    ?.video
-                                    ? ' & '
-                                    : ''}
-                                  {(wData as IWisdomPodcastEpisode)
-                                    ?.content_type?.video
-                                    ? 'Video'
-                                    : ''}{' '}
-                                  is Checked
-                                </h1>
-                                <CardTitle>WEB-HINDI</CardTitle>
-                              </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">Title</Label>
-                                  <Input
-                                    name="web.title.hi"
-                                    placeholder="Enter your Title"
-                                    value={
-                                      (wData as IWisdomPodcastEpisode)?.web
-                                        ?.title?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">
-                                    Short Description
-                                  </Label>
-                                  <Input
-                                    name="web.shortDescription.hi"
-                                    placeholder="Enter your Short Description"
-                                    value={
-                                      (wData as IWisdomPodcastEpisode)?.web
-                                        ?.shortDescription?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="web.description.hi"
-                                    label="Description"
-                                    value={
-                                      (wData as IWisdomPodcastEpisode)?.web
-                                        ?.description?.hi || ''
-                                    }
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'web.description.hi',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          ) : (
-                            <h1 className="m-5 p-5 text-center font-bold">
-                              Select the Content Type First To Fill the Content
-                              Details
-                            </h1>
-                          )}
-                        </TabsContent>
-                      </Tabs>
-                    </Card>
-                  </TabsContent>
-
-                  {/* App Tab Content */}
-                  <TabsContent value="app">
-                    <Card>
-                      <CardHeader className="flex flex-row items-center justify-center gap-5">
-                        <CardTitle className="">
-                          MONTHLY EVENT APP STATUS
-                        </CardTitle>
-                        <Switch
-                          className="!m-0"
-                          checked={
-                            (wData as IWisdomPodcastEpisode)?.app?.active
-                          }
-                          onCheckedChange={(checked: any) =>
-                            handleInputChange({
-                              target: {
-                                type: 'checkbox',
-                                name: 'app.active',
-                                checked
-                              }
-                            })
-                          }
-                          aria-label="Toggle Active Status"
-                        />
-                      </CardHeader>
-                      <Tabs defaultValue="English" className="mt-4 w-full">
-                        <TabsList className="flex w-full space-x-2 p-0">
-                          <TabsTrigger
-                            value="English"
-                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                          >
-                            English
-                          </TabsTrigger>
-                          <TabsTrigger
-                            value="Hindi"
-                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                          >
-                            Hindi
-                          </TabsTrigger>
-                        </TabsList>
-
-                        {/* English Content */}
-                        <TabsContent value="English">
-                          {(wData as IWisdomPodcastEpisode)?.content_type
-                            ?.audio ||
-                          (wData as IWisdomPodcastEpisode)?.content_type
-                            ?.video ? (
-                            <>
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>
-                                  Content Type{' '}
-                                  {(wData as IWisdomPodcastEpisode)
-                                    ?.content_type?.audio
-                                    ? 'Audio'
-                                    : ''}
-                                  {(wData as IWisdomPodcastEpisode)
-                                    ?.content_type?.audio &&
-                                  (wData as IWisdomPodcastEpisode)?.content_type
-                                    ?.video
-                                    ? ' & '
-                                    : ''}
-                                  {(wData as IWisdomPodcastEpisode)
-                                    ?.content_type?.video
-                                    ? 'Video'
-                                    : ''}{' '}
-                                  is Checked
-                                </h1>
-                                <CardTitle>APP-ENGLISH</CardTitle>
-                              </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">Title</Label>
-                                  <Input
-                                    name="app.title.en"
-                                    placeholder="Enter your Title"
-                                    value={
-                                      (wData as IWisdomPodcastEpisode)?.app
-                                        ?.title?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">
-                                    Short Description
-                                  </Label>
-                                  <Input
-                                    name="app.shortDescription.en"
-                                    placeholder="Enter your Short Description"
-                                    value={
-                                      (wData as IWisdomPodcastEpisode)?.app
-                                        ?.shortDescription?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="app.description.en"
-                                    label="Description"
-                                    value={
-                                      (wData as IWisdomPodcastEpisode)?.app
-                                        ?.description?.en || ''
-                                    }
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'app.description.en',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          ) : (
-                            <h1 className="m-5 p-5 text-center font-bold">
-                              Select the Content Type First To Fill the Content
-                              Details
-                            </h1>
-                          )}
-                        </TabsContent>
-
-                        {/* Hindi Content */}
-                        <TabsContent value="Hindi">
-                          {(wData as IWisdomPodcastEpisode)?.content_type
-                            ?.audio ||
-                          (wData as IWisdomPodcastEpisode)?.content_type
-                            ?.video ? (
-                            <>
-                              <CardHeader className="flex flex-row items-center justify-between">
-                                <h1>
-                                  Content Type{' '}
-                                  {(wData as IWisdomPodcastEpisode)
-                                    ?.content_type?.audio
-                                    ? 'Audio'
-                                    : ''}
-                                  {(wData as IWisdomPodcastEpisode)
-                                    ?.content_type?.audio &&
-                                  (wData as IWisdomPodcastEpisode)?.content_type
-                                    ?.video
-                                    ? ' & '
-                                    : ''}
-                                  {(wData as IWisdomPodcastEpisode)
-                                    ?.content_type?.video
-                                    ? 'Video'
-                                    : ''}{' '}
-                                  is Checked
-                                </h1>
-                                <CardTitle>APP-HINDI</CardTitle>
-                              </CardHeader>
-                              <CardContent className="space-y-2">
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">Title</Label>
-                                  <Input
-                                    name="app.title.hi"
-                                    placeholder="Enter your Title"
-                                    value={
-                                      (wData as IWisdomPodcastEpisode)?.app
-                                        ?.title?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <Label htmlFor="name">
-                                    Short Description
-                                  </Label>
-                                  <Input
-                                    name="app.shortDescription.hi"
-                                    placeholder="Enter your Short Description"
-                                    value={
-                                      (wData as IWisdomPodcastEpisode)?.app
-                                        ?.shortDescription?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="space-y-1">
-                                  <CustomTextEditor
-                                    name="app.description.hi"
-                                    label="Description"
-                                    value={
-                                      (wData as IWisdomPodcastEpisode)?.app
-                                        ?.description?.hi || ''
-                                    }
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'app.description.hi',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                </div>
-                              </CardContent>
-                            </>
-                          ) : (
-                            <h1 className="m-5 p-5 text-center font-bold">
-                              Select the Content Type First To Fill the Content
-                              Details
-                            </h1>
-                          )}
-                        </TabsContent>
-                      </Tabs>
                     </Card>
                   </TabsContent>
                 </Tabs>

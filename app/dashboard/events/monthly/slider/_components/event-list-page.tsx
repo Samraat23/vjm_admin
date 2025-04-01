@@ -36,9 +36,6 @@ export default function EventListPage({
   console.log('The Event Id Value is:', eventId);
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
-  const keyword = searchParams.get('q') || '';
-  const active = searchParams.get('active') || '';
-  const field = searchParams.get('field') || '';
 
   const page = parseInt(searchParams.get('page') ?? '1', 10);
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
@@ -64,83 +61,6 @@ export default function EventListPage({
 
   console.log('The podcast episode data value is:', podcastData);
 
-  const handleSearch = () => {
-    if (!keyword || !field) {
-      toast.warning(
-        'Both Keyword and Field is required to Search with Keyword'
-      );
-    }
-    dispatch(
-      fetchWisdomPodcastEpisodeList({ page, pageSize, keyword, field, active })
-    );
-  };
-
-  const handleExport = async () => {
-    dispatch(
-      fetchWisdomPodcastEpisodeList({
-        page,
-        pageSize,
-        keyword,
-        field,
-        active,
-        exportData: true
-      })
-    ).then((response: any) => {
-      if (response?.error) {
-        toast.error("Can't Export The Data Something Went Wrong");
-      }
-      const allWisdomPodcastEpisodeList =
-        response.payload?.wisdomPodcastEpisodeList;
-      const fileType =
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
-      const fileExtension = '.xlsx';
-      const fileName = 'wisdom_podcast_episodes';
-
-      const ws = XLSX.utils.json_to_sheet(
-        allWisdomPodcastEpisodeList?.map((row: any) => {
-          const id = row?._id || 'N/A';
-          const active = row?.active || 'false';
-          const createdAt = row?.createdAt
-            ? new Date(row.createdAt).toLocaleDateString('en-GB', {
-                hour12: false
-              })
-            : 'N/A';
-          const updatedAt = row?.updatedAt
-            ? new Date(row.updatedAt).toLocaleDateString('en-GB', {
-                hour12: false
-              })
-            : 'N/A';
-          const wisdomPodcastEpisodeName = row?.title || 'N/A';
-          const wisdomPodcastEpisodeSlug = row?.slug || 'N/A';
-          const sequence = row?.sequence || `N/A`;
-
-          return {
-            ID: id,
-            Name: wisdomPodcastEpisodeName,
-            Slug: wisdomPodcastEpisodeSlug,
-            Active: active,
-            Sequence: sequence,
-            MetaTitle: row?.metaTitle,
-            MetaDescription: row?.metaDescription,
-            MetaKeyword: row?.metaKeywords,
-            Created_At: createdAt,
-            Updated_At: updatedAt
-          };
-        })
-      );
-
-      const wb = { Sheets: { data: ws }, SheetNames: ['data'] };
-      const excelBuffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-
-      const data = new Blob([excelBuffer], { type: fileType });
-      const url = URL.createObjectURL(data);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName + fileExtension;
-      a.click();
-    });
-  };
-
   if (empPermissions?.permission?.view === false) {
     return (
       <EmployeeNotAllwoed
@@ -161,9 +81,6 @@ export default function EventListPage({
               description=""
             />
             <div className="flex gap-5">
-              <Button variant="default" onClick={handleExport}>
-                Export All
-              </Button>
               {empPermissions.permission.add ? (
                 <Link
                   href={`/dashboard/events/monthly/slider/add?eventId=${eventId}`}
@@ -180,7 +97,6 @@ export default function EventListPage({
           <EventListTable
             data={wisdomPodcastEpisodeList}
             totalData={totalCount}
-            handleSearch={handleSearch}
             eventId={eventId}
           />
         </div>
