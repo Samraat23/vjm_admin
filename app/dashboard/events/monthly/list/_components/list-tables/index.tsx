@@ -18,13 +18,18 @@ import {
   STATUS_OPTIONS,
   useListTableFilters
 } from './use-lists-table-filters';
+import {
+  addEditMonthlyEventList,
+  IMonthlyEvent,
+  updateMonthlyEventListData
+} from '@/redux/slices/events/monthly/monthyEventSlice';
 
 export default function EventListTable({
   data,
   totalData,
   handleSearch
 }: {
-  data: IWisdomPodcastEpisode[];
+  data: IMonthlyEvent[];
   totalData: number;
   handleSearch: any;
 }) {
@@ -41,7 +46,7 @@ export default function EventListTable({
     setSearchQuery
   } = useListTableFilters();
 
-  const columns: ColumnDef<IWisdomPodcastEpisode>[] = [
+  const columns: ColumnDef<IMonthlyEvent>[] = [
     // {
     //     id: 'select',
     //     header: ({ table }) => (
@@ -92,9 +97,9 @@ export default function EventListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateWisdomPodcastEpisodeData(updatedData));
+            dispatch(updateMonthlyEventListData(updatedData));
             const result = await dispatch(
-              addEditWisdomPodcastEpisodeList(row.original._id || null)
+              addEditMonthlyEventList(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {

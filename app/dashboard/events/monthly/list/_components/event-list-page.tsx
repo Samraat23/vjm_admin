@@ -20,6 +20,11 @@ import {
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';
+import {
+  fetchMonthlyEventList,
+  IMonthlyEvent,
+  setMonthyEventListData
+} from '@/redux/slices/events/monthly/monthyEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -40,21 +45,20 @@ export default function EventListPage({
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
 
   const {
-    wisdomPodcastEpisodeList: {
-      loading: wisdomPodcastEpisodeLoading,
-      data: wisdomPodcastEpisodeData = [],
+    monthlyEventList: {
+      loading: monthlyEventLoading,
+      data: monthlyEventsData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.wisdom);
+  } = useAppSelector((state) => state.monthlyEvents);
 
   useEffect(() => {
-    dispatch(fetchWisdomPodcastEpisodeList({ page, pageSize }));
-    dispatch(setWisdomPodcastEpisodeData(null));
+    dispatch(fetchMonthlyEventList({ page, pageSize }));
+    dispatch(setMonthyEventListData(null));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const wisdomPodcastEpisodeList: IWisdomPodcastEpisode[] =
-    wisdomPodcastEpisodeData;
+  const monthlyEventList: IMonthlyEvent[] = monthlyEventsData;
 
   const handleSearch = () => {
     if (!keyword || !field) {
@@ -62,14 +66,12 @@ export default function EventListPage({
         'Both Keyword and Field is required to Search with Keyword'
       );
     }
-    dispatch(
-      fetchWisdomPodcastEpisodeList({ page, pageSize, keyword, field, active })
-    );
+    dispatch(fetchMonthlyEventList({ page, pageSize, keyword, field, active }));
   };
 
   const handleExport = async () => {
     dispatch(
-      fetchWisdomPodcastEpisodeList({
+      fetchMonthlyEventList({
         page,
         pageSize,
         keyword,
@@ -81,15 +83,14 @@ export default function EventListPage({
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong");
       }
-      const allWisdomPodcastEpisodeList =
-        response.payload?.wisdomPodcastEpisodeList;
+      const allMonthlyEventList = response.payload?.monthlyEventList;
       const fileType =
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
-      const fileName = 'wisdom_podcast_episodes';
+      const fileName = 'monthly_events_lists';
 
       const ws = XLSX.utils.json_to_sheet(
-        allWisdomPodcastEpisodeList?.map((row: any) => {
+        allMonthlyEventList?.map((row: any) => {
           const id = row?._id || 'N/A';
           const active = row?.active || 'false';
           const createdAt = row?.createdAt
@@ -170,7 +171,7 @@ export default function EventListPage({
           </div>
           <Separator />
           <EventListTable
-            data={wisdomPodcastEpisodeList}
+            data={monthlyEventList}
             totalData={totalCount}
             handleSearch={handleSearch}
           />

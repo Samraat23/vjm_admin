@@ -34,6 +34,7 @@ import authRegisterReducer from './slices/auth/registerSlice';
 import authOTPReducer from './slices/auth/otpSlice';
 import authForgotReducer from './slices/auth/forgot-passwordSlice';
 import authResetReducer from './slices/auth/reset-passwordSlice';
+import monthlyEventReducer from './slices/events/monthly/monthyEventSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -72,7 +73,10 @@ export const makeStore = () => {
       authRegister: authRegisterReducer,
       authOTP: authOTPReducer,
       authForgot: authForgotReducer,
-      authReset: authResetReducer
+      authReset: authResetReducer,
+
+      // Event Store
+      monthlyEvents: monthlyEventReducer
     }
   });
 };
