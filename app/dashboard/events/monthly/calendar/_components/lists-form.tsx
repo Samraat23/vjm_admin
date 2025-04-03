@@ -89,11 +89,6 @@ export default function ListForm() {
     debouncedSearchTags(inputValue);
   };
 
-  // useEffect for Fetching the Dropdown data
-  useEffect(() => {
-    dispatch(fetchEventCalendarList());
-  }, []);
-
   const form = useForm();
 
   useEffect(() => {
@@ -101,12 +96,6 @@ export default function ListForm() {
       dispatch(fetchSingleEventCalendarList(entityId));
     }
   }, [entityId]);
-
-  useEffect(() => {
-    if (eventId) {
-      dispatch(fetchSingleEventCalendarList(entityId));
-    }
-  }, [eventId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
@@ -149,7 +138,9 @@ export default function ListForm() {
       dispatch(addEditEventCalendarList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push(`/dashboard/events/monthly/calendar?=${eventId}`);
+            router.push(
+              `/dashboard/events/monthly/calendar?eventId=${eventId}`
+            );
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);

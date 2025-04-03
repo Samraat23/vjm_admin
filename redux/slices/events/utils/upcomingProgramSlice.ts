@@ -54,7 +54,7 @@ export const addEditEventUpcomingProgramList = createAsyncThunk<
   string | null,
   { state: RootState }
 >(
-  'slider-event/addEditList',
+  'upcoming-event/addEditList',
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
@@ -89,15 +89,18 @@ export const addEditEventUpcomingProgramList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/monthly-events/create', {
+        response = await fetchApi('/upcoming-program-events/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/monthly-events/update/${entityId}`, {
-          method: 'PUT',
-          body: formData
-        });
+        response = await fetchApi(
+          `/upcoming-program-events/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: formData
+          }
+        );
       }
       if (response?.success) {
         dispatch(addEditEventUpcomingListSuccess());
@@ -128,7 +131,7 @@ export const fetchEventUpcomingList = createAsyncThunk<
   } | void,
   { state: RootState }
 >(
-  'monthly-event/fetchEventUpcomingList',
+  'upcoming-event/fetchEventUpcomingList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       const { page, pageSize, keyword, field, active, exportData } =
@@ -137,19 +140,19 @@ export const fetchEventUpcomingList = createAsyncThunk<
       dispatch(fetchEventUpcomingListStart());
 
       const response = await fetchApi(
-        `/monthly-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/upcoming-program-events/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
         if (!input?.exportData) {
           dispatch(
             fetchEventUpcomingListSuccess({
-              data: response.eventUpcomingProgramList,
-              totalCount: response.totalEventsUpcoming
+              data: response.upcomingProgramList,
+              totalCount: response.totalUpcomingPrograms
             })
           );
         } else {
@@ -177,11 +180,16 @@ export const fetchSingleEventUpcomingProgramList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleEventUpcomingListStart());
-      const response = await fetchApi(`/monthly-events/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/upcoming-program-events/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
-        dispatch(fetchSingleEventUpcomingListSuccess(response.SliderEventData));
+        dispatch(
+          fetchSingleEventUpcomingListSuccess(response.upcomingProgramData)
+        );
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';
