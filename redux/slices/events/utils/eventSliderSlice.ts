@@ -71,12 +71,12 @@ export const addEditEventSliderList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/monthly-events/create', {
+        response = await fetchApi('/slider-events/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/monthly-events/update/${entityId}`, {
+        response = await fetchApi(`/slider-events/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -119,7 +119,7 @@ export const fetchSliderEventList = createAsyncThunk<
       dispatch(fetchSliderEventListStart());
 
       const response = await fetchApi(
-        `/monthly-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
+        `/slider-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -130,7 +130,7 @@ export const fetchSliderEventList = createAsyncThunk<
         if (!input?.exportData) {
           dispatch(
             fetchSliderEventListSuccess({
-              data: response.SliderEventList,
+              data: response.sliderEventList,
               totalCount: response.totalSliderEvents
             })
           );
@@ -159,11 +159,11 @@ export const fetchSingleSliderEventList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleSliderEventListStart());
-      const response = await fetchApi(`/monthly-events/get/${entityId}`, {
+      const response = await fetchApi(`/slider-events/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
-        dispatch(fetchSingleSliderEventListSuccess(response.SliderEventData));
+        dispatch(fetchSingleSliderEventListSuccess(response.sliderEventData));
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';
