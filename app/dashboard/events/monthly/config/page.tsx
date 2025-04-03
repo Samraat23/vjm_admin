@@ -15,43 +15,66 @@ import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import CustomTextField from '@/utils/CustomTextField';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import {
-  addEditWisdomConfigPage,
-  fetchWisdomConfigPage,
-  IWisdomConfigPage,
-  updateWisdomConfigPage
-} from '@/redux/slices/configSlice';
 import CustomTextEditor from '@/utils/CustomTextEditor';
-import { IPublicationCategory } from '@/redux/slices/publication/categorySlice';
 import CustomDropdown from '@/utils/CustomDropdown';
+import {
+  addEditMonthlyEvnetConfig,
+  fetchMonthlyEventConfig,
+  IMonthlyConfig,
+  updateMonthlyConfigData
+} from '@/redux/slices/events/monthly/monthlyConfigSlice';
+import { fetchSingleMonthlyEventList } from '@/redux/slices/events/monthly/monthyEventSlice';
+import { Loader2 } from 'lucide-react';
 
 const Page = () => {
   const dispatch = useAppDispatch();
+  const searchParams = useSearchParams();
+
+  const eventId = searchParams.get('eventId');
+
+  console.log('The Event Id Value is:', eventId);
   const {
-    wisdomPageConfigState: { loading, data: cData = [] }
-  } = useAppSelector((state) => state.config);
-  const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(
+    monthlyEventConfigState: { loading, addEditLoading, data: cData = [] }
+  } = useAppSelector((state) => state.monthlyEventConfig);
+
+  const {
+    singleMonthlyEventState: { data }
+  } = useAppSelector((state) => state.monthlyEvents);
+  const [overviewBackgroundImage, setOverviewBackgroundImage] =
+    React.useState<File | null>(null);
+  const [faqBottomImage, setFaqBottomImage] = React.useState<File | null>(null);
+  const [articleNewsBlogLogoImage, setArticleNewsBlogLogoImage] =
+    React.useState<File | null>(null);
+  const [socialImpactLogoImage, setSocialImpactLogoImage] =
+    React.useState<File | null>(null);
+  const [galleryLogoImage, setGalleryLogoImage] = React.useState<File | null>(
     null
   );
-  const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
-  const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
-  const [advertisementImage, setAdvertisementImage] =
-    React.useState<File | null>(null);
 
   useEffect(() => {
-    dispatch(fetchWisdomConfigPage(null));
+    dispatch(fetchMonthlyEventConfig(eventId));
   }, []);
+
+  console.log('The cData value is monthly Event Page Config:', cData);
+
+  useEffect(() => {
+    if (eventId) {
+      dispatch(fetchSingleMonthlyEventList(eventId));
+      dispatch(updateMonthlyConfigData({ ['eventId']: eventId }));
+    }
+  }, [eventId]);
 
   const form = useForm({});
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
+    console.log('The name and value is:', name, value);
     dispatch(
-      updateWisdomConfigPage({
+      updateMonthlyConfigData({
         [name]:
           type === 'file'
             ? files[0]
@@ -65,38 +88,14 @@ const Page = () => {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IWisdomConfigPage)[] = [
-      'metaTitle',
-      'metaDescription',
-      'metaKeyword'
-    ];
-
-    const missingFields = requiredFields.filter(
-      (field) => !(cData as IWisdomConfigPage)?.[field]
-    );
-
-    if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IWisdomConfigPage]?: string } = {
-        metaTitle: 'metaTitle',
-        metaDescription: 'metaDescription',
-        metaKeyword: 'metaKeywords'
-      };
-
-      const missingFieldLabels = missingFields.map(
-        (field) => fieldLabels[field] || field
-      );
-      toast.error(
-        `Please fill the required fields: ${missingFieldLabels.join(', ')}`
-      );
-      return;
-    }
-
     try {
-      dispatch(addEditWisdomConfigPage(null)).then((response: any) => {
+      dispatch(addEditMonthlyEvnetConfig(eventId)).then((response: any) => {
         if (!response?.error) {
-          setAppBannerImage(null);
-          setMobBannerImage(null);
-          setDeskBannerImage(null);
+          setOverviewBackgroundImage(null);
+          setFaqBottomImage(null);
+          setArticleNewsBlogLogoImage(null);
+          setSocialImpactLogoImage(null);
+          setGalleryLogoImage(null);
           toast.success(response?.payload?.message);
         } else {
           toast.error(response.payload);
@@ -108,8 +107,6 @@ const Page = () => {
   };
 
   const [videoLinks, setVideoLinks] = React.useState<string[]>(['']);
-
-  console.log('The videoLink value is:', videoLinks);
 
   const handleAddLink = () => {
     setVideoLinks([...videoLinks, '']);
@@ -125,6 +122,11 @@ const Page = () => {
     const newLinks = [...videoLinks];
     newLinks[index] = value;
     setVideoLinks(newLinks);
+    dispatch(
+      updateMonthlyConfigData({
+        ['aboutEventMultipleVideoSection.videoLink']: newLinks
+      })
+    );
   };
 
   const textAlignment = [
@@ -138,7 +140,7 @@ const Page = () => {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            {'Event Name'} Config Page
+            {data?.title} Config Page
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -149,13 +151,15 @@ const Page = () => {
                 <CardTitle>TIMER COUNTDOWN SECTION</CardTitle>
                 <Switch
                   className="!m-0"
-                  checked={(cData as IPublicationCategory)?.web?.active}
+                  checked={
+                    (cData as IMonthlyConfig)?.timerCountdownSection?.active
+                  }
                   // onCheckedChange={handleToggle}
                   onCheckedChange={(checked: any) =>
                     handleInputChange({
                       target: {
                         type: 'checkbox',
-                        name: 'web.active',
+                        name: 'timerCountdownSection.active',
                         checked
                       }
                     })
@@ -165,8 +169,6 @@ const Page = () => {
               </CardHeader>
               <CardContent>
                 <form className="space-y-8">
-                  {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-
                   <Tabs defaultValue="english" className="mt-4 w-full">
                     <TabsList className="flex w-full space-x-2 p-0">
                       <TabsTrigger
@@ -186,16 +188,16 @@ const Page = () => {
                     <TabsContent value="english">
                       <>
                         <CustomTextEditor
-                          name="timer.title"
-                          label="Timer Title English"
+                          name="timerCountdownSection.title.en"
+                          label="Timer Countdown Title English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.timerCountdownSection
+                              ?.title?.en || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'timerCountdownSection.title.en',
                                 value: value,
                                 type: 'text'
                               }
@@ -203,11 +205,14 @@ const Page = () => {
                           }
                         />
                         <CustomTextField
-                          name="shortDescription"
+                          name="timerCountdownSection.shortDescription.en"
                           // control={form.control}
                           label="Timer Short Description English"
-                          placeholder="Enter timer short description"
-                          value={(cData as IWisdomConfigPage)?.metaDescription}
+                          placeholder="Enter timer short description english"
+                          value={
+                            (cData as IMonthlyConfig)?.timerCountdownSection
+                              ?.shortDescription?.en
+                          }
                           onChange={handleInputChange}
                         />
                       </>
@@ -216,16 +221,16 @@ const Page = () => {
                     <TabsContent value="hindi">
                       <>
                         <CustomTextEditor
-                          name="timer.title"
-                          label="Timer Title Hindi"
+                          name="timerCountdownSection.title.hi"
+                          label="Timer Countdown Title Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.timerCountdownSection
+                              ?.title?.hi || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'timerCountdownSection.title.hi',
                                 value: value,
                                 type: 'text'
                               }
@@ -233,18 +238,18 @@ const Page = () => {
                           }
                         />
                         <CustomTextField
-                          name="shortDescription"
-                          // control={form.control}
-                          label="Timer Short Description"
-                          placeholder="Enter timer short description"
-                          value={(cData as IWisdomConfigPage)?.metaDescription}
+                          name="timerCountdownSection.shortDescription.hi"
+                          label="Timer Short Description Hindi"
+                          placeholder="Enter timer short description hindi"
+                          value={
+                            (cData as IMonthlyConfig)?.timerCountdownSection
+                              ?.shortDescription?.hi || ''
+                          }
                           onChange={handleInputChange}
                         />
                       </>
                     </TabsContent>
                   </Tabs>
-
-                  {/* </div> */}
                 </form>
               </CardContent>
             </Card>
@@ -255,13 +260,15 @@ const Page = () => {
                 <CardTitle>ABOUT EVENT AND MULTIPLE VIDEO SECTION</CardTitle>
                 <Switch
                   className="!m-0"
-                  checked={(cData as IPublicationCategory)?.web?.active}
-                  // onCheckedChange={handleToggle}
+                  checked={
+                    (cData as IMonthlyConfig)?.aboutEventMultipleVideoSection
+                      ?.active
+                  }
                   onCheckedChange={(checked: any) =>
                     handleInputChange({
                       target: {
                         type: 'checkbox',
-                        name: 'web.active',
+                        name: 'aboutEventMultipleVideoSection.active',
                         checked
                       }
                     })
@@ -271,7 +278,6 @@ const Page = () => {
               </CardHeader>
               <CardContent>
                 <form className="space-y-8">
-                  {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
                   <div className="space-y-3">
                     <label className="font-medium">Video Links</label>
                     {videoLinks?.map((link, index) => (
@@ -324,16 +330,17 @@ const Page = () => {
                     <TabsContent value="english">
                       <>
                         <CustomTextEditor
-                          name="timer.title"
-                          label="Video Section Content"
+                          name="aboutEventMultipleVideoSection.content.en"
+                          label="Video Section Content English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)
+                              ?.aboutEventMultipleVideoSection?.content?.en ||
+                            ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'aboutEventMultipleVideoSection.content.en',
                                 value: value,
                                 type: 'text'
                               }
@@ -346,35 +353,26 @@ const Page = () => {
                     <TabsContent value="hindi">
                       <>
                         <CustomTextEditor
-                          name="timer.title"
-                          label="Timer Title Hindi"
+                          name="aboutEventMultipleVideoSection.content.hi"
+                          label="Video Section Content Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)
+                              ?.aboutEventMultipleVideoSection?.content?.hi ||
+                            ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'aboutEventMultipleVideoSection.content.hi',
                                 value: value,
                                 type: 'text'
                               }
                             })
                           }
                         />
-                        <CustomTextField
-                          name="shortDescription"
-                          // control={form.control}
-                          label="Timer Short Description"
-                          placeholder="Enter timer short description"
-                          value={(cData as IWisdomConfigPage)?.metaDescription}
-                          onChange={handleInputChange}
-                        />
                       </>
                     </TabsContent>
                   </Tabs>
-
-                  {/* </div> */}
                 </form>
               </CardContent>
             </Card>
@@ -385,13 +383,15 @@ const Page = () => {
                 <CardTitle>UPCOMING / RECENT PROGRAM SECTION</CardTitle>
                 <Switch
                   className="!m-0"
-                  checked={(cData as IPublicationCategory)?.web?.active}
+                  checked={
+                    (cData as IMonthlyConfig)?.upcomingProgramSection?.active
+                  }
                   // onCheckedChange={handleToggle}
                   onCheckedChange={(checked: any) =>
                     handleInputChange({
                       target: {
                         type: 'checkbox',
-                        name: 'web.active',
+                        name: 'upcomingProgramSection.active',
                         checked
                       }
                     })
@@ -401,8 +401,6 @@ const Page = () => {
               </CardHeader>
               <CardContent>
                 <form className="space-y-8">
-                  {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-
                   <Tabs defaultValue="english" className="mt-4 w-full">
                     <TabsList className="flex w-full space-x-2 p-0">
                       <TabsTrigger
@@ -422,16 +420,16 @@ const Page = () => {
                     <TabsContent value="english">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
+                          name="upcomingProgramSection.title.en"
                           label="Upcoming / Recent Program Section English Title"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.upcomingProgramSection
+                              ?.title?.en || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'upcomingProgramSection.title.en',
                                 value: value,
                                 type: 'text'
                               }
@@ -444,16 +442,16 @@ const Page = () => {
                     <TabsContent value="hindi">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
-                          label="Upcoming / Recent Program Section Hindi Title"
+                          name="upcomingProgramSection.title.hi"
+                          label="Upcoming / Recent Program Section English Title"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.upcomingProgramSection
+                              ?.title?.hi || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'upcomingProgramSection.title.hi',
                                 value: value,
                                 type: 'text'
                               }
@@ -475,13 +473,13 @@ const Page = () => {
                 <CardTitle>OVERVIEW SECTION</CardTitle>
                 <Switch
                   className="!m-0"
-                  checked={(cData as IPublicationCategory)?.web?.active}
+                  checked={(cData as IMonthlyConfig)?.overviewSection?.active}
                   // onCheckedChange={handleToggle}
                   onCheckedChange={(checked: any) =>
                     handleInputChange({
                       target: {
                         type: 'checkbox',
-                        name: 'web.active',
+                        name: 'overviewSection.active',
                         checked
                       }
                     })
@@ -494,14 +492,18 @@ const Page = () => {
                   {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
                   <div className="space-y-2  pt-0 ">
                     <FormItem className="space-y-3">
-                      <FormLabel>Overview Background Image (Web)</FormLabel>
+                      <FormLabel>Overview Background Image</FormLabel>
                       <FileUploader
-                        value={deskBannerImage ? [deskBannerImage] : []}
+                        value={
+                          overviewBackgroundImage
+                            ? [overviewBackgroundImage]
+                            : []
+                        }
                         onValueChange={(newFiles: any) => {
-                          setDeskBannerImage(newFiles[0] || null);
+                          setOverviewBackgroundImage(newFiles[0] || null);
                           handleInputChange({
                             target: {
-                              name: 'web.web_images.desk_banner_image',
+                              name: 'overviewSection.backgroundImage',
                               type: 'file',
                               files: newFiles
                             }
@@ -511,14 +513,14 @@ const Page = () => {
                         maxSize={1024 * 1024 * 2}
                       />{' '}
                       <>
-                        {typeof (cData as IWisdomConfigPage)?.web?.web_images
-                          ?.desk_banner_image === 'string' && (
+                        {typeof (cData as IMonthlyConfig)?.overviewSection
+                          ?.backgroundImage === 'string' && (
                           <>
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
-                                  (cData as IWisdomConfigPage)?.web?.web_images
-                                    ?.desk_banner_image
+                                  (cData as IMonthlyConfig)?.overviewSection
+                                    ?.backgroundImage
                                 }
                               />
                             </div>
@@ -526,42 +528,29 @@ const Page = () => {
                         )}
                       </>
                     </FormItem>
-                    <FormItem className="space-y-3">
-                      <FormLabel>Overview Background Image (App)</FormLabel>
-                      <FileUploader
-                        value={mobBannerImage ? [mobBannerImage] : []}
-                        onValueChange={(newFiles: any) => {
-                          setMobBannerImage(newFiles[0] || null);
-                          handleInputChange({
-                            target: {
-                              name: 'web.web_images.mob_banner_image',
-                              type: 'file',
-                              files: newFiles
-                            }
-                          });
-                        }}
-                        // onUpload={handleInputChange}
-                        accept={{ 'image/*': [] }}
-                        // maxFiles={2}
-                        maxSize={1024 * 1024 * 2}
-                        // multiple
-                      />
-                      <>
-                        {typeof (cData as IWisdomConfigPage)?.web?.web_images
-                          ?.mob_banner_image === 'string' && (
-                          <>
-                            <div className="max-h-48 space-y-4">
-                              <FileViewCard
-                                existingImageURL={
-                                  (cData as IWisdomConfigPage)?.web?.web_images
-                                    .mob_banner_image
-                                }
-                              />
-                            </div>
-                          </>
-                        )}
-                      </>
-                    </FormItem>
+                    <CustomDropdown
+                      // control={form.control}
+                      label="Text Alignment"
+                      name="overviewSection.textAlignment"
+                      placeholder="Select the Text Alignment"
+                      value={
+                        (cData as IMonthlyConfig)?.overviewSection
+                          ?.textAlignment || ''
+                      }
+                      defaultValue={
+                        (cData as IMonthlyConfig)?.overviewSection
+                          ?.textAlignment || ''
+                      }
+                      data={textAlignment}
+                      onChange={(value) =>
+                        handleInputChange({
+                          target: {
+                            name: 'overviewSection.textAlignment',
+                            value: value.value
+                          }
+                        })
+                      }
+                    />
                   </div>
                   <Tabs defaultValue="english" className="mt-4 w-full">
                     <TabsList className="flex w-full space-x-2 p-0">
@@ -582,16 +571,16 @@ const Page = () => {
                     <TabsContent value="english">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
+                          name="overviewSection.content.title.en"
                           label="Overview Title English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.overviewSection?.content
+                              ?.title?.en || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'overviewSection.content.title.en',
                                 value: value,
                                 type: 'text'
                               }
@@ -599,41 +588,18 @@ const Page = () => {
                           }
                         />
                         <CustomTextEditor
-                          name="timer.title"
+                          name="overviewSection.content.description.en"
                           label="Overview Description English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.overviewSection?.content
+                              ?.description?.en || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'overviewSection.content.description.en',
                                 value: value,
                                 type: 'text'
-                              }
-                            })
-                          }
-                        />
-                        <CustomDropdown
-                          // control={form.control}
-                          label="Text Alignment"
-                          name="overview.textAlignment"
-                          placeholder="Select the Text Alignment"
-                          value={
-                            (cData as IWisdomConfigPage)?.prefered_language ||
-                            ''
-                          }
-                          defaultValue={
-                            (cData as IWisdomConfigPage)?.prefered_language ||
-                            ''
-                          }
-                          data={textAlignment}
-                          onChange={(value) =>
-                            handleInputChange({
-                              target: {
-                                name: 'overview.textAlignment',
-                                value: value.value
                               }
                             })
                           }
@@ -644,16 +610,16 @@ const Page = () => {
                     <TabsContent value="hindi">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
-                          label="Overview Title English"
+                          name="overviewSection.content.title.hi"
+                          label="Overview Title Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.overviewSection?.content
+                              ?.title?.hi || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'overviewSection.content.title.hi',
                                 value: value,
                                 type: 'text'
                               }
@@ -661,41 +627,18 @@ const Page = () => {
                           }
                         />
                         <CustomTextEditor
-                          name="timer.title"
-                          label="Overview Description English"
+                          name="overviewSection.content.description.hi"
+                          label="Overview Description Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.overviewSection?.content
+                              ?.description?.hi || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'overviewSection.content.description.hi',
                                 value: value,
                                 type: 'text'
-                              }
-                            })
-                          }
-                        />
-                        <CustomDropdown
-                          // control={form.control}
-                          label="Text Alignment"
-                          name="overview.textAlignment"
-                          placeholder="Select the Text Alignment"
-                          value={
-                            (cData as IWisdomConfigPage)?.prefered_language ||
-                            ''
-                          }
-                          defaultValue={
-                            (cData as IWisdomConfigPage)?.prefered_language ||
-                            ''
-                          }
-                          data={textAlignment}
-                          onChange={(value) =>
-                            handleInputChange({
-                              target: {
-                                name: 'overview.textAlignment',
-                                value: value.value
                               }
                             })
                           }
@@ -703,8 +646,6 @@ const Page = () => {
                       </div>
                     </TabsContent>
                   </Tabs>
-
-                  {/* </div> */}
                 </form>
               </CardContent>
             </Card>
@@ -715,13 +656,14 @@ const Page = () => {
                 <CardTitle>DETAIL COMMON SECTION</CardTitle>
                 <Switch
                   className="!m-0"
-                  checked={(cData as IPublicationCategory)?.web?.active}
-                  // onCheckedChange={handleToggle}
+                  checked={
+                    (cData as IMonthlyConfig)?.commonDetailSection?.active
+                  }
                   onCheckedChange={(checked: any) =>
                     handleInputChange({
                       target: {
                         type: 'checkbox',
-                        name: 'web.active',
+                        name: 'commonDetailSection.active',
                         checked
                       }
                     })
@@ -731,8 +673,6 @@ const Page = () => {
               </CardHeader>
               <CardContent>
                 <form className="space-y-8">
-                  {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-
                   <Tabs defaultValue="english" className="mt-4 w-full">
                     <TabsList className="flex w-full space-x-2 p-0">
                       <TabsTrigger
@@ -748,20 +688,19 @@ const Page = () => {
                         Hindi
                       </TabsTrigger>
                     </TabsList>
-
                     <TabsContent value="english">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
+                          name="commonDetailSection.description.en"
                           label="Common Detail Section English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.commonDetailSection
+                              ?.description?.en || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'commonDetailSection.description.en',
                                 value: value,
                                 type: 'text'
                               }
@@ -770,20 +709,19 @@ const Page = () => {
                         />
                       </div>
                     </TabsContent>
-
                     <TabsContent value="hindi">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
+                          name="commonDetailSection.description.hi"
                           label="Common Detail Section Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.commonDetailSection
+                              ?.description?.hi || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'commonDetailSection.description.hi',
                                 value: value,
                                 type: 'text'
                               }
@@ -793,8 +731,6 @@ const Page = () => {
                       </div>
                     </TabsContent>
                   </Tabs>
-
-                  {/* </div> */}
                 </form>
               </CardContent>
             </Card>
@@ -805,13 +741,13 @@ const Page = () => {
                 <CardTitle>MAIN VIDEO SECTION</CardTitle>
                 <Switch
                   className="!m-0"
-                  checked={(cData as IPublicationCategory)?.web?.active}
+                  checked={(cData as IMonthlyConfig)?.mainVideoSection?.active}
                   // onCheckedChange={handleToggle}
                   onCheckedChange={(checked: any) =>
                     handleInputChange({
                       target: {
                         type: 'checkbox',
-                        name: 'web.active',
+                        name: 'mainVideoSection.active',
                         checked
                       }
                     })
@@ -822,9 +758,12 @@ const Page = () => {
               <CardContent>
                 <form className="space-y-8">
                   <CustomTextField
-                    name="videoLink"
+                    name="mainVideoSection.videoLink"
                     label="Video Link"
-                    value={''}
+                    value={
+                      (cData as IMonthlyConfig)?.mainVideoSection?.videoLink ||
+                      ''
+                    }
                     onChange={handleInputChange}
                   />
                 </form>
@@ -837,13 +776,15 @@ const Page = () => {
                 <CardTitle>EVENT CALENDAR SECTION</CardTitle>
                 <Switch
                   className="!m-0"
-                  checked={(cData as IPublicationCategory)?.web?.active}
+                  checked={
+                    (cData as IMonthlyConfig)?.eventCalendarSection?.active
+                  }
                   // onCheckedChange={handleToggle}
                   onCheckedChange={(checked: any) =>
                     handleInputChange({
                       target: {
                         type: 'checkbox',
-                        name: 'web.active',
+                        name: 'eventCalendarSection.active',
                         checked
                       }
                     })
@@ -853,8 +794,6 @@ const Page = () => {
               </CardHeader>
               <CardContent>
                 <form className="space-y-8">
-                  {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-
                   <Tabs defaultValue="english" className="mt-4 w-full">
                     <TabsList className="flex w-full space-x-2 p-0">
                       <TabsTrigger
@@ -874,16 +813,16 @@ const Page = () => {
                     <TabsContent value="english">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
+                          name="eventCalendarSection.title.en"
                           label="Calendar Title English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.eventCalendarSection
+                              ?.title?.en || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'eventCalendarSection.title.en',
                                 value: value,
                                 type: 'text'
                               }
@@ -896,16 +835,16 @@ const Page = () => {
                     <TabsContent value="hindi">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
+                          name="eventCalendarSection.title.hi"
                           label="Calendar Title Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.eventCalendarSection
+                              ?.title?.hi || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'eventCalendarSection.title.hi',
                                 value: value,
                                 type: 'text'
                               }
@@ -915,8 +854,6 @@ const Page = () => {
                       </div>
                     </TabsContent>
                   </Tabs>
-
-                  {/* </div> */}
                 </form>
               </CardContent>
             </Card>
@@ -927,13 +864,15 @@ const Page = () => {
                 <CardTitle>UPCOMING EVENTS SECTION</CardTitle>
                 <Switch
                   className="!m-0"
-                  checked={(cData as IPublicationCategory)?.web?.active}
+                  checked={
+                    (cData as IMonthlyConfig)?.upcomingEventSection?.active
+                  }
                   // onCheckedChange={handleToggle}
                   onCheckedChange={(checked: any) =>
                     handleInputChange({
                       target: {
                         type: 'checkbox',
-                        name: 'web.active',
+                        name: 'upcomingEventSection.active',
                         checked
                       }
                     })
@@ -943,8 +882,6 @@ const Page = () => {
               </CardHeader>
               <CardContent>
                 <form className="space-y-8">
-                  {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-
                   <Tabs defaultValue="english" className="mt-4 w-full">
                     <TabsList className="flex w-full space-x-2 p-0">
                       <TabsTrigger
@@ -964,16 +901,16 @@ const Page = () => {
                     <TabsContent value="english">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
+                          name="upcomingEventSection.title.en"
                           label="Upcoming Title English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.upcomingEventSection
+                              ?.title?.en || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'upcomingEventSection.title.en',
                                 value: value,
                                 type: 'text'
                               }
@@ -986,16 +923,16 @@ const Page = () => {
                     <TabsContent value="hindi">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
+                          name="upcomingEventSection.title.hi"
                           label="Upcoming Title Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.upcomingEventSection
+                              ?.title?.hi || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'upcomingEventSection.title.hi',
                                 value: value,
                                 type: 'text'
                               }
@@ -1005,8 +942,6 @@ const Page = () => {
                       </div>
                     </TabsContent>
                   </Tabs>
-
-                  {/* </div> */}
                 </form>
               </CardContent>
             </Card>
@@ -1017,13 +952,13 @@ const Page = () => {
                 <CardTitle>FREQUENTLY ASKED QUESTION SECTION</CardTitle>
                 <Switch
                   className="!m-0"
-                  checked={(cData as IPublicationCategory)?.web?.active}
+                  checked={(cData as IMonthlyConfig)?.faqSection?.active}
                   // onCheckedChange={handleToggle}
                   onCheckedChange={(checked: any) =>
                     handleInputChange({
                       target: {
                         type: 'checkbox',
-                        name: 'web.active',
+                        name: 'faqSection.active',
                         checked
                       }
                     })
@@ -1038,12 +973,12 @@ const Page = () => {
                     <FormItem className="space-y-3">
                       <FormLabel>FAQ Title Bottom Border Image</FormLabel>
                       <FileUploader
-                        value={deskBannerImage ? [deskBannerImage] : []}
+                        value={faqBottomImage ? [faqBottomImage] : []}
                         onValueChange={(newFiles: any) => {
-                          setDeskBannerImage(newFiles[0] || null);
+                          setFaqBottomImage(newFiles[0] || null);
                           handleInputChange({
                             target: {
-                              name: 'web.web_images.desk_banner_image',
+                              name: 'faqSection.bottomImage',
                               type: 'file',
                               files: newFiles
                             }
@@ -1053,14 +988,14 @@ const Page = () => {
                         maxSize={1024 * 1024 * 2}
                       />{' '}
                       <>
-                        {typeof (cData as IWisdomConfigPage)?.web?.web_images
-                          ?.desk_banner_image === 'string' && (
+                        {typeof (cData as IMonthlyConfig)?.faqSection
+                          ?.bottomImage === 'string' && (
                           <>
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
-                                  (cData as IWisdomConfigPage)?.web?.web_images
-                                    ?.desk_banner_image
+                                  (cData as IMonthlyConfig)?.faqSection
+                                    ?.bottomImage
                                 }
                               />
                             </div>
@@ -1088,16 +1023,16 @@ const Page = () => {
                     <TabsContent value="english">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
+                          name="faqSection.title.en"
                           label="FAQ's Title English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.faqSection?.title?.en ||
+                            ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'faqSection.title.en',
                                 value: value,
                                 type: 'text'
                               }
@@ -1110,16 +1045,16 @@ const Page = () => {
                     <TabsContent value="hindi">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
-                          label="FAQ Title Hindi"
+                          name="faqSection.title.hi"
+                          label="FAQ's Title Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.faqSection?.title?.hi ||
+                            ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'faqSection.title.hi',
                                 value: value,
                                 type: 'text'
                               }
@@ -1129,8 +1064,6 @@ const Page = () => {
                       </div>
                     </TabsContent>
                   </Tabs>
-
-                  {/* </div> */}
                 </form>
               </CardContent>
             </Card>
@@ -1141,13 +1074,14 @@ const Page = () => {
                 <CardTitle>TESTIMONIAL SECTION</CardTitle>
                 <Switch
                   className="!m-0"
-                  checked={(cData as IPublicationCategory)?.web?.active}
-                  // onCheckedChange={handleToggle}
+                  checked={
+                    (cData as IMonthlyConfig)?.testimonialSection?.active
+                  }
                   onCheckedChange={(checked: any) =>
                     handleInputChange({
                       target: {
                         type: 'checkbox',
-                        name: 'web.active',
+                        name: 'testimonialSection.active',
                         checked
                       }
                     })
@@ -1157,8 +1091,6 @@ const Page = () => {
               </CardHeader>
               <CardContent>
                 <form className="space-y-8">
-                  {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-
                   <Tabs defaultValue="english" className="mt-4 w-full">
                     <TabsList className="flex w-full space-x-2 p-0">
                       <TabsTrigger
@@ -1178,16 +1110,16 @@ const Page = () => {
                     <TabsContent value="english">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
+                          name="testimonialSection.content.title.en"
                           label="Testimonial Title English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.testimonialSection
+                              ?.content?.title?.en || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'testimonialSection.content.title.en',
                                 value: value,
                                 type: 'text'
                               }
@@ -1195,11 +1127,11 @@ const Page = () => {
                           }
                         />
                         <CustomTextField
-                          name="timer.title"
-                          label="Overview Description English"
+                          name="testimonialSection.content.description.en"
+                          label="Testimonial Description English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.testimonialSection
+                              ?.content?.description?.en || ''
                           }
                           onChange={handleInputChange}
                         />
@@ -1209,16 +1141,16 @@ const Page = () => {
                     <TabsContent value="hindi">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
+                          name="testimonialSection.content.title.hi"
                           label="Testimonial Title Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.testimonialSection
+                              ?.content?.title?.hi || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'testimonialSection.content.title.hi',
                                 value: value,
                                 type: 'text'
                               }
@@ -1226,19 +1158,17 @@ const Page = () => {
                           }
                         />
                         <CustomTextField
-                          name="timer.title"
-                          label="Overview Description Hindi"
+                          name="testimonialSection.content.description.hi"
+                          label="Testimonial Description Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web
-                              ?.shortDescription?.en || ''
+                            (cData as IMonthlyConfig)?.testimonialSection
+                              ?.content?.description?.hi || ''
                           }
                           onChange={handleInputChange}
                         />
                       </div>
                     </TabsContent>
                   </Tabs>
-
-                  {/* </div> */}
                 </form>
               </CardContent>
             </Card>
@@ -1249,13 +1179,14 @@ const Page = () => {
                 <CardTitle>ARTICLES, NEWS & BLOG SECTION</CardTitle>
                 <Switch
                   className="!m-0"
-                  checked={(cData as IPublicationCategory)?.web?.active}
-                  // onCheckedChange={handleToggle}
+                  checked={
+                    (cData as IMonthlyConfig)?.articleNewsBlogSection?.active
+                  }
                   onCheckedChange={(checked: any) =>
                     handleInputChange({
                       target: {
                         type: 'checkbox',
-                        name: 'web.active',
+                        name: 'articleNewsBlogSection.active',
                         checked
                       }
                     })
@@ -1265,20 +1196,22 @@ const Page = () => {
               </CardHeader>
               <CardContent>
                 <form className="space-y-8">
-                  {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-
                   <div className="space-y-2 p-6 pt-0 ">
                     <FormItem className="space-y-3">
                       <FormLabel>
                         Article, News & Blog Section Logo Icon Image
                       </FormLabel>
                       <FileUploader
-                        value={deskBannerImage ? [deskBannerImage] : []}
+                        value={
+                          articleNewsBlogLogoImage
+                            ? [articleNewsBlogLogoImage]
+                            : []
+                        }
                         onValueChange={(newFiles: any) => {
-                          setDeskBannerImage(newFiles[0] || null);
+                          setArticleNewsBlogLogoImage(newFiles[0] || null);
                           handleInputChange({
                             target: {
-                              name: 'web.web_images.desk_banner_image',
+                              name: 'articleNewsBlogSection.logoImage',
                               type: 'file',
                               files: newFiles
                             }
@@ -1288,14 +1221,14 @@ const Page = () => {
                         maxSize={1024 * 1024 * 2}
                       />{' '}
                       <>
-                        {typeof (cData as IWisdomConfigPage)?.web?.web_images
-                          ?.desk_banner_image === 'string' && (
+                        {typeof (cData as IMonthlyConfig)
+                          ?.articleNewsBlogSection?.logoImage === 'string' && (
                           <>
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
-                                  (cData as IWisdomConfigPage)?.web?.web_images
-                                    ?.desk_banner_image
+                                  (cData as IMonthlyConfig)
+                                    ?.articleNewsBlogSection?.logoImage
                                 }
                               />
                             </div>
@@ -1323,20 +1256,20 @@ const Page = () => {
                     <TabsContent value="english">
                       <div className="space-y-2">
                         <CustomTextField
-                          name="timer.title"
+                          name="articleNewsBlogSection.content.textAlignWithLogo.en"
                           label="Title Align with Logo Image English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.articleNewsBlogSection
+                              ?.content?.textAlignWithLogo?.en || ''
                           }
                           onChange={handleInputChange}
                         />
                         <CustomTextField
-                          name="timer.title"
+                          name="articleNewsBlogSection.content.title.en"
                           label="Articles, News & Blog Section Title English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.articleNewsBlogSection
+                              ?.content?.title?.en || ''
                           }
                           onChange={handleInputChange}
                         />
@@ -1346,28 +1279,26 @@ const Page = () => {
                     <TabsContent value="hindi">
                       <div className="space-y-2">
                         <CustomTextField
-                          name="timer.title"
+                          name="articleNewsBlogSection.content.textAlignWithLogo.hi"
                           label="Title Align with Logo Image Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.articleNewsBlogSection
+                              ?.content?.textAlignWithLogo?.hi || ''
                           }
                           onChange={handleInputChange}
                         />
                         <CustomTextField
-                          name="timer.title"
-                          label="Articles, News & Blog Section Title  Hindi"
+                          name="articleNewsBlogSection.content.title.hi"
+                          label="Articles, News & Blog Section Title Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.articleNewsBlogSection
+                              ?.content?.title?.hi || ''
                           }
                           onChange={handleInputChange}
                         />
                       </div>
                     </TabsContent>
                   </Tabs>
-
-                  {/* </div> */}
                 </form>
               </CardContent>
             </Card>
@@ -1378,13 +1309,14 @@ const Page = () => {
                 <CardTitle>SOCIAL IMPACT SECTION</CardTitle>
                 <Switch
                   className="!m-0"
-                  checked={(cData as IPublicationCategory)?.web?.active}
-                  // onCheckedChange={handleToggle}
+                  checked={
+                    (cData as IMonthlyConfig)?.socialImpactSection?.active
+                  }
                   onCheckedChange={(checked: any) =>
                     handleInputChange({
                       target: {
                         type: 'checkbox',
-                        name: 'web.active',
+                        name: 'socialImpactSection.active',
                         checked
                       }
                     })
@@ -1394,20 +1326,20 @@ const Page = () => {
               </CardHeader>
               <CardContent>
                 <form className="space-y-8">
-                  {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-
                   <div className="space-y-2 p-6 pt-0 ">
                     <FormItem className="space-y-3">
                       <FormLabel>
                         Social Impact Section Logo Icon Image
                       </FormLabel>
                       <FileUploader
-                        value={deskBannerImage ? [deskBannerImage] : []}
+                        value={
+                          socialImpactLogoImage ? [socialImpactLogoImage] : []
+                        }
                         onValueChange={(newFiles: any) => {
-                          setDeskBannerImage(newFiles[0] || null);
+                          setSocialImpactLogoImage(newFiles[0] || null);
                           handleInputChange({
                             target: {
-                              name: 'web.web_images.desk_banner_image',
+                              name: 'socialImpactSection.logoImage',
                               type: 'file',
                               files: newFiles
                             }
@@ -1415,16 +1347,16 @@ const Page = () => {
                         }}
                         accept={{ 'image/*': [] }}
                         maxSize={1024 * 1024 * 2}
-                      />{' '}
+                      />
                       <>
-                        {typeof (cData as IWisdomConfigPage)?.web?.web_images
-                          ?.desk_banner_image === 'string' && (
+                        {typeof (cData as IMonthlyConfig)?.socialImpactSection
+                          ?.logoImage === 'string' && (
                           <>
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
-                                  (cData as IWisdomConfigPage)?.web?.web_images
-                                    ?.desk_banner_image
+                                  (cData as IMonthlyConfig)?.socialImpactSection
+                                    ?.logoImage
                                 }
                               />
                             </div>
@@ -1452,20 +1384,20 @@ const Page = () => {
                     <TabsContent value="english">
                       <div className="space-y-2">
                         <CustomTextField
-                          name="timer.title"
+                          name="socialImpactSection.content.textAlignWithLogo.en"
                           label="Title Align with Logo Image English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.socialImpactSection
+                              ?.content?.textAlignWithLogo?.en || ''
                           }
                           onChange={handleInputChange}
                         />
                         <CustomTextField
-                          name="timer.title"
+                          name="socialImpactSection.content.title.en"
                           label="Social Impact Section Title English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.socialImpactSection
+                              ?.content?.title?.en || ''
                           }
                           onChange={handleInputChange}
                         />
@@ -1475,20 +1407,20 @@ const Page = () => {
                     <TabsContent value="hindi">
                       <div className="space-y-2">
                         <CustomTextField
-                          name="timer.title"
+                          name="socialImpactSection.content.textAlignWithLogo.hi"
                           label="Title Align with Logo Image Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.socialImpactSection
+                              ?.content?.textAlignWithLogo?.hi || ''
                           }
                           onChange={handleInputChange}
                         />
                         <CustomTextField
-                          name="timer.title"
-                          label="Social Impact Section Title  Hindi"
+                          name="socialImpactSection.content.title.hi"
+                          label="Social Impact Section Title Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.socialImpactSection
+                              ?.content?.title?.hi || ''
                           }
                           onChange={handleInputChange}
                         />
@@ -1505,13 +1437,13 @@ const Page = () => {
                 <CardTitle>GALLERY SECTION</CardTitle>
                 <Switch
                   className="!m-0"
-                  checked={(cData as IPublicationCategory)?.web?.active}
+                  checked={(cData as IMonthlyConfig)?.gallerySection?.active}
                   // onCheckedChange={handleToggle}
                   onCheckedChange={(checked: any) =>
                     handleInputChange({
                       target: {
                         type: 'checkbox',
-                        name: 'web.active',
+                        name: 'gallerySection.active',
                         checked
                       }
                     })
@@ -1526,12 +1458,12 @@ const Page = () => {
                     <FormItem className="space-y-3">
                       <FormLabel>Gallery Section Logo Image</FormLabel>
                       <FileUploader
-                        value={deskBannerImage ? [deskBannerImage] : []}
+                        value={galleryLogoImage ? [galleryLogoImage] : []}
                         onValueChange={(newFiles: any) => {
-                          setDeskBannerImage(newFiles[0] || null);
+                          setGalleryLogoImage(newFiles[0] || null);
                           handleInputChange({
                             target: {
-                              name: 'web.web_images.desk_banner_image',
+                              name: 'gallerySection.logoImage',
                               type: 'file',
                               files: newFiles
                             }
@@ -1541,14 +1473,14 @@ const Page = () => {
                         maxSize={1024 * 1024 * 2}
                       />{' '}
                       <>
-                        {typeof (cData as IWisdomConfigPage)?.web?.web_images
-                          ?.desk_banner_image === 'string' && (
+                        {typeof (cData as IMonthlyConfig)?.gallerySection
+                          ?.logoImage === 'string' && (
                           <>
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
-                                  (cData as IWisdomConfigPage)?.web?.web_images
-                                    ?.desk_banner_image
+                                  (cData as IMonthlyConfig)?.gallerySection
+                                    ?.logoImage
                                 }
                               />
                             </div>
@@ -1576,16 +1508,16 @@ const Page = () => {
                     <TabsContent value="english">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
+                          name="gallerySection.content.textAlignWithLogo.en"
                           label="Gallery Title English"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.gallerySection?.content
+                              ?.textAlignWithLogo?.en || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'gallerySection.content.textAlignWithLogo.en',
                                 value: value,
                                 type: 'text'
                               }
@@ -1598,16 +1530,16 @@ const Page = () => {
                     <TabsContent value="hindi">
                       <div className="space-y-2">
                         <CustomTextEditor
-                          name="timer.title"
+                          name="gallerySection.content.textAlignWithLogo.en"
                           label="Gallery Title Hindi"
                           value={
-                            (cData as IPublicationCategory)?.web?.description
-                              ?.en || ''
+                            (cData as IMonthlyConfig)?.gallerySection?.content
+                              ?.textAlignWithLogo?.hi || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'web.description.en',
+                                name: 'gallerySection.content.textAlignWithLogo.hi',
                                 value: value,
                                 type: 'text'
                               }
@@ -1631,8 +1563,19 @@ const Page = () => {
             marginBottom: '1rem'
           }}
         >
-          <Button type="submit" onClick={() => handleSubmit()}>
-            Submit
+          <Button
+            type="submit"
+            onClick={() => handleSubmit()}
+            disabled={!!addEditLoading}
+          >
+            {addEditLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Submit...
+              </>
+            ) : (
+              'Submit'
+            )}
           </Button>
         </CardFooter>
       </Card>

@@ -2,78 +2,247 @@ import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
+import { processNestedAWSFields } from '@/utils/UploadNestedFiles';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { cloneDeep } from 'lodash';
 
 export type IMonthlyConfig = BaseModel & {
   timerCountdownSection?: {
-    active: boolean;
-    title: {
+    active?: boolean;
+    title?: {
       en?: string;
       hi?: string;
     };
-    shortDescription: {
+    shortDescription?: {
       en?: string;
       hi?: string;
     };
   };
   aboutEventMultipleVideoSection?: {
-    active: boolean;
+    videoLink?: string[];
+    content?: {
+      en?: string;
+      hi?: string;
+    };
+    active?: boolean;
   };
+  upcomingProgramSection?: {
+    title?: {
+      en?: string;
+      hi?: string;
+    };
+    active?: boolean;
+  };
+  overviewSection?: {
+    backgroundImage?: string;
+    textAlignment?: string;
+    content?: {
+      title?: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+    };
+    active?: boolean;
+  };
+  commonDetailSection?: {
+    description?: {
+      en?: string;
+      hi?: string;
+    };
+    active?: boolean;
+  };
+  mainVideoSection?: {
+    videoLink?: string;
+    active?: boolean;
+  };
+  eventCalendarSection?: {
+    title?: {
+      en: string;
+      hi: string;
+    };
+    active?: boolean;
+  };
+  upcomingEventSection?: {
+    title?: {
+      en: string;
+      hi: string;
+    };
+    active?: boolean;
+  };
+  faqSection?: {
+    bottomImage?: string;
+    title?: {
+      en?: string;
+      hi?: string;
+    };
+    active?: boolean;
+  };
+  testimonialSection?: {
+    content?: {
+      title?: {
+        en: string;
+        hi: string;
+      };
+      description?: {
+        en: string;
+        hi: string;
+      };
+    };
+    active?: boolean;
+  };
+  articleNewsBlogSection?: {
+    logoImage?: string;
+    content?: {
+      textAlignWithLogo?: {
+        en?: string;
+        hi?: string;
+      };
+      title?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+    active?: boolean;
+  };
+  socialImpactSection?: {
+    logoImage?: string;
+    content?: {
+      textAlignWithLogo?: {
+        en?: string;
+        hi?: string;
+      };
+      title?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+    active?: boolean;
+  };
+  gallerySection?: {
+    logoImage?: string;
+    content?: {
+      textAlignWithLogo?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+    active?: boolean;
+  };
+  eventId?: string;
 };
 
 const initialState = {
-  monthlyEventList: {
-    data: [],
-    loading: false,
-    error: null,
-    pagination: {
-      page: 1,
-      pageSize: 10,
-      totalCount: 0
-    }
-  } as PaginationState<IMonthlyEvent[]>,
-  singleMonthlyEventState: {
+  monthlyEventConfigState: {
     data: null,
     loading: null,
+    addEditLoading: false,
     error: null
-  } as BaseState<IMonthlyEvent | null>
+  } as BaseState<IMonthlyConfig | null>
 };
 
-export const addEditMonthlyEventList = createAsyncThunk<
+export const addEditMonthlyEvnetConfig = createAsyncThunk<
   any,
   string | null,
   { state: RootState }
 >(
-  'monthly-event/addEditList',
-  async (entityId, { dispatch, rejectWithValue, getState }) => {
+  'monthly-event/config',
+  async (eventId, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
-        monthlyEvents: {
-          singleMonthlyEventState: { data }
+        monthlyEventConfig: {
+          monthlyEventConfigState: { data }
         }
       } = getState();
 
-      dispatch(addEditMonthlyEventListStart());
+      console.log('Test');
+      dispatch(addEditMonthlyEvnetConfigStart());
 
       if (!data) {
         return rejectWithValue('Please Provide Details');
       }
 
+      // Create a deep clone of data to avoid mutating the original object
+      const clonedData = cloneDeep(data);
+
+      // Process AWS Fields for Image Uploads
+      if (clonedData.overviewSection) {
+        clonedData.overviewSection = await processNestedAWSFields(
+          clonedData.overviewSection
+        );
+      }
+      if (clonedData.faqSection) {
+        clonedData.faqSection = await processNestedAWSFields(
+          clonedData.faqSection
+        );
+      }
+      if (clonedData.articleNewsBlogSection) {
+        clonedData.articleNewsBlogSection = await processNestedAWSFields(
+          clonedData.articleNewsBlogSection
+        );
+      }
+      if (clonedData.socialImpactSection) {
+        clonedData.socialImpactSection = await processNestedAWSFields(
+          clonedData.socialImpactSection
+        );
+      }
+      if (clonedData.gallerySection) {
+        clonedData.gallerySection = await processNestedAWSFields(
+          clonedData.gallerySection
+        );
+      }
+
+      console.log('The clonedData value is:', clonedData);
+
       const formData = new FormData();
       const reqData: any = {
-        title: data.title,
-        slug: data.slug,
-        sequence: data.sequence,
-        shortDescription: data.shortDescription,
-        metaTitle: data.metaTitle,
-        metaDescription: data.metaDescription,
-        startDateTime: data.startDateTime,
-        endDateTime: data.endDateTime,
-        metaKeywords: data.metaKeywords,
-        active: data.active,
-        eventLocation: data.eventLocation
-          ? JSON.stringify(data.eventLocation)
-          : undefined
+        timerCountdownSection: clonedData.timerCountdownSection
+          ? JSON.stringify(clonedData.timerCountdownSection)
+          : JSON.stringify({ active: false }),
+        aboutEventMultipleVideoSection:
+          clonedData.aboutEventMultipleVideoSection
+            ? JSON.stringify({
+                ...clonedData.aboutEventMultipleVideoSection,
+                videoLink:
+                  clonedData.aboutEventMultipleVideoSection.videoLink || []
+              })
+            : JSON.stringify({ active: false, videoLink: [] }),
+        upcomingProgramSection: clonedData.upcomingProgramSection
+          ? JSON.stringify(clonedData.upcomingProgramSection)
+          : JSON.stringify({ active: false }),
+        overviewSection: clonedData.overviewSection
+          ? JSON.stringify(clonedData.overviewSection)
+          : JSON.stringify({ active: false }),
+        commonDetailSection: clonedData.commonDetailSection
+          ? JSON.stringify(clonedData.commonDetailSection)
+          : JSON.stringify({ active: false }),
+        mainVideoSection: clonedData.mainVideoSection
+          ? JSON.stringify(clonedData.mainVideoSection)
+          : JSON.stringify({ active: false }),
+        eventCalendarSection: clonedData.eventCalendarSection
+          ? JSON.stringify(clonedData.eventCalendarSection)
+          : JSON.stringify({ active: false }),
+        upcomingEventSection: clonedData.upcomingEventSection
+          ? JSON.stringify(clonedData.upcomingEventSection)
+          : JSON.stringify({ active: false }),
+        faqSection: clonedData.faqSection
+          ? JSON.stringify(clonedData.faqSection)
+          : JSON.stringify({ active: false }),
+        testimonialSection: clonedData.testimonialSection
+          ? JSON.stringify(clonedData.testimonialSection)
+          : JSON.stringify({ active: false }),
+        articleNewsBlogSection: clonedData.articleNewsBlogSection
+          ? JSON.stringify(clonedData.articleNewsBlogSection)
+          : JSON.stringify({ active: false }),
+        socialImpactSection: clonedData.socialImpactSection
+          ? JSON.stringify(clonedData.socialImpactSection)
+          : JSON.stringify({ active: false }),
+        gallerySection: clonedData.gallerySection
+          ? JSON.stringify(clonedData.gallerySection)
+          : JSON.stringify({ active: false })
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -82,195 +251,123 @@ export const addEditMonthlyEventList = createAsyncThunk<
         }
       });
 
-      let response;
-      if (!entityId) {
-        response = await fetchApi('/monthly-events/create', {
+      let response = await fetchApi(
+        `/monthly-event-config/create-or-update/${eventId}`,
+        {
           method: 'POST',
           body: formData
-        });
-      } else {
-        response = await fetchApi(`/monthly-events/update/${entityId}`, {
-          method: 'PUT',
-          body: formData
-        });
-      }
+        }
+      );
       if (response?.success) {
-        dispatch(addEditMonthlyEventListSuccess());
-        dispatch(fetchMonthlyEventList());
+        dispatch(addEditMonthlyEvnetConfigSuccess());
+        // dispatch(setMonthlyEventConfigData(null));
+        // dispatch(fetchMonthlyEventConfig(null));
         return response;
       } else {
-        const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
-        dispatch(addEditMonthlyEventListSuccess(errorMsg));
+        const errorMsg = response?.data?.message ?? 'Something Went Wrong1!!';
+        dispatch(addEditMonthlyEvnetConfigSuccess(errorMsg));
         return rejectWithValue(errorMsg);
       }
     } catch (error: any) {
       const errorMsg = error?.message ?? 'Something Went Wrong!!';
-      dispatch(addEditMonthlyEventListFailure(errorMsg));
+      dispatch(addEditMonthlyEvnetConfigFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
 );
 
-export const fetchMonthlyEventList = createAsyncThunk<
-  any,
-  {
-    page?: number;
-    pageSize?: number;
-    keyword?: string;
-    field?: string;
-    active?: string;
-    exportData?: boolean;
-  } | void,
-  { state: RootState }
->(
-  'monthly-event/fetchMonthlyEventList',
-  async (input, { dispatch, rejectWithValue, getState }) => {
-    try {
-      const { page, pageSize, keyword, field, active, exportData } =
-        input || {};
-
-      dispatch(fetchMonthlyEventListStart());
-
-      const response = await fetchApi(
-        `/monthly-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
-        { method: 'GET' }
-      );
-      if (response?.success) {
-        if (!input?.exportData) {
-          dispatch(
-            fetchMonthlyEventListSuccess({
-              data: response.monthlyEventList,
-              totalCount: response.totalMonthlyEvents
-            })
-          );
-        } else {
-          dispatch(fetchMonthlyEventExportLoading(false));
-        }
-        // Always return the response data
-        return response;
-      } else {
-        throw new Error('No status or invalid response');
-      }
-    } catch (error: any) {
-      const errorMsg = error?.message ?? 'Something Went Wrong!!';
-      dispatch(fetchMonthlyEventListFailure(errorMsg));
-      return rejectWithValue(errorMsg);
-    }
-  }
-);
-
-export const fetchSingleMonthlyEventList = createAsyncThunk<
+export const fetchMonthlyEventConfig = createAsyncThunk<
   any,
   string | null,
   { state: RootState }
 >(
-  'monthly-event/fetchSingleMonthlyEvent',
-  async (entityId, { dispatch, rejectWithValue, getState }) => {
+  'monthly-event/fetchMonthlyEventConfig',
+  async (eventId, { dispatch, rejectWithValue, getState }) => {
     try {
-      dispatch(fetchSingleMonthlyEventListStart());
-      const response = await fetchApi(`/monthly-events/get/${entityId}`, {
+      dispatch(fetchMonthlyEventConfigStart());
+
+      const response = await fetchApi(`/monthly-event-config/get/${eventId}`, {
         method: 'GET'
       });
       if (response?.success) {
-        dispatch(fetchSingleMonthlyEventListSuccess(response.monthlyEventData));
+        dispatch(fetchMonthlyEventConfigSuccess(response?.data));
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';
-        dispatch(fetchSingleMonthlyEventListFailure(errorMsg));
+        dispatch(fetchMonthlyEventConfigFailure(errorMsg));
         return rejectWithValue(errorMsg);
       }
     } catch (error: any) {
       let errorMsg = error?.message || 'Something Went Wrong';
-      dispatch(fetchSingleMonthlyEventListFailure(errorMsg));
+      dispatch(fetchMonthlyEventConfigFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
 );
 
-const monthlyEventSlice = createSlice({
-  name: 'monthlyEvents',
+const monthlyConfigSlice = createSlice({
+  name: 'monthlyConfig',
   initialState,
   reducers: {
-    setMonthyEventListData(state, action) {
-      state.singleMonthlyEventState.data = action.payload;
+    fetchMonthlyEventConfigStart(state) {
+      (state.monthlyEventConfigState.loading = true),
+        (state.monthlyEventConfigState.loading = null);
     },
-    updateMonthlyEventListData(state, action) {
-      const oldData = state.singleMonthlyEventState.data;
+    fetchMonthlyEventConfigSuccess(state, action) {
+      state.monthlyEventConfigState.loading = false;
+      state.monthlyEventConfigState.data = action.payload;
+      state.monthlyEventConfigState.error = null;
+    },
+    fetchMonthlyEventConfigFailure(state, action) {
+      (state.monthlyEventConfigState.loading = false),
+        (state.monthlyEventConfigState.data = action.payload);
+      state.monthlyEventConfigState.error = null;
+    },
+    setMonthlyEventConfigData(state, action) {
+      state.monthlyEventConfigState.data = action.payload;
+    },
+    updateMonthlyConfigData(state, action) {
+      const oldData = state.monthlyEventConfigState.data;
       const keyFirst = Object.keys(action.payload)[0];
 
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };
         setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
-        state.singleMonthlyEventState.data = newData;
+        state.monthlyEventConfigState.data = newData;
       } else {
-        state.singleMonthlyEventState.data = {
+        state.monthlyEventConfigState.data = {
           ...oldData,
           ...action.payload
         };
       }
     },
-    addEditMonthlyEventListStart(state) {
-      state.singleMonthlyEventState.loading = true;
-      state.singleMonthlyEventState.error = null;
+    addEditMonthlyEvnetConfigStart(state) {
+      state.monthlyEventConfigState.loading = true;
+      state.monthlyEventConfigState.addEditLoading = true;
+      state.monthlyEventConfigState.error = null;
     },
-    addEditMonthlyEventListSuccess(state) {
-      state.singleMonthlyEventState.loading = false;
-      state.singleMonthlyEventState.error = null;
+    addEditMonthlyEvnetConfigSuccess(state) {
+      state.monthlyEventConfigState.loading = false;
+      state.monthlyEventConfigState.addEditLoading = false;
+      state.monthlyEventConfigState.error = null;
     },
-    addEditMonthlyEventListFailure(state, action) {
-      state.singleMonthlyEventState.loading = false;
-      state.singleMonthlyEventState.error = action.payload;
-    },
-    fetchMonthlyEventListStart(state) {
-      state.monthlyEventList.loading = true;
-      state.monthlyEventList.error = null;
-    },
-    fetchMonthlyEventListSuccess(state, action) {
-      state.monthlyEventList.loading = false;
-      const { data, totalCount } = action.payload;
-      state.monthlyEventList.data = data;
-      state.monthlyEventList.pagination.totalCount = totalCount;
-      state.monthlyEventList.error = null;
-    },
-    fetchMonthlyEventListFailure(state, action) {
-      state.monthlyEventList.loading = false;
-      state.monthlyEventList.error = action.payload;
-    },
-    fetchSingleMonthlyEventListStart(state) {
-      state.singleMonthlyEventState.loading = true;
-      state.singleMonthlyEventState.error = null;
-    },
-    fetchSingleMonthlyEventListSuccess(state, action) {
-      state.singleMonthlyEventState.loading = false;
-      state.singleMonthlyEventState.data = action.payload;
-      state.singleMonthlyEventState.error = null;
-    },
-    fetchSingleMonthlyEventListFailure(state, action) {
-      state.singleMonthlyEventState.loading = false;
-      state.singleMonthlyEventState.error = action.payload;
-    },
-    fetchMonthlyEventExportLoading(state, action) {
-      state.monthlyEventList.loading = action.payload;
+    addEditMonthlyEvnetConfigFailure(state, action) {
+      state.monthlyEventConfigState.loading = false;
+      state.monthlyEventConfigState.loading = false;
+      state.monthlyEventConfigState.error = action.payload;
     }
   }
 });
 
 export const {
-  setMonthyEventListData,
-  updateMonthlyEventListData,
-  addEditMonthlyEventListStart,
-  addEditMonthlyEventListSuccess,
-  addEditMonthlyEventListFailure,
-  fetchMonthlyEventListStart,
-  fetchMonthlyEventListSuccess,
-  fetchMonthlyEventListFailure,
-  fetchSingleMonthlyEventListStart,
-  fetchSingleMonthlyEventListSuccess,
-  fetchSingleMonthlyEventListFailure,
-  fetchMonthlyEventExportLoading
-} = monthlyEventSlice.actions;
-export default monthlyEventSlice.reducer;
+  addEditMonthlyEvnetConfigFailure,
+  addEditMonthlyEvnetConfigStart,
+  addEditMonthlyEvnetConfigSuccess,
+  fetchMonthlyEventConfigFailure,
+  fetchMonthlyEventConfigStart,
+  fetchMonthlyEventConfigSuccess,
+  setMonthlyEventConfigData,
+  updateMonthlyConfigData
+} = monthlyConfigSlice.actions;
+
+export default monthlyConfigSlice.reducer;
