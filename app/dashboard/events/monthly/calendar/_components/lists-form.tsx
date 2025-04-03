@@ -38,7 +38,7 @@ export default function ListForm() {
 
   const {
     singleEventCalendarState: {
-      loading: upcomingProgramLoading,
+      loading: eventCalendarLoading,
       addEditLoading,
       data: wData = []
     }

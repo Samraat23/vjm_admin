@@ -18,13 +18,14 @@ import {
   STATUS_OPTIONS,
   useListTableFilters
 } from './use-lists-table-filters';
+import { IEventFaq } from '@/redux/slices/events/utils/eventFaqSlice';
 
 export default function EventListTable({
   data,
   totalData,
   eventId
 }: {
-  data: IWisdomPodcastEpisode[];
+  data: IEventFaq[];
   totalData: number;
   eventId: any;
 }) {
@@ -41,26 +42,7 @@ export default function EventListTable({
     setSearchQuery
   } = useListTableFilters();
 
-  const columns: ColumnDef<IWisdomPodcastEpisode>[] = [
-    // {
-    //     id: 'select',
-    //     header: ({ table }) => (
-    //         <Checkbox
-    //             checked={table.getIsAllPageRowsSelected()}
-    //             onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-    //             aria-label="Select all"
-    //         />
-    //     ),
-    //     cell: ({ row }) => (
-    //         <Checkbox
-    //             checked={row.getIsSelected()}
-    //             onCheckedChange={(value) => row.toggleSelected(!!value)}
-    //             aria-label="Select row"
-    //         />
-    //     ),
-    //     enableSorting: false,
-    //     enableHiding: false
-    // },
+  const columns: ColumnDef<IEventFaq>[] = [
     {
       accessorKey: 'title',
       header: 'Title',
