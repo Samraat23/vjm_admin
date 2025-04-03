@@ -20,21 +20,12 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import {
-  addEditWisdomPodcastEpisodeList,
-  fetchSingleWisdomPodcastEpisodeList,
-  fetchWisdomCategoryList,
-  fetchWisdomPodcastAlbumList,
-  IWisdom,
-  IWisdomPodcastEpisode,
-  updateWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
+
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import CustomDropdown from '@/utils/CustomDropdown';
 import { Checkbox } from '@/components/ui/checkbox';
 import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
@@ -42,29 +33,41 @@ import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
 import { Loader2 } from 'lucide-react';
+import {
+  addEditCommonSubEventList,
+  fetchCommonSubEventList,
+  fetchSingleCommonSubEventList,
+  ICommonSubEvent,
+  updateCommonSubEventListData
+} from '@/redux/slices/events/utils/commonSubEventSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
+  const eventId = params.get('eventId');
   const dispatch = useAppDispatch();
   const router = useRouter();
-  const {
-    singleWisdomCategoryState: { data: cData = [] },
-    wisdomCategoryList: { data: categoryList = [] },
-    wisdomPodcastAlbumList: { data: podcastAlbumList = [] },
-    singleWisdomPodcastEpisode: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.wisdom);
 
   const {
-    tagListState: {
-      loading: tagListLoading,
-      data: tagsList = []
-      // pagination: { totalCount }
+    singleCommonSubEventState: {
+      loading: commonSubEventLoading,
+      addEditLoading,
+      data: wData = []
     }
-  } = useAppSelector((state) => state.tags);
+  } = useAppSelector((state) => state.commonSubEvent);
+
+  console.log('The Data value is:', wData);
+
+  // const {
+  //   tagListState: {
+  //     loading: tagListLoading,
+  //     data: tagsList = []
+  //     // pagination: { totalCount }
+  //   }
+  // } = useAppSelector((state) => state.tags);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
 
-  const contentSubType = ['audio', 'video'];
+  // const contentSubType = ['audio', 'video'];
 
   // Code for the Multiple Selection on Search For Category DropDown
   const [categoryQuery, setCategoryQuery] = React.useState<string>('');
@@ -72,7 +75,7 @@ export default function ListForm() {
   const debouncedSearchCategory = React.useCallback(
     debounce((query) => {
       if (query) {
-        dispatch(fetchWisdomCategoryList({ field: 'name', keyword: query }));
+        dispatch(fetchCommonSubEventList({ field: 'name', keyword: query }));
       }
     }, 800),
     [dispatch]
@@ -102,21 +105,27 @@ export default function ListForm() {
 
   // useEffect for Fetching the Dropdown data
   useEffect(() => {
-    dispatch(fetchWisdomPodcastAlbumList());
+    dispatch(fetchCommonSubEventList());
   }, []);
 
   const form = useForm();
 
   useEffect(() => {
     if (entityId) {
-      dispatch(fetchSingleWisdomPodcastEpisodeList(entityId));
+      dispatch(fetchSingleCommonSubEventList(entityId));
     }
   }, [entityId]);
+
+  useEffect(() => {
+    if (eventId) {
+      dispatch(fetchSingleCommonSubEventList(eventId));
+    }
+  }, [eventId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updateWisdomPodcastEpisodeData({
+      updateCommonSubEventListData({
         [name]:
           type === 'file'
             ? files[0]
@@ -130,21 +139,15 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IWisdomPodcastEpisode)[] = [
-      'title',
-      'slug',
-      'content_type'
-    ];
+    const requiredFields: (keyof ICommonSubEvent)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IWisdomPodcastEpisode)?.[field]
+      (field) => !(wData as ICommonSubEvent)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IWisdomPodcastEpisode]?: string } = {
-        title: 'Title',
-        slug: 'Slug',
-        content_type: 'Content Type'
+      const fieldLabels: { [key in keyof ICommonSubEvent]?: string } = {
+        name: 'name'
       };
 
       const missingFieldLabels = missingFields.map(
@@ -157,10 +160,12 @@ export default function ListForm() {
     }
 
     try {
-      dispatch(addEditWisdomPodcastEpisodeList(entityId || null)).then(
+      dispatch(addEditCommonSubEventList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push('/dashboard/wisdom/podcast/list');
+            router.push(
+              `/dashboard/events/monthly/common-sub-event?eventId=${eventId}`
+            );
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -199,7 +204,7 @@ export default function ListForm() {
                     setThumbnailImage(newFiles[0] || null);
                     handleInputChange({
                       target: {
-                        name: 'general_prayer_content.audio.thumbnail_image',
+                        name: 'thumbnailImage',
                         type: 'file',
                         files: newFiles
                       }
@@ -209,18 +214,15 @@ export default function ListForm() {
                   maxSize={1024 * 1024 * 2}
                 />{' '}
                 <>
-                  {typeof (wData as IWisdom)?.general_prayer_content?.audio
-                    ?.thumbnail_image === 'string' && (
-                    <>
-                      <div className="max-h-48 space-y-4">
-                        <FileViewCard
-                          existingImageURL={
-                            (wData as IWisdom)?.general_prayer_content?.audio
-                              ?.thumbnail_image
-                          }
-                        />
-                      </div>
-                    </>
+                  {typeof (wData as ICommonSubEvent)?.thumbnailImage ===
+                    'string' && (
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={
+                          (wData as ICommonSubEvent)?.thumbnailImage || ''
+                        }
+                      />
+                    </div>
                   )}
                 </>
               </FormItem>
@@ -255,22 +257,25 @@ export default function ListForm() {
                         >
                           {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
                           <CustomTextField
-                            name="title"
+                            name="content.title.en"
                             // control={form.control}
                             label="Title"
                             required={true}
                             placeholder="Enter your monthly event title"
-                            value={(wData as IWisdomPodcastEpisode)?.title}
+                            value={
+                              (wData as ICommonSubEvent)?.content?.title?.en
+                            }
                             onChange={handleInputChange}
                           />
                           <CustomTextField
-                            name="shortDescription"
+                            name="content.shortDescription.en"
                             // control={form.control}
                             label="Short Description"
                             placeholder="Enter Short Description"
-                            type="number"
+                            type="text"
                             value={
-                              (wData as IWisdomPodcastEpisode)?.sequence || ''
+                              (wData as ICommonSubEvent)?.content
+                                ?.shortDescription?.en
                             }
                             onChange={handleInputChange}
                           />
@@ -295,22 +300,25 @@ export default function ListForm() {
                         >
                           {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
                           <CustomTextField
-                            name="title"
+                            name="content.title.hi"
                             // control={form.control}
                             label="Title"
                             required={true}
                             placeholder="Enter your monthly event title"
-                            value={(wData as IWisdomPodcastEpisode)?.title}
+                            value={
+                              (wData as ICommonSubEvent)?.content?.title?.hi
+                            }
                             onChange={handleInputChange}
                           />
                           <CustomTextField
-                            name="shortDescription"
+                            name="content.shortDescription.hi"
                             // control={form.control}
                             label="Short Description"
                             placeholder="Enter Your Short Description"
-                            type="number"
+                            type="text"
                             value={
-                              (wData as IWisdomPodcastEpisode)?.sequence || ''
+                              (wData as ICommonSubEvent)?.content
+                                ?.shortDescription?.hi
                             }
                             onChange={handleInputChange}
                           />

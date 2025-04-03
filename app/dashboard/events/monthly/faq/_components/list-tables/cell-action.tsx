@@ -8,13 +8,14 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
+import { IEventFaq } from '@/redux/slices/events/utils/eventFaqSlice';
 import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
 import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: IWisdomPodcastEpisode;
+  data: IEventFaq;
   eventId: any;
 }
 
@@ -53,9 +54,6 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           >
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
-          {/* <DropdownMenuItem onClick={() => router.push(`/dashboard/events/monthly/view/${data._id}`)}>
-            <View className="mr-2 h-4 w-4" /> View
-          </DropdownMenuItem> */}
         </DropdownMenuContent>
       </DropdownMenu>
     </>

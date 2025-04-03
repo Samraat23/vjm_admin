@@ -1,11 +1,12 @@
 'use client';
+import PageContainer from '@/components/layout/page-container';
+import { Button } from '@/components/ui/button';
 import {
   FileCard,
   FileUploader,
   FileViewCard
 } from '@/components/file-uploader';
-import PageContainer from '@/components/layout/page-container';
-import { Button } from '@/components/ui/button';
+
 import {
   Card,
   CardContent,
@@ -20,14 +21,7 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import {
-  addEditWisdomPodcastEpisodeList,
-  fetchSingleWisdomPodcastEpisodeList,
-  fetchWisdomCategoryList,
-  fetchWisdomPodcastAlbumList,
-  IWisdomPodcastEpisode,
-  updateWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
+
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
@@ -41,81 +35,90 @@ import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
 import { Loader2 } from 'lucide-react';
+import {
+  addEditEventSocialImpactList,
+  fetchEventSocialImpactList,
+  fetchSingleSocialImpactList,
+  ISocialImpact,
+  updateeventSocialImpactListData
+} from '@/redux/slices/events/utils/eventSocialImpact';
 
 export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
   const dispatch = useAppDispatch();
+  const eventId = params.get('eventId');
   const router = useRouter();
-  const {
-    singleWisdomCategoryState: { data: cData = [] },
-    wisdomCategoryList: { data: categoryList = [] },
-    wisdomPodcastAlbumList: { data: podcastAlbumList = [] },
-    singleWisdomPodcastEpisode: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.wisdom);
 
   const {
-    tagListState: {
-      loading: tagListLoading,
-      data: tagsList = []
-      // pagination: { totalCount }
+    singleEventSocialImpactState: {
+      loading: eventFaqLoading,
+      addEditLoading,
+      data: wData = []
     }
-  } = useAppSelector((state) => state.tags);
-  const [bannerImage, setBannerImage] = React.useState<File | null>(null);
+  } = useAppSelector((state) => state.SocialImapct);
 
-  const contentSubType = ['audio', 'video'];
+  console.log('The Data value is:', wData);
+
+  // const {
+  //   tagListState: {
+  //     loading: tagListLoading,
+  //     data: tagsList = []
+  //     // pagination: { totalCount }
+  //   }
+  // } = useAppSelector((state) => state.tags);
 
   // Code for the Multiple Selection on Search For Category DropDown
   const [categoryQuery, setCategoryQuery] = React.useState<string>('');
   // Debounced function for searching categories
-  const debouncedSearchCategory = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchWisdomCategoryList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
+  // const debouncedSearchCategory = React.useCallback(
+  //   debounce((query) => {
+  //     if (query) {
+  //       dispatch(fetchWisdomCategoryList({ field: 'name', keyword: query }));
+  //     }
+  //   }, 800),
+  //   [dispatch]
+  // );
   // Handle search input change
-  const handleSearchCategory = (inputValue: string) => {
-    setCategoryQuery(inputValue);
-    debouncedSearchCategory(inputValue);
-  };
+  // const handleSearchCategory = (inputValue: string) => {
+  //   setCategoryQuery(inputValue);
+  //   debouncedSearchCategory(inputValue);
+  // };
 
   // Code for the Multiple Selection on Search For Tags DropDown
   const [tagQuery, setTagQuery] = React.useState<string>('');
   // Debounced function for searching Tags
-  const debouncedSearchTags = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchTagList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
+  // const debouncedSearchTags = React.useCallback(
+  //   debounce((query) => {
+  //     if (query) {
+  //       dispatch(fetchTagList({ field: 'name', keyword: query }));
+  //     }
+  //   }, 800),
+  //   [dispatch]
+  // );
   // Handle search input change
-  const handleSearchTag = (inputValue: string) => {
-    setTagQuery(inputValue);
-    debouncedSearchTags(inputValue);
-  };
+  // const handleSearchTag = (inputValue: string) => {
+  //   setTagQuery(inputValue);
+  //   debouncedSearchTags(inputValue);
+  // };
 
   // useEffect for Fetching the Dropdown data
   useEffect(() => {
-    dispatch(fetchWisdomPodcastAlbumList());
+    dispatch(fetchEventSocialImpactList());
   }, []);
 
   const form = useForm();
 
   useEffect(() => {
     if (entityId) {
-      dispatch(fetchSingleWisdomPodcastEpisodeList(entityId));
+      dispatch(fetchSingleSocialImpactList(entityId));
     }
   }, [entityId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updateWisdomPodcastEpisodeData({
+      updateeventSocialImpactListData({
         [name]:
           type === 'file'
             ? files[0]
@@ -129,21 +132,15 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IWisdomPodcastEpisode)[] = [
-      'title',
-      'slug',
-      'content_type'
-    ];
+    const requiredFields: (keyof ISocialImpact)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IWisdomPodcastEpisode)?.[field]
+      (field) => !(wData as ISocialImpact)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IWisdomPodcastEpisode]?: string } = {
-        title: 'Title',
-        slug: 'Slug',
-        content_type: 'Content Type'
+      const fieldLabels: { [key in keyof ISocialImpact]?: string } = {
+        name: 'name'
       };
 
       const missingFieldLabels = missingFields.map(
@@ -156,10 +153,12 @@ export default function ListForm() {
     }
 
     try {
-      dispatch(addEditWisdomPodcastEpisodeList(entityId || null)).then(
+      dispatch(addEditEventSocialImpactList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push('/dashboard/wisdom/podcast/list');
+            router.push(
+              `/dashboard/events/monthly/event-faq?eventId=${eventId}`
+            );
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -205,12 +204,12 @@ export default function ListForm() {
                       >
                         {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
                         <CustomTextField
-                          name="title"
+                          name="name"
                           // control={form.control}
                           label="Title"
                           required={true}
-                          placeholder="Enter your monthly event title"
-                          value={(wData as IWisdomPodcastEpisode)?.title}
+                          placeholder="Enter your monthly event name"
+                          value={(wData as ISocialImpact)?.name}
                           onChange={handleInputChange}
                         />
 
@@ -220,13 +219,11 @@ export default function ListForm() {
                           label="Sequence"
                           placeholder="Enter your Sequence"
                           type="number"
-                          value={
-                            (wData as IWisdomPodcastEpisode)?.sequence || ''
-                          }
+                          value={(wData as ISocialImpact)?.sequence || ''}
                           onChange={handleInputChange}
                         />
 
-                        <FormItem className="space-y-3">
+                        {/* <FormItem className="space-y-3">
                           <FormLabel>Thumbanil Image</FormLabel>
                           <FileUploader
                             value={bannerImage ? [bannerImage] : []}
@@ -244,23 +241,13 @@ export default function ListForm() {
                             maxSize={1024 * 1024 * 2}
                           />{' '}
                           <>
-                            {typeof (wData as IWisdomPodcastEpisode)
-                              ?.general_prayer_content?.audio
-                              ?.thumbnail_image === 'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileViewCard
-                                    existingImageURL={
-                                      (wData as IWisdomPodcastEpisode)
-                                        ?.general_prayer_content?.audio
-                                        ?.thumbnail_image
-                                    }
-                                  />
-                                </div>
-                              </>
+                            {typeof (wData as ISocialImpact)?.thumbanil_Image === 'string' && (
+                              <div className="max-h-48 space-y-4">
+                                <FileViewCard existingImageURL={(wData as ISocialImpact)?.thumbanil_Image || ""} />
+                              </div>
                             )}
                           </>
-                        </FormItem>
+                        </FormItem> */}
                         <Tabs defaultValue="English" className="mt-4 w-full">
                           <TabsList className="flex w-full space-x-2 p-0">
                             <TabsTrigger
@@ -280,12 +267,13 @@ export default function ListForm() {
                           <TabsContent value="English">
                             <>
                               <CustomTextField
-                                name="eventLocation"
+                                name="social_impact.content.en"
                                 // control={form.control}
                                 label="Social Impact English Title"
                                 placeholder="Enter the Social Impact English Title"
                                 value={
-                                  (wData as IWisdomPodcastEpisode)?.metaTitle
+                                  (wData as ISocialImpact)?.social_impact
+                                    ?.content?.en || ''
                                 }
                                 onChange={handleInputChange}
                               />
@@ -295,12 +283,13 @@ export default function ListForm() {
                           <TabsContent value="Hindi">
                             <>
                               <CustomTextField
-                                name="eventLocation"
+                                name="social_impact.content.hi"
                                 // control={form.control}
                                 label="Social Impact Hindi Title"
                                 placeholder="Enter the Social Impact Hindi Title"
                                 value={
-                                  (wData as IWisdomPodcastEpisode)?.metaTitle
+                                  (wData as ISocialImpact)?.social_impact
+                                    ?.content?.hi || ''
                                 }
                                 onChange={handleInputChange}
                               />
