@@ -11,16 +11,13 @@ import { useSearchParams } from 'next/navigation';
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
-import {
-  fetchSingleWisdomPodcastEpisodeList,
-  fetchWisdomCategoryList,
-  fetchWisdomPodcastEpisodeList,
-  IWisdomPodcastEpisode,
-  setWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
-import { toast } from 'sonner';
-import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';
+import {
+  fetchEventCalendarList,
+  IEventCalendar,
+  setEventCalendarListData
+} from '@/redux/slices/events/utils/calendarSlice';
+import { fetchSingleMonthlyEventList } from '@/redux/slices/events/monthly/monthyEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -41,25 +38,27 @@ export default function EventListPage({
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
 
   const {
-    wisdomPodcastEpisodeList: {
-      loading: wisdomPodcastEpisodeLoading,
-      data: wisdomPodcastEpisodeData = [],
+    eventCalendarList: {
+      loading: EventUpcomingLoading,
+      data: EventCalendarData = [],
       pagination: { totalCount }
-    },
-    singleWisdomPodcastEpisode: { data: podcastData }
-  } = useAppSelector((state) => state.wisdom);
+    }
+  } = useAppSelector((state) => state.eventCalendar);
+
+  const {
+    singleMonthlyEventState: { data }
+  } = useAppSelector((state) => state.monthlyEvents);
 
   useEffect(() => {
-    dispatch(fetchWisdomPodcastEpisodeList({ page, pageSize }));
-    dispatch(setWisdomPodcastEpisodeData(null));
-    dispatch(fetchSingleWisdomPodcastEpisodeList(eventId));
+    dispatch(fetchEventCalendarList({ page, pageSize }));
+    dispatch(setEventCalendarListData(null));
+    dispatch(fetchSingleMonthlyEventList(eventId));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const wisdomPodcastEpisodeList: IWisdomPodcastEpisode[] =
-    wisdomPodcastEpisodeData;
+  const eventCalendarList: IEventCalendar[] = EventCalendarData;
 
-  console.log('The podcast episode data value is:', podcastData);
+  console.log('The podcast episode data value is:', eventCalendarList);
 
   if (empPermissions?.permission?.view === false) {
     return (
@@ -77,7 +76,7 @@ export default function EventListPage({
         <div className="space-y-4">
           <div className="flex items-start justify-between">
             <Heading
-              title={`${podcastData?.title} Calendar (${totalCount})`}
+              title={`${data?.title} Calendar (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">
@@ -95,7 +94,7 @@ export default function EventListPage({
           </div>
           <Separator />
           <EventListTable
-            data={wisdomPodcastEpisodeList}
+            data={eventCalendarList}
             totalData={totalCount}
             eventId={eventId}
           />

@@ -18,13 +18,14 @@ import {
   STATUS_OPTIONS,
   useListTableFilters
 } from './use-lists-table-filters';
+import { IEventSlider } from '@/redux/slices/events/utils/eventSliderSlice';
 
 export default function EventListTable({
   data,
   totalData,
   eventId
 }: {
-  data: IWisdomPodcastEpisode[];
+  data: IEventSlider[];
   totalData: number;
   eventId: any;
 }) {
@@ -41,7 +42,7 @@ export default function EventListTable({
     setSearchQuery
   } = useListTableFilters();
 
-  const columns: ColumnDef<IWisdomPodcastEpisode>[] = [
+  const columns: ColumnDef<IEventSlider>[] = [
     // {
     //     id: 'select',
     //     header: ({ table }) => (

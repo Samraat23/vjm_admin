@@ -14,108 +14,58 @@ import {
   CardTitle
 } from '@/components/ui/card';
 import { Form, FormItem, FormLabel } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import slugify from 'slugify';
-import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import {
-  addEditWisdomPodcastEpisodeList,
-  fetchSingleWisdomPodcastEpisodeList,
-  fetchWisdomCategoryList,
-  fetchWisdomPodcastAlbumList,
-  IWisdomPodcastEpisode,
-  updateWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
+
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import CustomDropdown from '@/utils/CustomDropdown';
-import { Checkbox } from '@/components/ui/checkbox';
-import { fetchTagList } from '@/redux/slices/tagsSlice';
-import { debounce } from 'lodash';
-import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
-import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
 import { Loader2 } from 'lucide-react';
+import {
+  addEditEventSliderList,
+  fetchSingleSliderEventList,
+  IEventSlider,
+  updateSilderEventListData
+} from '@/redux/slices/events/utils/eventSliderSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
+  const eventId = params.get('eventId');
+
+  console.log('The entity Id value is:', entityId, eventId);
   const dispatch = useAppDispatch();
   const router = useRouter();
-  const {
-    singleWisdomCategoryState: { data: cData = [] },
-    wisdomCategoryList: { data: categoryList = [] },
-    wisdomPodcastAlbumList: { data: podcastAlbumList = [] },
-    singleWisdomPodcastEpisode: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.wisdom);
 
   const {
-    tagListState: {
-      loading: tagListLoading,
-      data: tagsList = []
-      // pagination: { totalCount }
-    }
-  } = useAppSelector((state) => state.tags);
-  const [bannerImage, setBannerImage] = React.useState<File | null>(null);
+    singleSliderEventState: { addEditLoading, data: wData }
+  } = useAppSelector((state) => state.sliderEvents);
 
-  const contentSubType = ['audio', 'video'];
+  console.log('The wData value is:', wData);
 
-  // Code for the Multiple Selection on Search For Category DropDown
-  const [categoryQuery, setCategoryQuery] = React.useState<string>('');
-  // Debounced function for searching categories
-  const debouncedSearchCategory = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchWisdomCategoryList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
-  // Handle search input change
-  const handleSearchCategory = (inputValue: string) => {
-    setCategoryQuery(inputValue);
-    debouncedSearchCategory(inputValue);
-  };
-
-  // Code for the Multiple Selection on Search For Tags DropDown
-  const [tagQuery, setTagQuery] = React.useState<string>('');
-  // Debounced function for searching Tags
-  const debouncedSearchTags = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchTagList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
-  // Handle search input change
-  const handleSearchTag = (inputValue: string) => {
-    setTagQuery(inputValue);
-    debouncedSearchTags(inputValue);
-  };
-
-  // useEffect for Fetching the Dropdown data
-  useEffect(() => {
-    dispatch(fetchWisdomPodcastAlbumList());
-  }, []);
+  const [sliderImage, setSliderImage] = React.useState<File | null>(null);
 
   const form = useForm();
 
   useEffect(() => {
     if (entityId) {
-      dispatch(fetchSingleWisdomPodcastEpisodeList(entityId));
+      dispatch(fetchSingleSliderEventList(entityId));
     }
   }, [entityId]);
+
+  useEffect(() => {
+    if (eventId) {
+      dispatch(updateSilderEventListData({ ['eventId']: eventId }));
+    }
+  }, [eventId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updateWisdomPodcastEpisodeData({
+      updateSilderEventListData({
         [name]:
           type === 'file'
             ? files[0]
@@ -129,21 +79,15 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IWisdomPodcastEpisode)[] = [
-      'title',
-      'slug',
-      'content_type'
-    ];
+    const requiredFields: (keyof IEventSlider)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IWisdomPodcastEpisode)?.[field]
+      (field) => !(wData as IEventSlider)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IWisdomPodcastEpisode]?: string } = {
-        title: 'Title',
-        slug: 'Slug',
-        content_type: 'Content Type'
+      const fieldLabels: { [key in keyof IEventSlider]?: string } = {
+        name: 'Name'
       };
 
       const missingFieldLabels = missingFields.map(
@@ -156,10 +100,10 @@ export default function ListForm() {
     }
 
     try {
-      dispatch(addEditWisdomPodcastEpisodeList(entityId || null)).then(
+      dispatch(addEditEventSliderList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push('/dashboard/wisdom/podcast/list');
+            router.push(`/dashboard/events/monthly/slider?eventId=${eventId}`);
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -170,11 +114,6 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-
-  const languageData = [
-    { _id: 'hi', name: 'Hindi' },
-    { _id: 'en', name: 'English' }
-  ];
 
   return (
     <PageContainer scrollable>
@@ -191,176 +130,128 @@ export default function ListForm() {
               className="space-y-8"
             >
               <div className="flex items-center space-x-2">
-                <Tabs defaultValue="english" className="mt-4 w-full">
-                  <TabsList className="flex w-full space-x-1 p-0">
-                    <TabsTrigger
-                      value="english"
-                      className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                    >
-                      English
-                    </TabsTrigger>
-                    <TabsTrigger
-                      value="hindi"
-                      className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                    >
-                      Hindi
-                    </TabsTrigger>
-                  </TabsList>
+                <Card className="mx-auto mb-16 w-full">
+                  <CardContent>
+                    <Form {...form}>
+                      <form
+                        onSubmit={form.handleSubmit(handleSubmit)}
+                        className="space-y-8"
+                      >
+                        {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
+                        <CustomTextField
+                          name="name"
+                          // control={form.control}
+                          label="Name"
+                          required={true}
+                          placeholder="Enter the Monthly Evnet Slider Name"
+                          value={(wData as IEventSlider)?.name || ''}
+                          onChange={handleInputChange}
+                        />
+                        <CustomTextField
+                          name="sequence"
+                          label="Sequence"
+                          placeholder="Enter your Sequence"
+                          type="number"
+                          value={(wData as IEventSlider)?.sequence || ''}
+                          onChange={handleInputChange}
+                        />
 
-                  <TabsContent value="english">
-                    <Card className="mx-auto mb-16 w-full">
-                      <CardHeader>
-                        <CardTitle className="text-left text-lg font-bold">
-                          English Slider Content
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <Form {...form}>
-                          <form
-                            onSubmit={form.handleSubmit(handleSubmit)}
-                            className="space-y-8"
-                          >
-                            {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-                            <CustomTextField
-                              name="title"
-                              // control={form.control}
-                              label="Title"
-                              required={true}
-                              placeholder="Enter your monthly event title"
-                              value={(wData as IWisdomPodcastEpisode)?.title}
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
-                              name="sequence"
-                              // control={form.control}
-                              label="Sequence"
-                              placeholder="Enter your Sequence"
-                              type="number"
-                              value={
-                                (wData as IWisdomPodcastEpisode)?.sequence || ''
-                              }
-                              onChange={handleInputChange}
-                            />
+                        <FormItem className="space-y-3">
+                          <FormLabel>Slider Image</FormLabel>
+                          <FileUploader
+                            value={sliderImage ? [sliderImage] : []}
+                            onValueChange={(newFiles: any) => {
+                              setSliderImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'sliderImage',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            // onUpload={handleInputChange}
+                            accept={{ 'image/*': [] }}
+                            // maxFiles={2}
+                            maxSize={1024 * 1024 * 2}
+                            // multiple
+                          />
+                          <>
+                            {typeof (wData as IEventSlider)?.sliderImage ===
+                              'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (wData as IEventSlider)?.sliderImage
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
 
-                            <FormItem className="space-y-3">
-                              <FormLabel>Banner Image</FormLabel>
-                              <FileUploader
-                                value={bannerImage ? [bannerImage] : []}
-                                onValueChange={(newFiles: any) => {
-                                  setBannerImage(newFiles[0] || null);
+                        <Tabs defaultValue="English" className="mt-4 w-full">
+                          <TabsList className="flex w-full space-x-2 p-0">
+                            <TabsTrigger
+                              value="English"
+                              className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                            >
+                              English
+                            </TabsTrigger>
+                            <TabsTrigger
+                              value="Hindi"
+                              className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                            >
+                              Hindi
+                            </TabsTrigger>
+                          </TabsList>
+
+                          <TabsContent value="English">
+                            <>
+                              <CustomTextEditor
+                                name="title.en"
+                                // control={form.control}
+                                label="Slider Title English"
+                                value={(wData as IEventSlider)?.title?.en || ''}
+                                onChange={(value) =>
                                   handleInputChange({
                                     target: {
-                                      name: 'banner_image',
-                                      type: 'file',
-                                      files: newFiles
+                                      name: 'title.en',
+                                      value: value,
+                                      type: 'text'
                                     }
-                                  });
-                                }}
-                                // onUpload={handleInputChange}
-                                accept={{ 'image/*': [] }}
-                                // maxFiles={2}
-                                maxSize={1024 * 1024 * 2}
-                                // multiple
+                                  })
+                                }
                               />
-                              <>
-                                {typeof (wData as IWisdomPodcastEpisode)
-                                  ?.banner_image === 'string' && (
-                                  <>
-                                    <div className="max-h-48 space-y-4">
-                                      <FileViewCard
-                                        existingImageURL={
-                                          (wData as IWisdomPodcastEpisode)
-                                            ?.banner_image
-                                        }
-                                      />
-                                    </div>
-                                  </>
-                                )}
-                              </>
-                            </FormItem>
-                          </form>
-                        </Form>
-                      </CardContent>
-                    </Card>
-                  </TabsContent>
-                  {/* Web Tab Content */}
-                  <TabsContent value="hindi">
-                    <Card className="mx-auto mb-16 w-full">
-                      <CardHeader>
-                        <CardTitle className="text-left text-lg font-bold">
-                          Hindi Slider Content
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <Form {...form}>
-                          <form
-                            onSubmit={form.handleSubmit(handleSubmit)}
-                            className="space-y-8"
-                          >
-                            {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-                            <CustomTextField
-                              name="title"
-                              // control={form.control}
-                              label="Title"
-                              required={true}
-                              placeholder="Enter your monthly event title"
-                              value={(wData as IWisdomPodcastEpisode)?.title}
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
-                              name="sequence"
-                              // control={form.control}
-                              label="Sequence"
-                              placeholder="Enter your Sequence"
-                              type="number"
-                              value={
-                                (wData as IWisdomPodcastEpisode)?.sequence || ''
-                              }
-                              onChange={handleInputChange}
-                            />
+                            </>
+                          </TabsContent>
 
-                            <FormItem className="space-y-3">
-                              <FormLabel>Banner Image</FormLabel>
-                              <FileUploader
-                                value={bannerImage ? [bannerImage] : []}
-                                onValueChange={(newFiles: any) => {
-                                  setBannerImage(newFiles[0] || null);
+                          <TabsContent value="Hindi">
+                            <>
+                              <CustomTextEditor
+                                name="title.hi"
+                                // control={form.control}
+                                label="Slider Title Hindi"
+                                value={(wData as IEventSlider)?.title?.hi || ''}
+                                onChange={(value) =>
                                   handleInputChange({
                                     target: {
-                                      name: 'banner_image',
-                                      type: 'file',
-                                      files: newFiles
+                                      name: 'title.hi',
+                                      value: value,
+                                      type: 'text'
                                     }
-                                  });
-                                }}
-                                // onUpload={handleInputChange}
-                                accept={{ 'image/*': [] }}
-                                // maxFiles={2}
-                                maxSize={1024 * 1024 * 2}
-                                // multiple
+                                  })
+                                }
                               />
-                              <>
-                                {typeof (wData as IWisdomPodcastEpisode)
-                                  ?.banner_image === 'string' && (
-                                  <>
-                                    <div className="max-h-48 space-y-4">
-                                      <FileViewCard
-                                        existingImageURL={
-                                          (wData as IWisdomPodcastEpisode)
-                                            ?.banner_image
-                                        }
-                                      />
-                                    </div>
-                                  </>
-                                )}
-                              </>
-                            </FormItem>
-                          </form>
-                        </Form>
-                      </CardContent>
-                    </Card>
-                  </TabsContent>
-                </Tabs>
+                            </>
+                          </TabsContent>
+                        </Tabs>
+                      </form>
+                    </Form>
+                  </CardContent>
+                </Card>
               </div>
             </form>
           </Form>
