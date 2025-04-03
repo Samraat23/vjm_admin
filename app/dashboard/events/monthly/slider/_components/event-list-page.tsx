@@ -21,6 +21,12 @@ import {
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';
+import {
+  fetchSliderEventList,
+  IEventSlider,
+  setSliderEventListData
+} from '@/redux/slices/events/utils/eventSliderSlice';
+import { fetchSingleMonthlyEventList } from '@/redux/slices/events/monthly/monthyEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -41,25 +47,29 @@ export default function EventListPage({
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
 
   const {
-    wisdomPodcastEpisodeList: {
-      loading: wisdomPodcastEpisodeLoading,
-      data: wisdomPodcastEpisodeData = [],
+    sliderEventList: {
+      loading: sliderEventLoading,
+      data: sliderEventData = [],
       pagination: { totalCount }
-    },
-    singleWisdomPodcastEpisode: { data: podcastData }
-  } = useAppSelector((state) => state.wisdom);
+    }
+  } = useAppSelector((state) => state.sliderEvents);
+
+  const {
+    singleMonthlyEventState: { data }
+  } = useAppSelector((state) => state.monthlyEvents);
+
+  console.log('The Data value is:', data);
 
   useEffect(() => {
-    dispatch(fetchWisdomPodcastEpisodeList({ page, pageSize }));
-    dispatch(setWisdomPodcastEpisodeData(null));
-    dispatch(fetchSingleWisdomPodcastEpisodeList(eventId));
+    dispatch(fetchSliderEventList({ page, pageSize }));
+    dispatch(setSliderEventListData(null));
+    dispatch(fetchSingleMonthlyEventList(eventId));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const wisdomPodcastEpisodeList: IWisdomPodcastEpisode[] =
-    wisdomPodcastEpisodeData;
+  const sliderEventList: IEventSlider[] = sliderEventData;
 
-  console.log('The podcast episode data value is:', podcastData);
+  console.log('The podcast episode data value is:', sliderEventList);
 
   if (empPermissions?.permission?.view === false) {
     return (
@@ -77,7 +87,7 @@ export default function EventListPage({
         <div className="space-y-4">
           <div className="flex items-start justify-between">
             <Heading
-              title={`${podcastData?.title} Slider (${totalCount})`}
+              title={`${data?.title} Slider (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">
@@ -95,7 +105,7 @@ export default function EventListPage({
           </div>
           <Separator />
           <EventListTable
-            data={wisdomPodcastEpisodeList}
+            data={sliderEventList}
             totalData={totalCount}
             eventId={eventId}
           />

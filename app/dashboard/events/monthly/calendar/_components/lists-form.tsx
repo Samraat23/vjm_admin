@@ -1,9 +1,4 @@
 'use client';
-import {
-  FileCard,
-  FileUploader,
-  FileViewCard
-} from '@/components/file-uploader';
 import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import {
@@ -15,52 +10,48 @@ import {
 } from '@/components/ui/card';
 import { Form, FormItem, FormLabel } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import slugify from 'slugify';
-import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import {
-  addEditWisdomPodcastEpisodeList,
-  fetchSingleWisdomPodcastEpisodeList,
-  fetchWisdomCategoryList,
-  fetchWisdomPodcastAlbumList,
-  IWisdomPodcastEpisode,
-  updateWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
+
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import CustomDropdown from '@/utils/CustomDropdown';
-import { Checkbox } from '@/components/ui/checkbox';
 import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
-import CustomReactSelect from '@/utils/CustomReactSelect';
-import CustomTextEditor from '@/utils/CustomTextEditor';
-import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
 import { Loader2 } from 'lucide-react';
+import {
+  addEditEventCalendarList,
+  fetchEventCalendarList,
+  fetchSingleEventCalendarList,
+  IEventCalendar,
+  updateEventCalendarListData
+} from '@/redux/slices/events/utils/calendarSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
   const dispatch = useAppDispatch();
+  const eventId = params.get('eventId');
   const router = useRouter();
-  const {
-    singleWisdomCategoryState: { data: cData = [] },
-    wisdomCategoryList: { data: categoryList = [] },
-    wisdomPodcastAlbumList: { data: podcastAlbumList = [] },
-    singleWisdomPodcastEpisode: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.wisdom);
 
   const {
-    tagListState: {
-      loading: tagListLoading,
-      data: tagsList = []
-      // pagination: { totalCount }
+    singleEventCalendarState: {
+      loading: upcomingProgramLoading,
+      addEditLoading,
+      data: wData = []
     }
-  } = useAppSelector((state) => state.tags);
+  } = useAppSelector((state) => state.eventCalendar);
+
+  console.log('The Data value is:', wData);
+  // const {
+  //   tagListState: {
+  //     loading: tagListLoading,
+  //     data: tagsList = []
+  //     // pagination: { totalCount }
+  //   }
+  // } = useAppSelector((state) => state.tags);
   const [bannerImage, setBannerImage] = React.useState<File | null>(null);
 
   const contentSubType = ['audio', 'video'];
@@ -71,7 +62,7 @@ export default function ListForm() {
   const debouncedSearchCategory = React.useCallback(
     debounce((query) => {
       if (query) {
-        dispatch(fetchWisdomCategoryList({ field: 'name', keyword: query }));
+        dispatch(fetchEventCalendarList({ field: 'name', keyword: query }));
       }
     }, 800),
     [dispatch]
@@ -82,9 +73,8 @@ export default function ListForm() {
     debouncedSearchCategory(inputValue);
   };
 
-  // Code for the Multiple Selection on Search For Tags DropDown
   const [tagQuery, setTagQuery] = React.useState<string>('');
-  // Debounced function for searching Tags
+
   const debouncedSearchTags = React.useCallback(
     debounce((query) => {
       if (query) {
@@ -101,21 +91,27 @@ export default function ListForm() {
 
   // useEffect for Fetching the Dropdown data
   useEffect(() => {
-    dispatch(fetchWisdomPodcastAlbumList());
+    dispatch(fetchEventCalendarList());
   }, []);
 
   const form = useForm();
 
   useEffect(() => {
     if (entityId) {
-      dispatch(fetchSingleWisdomPodcastEpisodeList(entityId));
+      dispatch(fetchSingleEventCalendarList(entityId));
     }
   }, [entityId]);
+
+  useEffect(() => {
+    if (eventId) {
+      dispatch(fetchSingleEventCalendarList(entityId));
+    }
+  }, [eventId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updateWisdomPodcastEpisodeData({
+      updateEventCalendarListData({
         [name]:
           type === 'file'
             ? files[0]
@@ -129,21 +125,15 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IWisdomPodcastEpisode)[] = [
-      'title',
-      'slug',
-      'content_type'
-    ];
+    const requiredFields: (keyof IEventCalendar)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IWisdomPodcastEpisode)?.[field]
+      (field) => !(wData as IEventCalendar)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IWisdomPodcastEpisode]?: string } = {
-        title: 'Title',
-        slug: 'Slug',
-        content_type: 'Content Type'
+      const fieldLabels: { [key in keyof IEventCalendar]?: string } = {
+        name: 'name'
       };
 
       const missingFieldLabels = missingFields.map(
@@ -156,10 +146,12 @@ export default function ListForm() {
     }
 
     try {
-      dispatch(addEditWisdomPodcastEpisodeList(entityId || null)).then(
+      dispatch(addEditEventCalendarList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push('/dashboard/wisdom/podcast/list');
+            router.push(
+              `/dashboard/events/monthly/calendar?eventId=${eventId}`
+            );
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -192,26 +184,27 @@ export default function ListForm() {
             >
               {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
               <CustomTextField
-                name="title"
+                name="name"
                 // control={form.control}
-                label="Title"
+                label="Name"
                 required={true}
                 placeholder="Enter your monthly event title"
-                value={(wData as IWisdomPodcastEpisode)?.title}
+                value={(wData as IEventCalendar)?.name}
                 onChange={handleInputChange}
               />
               <div className="grid grid-cols-2 gap-4">
                 <div className="grid-cols-1">
                   <CustomTextField
-                    name="createdAt"
-                    // control={form.control}
+                    name="startDateTime"
                     label="Event Start Date & Time"
                     type="datetime-local"
                     value={
-                      (wData as IWisdom)?.createdAt
-                        ? new Date((wData as IWisdom).createdAt)
+                      (wData as IEventCalendar)?.startDateTime
+                        ? new Date(
+                            (wData as IEventCalendar)?.startDateTime || ''
+                          )
                             .toISOString()
-                            .split('T')[0]
+                            .slice(0, 16) // Ensures correct format YYYY-MM-DDTHH:MM
                         : ''
                     }
                     onChange={handleInputChange}
@@ -219,15 +212,15 @@ export default function ListForm() {
                 </div>
                 <div className="grid-cols-1">
                   <CustomTextField
-                    name="createdAt"
+                    name="endDateTime"
                     // control={form.control}
                     label="Event End Date"
                     type="datetime-local"
                     value={
-                      (wData as IWisdom)?.createdAt
-                        ? new Date((wData as IWisdom).createdAt)
+                      (wData as IEventCalendar)?.endDateTime
+                        ? new Date((wData as IEventCalendar)?.endDateTime || '')
                             .toISOString()
-                            .split('T')[0]
+                            .slice(0, 16)
                         : ''
                     }
                     onChange={handleInputChange}
@@ -253,19 +246,24 @@ export default function ListForm() {
                 <TabsContent value="English">
                   <div className="space-y-2">
                     <CustomTextField
-                      name="programName"
+                      name="content.title.en"
                       // control={form.control}
-                      label="Event Calendar Event Name"
+                      label="Enter Calendar Event Name"
                       placeholder="Enter Calendar Event Name"
-                      value={(wData as IWisdomPodcastEpisode)?.metaTitle}
+                      value={
+                        (wData as IEventCalendar)?.content?.title?.en || ''
+                      }
                       onChange={handleInputChange}
                     />
                     <CustomTextField
-                      name="shortDescription"
+                      name="content.shortDescription.en"
                       // control={form.control}
-                      label="Event Calendar Short Description"
+                      label="Enter Calendar Event Short Description"
                       placeholder="Enter Event Calendar Short Description"
-                      value={(wData as IWisdomPodcastEpisode)?.metaTitle}
+                      value={
+                        (wData as IEventCalendar)?.content?.shortDescription
+                          ?.en || ''
+                      }
                       onChange={handleInputChange}
                     />
                   </div>
@@ -274,19 +272,24 @@ export default function ListForm() {
                 <TabsContent value="Hindi">
                   <div className="space-y-2">
                     <CustomTextField
-                      name="programName"
+                      name="content.title.hi"
                       // control={form.control}
                       label="Event Calendar Event Name"
                       placeholder="Enter Calendar Event Name"
-                      value={(wData as IWisdomPodcastEpisode)?.metaTitle}
+                      value={
+                        (wData as IEventCalendar)?.content?.title?.hi || ''
+                      }
                       onChange={handleInputChange}
                     />
                     <CustomTextField
-                      name="shortDescription"
+                      name="content.shortDescription.hi"
                       // control={form.control}
                       label="Event Calendar Short Description"
                       placeholder="Enter Event Calendar Short Description"
-                      value={(wData as IWisdomPodcastEpisode)?.metaTitle}
+                      value={
+                        (wData as IEventCalendar)?.content?.shortDescription
+                          ?.hi || ''
+                      }
                       onChange={handleInputChange}
                     />
                   </div>

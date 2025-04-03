@@ -35,6 +35,9 @@ import authOTPReducer from './slices/auth/otpSlice';
 import authForgotReducer from './slices/auth/forgot-passwordSlice';
 import authResetReducer from './slices/auth/reset-passwordSlice';
 import monthlyEventReducer from './slices/events/monthly/monthyEventSlice';
+import sliderEventReducer from './slices/events/utils/eventSliderSlice';
+import upcomingEventReducer from './slices/events/utils/upcomingProgramSlice';
+import calendarReducer from './slices/events/utils/calendarSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -76,7 +79,10 @@ export const makeStore = () => {
       authReset: authResetReducer,
 
       // Event Store
-      monthlyEvents: monthlyEventReducer
+      monthlyEvents: monthlyEventReducer,
+      sliderEvents: sliderEventReducer,
+      eventUpcomingProgram: upcomingEventReducer,
+      eventCalendar: calendarReducer
     }
   });
 };
