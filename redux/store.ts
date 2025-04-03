@@ -42,6 +42,9 @@ import commonSubEventReducer from './slices/events/utils/commonSubEventSlice';
 import faqEventReducer from './slices/events/utils/eventFaqSlice';
 import testimonialReducer from './slices/events/utils/eventTestimonial';
 import SocialImapctReducer from './slices/events/utils/eventSocialImpact';
+import galleryReducer from './slices/events/utils/gallerySlice';
+
+import monthlyEventConfigReducer from './slices/events/monthly/monthlyConfigSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -87,6 +90,9 @@ export const makeStore = () => {
       sliderEvents: sliderEventReducer,
       eventUpcomingProgram: upcomingEventReducer,
       eventCalendar: calendarReducer,
+      galleryEvents: galleryReducer,
+
+      monthlyEventConfig: monthlyEventConfigReducer,
       commonSubEvent: commonSubEventReducer,
       eventFaq: faqEventReducer,
       eventTestimonial: testimonialReducer,

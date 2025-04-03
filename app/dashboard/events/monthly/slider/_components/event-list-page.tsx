@@ -11,13 +11,6 @@ import { useSearchParams } from 'next/navigation';
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
-import {
-  fetchSingleWisdomPodcastEpisodeList,
-  fetchWisdomCategoryList,
-  fetchWisdomPodcastEpisodeList,
-  IWisdomPodcastEpisode,
-  setWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';

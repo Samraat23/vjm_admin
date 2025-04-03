@@ -149,9 +149,7 @@ export default function ListForm() {
       dispatch(addEditEventCalendarList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push(
-              `/dashboard/events/monthly/calendar?eventId=${eventId}`
-            );
+            router.push(`/dashboard/events/monthly/calendar?=${eventId}`);
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -188,7 +186,7 @@ export default function ListForm() {
                 // control={form.control}
                 label="Name"
                 required={true}
-                placeholder="Enter your monthly event title"
+                placeholder="Enter your monthly event name"
                 value={(wData as IEventCalendar)?.name}
                 onChange={handleInputChange}
               />
