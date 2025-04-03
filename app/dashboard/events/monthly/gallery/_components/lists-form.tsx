@@ -14,23 +14,19 @@ import {
   CardTitle
 } from '@/components/ui/card';
 import { Form, FormItem, FormLabel } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import slugify from 'slugify';
-import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+
 import {
-  addEditWisdomPodcastEpisodeList,
-  fetchSingleWisdomPodcastEpisodeList,
-  fetchWisdomCategoryList,
-  fetchWisdomPodcastAlbumList,
-  IWisdomPodcastEpisode,
-  updateWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
+  addEditEventGalleryList,
+  fetchGalleryEventList,
+  fetchSingleGalleryEventList,
+  IEventGallery,
+  updateGalleryEventListData
+} from '@/redux/slices/events/utils/gallerySlice';
+
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import CustomDropdown from '@/utils/CustomDropdown';
@@ -47,23 +43,15 @@ export default function ListForm() {
   const entityId = params.get('id');
   const dispatch = useAppDispatch();
   const router = useRouter();
-  const {
-    singleWisdomCategoryState: { data: cData = [] },
-    wisdomCategoryList: { data: categoryList = [] },
-    wisdomPodcastAlbumList: { data: podcastAlbumList = [] },
-    singleWisdomPodcastEpisode: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.wisdom);
+  const [galleryImage, setGalleryImage] = useState<File | null>(null);
 
   const {
-    tagListState: {
-      loading: tagListLoading,
-      data: tagsList = []
-      // pagination: { totalCount }
+    singleGalleryEventState: {
+      loading: singleGalleryEventLoading,
+      addEditLoading,
+      data: wData = []
     }
-  } = useAppSelector((state) => state.tags);
-  const [galleryImage, setGalleryImage] = React.useState<File | null>(null);
-
-  const contentSubType = ['audio', 'video'];
+  } = useAppSelector((state) => state.galleryEvents);
 
   // Code for the Multiple Selection on Search For Category DropDown
   const [categoryQuery, setCategoryQuery] = React.useState<string>('');
@@ -71,7 +59,7 @@ export default function ListForm() {
   const debouncedSearchCategory = React.useCallback(
     debounce((query) => {
       if (query) {
-        dispatch(fetchWisdomCategoryList({ field: 'name', keyword: query }));
+        dispatch(fetchGalleryEventList({ field: 'name', keyword: query }));
       }
     }, 800),
     [dispatch]
@@ -82,9 +70,7 @@ export default function ListForm() {
     debouncedSearchCategory(inputValue);
   };
 
-  // Code for the Multiple Selection on Search For Tags DropDown
   const [tagQuery, setTagQuery] = React.useState<string>('');
-  // Debounced function for searching Tags
   const debouncedSearchTags = React.useCallback(
     debounce((query) => {
       if (query) {
@@ -101,21 +87,21 @@ export default function ListForm() {
 
   // useEffect for Fetching the Dropdown data
   useEffect(() => {
-    dispatch(fetchWisdomPodcastAlbumList());
-  }, []);
+    dispatch(fetchGalleryEventList());
+  }, [dispatch]);
 
   const form = useForm();
 
   useEffect(() => {
     if (entityId) {
-      dispatch(fetchSingleWisdomPodcastEpisodeList(entityId));
+      dispatch(fetchSingleGalleryEventList(entityId));
     }
-  }, [entityId]);
+  }, [entityId, dispatch]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updateWisdomPodcastEpisodeData({
+      updateGalleryEventListData({
         [name]:
           type === 'file'
             ? files[0]
@@ -129,21 +115,15 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IWisdomPodcastEpisode)[] = [
-      'title',
-      'slug',
-      'content_type'
-    ];
+    const requiredFields: (keyof IEventGallery)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IWisdomPodcastEpisode)?.[field]
+      (field) => !(wData as IEventGallery)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IWisdomPodcastEpisode]?: string } = {
-        title: 'Title',
-        slug: 'Slug',
-        content_type: 'Content Type'
+      const fieldLabels: { [key in keyof IEventGallery]?: string } = {
+        name: 'name'
       };
 
       const missingFieldLabels = missingFields.map(
@@ -156,10 +136,11 @@ export default function ListForm() {
     }
 
     try {
-      dispatch(addEditWisdomPodcastEpisodeList(entityId || null)).then(
+      dispatch(addEditEventGalleryList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push('/dashboard/wisdom/podcast/list');
+            const eventId = params.get('eventId');
+            router.push(`/dashboard/events/monthly/gallery?eventId=${eventId}`);
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -198,71 +179,54 @@ export default function ListForm() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <Form {...form}>
-                      <form
-                        onSubmit={form.handleSubmit(handleSubmit)}
-                        className="space-y-8"
-                      >
-                        {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-                        <CustomTextField
-                          name="title"
-                          // control={form.control}
-                          label="Title"
-                          required={true}
-                          placeholder="Enter your monthly event title"
-                          value={(wData as IWisdomPodcastEpisode)?.title}
-                          onChange={handleInputChange}
-                        />
+                    <div className="space-y-8">
+                      <CustomTextField
+                        name="name"
+                        label="Name"
+                        required={true}
+                        placeholder="Enter your monthly event name"
+                        value={(wData as IEventGallery)?.name || ''}
+                        onChange={handleInputChange}
+                      />
 
-                        <CustomTextField
-                          name="sequence"
-                          // control={form.control}
-                          label="Sequence"
-                          placeholder="Enter your Sequence"
-                          type="number"
-                          value={
-                            (wData as IWisdomPodcastEpisode)?.sequence || ''
-                          }
-                          onChange={handleInputChange}
-                        />
+                      <CustomTextField
+                        name="sequence"
+                        label="Sequence"
+                        placeholder="Enter your Sequence"
+                        type="number"
+                        value={(wData as IEventGallery)?.sequence || ''}
+                        onChange={handleInputChange}
+                      />
 
-                        <FormItem className="space-y-3">
-                          <FormLabel>Gallery Image</FormLabel>
-                          <FileUploader
-                            value={galleryImage ? [galleryImage] : []}
-                            onValueChange={(newFiles: any) => {
-                              setGalleryImage(newFiles[0] || null);
-                              handleInputChange({
-                                target: {
-                                  name: 'general_prayer_content.audio.thumbnail_image',
-                                  type: 'file',
-                                  files: newFiles
-                                }
-                              });
-                            }}
-                            accept={{ 'image/*': [] }}
-                            maxSize={1024 * 1024 * 2}
-                          />{' '}
-                          <>
-                            {typeof (wData as IWisdomPodcastEpisode)
-                              ?.general_prayer_content?.audio
-                              ?.thumbnail_image === 'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileViewCard
-                                    existingImageURL={
-                                      (wData as IWisdomPodcastEpisode)
-                                        ?.general_prayer_content?.audio
-                                        ?.thumbnail_image
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
-                          </>
-                        </FormItem>
-                      </form>
-                    </Form>
+                      <FormItem className="space-y-3">
+                        <FormLabel>Gallery Image</FormLabel>
+                        <FileUploader
+                          value={galleryImage ? [galleryImage] : []}
+                          onValueChange={(newFiles: any) => {
+                            setGalleryImage(newFiles[0] || null);
+                            handleInputChange({
+                              target: {
+                                name: 'galleryImage',
+                                type: 'file',
+                                files: newFiles
+                              }
+                            });
+                          }}
+                          accept={{ 'image/*': [] }}
+                          maxSize={1024 * 1024 * 2}
+                        />
+                        {typeof (wData as IEventGallery)?.galleryImage ===
+                          'string' && (
+                          <div className="max-h-48 space-y-4">
+                            <FileViewCard
+                              existingImageURL={
+                                (wData as IEventGallery)?.galleryImage || ''
+                              }
+                            />
+                          </div>
+                        )}
+                      </FormItem>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
