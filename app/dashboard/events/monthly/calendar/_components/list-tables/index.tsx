@@ -18,7 +18,11 @@ import {
   STATUS_OPTIONS,
   useListTableFilters
 } from './use-lists-table-filters';
-import { IEventCalendar } from '@/redux/slices/events/utils/calendarSlice';
+import {
+  IEventCalendar,
+  updateEventCalendarListData,
+  addEditEventCalendarList
+} from '@/redux/slices/events/utils/calendarSlice';
 
 export default function EventListTable({
   data,
@@ -63,8 +67,8 @@ export default function EventListTable({
     //     enableHiding: false
     // },
     {
-      accessorKey: 'title',
-      header: 'Title',
+      accessorKey: 'name',
+      header: 'Name',
       size: 500,
       maxSize: 700
     },
@@ -89,9 +93,9 @@ export default function EventListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateWisdomPodcastEpisodeData(updatedData));
+            dispatch(updateEventCalendarListData(updatedData));
             const result = await dispatch(
-              addEditWisdomPodcastEpisodeList(row.original._id || null)
+              addEditEventCalendarList(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {

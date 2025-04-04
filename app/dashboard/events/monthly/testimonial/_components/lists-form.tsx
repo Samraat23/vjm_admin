@@ -1,9 +1,4 @@
 'use client';
-import {
-  FileCard,
-  FileUploader,
-  FileViewCard
-} from '@/components/file-uploader';
 import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import {
@@ -14,20 +9,8 @@ import {
   CardTitle
 } from '@/components/ui/card';
 import { Form, FormItem, FormLabel } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import slugify from 'slugify';
-import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import {
-  addEditWisdomPodcastEpisodeList,
-  fetchSingleWisdomPodcastEpisodeList,
-  fetchWisdomCategoryList,
-  fetchWisdomPodcastAlbumList,
-  IWisdomPodcastEpisode,
-  updateWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
@@ -37,33 +20,41 @@ import CustomDropdown from '@/utils/CustomDropdown';
 import { Checkbox } from '@/components/ui/checkbox';
 import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
-import CustomReactSelect from '@/utils/CustomReactSelect';
-import CustomTextEditor from '@/utils/CustomTextEditor';
-import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
+
 import { Loader2 } from 'lucide-react';
+import {
+  addEditEventTestimonialList,
+  fetchEventTestomonialList,
+  fetchSingleTestimonialList,
+  IEventTestimonial,
+  updateEventTestimonialListData
+} from '@/redux/slices/events/utils/eventTestimonial';
 
 export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
   const dispatch = useAppDispatch();
+  const eventId = params.get('eventId');
   const router = useRouter();
-  const {
-    singleWisdomCategoryState: { data: cData = [] },
-    wisdomCategoryList: { data: categoryList = [] },
-    wisdomPodcastAlbumList: { data: podcastAlbumList = [] },
-    singleWisdomPodcastEpisode: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.wisdom);
 
   const {
-    tagListState: {
-      loading: tagListLoading,
-      data: tagsList = []
-      // pagination: { totalCount }
+    singleEventTestimonialState: {
+      loading: eventTestimonialLoading,
+      addEditLoading,
+      data: wData = []
     }
-  } = useAppSelector((state) => state.tags);
-  const [bannerImage, setBannerImage] = React.useState<File | null>(null);
+  } = useAppSelector((state) => state.eventTestimonial);
 
-  const contentSubType = ['audio', 'video'];
+  console.log('The Data value is:', wData);
+
+  // const {
+  //   tagListState: {
+  //     loading: tagListLoading,
+  //     data: tagsList = []
+  //     // pagination: { totalCount }
+  //   }
+  // } = useAppSelector((state) => state.tags);
+  // const [bannerImage, setBannerImage] = React.useState<File | null>(null);
 
   // Code for the Multiple Selection on Search For Category DropDown
   const [categoryQuery, setCategoryQuery] = React.useState<string>('');
@@ -71,51 +62,51 @@ export default function ListForm() {
   const debouncedSearchCategory = React.useCallback(
     debounce((query) => {
       if (query) {
-        dispatch(fetchWisdomCategoryList({ field: 'name', keyword: query }));
+        dispatch(fetchEventTestomonialList({ field: 'name', keyword: query }));
       }
     }, 800),
     [dispatch]
   );
   // Handle search input change
-  const handleSearchCategory = (inputValue: string) => {
-    setCategoryQuery(inputValue);
-    debouncedSearchCategory(inputValue);
-  };
+  // const handleSearchCategory = (inputValue: string) => {
+  //   setCategoryQuery(inputValue);
+  //   debouncedSearchCategory(inputValue);
+  // };
 
   // Code for the Multiple Selection on Search For Tags DropDown
   const [tagQuery, setTagQuery] = React.useState<string>('');
   // Debounced function for searching Tags
-  const debouncedSearchTags = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchTagList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
+  // const debouncedSearchTags = React.useCallback(
+  //   debounce((query) => {
+  //     if (query) {
+  //       dispatch(fetchTagList({ field: 'name', keyword: query }));
+  //     }
+  //   }, 800),
+  //   [dispatch]
+  // );
   // Handle search input change
-  const handleSearchTag = (inputValue: string) => {
-    setTagQuery(inputValue);
-    debouncedSearchTags(inputValue);
-  };
+  // const handleSearchTag = (inputValue: string) => {
+  //   setTagQuery(inputValue);
+  //   debouncedSearchTags(inputValue);
+  // };
 
   // useEffect for Fetching the Dropdown data
   useEffect(() => {
-    dispatch(fetchWisdomPodcastAlbumList());
+    dispatch(fetchEventTestomonialList());
   }, []);
 
   const form = useForm();
 
   useEffect(() => {
     if (entityId) {
-      dispatch(fetchSingleWisdomPodcastEpisodeList(entityId));
+      dispatch(fetchSingleTestimonialList(entityId));
     }
   }, [entityId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updateWisdomPodcastEpisodeData({
+      updateEventTestimonialListData({
         [name]:
           type === 'file'
             ? files[0]
@@ -129,21 +120,15 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IWisdomPodcastEpisode)[] = [
-      'title',
-      'slug',
-      'content_type'
-    ];
+    const requiredFields: (keyof IEventTestimonial)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IWisdomPodcastEpisode)?.[field]
+      (field) => !(wData as IEventTestimonial)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IWisdomPodcastEpisode]?: string } = {
-        title: 'Title',
-        slug: 'Slug',
-        content_type: 'Content Type'
+      const fieldLabels: { [key in keyof IEventTestimonial]?: string } = {
+        name: 'name'
       };
 
       const missingFieldLabels = missingFields.map(
@@ -156,10 +141,12 @@ export default function ListForm() {
     }
 
     try {
-      dispatch(addEditWisdomPodcastEpisodeList(entityId || null)).then(
+      dispatch(addEditEventTestimonialList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push('/dashboard/wisdom/podcast/list');
+            router.push(
+              `/dashboard/events/monthly/event-testimonial?eventId=${eventId}`
+            );
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -205,12 +192,12 @@ export default function ListForm() {
                       >
                         {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
                         <CustomTextField
-                          name="title"
+                          name="name"
                           // control={form.control}
                           label="Title"
                           required={true}
                           placeholder="Enter your monthly event title"
-                          value={(wData as IWisdomPodcastEpisode)?.title}
+                          value={(wData as IEventTestimonial)?.name}
                           onChange={handleInputChange}
                         />
 
@@ -220,17 +207,15 @@ export default function ListForm() {
                           label="Sequence"
                           placeholder="Enter your Sequence"
                           type="number"
-                          value={
-                            (wData as IWisdomPodcastEpisode)?.sequence || ''
-                          }
+                          value={(wData as IEventTestimonial)?.sequence || ''}
                           onChange={handleInputChange}
                         />
                         <CustomTextField
-                          name="eventLocation"
+                          name="videoLink"
                           // control={form.control}
                           label="Testimonial Video Link"
                           placeholder="Enter your video testimonial Link"
-                          value={(wData as IWisdomPodcastEpisode)?.metaTitle}
+                          value={(wData as IEventTestimonial)?.videoLink}
                           onChange={handleInputChange}
                         />
 
@@ -253,12 +238,13 @@ export default function ListForm() {
                           <TabsContent value="English">
                             <>
                               <CustomTextField
-                                name="eventLocation"
+                                name="testimonial.content.en"
                                 // control={form.control}
                                 label="Testifier or Witness Name"
                                 placeholder="Enter the Testifier or Wistness Name"
                                 value={
-                                  (wData as IWisdomPodcastEpisode)?.metaTitle
+                                  (wData as IEventTestimonial)?.testimonial
+                                    ?.content?.en || ''
                                 }
                                 onChange={handleInputChange}
                               />
@@ -268,12 +254,13 @@ export default function ListForm() {
                           <TabsContent value="Hindi">
                             <>
                               <CustomTextField
-                                name="eventLocation"
+                                name="testimonial.content.hi"
                                 // control={form.control}
                                 label="Testifier or Witness Name"
                                 placeholder="Enter the Testifier or Wistness Name"
                                 value={
-                                  (wData as IWisdomPodcastEpisode)?.metaTitle
+                                  (wData as IEventTestimonial)?.testimonial
+                                    ?.content?.hi
                                 }
                                 onChange={handleInputChange}
                               />

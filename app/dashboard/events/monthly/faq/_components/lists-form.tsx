@@ -1,9 +1,4 @@
 'use client';
-import {
-  FileCard,
-  FileUploader,
-  FileViewCard
-} from '@/components/file-uploader';
 import PageContainer from '@/components/layout/page-container';
 import { Button } from '@/components/ui/button';
 import {
@@ -15,107 +10,108 @@ import {
 } from '@/components/ui/card';
 import { Form, FormItem, FormLabel } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import slugify from 'slugify';
 import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import {
-  addEditWisdomPodcastEpisodeList,
-  fetchSingleWisdomPodcastEpisodeList,
-  fetchWisdomCategoryList,
-  fetchWisdomPodcastAlbumList,
-  IWisdomPodcastEpisode,
-  updateWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
-import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import CustomDropdown from '@/utils/CustomDropdown';
-import { Checkbox } from '@/components/ui/checkbox';
 import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
-import CustomReactSelect from '@/utils/CustomReactSelect';
-import CustomTextEditor from '@/utils/CustomTextEditor';
-import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
 import { Loader2 } from 'lucide-react';
+import {
+  addEditEventFaqList,
+  fetchEventFaqList,
+  fetchSingleFaqList,
+  IEventFaq,
+  updateEventFaqListData
+} from '@/redux/slices/events/utils/eventFaqSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
   const dispatch = useAppDispatch();
+  const eventId = params.get('eventId');
   const router = useRouter();
-  const {
-    singleWisdomCategoryState: { data: cData = [] },
-    wisdomCategoryList: { data: categoryList = [] },
-    wisdomPodcastAlbumList: { data: podcastAlbumList = [] },
-    singleWisdomPodcastEpisode: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.wisdom);
 
   const {
-    tagListState: {
-      loading: tagListLoading,
-      data: tagsList = []
-      // pagination: { totalCount }
+    singleEventFaqState: {
+      loading: eventFaqLoading,
+      addEditLoading,
+      data: wData = []
     }
-  } = useAppSelector((state) => state.tags);
-  const [bannerImage, setBannerImage] = React.useState<File | null>(null);
+  } = useAppSelector((state) => state.eventFaq);
 
-  const contentSubType = ['audio', 'video'];
+  console.log('The Data value is:', wData);
+
+  // const {
+  //   tagListState: {
+  //     loading: tagListLoading,
+  //     data: tagsList = []
+  //   }
+  // } = useAppSelector((state) => state.tags);
+
+  // const [bannerImage, setBannerImage] = React.useState<File | null>(null);
 
   // Code for the Multiple Selection on Search For Category DropDown
-  const [categoryQuery, setCategoryQuery] = React.useState<string>('');
+  // const [categoryQuery, setCategoryQuery] = React.useState<string>('');
   // Debounced function for searching categories
-  const debouncedSearchCategory = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchWisdomCategoryList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
+  // const debouncedSearchCategory = React.useCallback(
+  //   debounce((query) => {
+  //     if (query) {
+  //       dispatch(fetchFaqList({ field: 'name', keyword: query }));
+  //     }
+  //   }, 800),
+  //   [dispatch]
+  // );
   // Handle search input change
-  const handleSearchCategory = (inputValue: string) => {
-    setCategoryQuery(inputValue);
-    debouncedSearchCategory(inputValue);
-  };
+  // const handleSearchCategory = (inputValue: string) => {
+  //   setCategoryQuery(inputValue);
+  //   debouncedSearchCategory(inputValue);
+  // };
 
   // Code for the Multiple Selection on Search For Tags DropDown
   const [tagQuery, setTagQuery] = React.useState<string>('');
   // Debounced function for searching Tags
-  const debouncedSearchTags = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchTagList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
+  // const debouncedSearchTags = React.useCallback(
+  //   debounce((query) => {
+  //     if (query) {
+  //       dispatch(fetchTagList({ field: 'name', keyword: query }));
+  //     }
+  //   }, 800),
+  //   [dispatch]
+  // );
   // Handle search input change
-  const handleSearchTag = (inputValue: string) => {
-    setTagQuery(inputValue);
-    debouncedSearchTags(inputValue);
-  };
+  // const handleSearchTag = (inputValue: string) => {
+  //   setTagQuery(inputValue);
+  //   debouncedSearchTags(inputValue);
+  // };
 
   // useEffect for Fetching the Dropdown data
+
   useEffect(() => {
-    dispatch(fetchWisdomPodcastAlbumList());
+    dispatch(fetchEventFaqList());
   }, []);
 
   const form = useForm();
 
   useEffect(() => {
     if (entityId) {
-      dispatch(fetchSingleWisdomPodcastEpisodeList(entityId));
+      dispatch(fetchSingleFaqList(entityId));
     }
   }, [entityId]);
+
+  useEffect(() => {
+    if (eventId) {
+      dispatch(updateEventFaqListData({ ['eventId']: eventId }));
+    }
+  }, [eventId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updateWisdomPodcastEpisodeData({
+      updateEventFaqListData({
         [name]:
           type === 'file'
             ? files[0]
@@ -129,21 +125,15 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IWisdomPodcastEpisode)[] = [
-      'title',
-      'slug',
-      'content_type'
-    ];
+    const requiredFields: (keyof IEventFaq)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IWisdomPodcastEpisode)?.[field]
+      (field) => !(wData as IEventFaq)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IWisdomPodcastEpisode]?: string } = {
-        title: 'Title',
-        slug: 'Slug',
-        content_type: 'Content Type'
+      const fieldLabels: { [key in keyof IEventFaq]?: string } = {
+        name: 'name'
       };
 
       const missingFieldLabels = missingFields.map(
@@ -156,16 +146,14 @@ export default function ListForm() {
     }
 
     try {
-      dispatch(addEditWisdomPodcastEpisodeList(entityId || null)).then(
-        (response: any) => {
-          if (!response?.error) {
-            router.push('/dashboard/wisdom/podcast/list');
-            toast.success(response?.payload?.message);
-          } else {
-            toast.error(response.payload);
-          }
+      dispatch(addEditEventFaqList(entityId || null)).then((response: any) => {
+        if (!response?.error) {
+          router.push(`/dashboard/events/monthly/event-faq?eventId=${eventId}`);
+          toast.success(response?.payload?.message);
+        } else {
+          toast.error(response.payload);
         }
-      );
+      });
     } catch (error) {
       toast.error('Something Went Wrong');
     }
@@ -229,11 +217,9 @@ export default function ListForm() {
                             <div className="space-y-1">
                               <Label htmlFor="name">Title</Label>
                               <Input
-                                name="title"
+                                name="name"
                                 placeholder="Enter your Title"
-                                value={
-                                  (wData as IWisdomPodcastEpisode)?.title || ''
-                                }
+                                value={(wData as IEventFaq)?.name || ''}
                                 onChange={handleInputChange}
                               />
                             </div>
@@ -242,10 +228,7 @@ export default function ListForm() {
                               <Input
                                 name="sequence"
                                 placeholder="Enter your Sequence"
-                                value={
-                                  (wData as IWisdomPodcastEpisode)?.sequence ||
-                                  ''
-                                }
+                                value={(wData as IEventFaq)?.sequence || ''}
                                 type="number"
                                 onChange={handleInputChange}
                               />
@@ -270,11 +253,10 @@ export default function ListForm() {
                           <div className="space-y-1">
                             <Label htmlFor="name">Question</Label>
                             <Input
-                              name="web.title.en"
+                              name="faq.question.en"
                               placeholder="Enter your FAQ question"
                               value={
-                                (wData as IWisdomPodcastEpisode)?.web?.title
-                                  ?.en || ''
+                                (wData as IEventFaq)?.faq?.question?.en || ''
                               }
                               onChange={handleInputChange}
                             />
@@ -282,12 +264,11 @@ export default function ListForm() {
                           <div className="space-y-1">
                             <Label htmlFor="name">Answer</Label>
                             <Input
-                              name="web.shortDescription.en"
+                              name="faq.answer.en"
                               placeholder="Enter your FAQ answer"
                               // aria-controls={form.control}
                               value={
-                                (wData as IWisdomPodcastEpisode)?.web
-                                  ?.shortDescription?.en || ''
+                                (wData as IEventFaq)?.faq?.answer?.en || ''
                               }
                               onChange={handleInputChange}
                             />
@@ -311,11 +292,10 @@ export default function ListForm() {
                             <div className="space-y-1">
                               <Label htmlFor="name">Question</Label>
                               <Input
-                                name="web.title.en"
+                                name="faq.question.hi"
                                 placeholder="Enter your FAQ question"
                                 value={
-                                  (wData as IWisdomPodcastEpisode)?.web?.title
-                                    ?.en || ''
+                                  (wData as IEventFaq)?.faq?.question?.hi || ''
                                 }
                                 onChange={handleInputChange}
                               />
@@ -323,12 +303,11 @@ export default function ListForm() {
                             <div className="space-y-1">
                               <Label htmlFor="name">Answer</Label>
                               <Input
-                                name="web.shortDescription.en"
+                                name="faq.answer.hi"
                                 placeholder="Enter your FAQ answer"
                                 // aria-controls={form.control}
                                 value={
-                                  (wData as IWisdomPodcastEpisode)?.web
-                                    ?.shortDescription?.en || ''
+                                  (wData as IEventFaq)?.faq?.answer?.hi || ''
                                 }
                                 onChange={handleInputChange}
                               />

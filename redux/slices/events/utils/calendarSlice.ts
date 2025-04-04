@@ -3,7 +3,6 @@ import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { Content } from 'next/font/google';
 
 export type IEventCalendar = BaseModel & {
   name?: string;
@@ -47,7 +46,7 @@ export const addEditEventCalendarList = createAsyncThunk<
   string | null,
   { state: RootState }
 >(
-  'slider-event/addEditList',
+  'calender-event/addEditList',
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
@@ -71,7 +70,7 @@ export const addEditEventCalendarList = createAsyncThunk<
         startDateTime: data.startDateTime,
         endDateTime: data.endDateTime,
 
-        Content: data.content ? JSON.stringify(data.content) : undefined
+        content: data.content ? JSON.stringify(data.content) : undefined
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -82,12 +81,12 @@ export const addEditEventCalendarList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/monthly-events/create', {
+        response = await fetchApi('/calender-events/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/monthly-events/update/${entityId}`, {
+        response = await fetchApi(`/calender-events/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -121,7 +120,7 @@ export const fetchEventCalendarList = createAsyncThunk<
   } | void,
   { state: RootState }
 >(
-  'monthly-event/fetchEventUpcomingList',
+  'calender-event/fetchEventUpcomingList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       const { page, pageSize, keyword, field, active, exportData } =
@@ -130,7 +129,7 @@ export const fetchEventCalendarList = createAsyncThunk<
       dispatch(fetchEventCalendarListStart());
 
       const response = await fetchApi(
-        `/monthly-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
+        `/calender-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -141,8 +140,8 @@ export const fetchEventCalendarList = createAsyncThunk<
         if (!input?.exportData) {
           dispatch(
             fetchEventCalendarListSuccess({
-              data: response.eventUpcomingProgramList,
-              totalCount: response.totalEventsUpcoming
+              data: response.calenderList,
+              totalCount: response.totalCalenders
             })
           );
         } else {
@@ -166,15 +165,15 @@ export const fetchSingleEventCalendarList = createAsyncThunk<
   string | null,
   { state: RootState }
 >(
-  'monthly-event/fetchSingleSliderEvent',
+  'calender-event/fetchSingleSliderEvent',
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleEventCalendarListStart());
-      const response = await fetchApi(`/monthly-events/get/${entityId}`, {
+      const response = await fetchApi(`/calender-events/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
-        dispatch(fetchSingleEventCalendarListSuccess(response.SliderEventData));
+        dispatch(fetchSingleEventCalendarListSuccess(response.calenderData));
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';
