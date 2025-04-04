@@ -8,6 +8,7 @@ export type IEventSlider = BaseModel & {
   name?: string;
   sequence?: number;
   sliderImage?: string;
+  active?: string;
   eventId?: string;
   title?: {
     en?: string;
