@@ -29,6 +29,13 @@ import {
 } from '@/redux/slices/events/monthly/monthlyConfigSlice';
 import { fetchSingleMonthlyEventList } from '@/redux/slices/events/monthly/monthyEventSlice';
 import { Loader2 } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select';
 
 const Page = () => {
   const dispatch = useAppDispatch();
@@ -55,6 +62,10 @@ const Page = () => {
     null
   );
 
+  const [contentItems, setContentItems] = React.useState([
+    { type: 'video', value: '' }
+  ]);
+
   useEffect(() => {
     dispatch(fetchMonthlyEventConfig(eventId));
   }, []);
@@ -67,6 +78,12 @@ const Page = () => {
       dispatch(updateMonthlyConfigData({ ['eventId']: eventId }));
     }
   }, [eventId]);
+
+  useEffect(() => {
+    if (cData as IMonthlyConfig) {
+      setContentItems(cData?.aboutEventMultipleVideoSection?.contentItems);
+    }
+  }, [cData]);
 
   const form = useForm({});
 
@@ -106,25 +123,35 @@ const Page = () => {
     }
   };
 
-  const [videoLinks, setVideoLinks] = React.useState<string[]>(['']);
-
-  const handleAddLink = () => {
-    setVideoLinks([...videoLinks, '']);
+  const handleAddContent = () => {
+    setContentItems([...contentItems, { type: 'video', value: '' }]);
   };
 
-  const handleRemoveLink = (index: number) => {
-    if (videoLinks.length > 1) {
-      setVideoLinks(videoLinks.filter((_, i) => i !== index));
+  console.log('The contentItems Value is:', contentItems);
+
+  const handleRemoveContent = (index: number) => {
+    if (contentItems.length > 1) {
+      setContentItems(contentItems.filter((_, i) => i !== index));
     }
   };
 
-  const handleVideoLinkChange = (index: number, value: string) => {
-    const newLinks = [...videoLinks];
-    newLinks[index] = value;
-    setVideoLinks(newLinks);
+  const handleContentTypeChange = (index: number, type: string) => {
+    const updatedItems = [...contentItems];
+    updatedItems[index] = { type, value: '' };
+    setContentItems(updatedItems);
+    // dispatch(updateMonthlyConfigData({ "aboutEventMultipleVideoSection.content": updatedItems }));
+  };
+
+  const handleContentValueChange = (index: number, value: string | File) => {
+    const updatedItems = [...contentItems];
+    updatedItems[index] = {
+      ...updatedItems[index],
+      value
+    };
+    setContentItems(updatedItems);
     dispatch(
       updateMonthlyConfigData({
-        ['aboutEventMultipleVideoSection.videoLink']: newLinks
+        'aboutEventMultipleVideoSection.contentItems': updatedItems
       })
     );
   };
@@ -169,6 +196,41 @@ const Page = () => {
               </CardHeader>
               <CardContent>
                 <form className="space-y-8">
+                  <div className="flex flex-row items-center gap-6">
+                    <FormLabel className="text-sm font-normal">
+                      Display Button
+                    </FormLabel>
+                    <Switch
+                      className="!m-0"
+                      checked={
+                        (cData as IMonthlyConfig)?.timerCountdownSection
+                          ?.buttonActive
+                      }
+                      // onCheckedChange={handleToggle}
+                      onCheckedChange={(checked: any) =>
+                        handleInputChange({
+                          target: {
+                            type: 'checkbox',
+                            name: 'timerCountdownSection.buttonActive',
+                            checked
+                          }
+                        })
+                      }
+                      aria-label="Toggle Active Status"
+                    />
+                  </div>
+                  {(cData as IMonthlyConfig)?.timerCountdownSection
+                    ?.buttonActive && (
+                    <CustomTextField
+                      name="timerCountdownSection.button.buttonLink"
+                      label="Button Link"
+                      value={
+                        (cData as IMonthlyConfig)?.timerCountdownSection?.button
+                          ?.buttonLink
+                      }
+                      onChange={handleInputChange}
+                    />
+                  )}
                   <Tabs defaultValue="english" className="mt-4 w-full">
                     <TabsList className="flex w-full space-x-2 p-0">
                       <TabsTrigger
@@ -186,7 +248,7 @@ const Page = () => {
                     </TabsList>
 
                     <TabsContent value="english">
-                      <>
+                      <div className="space-y-3">
                         <CustomTextEditor
                           name="timerCountdownSection.title.en"
                           label="Timer Countdown Title English"
@@ -215,7 +277,21 @@ const Page = () => {
                           }
                           onChange={handleInputChange}
                         />
-                      </>
+                        {(cData as IMonthlyConfig)?.timerCountdownSection
+                          ?.buttonActive && (
+                          <CustomTextField
+                            name="timerCountdownSection.button.buttonLabel.en"
+                            // control={form.control}
+                            label="Button Label Title English"
+                            placeholder="Enter button label title english"
+                            value={
+                              (cData as IMonthlyConfig)?.timerCountdownSection
+                                ?.button?.buttonLabel?.en
+                            }
+                            onChange={handleInputChange}
+                          />
+                        )}
+                      </div>
                     </TabsContent>
 
                     <TabsContent value="hindi">
@@ -247,6 +323,20 @@ const Page = () => {
                           }
                           onChange={handleInputChange}
                         />
+                        {(cData as IMonthlyConfig)?.timerCountdownSection
+                          ?.buttonActive && (
+                          <CustomTextField
+                            name="timerCountdownSection.button.buttonLabel.hi"
+                            // control={form.control}
+                            label="Button Label Title Hindi"
+                            placeholder="Enter button label title hindi"
+                            value={
+                              (cData as IMonthlyConfig)?.timerCountdownSection
+                                ?.button?.buttonLabel?.hi
+                            }
+                            onChange={handleInputChange}
+                          />
+                        )}
                       </>
                     </TabsContent>
                   </Tabs>
@@ -279,29 +369,72 @@ const Page = () => {
               <CardContent>
                 <form className="space-y-8">
                   <div className="space-y-3">
-                    <label className="font-medium">Video Links</label>
-                    {videoLinks?.map((link, index) => (
+                    <CustomTextField
+                      name="aboutEventMultipleVideoSection.content.buttonLink"
+                      label="Button Link"
+                      value={
+                        (cData as IMonthlyConfig)
+                          ?.aboutEventMultipleVideoSection?.content
+                          ?.buttonLink || ''
+                      }
+                      onChange={handleInputChange}
+                    />
+                    <label className="font-medium">Content Items</label>
+                    {contentItems?.map((item: any, index: number) => (
                       <div key={index} className="flex items-center gap-2">
-                        <Input
-                          type="text"
-                          placeholder="Enter video link"
-                          value={link}
-                          onChange={(e) =>
-                            handleVideoLinkChange(index, e.target.value)
+                        {/* Select Type: Video or Image */}
+                        <Select
+                          value={item.type}
+                          onValueChange={(value) =>
+                            handleContentTypeChange(index, value)
                           }
-                        />
+                        >
+                          <SelectTrigger className="w-32">
+                            <SelectValue placeholder="Select Type" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="video">Video</SelectItem>
+                            <SelectItem value="image">Image</SelectItem>
+                          </SelectContent>
+                        </Select>
+
+                        {/* Conditional Rendering based on Content Type */}
+                        {item.type === 'video' ? (
+                          <Input
+                            type="text"
+                            placeholder="Enter video link"
+                            value={
+                              typeof item.value === 'string' ? item.value : ''
+                            }
+                            onChange={(e) =>
+                              handleContentValueChange(index, e.target.value)
+                            }
+                          />
+                        ) : (
+                          <Input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) =>
+                              handleContentValueChange(
+                                index,
+                                e.target.files?.[0] || ''
+                              )
+                            }
+                          />
+                        )}
+
+                        {/* Add & Remove Buttons */}
                         <Button
                           type="button"
-                          variant={'default'}
-                          onClick={handleAddLink}
+                          onClick={handleAddContent}
                           className="px-3 text-white hover:bg-green-500"
                         >
                           +
                         </Button>
-                        {videoLinks.length > 1 && (
+                        {contentItems.length > 1 && (
                           <Button
                             type="button"
-                            onClick={() => handleRemoveLink(index)}
+                            onClick={() => handleRemoveContent(index)}
                             className="bg-gray-400 px-3 text-white hover:bg-red-500"
                           >
                             -
@@ -328,49 +461,148 @@ const Page = () => {
                     </TabsList>
 
                     <TabsContent value="english">
-                      <>
+                      <div className="space-y-3">
                         <CustomTextEditor
-                          name="aboutEventMultipleVideoSection.content.en"
+                          name="aboutEventMultipleVideoSection.content.description.en"
                           label="Video Section Content English"
                           value={
                             (cData as IMonthlyConfig)
-                              ?.aboutEventMultipleVideoSection?.content?.en ||
-                            ''
+                              ?.aboutEventMultipleVideoSection?.content
+                              ?.description?.en || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'aboutEventMultipleVideoSection.content.en',
+                                name: 'aboutEventMultipleVideoSection.content.description.en',
                                 value: value,
                                 type: 'text'
                               }
                             })
                           }
                         />
-                      </>
+                        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                          {/* Start Date */}
+                          <CustomTextField
+                            name="aboutEventMultipleVideoSection.content.startDate.en"
+                            label="Start Date (English)"
+                            value={
+                              (cData as IMonthlyConfig)
+                                ?.aboutEventMultipleVideoSection?.content
+                                ?.startDate?.en || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+
+                          {/* End Date */}
+                          <CustomTextField
+                            name="aboutEventMultipleVideoSection.content.endDate.en"
+                            label="End Date (English)"
+                            value={
+                              (cData as IMonthlyConfig)
+                                ?.aboutEventMultipleVideoSection?.content
+                                ?.endDate?.en || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+
+                          {/* Event Location */}
+                          <CustomTextField
+                            name="aboutEventMultipleVideoSection.content.eventLocation.en"
+                            label="Event Location (English)"
+                            value={
+                              (cData as IMonthlyConfig)
+                                ?.aboutEventMultipleVideoSection?.content
+                                ?.eventLocation?.en || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+
+                          {/* Button Label */}
+                          <CustomTextField
+                            name="aboutEventMultipleVideoSection.content.buttonLabel.en"
+                            label="Button Label (English)"
+                            value={
+                              (cData as IMonthlyConfig)
+                                ?.aboutEventMultipleVideoSection?.content
+                                ?.buttonLabel?.en || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+                        </div>
+                      </div>
                     </TabsContent>
 
                     <TabsContent value="hindi">
-                      <>
+                      <div className="space-y-3">
                         <CustomTextEditor
-                          name="aboutEventMultipleVideoSection.content.hi"
+                          name="aboutEventMultipleVideoSection.content.description.hi"
                           label="Video Section Content Hindi"
                           value={
                             (cData as IMonthlyConfig)
-                              ?.aboutEventMultipleVideoSection?.content?.hi ||
-                            ''
+                              ?.aboutEventMultipleVideoSection?.content
+                              ?.description?.hi || ''
                           }
                           onChange={(value) =>
                             handleInputChange({
                               target: {
-                                name: 'aboutEventMultipleVideoSection.content.hi',
+                                name: 'aboutEventMultipleVideoSection.content.description.hi',
                                 value: value,
                                 type: 'text'
                               }
                             })
                           }
                         />
-                      </>
+
+                        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                          {/* Start Date */}
+                          <CustomTextField
+                            name="aboutEventMultipleVideoSection.content.startDate.hi"
+                            label="Start Date (Hindi)"
+                            value={
+                              (cData as IMonthlyConfig)
+                                ?.aboutEventMultipleVideoSection?.content
+                                ?.startDate?.hi || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+
+                          {/* End Date */}
+                          <CustomTextField
+                            name="aboutEventMultipleVideoSection.content.endDate.hi"
+                            label="End Date (Hindi)"
+                            value={
+                              (cData as IMonthlyConfig)
+                                ?.aboutEventMultipleVideoSection?.content
+                                ?.endDate?.hi || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+
+                          {/* Event Location */}
+                          <CustomTextField
+                            name="aboutEventMultipleVideoSection.content.eventLocation.hi"
+                            label="Event Location (Hindi)"
+                            value={
+                              (cData as IMonthlyConfig)
+                                ?.aboutEventMultipleVideoSection?.content
+                                ?.eventLocation?.hi || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+
+                          {/* Button Label */}
+                          <CustomTextField
+                            name="aboutEventMultipleVideoSection.content.buttonLabel.hi"
+                            label="Button Label (Hindi)"
+                            value={
+                              (cData as IMonthlyConfig)
+                                ?.aboutEventMultipleVideoSection?.content
+                                ?.buttonLabel?.hi || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+                        </div>
+                      </div>
                     </TabsContent>
                   </Tabs>
                 </form>
