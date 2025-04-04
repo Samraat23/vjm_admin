@@ -89,13 +89,13 @@ export default function EventListPage({
           <div className="flex items-start justify-between">
             <Heading
               title={`${(data as IMonthlyEvent)
-                ?.title} EventList (${totalCount})`}
+                ?.name} EventList (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/monthly/testimonial/add?eventId=${eventId}`}
+                  href={`/dashboard/events/monthly/sub-events-list/add?eventId=${eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New

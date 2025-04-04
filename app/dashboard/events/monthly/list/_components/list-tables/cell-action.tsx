@@ -8,6 +8,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
+import { IMonthlyEvent } from '@/redux/slices/events/monthly/monthyEventSlice';
 import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
 import { Slider } from '@radix-ui/react-slider';
 import {
@@ -28,7 +29,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: IWisdomPodcastEpisode;
+  data: IMonthlyEvent;
 }
 
 export const CellAction: React.FC<CellActionProps> = ({ data }) => {
@@ -94,11 +95,11 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/event-list?eventId=${data._id}`
+                `/dashboard/events/monthly/sub-events-list?eventId=${data._id}`
               )
             }
           >
-            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Events
+            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Sub Events
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() =>
