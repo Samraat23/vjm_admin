@@ -6,8 +6,12 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { date } from 'zod';
 
 export type IMonthlyEvent = BaseModel & {
-  title?: string;
+  name?: string;
   slug?: string;
+  title?: {
+    en?: string;
+    hi?: string;
+  };
   shortDescription?: string;
   sequence?: number;
   metaTitle?: string;
@@ -62,8 +66,9 @@ export const addEditMonthlyEventList = createAsyncThunk<
 
       const formData = new FormData();
       const reqData: any = {
-        title: data.title,
+        title: data.title ? JSON.stringify(data.title) : undefined,
         slug: data.slug,
+        name: data.name,
         sequence: data.sequence,
         shortDescription: data.shortDescription,
         metaTitle: data.metaTitle,

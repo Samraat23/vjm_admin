@@ -41,9 +41,9 @@ export default function ListForm() {
 
   useEffect(() => {
     if (!entityId) {
-      const title = (wData as IMonthlyEvent)?.title;
-      if (title) {
-        const generatedSlug = slugify(title, {
+      const name = (wData as IMonthlyEvent)?.name;
+      if (name) {
+        const generatedSlug = slugify(name, {
           lower: true,
           strict: true,
           trim: true
@@ -51,7 +51,7 @@ export default function ListForm() {
         dispatch(updateMonthlyEventListData({ ['slug']: generatedSlug }));
       }
     }
-  }, [(wData as IMonthlyEvent)?.title, entityId]);
+  }, [(wData as IMonthlyEvent)?.name, entityId]);
 
   useEffect(() => {
     if (entityId) {
@@ -60,6 +60,7 @@ export default function ListForm() {
   }, [entityId]);
 
   const handleInputChange = (e: any) => {
+    console.log('The event is:', e.target.value);
     const { name, value, type, files, checked } = e.target;
     dispatch(
       updateMonthlyEventListData({
@@ -76,7 +77,7 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IMonthlyEvent)[] = ['title', 'slug'];
+    const requiredFields: (keyof IMonthlyEvent)[] = ['name', 'slug'];
 
     const missingFields = requiredFields.filter(
       (field) => !(wData as IMonthlyEvent)?.[field]
@@ -84,7 +85,7 @@ export default function ListForm() {
 
     if (missingFields.length > 0) {
       const fieldLabels: { [key in keyof IMonthlyEvent]?: string } = {
-        title: 'Title',
+        name: 'Name',
         slug: 'Slug'
       };
 
@@ -155,12 +156,12 @@ export default function ListForm() {
                           >
                             {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
                             <CustomTextField
-                              name="title"
+                              name="name"
                               // control={form.control}
-                              label="Title"
+                              label="Name"
                               required={true}
                               placeholder="Enter your monthly event title"
-                              value={(wData as IMonthlyEvent)?.title}
+                              value={(wData as IMonthlyEvent)?.name}
                               onChange={handleInputChange}
                             />
                             <CustomTextField
@@ -201,10 +202,11 @@ export default function ListForm() {
                                   value={
                                     (wData as IMonthlyEvent)?.startDateTime
                                       ? new Date(
-                                          (wData as IMonthlyEvent).startDateTime
+                                          (wData as IMonthlyEvent)
+                                            ?.startDateTime
                                         )
                                           .toISOString()
-                                          .split('T')[0]
+                                          .slice(0, 16) // Keeps "YYYY-MM-DDTHH:mm"
                                       : ''
                                   }
                                   onChange={handleInputChange}
@@ -213,16 +215,15 @@ export default function ListForm() {
                               <div className="grid-cols-1">
                                 <CustomTextField
                                   name="endDateTime"
-                                  // control={form.control}
                                   label="Event End Date"
                                   type="datetime-local"
                                   value={
                                     (wData as IMonthlyEvent)?.endDateTime
                                       ? new Date(
-                                          (wData as IMonthlyEvent).endDateTime
+                                          (wData as IMonthlyEvent)?.endDateTime
                                         )
                                           .toISOString()
-                                          .split('T')[0]
+                                          .slice(0, 16)
                                       : ''
                                   }
                                   onChange={handleInputChange}
@@ -278,6 +279,15 @@ export default function ListForm() {
                               <TabsContent value="English">
                                 <>
                                   <CustomTextField
+                                    name="title.en"
+                                    // control={form.control}
+                                    label="Title"
+                                    // required={true}
+                                    placeholder="Enter your Title"
+                                    value={(wData as IMonthlyEvent)?.title?.en}
+                                    onChange={handleInputChange}
+                                  />
+                                  <CustomTextField
                                     name="eventLocation.en"
                                     // control={form.control}
                                     label="Event Location"
@@ -293,6 +303,16 @@ export default function ListForm() {
 
                               <TabsContent value="Hindi">
                                 <>
+                                  <CustomTextField
+                                    name="title.hi"
+                                    // control={form.control}
+                                    label="Title"
+                                    placeholder="Enter your Title"
+                                    value={
+                                      (wData as IMonthlyEvent)?.title?.hi || ''
+                                    }
+                                    onChange={handleInputChange}
+                                  />
                                   <CustomTextField
                                     name="eventLocation.hi"
                                     // control={form.control}
