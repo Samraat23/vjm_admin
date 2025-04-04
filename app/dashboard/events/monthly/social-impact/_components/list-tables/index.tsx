@@ -1,69 +1,31 @@
 import { DataTable } from '@/components/ui/table/data-table';
-import {
-  addEditWisdomPodcastEpisodeList,
-  IWisdomPodcastEpisode,
-  updateWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
+
 import { ColumnDef } from '@tanstack/react-table';
 import { useAppDispatch } from '@/redux/hooks';
 import { toast } from 'sonner';
 import { CellAction } from './cell-action';
 import { Switch } from '@/components/ui/switch';
-import { DataTableSearch } from '@/components/ui/table/data-table-search';
-import { DataTableFilterBox } from '@/components/ui/table/data-table-filter-box';
-import { Button } from '@/components/ui/button';
-import { DataTableResetFilter } from '@/components/ui/table/data-table-reset-filter';
 import {
-  FIELD_OPTIONS,
-  STATUS_OPTIONS,
-  useListTableFilters
-} from './use-lists-table-filters';
+  addEditEventSocialImpactList,
+  ISocialImpact,
+  updateeventSocialImpactListData
+} from '@/redux/slices/events/utils/eventSocialImpact';
 
 export default function EventListTable({
   data,
   totalData,
   eventId
 }: {
-  data: IWisdomPodcastEpisode[];
+  data: ISocialImpact[];
   totalData: number;
   eventId: any;
 }) {
   const dispatch = useAppDispatch();
-  const {
-    fieldFilter,
-    setFieldFilter,
-    isAnyFilterActive,
-    resetFilters,
-    searchQuery,
-    activeFilter,
-    setActiveFilter,
-    setPage,
-    setSearchQuery
-  } = useListTableFilters();
 
-  const columns: ColumnDef<IWisdomPodcastEpisode>[] = [
-    // {
-    //     id: 'select',
-    //     header: ({ table }) => (
-    //         <Checkbox
-    //             checked={table.getIsAllPageRowsSelected()}
-    //             onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-    //             aria-label="Select all"
-    //         />
-    //     ),
-    //     cell: ({ row }) => (
-    //         <Checkbox
-    //             checked={row.getIsSelected()}
-    //             onCheckedChange={(value) => row.toggleSelected(!!value)}
-    //             aria-label="Select row"
-    //         />
-    //     ),
-    //     enableSorting: false,
-    //     enableHiding: false
-    // },
+  const columns: ColumnDef<ISocialImpact>[] = [
     {
-      accessorKey: 'title',
-      header: 'Title',
+      accessorKey: 'name',
+      header: 'Name',
       size: 500,
       maxSize: 700
     },
@@ -79,9 +41,9 @@ export default function EventListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateWisdomPodcastEpisodeData(updatedData));
+            dispatch(updateeventSocialImpactListData(updatedData));
             const result = await dispatch(
-              addEditWisdomPodcastEpisodeList(row.original._id || null)
+              addEditEventSocialImpactList(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {

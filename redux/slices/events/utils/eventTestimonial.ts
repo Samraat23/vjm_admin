@@ -8,9 +8,9 @@ export type IEventTestimonial = BaseModel & {
   name?: string;
   sequence?: number;
   eventId?: string;
-  videoLink?: string;
-  testimonial?: {
-    content: {
+  link?: string;
+  content?: {
+    testifier: {
       en?: string;
       hi?: string;
     };
@@ -63,10 +63,9 @@ export const addEditEventTestimonialList = createAsyncThunk<
         eventId: data.eventId,
         sequence: data.sequence,
         active: data.active,
+        link: data.link,
 
-        testimonial: data.testimonial
-          ? JSON.stringify(data.testimonial)
-          : undefined
+        content: data.content ? JSON.stringify(data.content) : undefined
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -77,12 +76,12 @@ export const addEditEventTestimonialList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/monthly-events/create', {
+        response = await fetchApi('/testimonial-events/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/monthly-events/update/${entityId}`, {
+        response = await fetchApi(`/testimonial-events/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -116,7 +115,7 @@ export const fetchEventTestomonialList = createAsyncThunk<
   } | void,
   { state: RootState }
 >(
-  'monthly-event/fetchEventTestomonialList',
+  'testimonial-events/fetchEventTestomonialList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       const { page, pageSize, keyword, field, active, exportData } =
@@ -125,19 +124,19 @@ export const fetchEventTestomonialList = createAsyncThunk<
       dispatch(fetchEventTestomonialListStart());
 
       const response = await fetchApi(
-        `/monthly-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/testimonial-events/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
         if (!input?.exportData) {
           dispatch(
             fetchEventTestomonialListSuccess({
-              data: response.evenTestimonialList,
-              totalCount: response.totalEventsTestimonial
+              data: response.testimonialEventList,
+              totalCount: response.totalTestimonialEvents
             })
           );
         } else {
@@ -161,16 +160,16 @@ export const fetchSingleTestimonialList = createAsyncThunk<
   string | null,
   { state: RootState }
 >(
-  'monthly-event/fetchSingleSliderEvent',
+  'testimonial-events/fetchSingleSliderEvent',
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleEventTestimonialListStart());
-      const response = await fetchApi(`/monthly-events/get/${entityId}`, {
+      const response = await fetchApi(`/testimonial-events/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
         dispatch(
-          fetchSingleEventTestimonialListSuccess(response.SliderEventData)
+          fetchSingleEventTestimonialListSuccess(response.testimonialEventData)
         );
         return response;
       } else {

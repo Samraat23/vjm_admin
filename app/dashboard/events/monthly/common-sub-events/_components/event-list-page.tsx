@@ -13,7 +13,12 @@ import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
 
 import EventListTable from './list-tables';
-import { ICommonSubEvent } from '@/redux/slices/events/utils/commonSubEventSlice';
+import {
+  fetchCommonSubEventList,
+  ICommonSubEvent,
+  setCommonSubEventListData
+} from '@/redux/slices/events/utils/commonSubEventSlice';
+import { fetchSingleMonthlyEventList } from '@/redux/slices/events/monthly/monthyEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -35,16 +40,28 @@ export default function EventListPage({
 
   const {
     commonSubEventList: {
-      loading: wisdomPodcastEpisodeLoading,
+      loading: commonSubLoading,
       data: commonSubEventData = [],
       pagination: { totalCount }
     }
     // singleWisdomPodcastEpisode: { data: podcastData }
   } = useAppSelector((state) => state.commonSubEvent);
 
+  // const {
+  //   singleCommonSubEventState: { data }
+  // } = useAppSelector((state) => state.commonSubEvent);
+
   const {
     singleMonthlyEventState: { data }
   } = useAppSelector((state) => state.monthlyEvents);
+
+  console.log('data1', commonSubEventData);
+
+  useEffect(() => {
+    dispatch(fetchCommonSubEventList({ page, pageSize }));
+    dispatch(setCommonSubEventListData(null));
+    dispatch(fetchSingleMonthlyEventList(eventId));
+  }, [page, pageSize, dispatch]);
 
   // You can safely assume `eData` is populated now
   const commonSubEventList: ICommonSubEvent[] = commonSubEventData;
@@ -67,7 +84,7 @@ export default function EventListPage({
         <div className="space-y-4">
           <div className="flex items-start justify-between">
             <Heading
-              title={`${data?.title} Sub Events (${totalCount})`}
+              title={`${data?.name} Sub Events (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">

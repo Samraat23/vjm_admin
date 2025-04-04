@@ -8,9 +8,9 @@ export type ISocialImpact = BaseModel & {
   name?: string;
   sequence?: number;
   eventId?: string;
-  thumbanil_Image?: string;
-  social_impact?: {
-    content: {
+  thumbnailImage?: string;
+  content?: {
+    title?: {
       en?: string;
       hi?: string;
     };
@@ -61,12 +61,10 @@ export const addEditEventSocialImpactList = createAsyncThunk<
       const reqData: any = {
         name: data.name,
         eventId: data.eventId,
+        thumbnailImage: data.thumbnailImage,
         sequence: data.sequence,
         active: data.active,
-
-        social_impact: data.social_impact
-          ? JSON.stringify(data.social_impact)
-          : undefined
+        content: data.content ? JSON.stringify(data.content) : undefined
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -77,12 +75,12 @@ export const addEditEventSocialImpactList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/monthly-events/create', {
+        response = await fetchApi('/social-impact-events/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/monthly-events/update/${entityId}`, {
+        response = await fetchApi(`/social-impact-events/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -116,7 +114,7 @@ export const fetchEventSocialImpactList = createAsyncThunk<
   } | void,
   { state: RootState }
 >(
-  'monthly-event/fetchEventSocialImpactList',
+  'social-impact-events/fetchEventSocialImpactList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       const { page, pageSize, keyword, field, active, exportData } =
@@ -125,19 +123,19 @@ export const fetchEventSocialImpactList = createAsyncThunk<
       dispatch(fetchEventSocialImpactListStart());
 
       const response = await fetchApi(
-        `/monthly-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/social-impact-events/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
         if (!input?.exportData) {
           dispatch(
             fetchEventSocialImpactListSuccess({
-              data: response.eventSocialImpactList,
-              totalCount: response.totalEventsFaq
+              data: response.socialImpactList,
+              totalCount: response.totalSocialImpacts
             })
           );
         } else {
@@ -161,16 +159,16 @@ export const fetchSingleSocialImpactList = createAsyncThunk<
   string | null,
   { state: RootState }
 >(
-  'monthly-event/fetchSingleSliderEvent',
+  'social-impact-events/fetchSingleSliderEvent',
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleEventSocialImpactListStart());
-      const response = await fetchApi(`/monthly-events/get/${entityId}`, {
+      const response = await fetchApi(`/social-impact-events/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
         dispatch(
-          fetchSingleEventSocialImpactListSuccess(response.SliderEventData)
+          fetchSingleEventSocialImpactListSuccess(response.socialImpactData)
         );
         return response;
       } else {

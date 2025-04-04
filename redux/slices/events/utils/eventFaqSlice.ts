@@ -8,8 +8,8 @@ export type IEventFaq = BaseModel & {
   name?: string;
   sequence?: number;
   eventId?: string;
-  faq?: {
-    question: {
+  content?: {
+    question?: {
       en?: string;
       hi?: string;
     };
@@ -67,7 +67,7 @@ export const addEditEventFaqList = createAsyncThunk<
         sequence: data.sequence,
         active: data.active,
 
-        faq: data.faq ? JSON.stringify(data.faq) : undefined
+        content: data.content ? JSON.stringify(data.content) : undefined
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -78,12 +78,12 @@ export const addEditEventFaqList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/monthly-events/create', {
+        response = await fetchApi('/faq-events/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/monthly-events/update/${entityId}`, {
+        response = await fetchApi(`/faq-events/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -117,7 +117,7 @@ export const fetchEventFaqList = createAsyncThunk<
   } | void,
   { state: RootState }
 >(
-  'monthly-event/fetchEventFaqList',
+  'faq-events/fetchEventFaqList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       const { page, pageSize, keyword, field, active, exportData } =
@@ -126,7 +126,7 @@ export const fetchEventFaqList = createAsyncThunk<
       dispatch(fetchEventFaqListStart());
 
       const response = await fetchApi(
-        `/monthly-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
+        `/faq-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -137,8 +137,8 @@ export const fetchEventFaqList = createAsyncThunk<
         if (!input?.exportData) {
           dispatch(
             fetchEventFaqListSuccess({
-              data: response.eventFaqList,
-              totalCount: response.totalEventsFaq
+              data: response.faqEventList,
+              totalCount: response.totalFAQs
             })
           );
         } else {
@@ -162,15 +162,15 @@ export const fetchSingleFaqList = createAsyncThunk<
   string | null,
   { state: RootState }
 >(
-  'monthly-event/fetchSingleSliderEvent',
+  'faq-events/fetchSingleSliderEvent',
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleEventFaqListStart());
-      const response = await fetchApi(`/monthly-events/get/${entityId}`, {
+      const response = await fetchApi(`/faq-events/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
-        dispatch(fetchSingleEventFaqListSuccess(response.SliderEventData));
+        dispatch(fetchSingleEventFaqListSuccess(response.faqEventData));
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';
