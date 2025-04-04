@@ -111,16 +111,16 @@ export default function ListForm() {
   const form = useForm();
 
   useEffect(() => {
-    if (entityId) {
-      dispatch(fetchSingleCommonSubEventList(entityId));
+    if (eventId) {
+      dispatch(fetchSingleCommonSubEventList(eventId));
     }
-  }, [entityId]);
+  }, [eventId]);
 
-  // useEffect(() => {
-  //   if (eventId) {
-  //     dispatch(fetchSingleCommonSubEventList(eventId));
-  //   }
-  // }, [eventId]);
+  useEffect(() => {
+    if (eventId) {
+      dispatch(updateCommonSubEventListData({ ['eventId']: eventId }));
+    }
+  }, [eventId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;

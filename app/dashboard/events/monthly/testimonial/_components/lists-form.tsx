@@ -92,16 +92,20 @@ export default function ListForm() {
 
   // useEffect for Fetching the Dropdown data
   useEffect(() => {
-    dispatch(fetchEventTestomonialList());
-  }, []);
+    if (eventId) {
+      dispatch(fetchEventTestomonialList());
+    }
+  }, [eventId]);
 
   const form = useForm();
 
   useEffect(() => {
-    if (entityId) {
-      dispatch(fetchSingleTestimonialList(entityId));
+    if (eventId) {
+      dispatch(updateEventTestimonialListData({ ['eventId']: eventId }));
     }
-  }, [entityId]);
+  }, [eventId]);
+
+  // console.log("The wData value is:", wData)
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
