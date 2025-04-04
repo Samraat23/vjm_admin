@@ -21,6 +21,10 @@ import {
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';
+import {
+  fetchSingleMonthlyEventList,
+  IMonthlyEvent
+} from '@/redux/slices/events/monthly/monthyEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -49,17 +53,24 @@ export default function EventListPage({
     singleWisdomPodcastEpisode: { data: podcastData }
   } = useAppSelector((state) => state.wisdom);
 
+  const {
+    singleMonthlyEventState: { data }
+  } = useAppSelector((state) => state.monthlyEvents);
+
   useEffect(() => {
     dispatch(fetchWisdomPodcastEpisodeList({ page, pageSize }));
     dispatch(setWisdomPodcastEpisodeData(null));
-    dispatch(fetchSingleWisdomPodcastEpisodeList(eventId));
   }, [page, pageSize]);
+
+  useEffect(() => {
+    dispatch(fetchSingleMonthlyEventList(eventId));
+  }, [eventId]);
 
   // You can safely assume `eData` is populated now
   const wisdomPodcastEpisodeList: IWisdomPodcastEpisode[] =
     wisdomPodcastEpisodeData;
 
-  console.log('The podcast episode data value is:', podcastData);
+  console.log('The main event Data  data value is:', data);
 
   if (empPermissions?.permission?.view === false) {
     return (
@@ -77,7 +88,8 @@ export default function EventListPage({
         <div className="space-y-4">
           <div className="flex items-start justify-between">
             <Heading
-              title={`${podcastData?.title} EventList (${totalCount})`}
+              title={`${(data as IMonthlyEvent)
+                ?.title} EventList (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">

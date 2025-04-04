@@ -2,13 +2,17 @@ import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
-import { processNestedAWSFields } from '@/utils/UploadNestedFiles';
+import {
+  processNestedAWSFields,
+  uploadAWSFile
+} from '@/utils/UploadNestedFiles';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { cloneDeep } from 'lodash';
 
 export type IMonthlyConfig = BaseModel & {
   timerCountdownSection?: {
     active?: boolean;
+    buttonActive?: boolean;
     title?: {
       en?: string;
       hi?: string;
@@ -17,12 +21,38 @@ export type IMonthlyConfig = BaseModel & {
       en?: string;
       hi?: string;
     };
+    button?: {
+      buttonLink?: string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
   };
   aboutEventMultipleVideoSection?: {
-    videoLink?: string[];
+    contentItems?: { type: 'video' | 'image'; value: string }[];
     content?: {
-      en?: string;
-      hi?: string;
+      description?: {
+        en?: string;
+        hi?: string;
+      };
+      startDate?: {
+        en?: string;
+        hi?: string;
+      };
+      endDate?: {
+        en?: string;
+        hi?: string;
+      };
+      eventLocation?: {
+        en?: string;
+        hi?: string;
+      };
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+      buttonLink?: string;
     };
     active?: boolean;
   };
@@ -195,6 +225,25 @@ export const addEditMonthlyEvnetConfig = createAsyncThunk<
         );
       }
 
+      // Process aboutEventMultipleVideoSection
+      if (clonedData?.aboutEventMultipleVideoSection?.contentItems?.length) {
+        const updatedItems = await Promise.all(
+          clonedData?.aboutEventMultipleVideoSection?.contentItems?.map(
+            async (item: { type: 'video' | 'image'; value: any }) => {
+              if (item?.type === 'image' && item?.value instanceof File) {
+                const updatedUrl = await uploadAWSFile(item.value);
+                return { ...item, value: updatedUrl };
+              }
+              return item; // return video items or already-uploaded image URLs as is
+            }
+          )
+        );
+
+        if (clonedData?.aboutEventMultipleVideoSection) {
+          clonedData.aboutEventMultipleVideoSection.contentItems = updatedItems;
+        }
+      }
+
       console.log('The clonedData value is:', clonedData);
 
       const formData = new FormData();
@@ -204,12 +253,8 @@ export const addEditMonthlyEvnetConfig = createAsyncThunk<
           : JSON.stringify({ active: false }),
         aboutEventMultipleVideoSection:
           clonedData.aboutEventMultipleVideoSection
-            ? JSON.stringify({
-                ...clonedData.aboutEventMultipleVideoSection,
-                videoLink:
-                  clonedData.aboutEventMultipleVideoSection.videoLink || []
-              })
-            : JSON.stringify({ active: false, videoLink: [] }),
+            ? JSON.stringify(clonedData.aboutEventMultipleVideoSection)
+            : JSON.stringify({ active: false }),
         upcomingProgramSection: clonedData.upcomingProgramSection
           ? JSON.stringify(clonedData.upcomingProgramSection)
           : JSON.stringify({ active: false }),

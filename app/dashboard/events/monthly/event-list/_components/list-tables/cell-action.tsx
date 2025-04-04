@@ -9,7 +9,16 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
 import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
-import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
+import {
+  CalendarArrowUpIcon,
+  Edit,
+  GalleryHorizontal,
+  MailOpen,
+  MoreHorizontal,
+  Settings2,
+  Trash,
+  View
+} from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
@@ -47,15 +56,48 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/testimonial/edit?id=${data._id}&eventId=${eventId}`
+                `/dashboard/events/monthly/event-list/edit?id=${data._id}&eventId=${eventId}`
               )
             }
           >
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
-          {/* <DropdownMenuItem onClick={() => router.push(`/dashboard/events/monthly/view/${data._id}`)}>
-            <View className="mr-2 h-4 w-4" /> View
-          </DropdownMenuItem> */}
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/monthly/slider?eventId=${data._id}`
+              )
+            }
+          >
+            <Settings2 className="mr-2 h-4 w-4" /> Slider Image's
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/monthly/event-list?eventId=${data._id}`
+              )
+            }
+          >
+            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Schedule's
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/monthly/common-sub-events?eventId=${data._id}`
+              )
+            }
+          >
+            <MailOpen className="mr-2 h-4 w-4" /> Who is Speaking
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/monthly/gallery?eventId=${data._id}`
+              )
+            }
+          >
+            <GalleryHorizontal className="mr-2 h-4 w-4" /> Gallery
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </>

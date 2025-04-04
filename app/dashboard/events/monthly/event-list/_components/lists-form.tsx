@@ -33,14 +33,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import CustomDropdown from '@/utils/CustomDropdown';
-import { Checkbox } from '@/components/ui/checkbox';
 import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
-import CustomReactSelect from '@/utils/CustomReactSelect';
-import CustomTextEditor from '@/utils/CustomTextEditor';
-import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
-import { Loader2 } from 'lucide-react';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -181,7 +175,7 @@ export default function ListForm() {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Monthly Event Testimonial List
+            Monthly Sub Events List
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -191,99 +185,189 @@ export default function ListForm() {
               className="space-y-8"
             >
               <div className="flex items-center space-x-2">
-                <Card className="mx-auto mb-16 w-full">
-                  <CardHeader>
-                    <CardTitle className="text-left text-lg font-bold">
-                      GENERAL
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <Form {...form}>
-                      <form
-                        onSubmit={form.handleSubmit(handleSubmit)}
-                        className="space-y-8"
-                      >
-                        {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-                        <CustomTextField
-                          name="title"
-                          // control={form.control}
-                          label="Title"
-                          required={true}
-                          placeholder="Enter your monthly event title"
-                          value={(wData as IWisdomPodcastEpisode)?.title}
-                          onChange={handleInputChange}
-                        />
+                <Tabs defaultValue="seo" className="mt-4 w-full">
+                  <TabsList className="flex w-full space-x-1 p-0">
+                    <TabsTrigger
+                      value="seo"
+                      className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                    >
+                      GENERAL & SEO
+                    </TabsTrigger>
+                  </TabsList>
 
-                        <CustomTextField
-                          name="sequence"
-                          // control={form.control}
-                          label="Sequence"
-                          placeholder="Enter your Sequence"
-                          type="number"
-                          value={
-                            (wData as IWisdomPodcastEpisode)?.sequence || ''
-                          }
-                          onChange={handleInputChange}
-                        />
-                        <CustomTextField
-                          name="eventLocation"
-                          // control={form.control}
-                          label="Testimonial Video Link"
-                          placeholder="Enter your video testimonial Link"
-                          value={(wData as IWisdomPodcastEpisode)?.metaTitle}
-                          onChange={handleInputChange}
-                        />
+                  <TabsContent value="seo">
+                    <Card className="mx-auto mb-16 w-full">
+                      <CardHeader>
+                        <CardTitle className="text-left text-lg font-bold">
+                          GENERAL & SEO DETAILS
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <Form {...form}>
+                          <form
+                            onSubmit={form.handleSubmit(handleSubmit)}
+                            className="space-y-8"
+                          >
+                            {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
+                            <CustomTextField
+                              name="title"
+                              // control={form.control}
+                              label="Title"
+                              required={true}
+                              placeholder="Enter your monthly event title"
+                              value={(wData as IMonthlyEvent)?.title}
+                              onChange={handleInputChange}
+                            />
+                            <CustomTextField
+                              required={true}
+                              name="slug"
+                              // control={form.control}
+                              label="Slug"
+                              placeholder="Enter your Slug"
+                              value={(wData as IMonthlyEvent)?.slug}
+                              onChange={handleInputChange}
+                            />
+                            <CustomTextField
+                              name="shortDescription"
+                              // control={form.control}
+                              label="Short Description"
+                              required={true}
+                              placeholder="Enter your Wisdom Podcast Episode Short Description"
+                              value={(wData as IMonthlyEvent)?.shortDescription}
+                              onChange={handleInputChange}
+                            />
+                            <CustomTextField
+                              name="sequence"
+                              // control={form.control}
+                              label="Sequence"
+                              placeholder="Enter your Sequence"
+                              type="number"
+                              value={(wData as IMonthlyEvent)?.sequence || ''}
+                              onChange={handleInputChange}
+                            />
 
-                        <Tabs defaultValue="English" className="mt-4 w-full">
-                          <TabsList className="flex w-full space-x-2 p-0">
-                            <TabsTrigger
-                              value="English"
-                              className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="grid-cols-1">
+                                <CustomTextField
+                                  name="startDateTime"
+                                  // control={form.control}
+                                  label="Event Start Date & Time"
+                                  type="datetime-local"
+                                  value={
+                                    (wData as IMonthlyEvent)?.startDateTime
+                                      ? new Date(
+                                          (wData as IMonthlyEvent).startDateTime
+                                        )
+                                          .toISOString()
+                                          .split('T')[0]
+                                      : ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                              <div className="grid-cols-1">
+                                <CustomTextField
+                                  name="endDateTime"
+                                  // control={form.control}
+                                  label="Event End Date"
+                                  type="datetime-local"
+                                  value={
+                                    (wData as IMonthlyEvent)?.endDateTime
+                                      ? new Date(
+                                          (wData as IMonthlyEvent).endDateTime
+                                        )
+                                          .toISOString()
+                                          .split('T')[0]
+                                      : ''
+                                  }
+                                  onChange={handleInputChange}
+                                />
+                              </div>
+                            </div>
+
+                            <CustomTextField
+                              name="metaTitle"
+                              // control={form.control}
+                              label="Meta Title"
+                              placeholder="Enter your Meta Title"
+                              value={(wData as IMonthlyEvent)?.metaTitle}
+                              onChange={handleInputChange}
+                            />
+                            <CustomTextField
+                              name="metaDescription"
+                              // control={form.control}
+                              label="Meta Description"
+                              placeholder="Enter your Meta Description"
+                              value={(wData as IMonthlyEvent)?.metaDescription}
+                              onChange={handleInputChange}
+                            />
+                            <CustomTextField
+                              name="metaKeywords"
+                              // control={form.control}
+                              label="Meta keywords"
+                              placeholder="Enter your Meta Keywords"
+                              value={
+                                (wData as IMonthlyEvent)?.metaKeywords || ''
+                              }
+                              onChange={handleInputChange}
+                            />
+                            <Tabs
+                              defaultValue="English"
+                              className="mt-4 w-full"
                             >
-                              English
-                            </TabsTrigger>
-                            <TabsTrigger
-                              value="Hindi"
-                              className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                            >
-                              Hindi
-                            </TabsTrigger>
-                          </TabsList>
+                              <TabsList className="flex w-full space-x-2 p-0">
+                                <TabsTrigger
+                                  value="English"
+                                  className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                >
+                                  English
+                                </TabsTrigger>
+                                <TabsTrigger
+                                  value="Hindi"
+                                  className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                >
+                                  Hindi
+                                </TabsTrigger>
+                              </TabsList>
 
-                          <TabsContent value="English">
-                            <>
-                              <CustomTextField
-                                name="eventLocation"
-                                // control={form.control}
-                                label="Testifier or Witness Name"
-                                placeholder="Enter the Testifier or Wistness Name"
-                                value={
-                                  (wData as IWisdomPodcastEpisode)?.metaTitle
-                                }
-                                onChange={handleInputChange}
-                              />
-                            </>
-                          </TabsContent>
+                              <TabsContent value="English">
+                                <>
+                                  <CustomTextField
+                                    name="eventLocation.en"
+                                    // control={form.control}
+                                    label="Event Location"
+                                    placeholder="Enter event location"
+                                    value={
+                                      (wData as IMonthlyEvent)?.eventLocation
+                                        ?.en || ''
+                                    }
+                                    onChange={handleInputChange}
+                                  />
+                                </>
+                              </TabsContent>
 
-                          <TabsContent value="Hindi">
-                            <>
-                              <CustomTextField
-                                name="eventLocation"
-                                // control={form.control}
-                                label="Testifier or Witness Name"
-                                placeholder="Enter the Testifier or Wistness Name"
-                                value={
-                                  (wData as IWisdomPodcastEpisode)?.metaTitle
-                                }
-                                onChange={handleInputChange}
-                              />
-                            </>
-                          </TabsContent>
-                        </Tabs>
-                      </form>
-                    </Form>
-                  </CardContent>
-                </Card>
+                              <TabsContent value="Hindi">
+                                <>
+                                  <CustomTextField
+                                    name="eventLocation.hi"
+                                    // control={form.control}
+                                    label="Event Location"
+                                    placeholder="Enter event location"
+                                    value={
+                                      (wData as IMonthlyEvent)?.eventLocation
+                                        ?.hi || ''
+                                    }
+                                    onChange={handleInputChange}
+                                  />
+                                </>
+                              </TabsContent>
+                            </Tabs>
+                          </form>
+                        </Form>
+                      </CardContent>
+                    </Card>
+                  </TabsContent>
+                </Tabs>
               </div>
             </form>
           </Form>
