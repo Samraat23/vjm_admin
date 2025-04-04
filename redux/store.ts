@@ -43,7 +43,8 @@ import faqEventReducer from './slices/events/utils/eventFaqSlice';
 import testimonialReducer from './slices/events/utils/eventTestimonial';
 import SocialImapctReducer from './slices/events/utils/eventSocialImpact';
 import galleryReducer from './slices/events/utils/gallerySlice';
-
+import monthlySubEventReducer from './slices/events/monthly/monthlySubEventSlice';
+import sliderSubEventsReducer from './slices/events/utils/subEventSliderSlice';
 import monthlyEventConfigReducer from './slices/events/monthly/monthlyConfigSlice';
 
 export const makeStore = () => {
@@ -96,7 +97,9 @@ export const makeStore = () => {
       commonSubEvent: commonSubEventReducer,
       eventFaq: faqEventReducer,
       eventTestimonial: testimonialReducer,
-      SocialImapct: SocialImapctReducer
+      SocialImapct: SocialImapctReducer,
+      sliderSubEvents: sliderSubEventsReducer,
+      monthlySubEvents: monthlySubEventReducer
     }
   });
 };

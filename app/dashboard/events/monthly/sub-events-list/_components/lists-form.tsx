@@ -20,14 +20,6 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import {
-  addEditWisdomPodcastEpisodeList,
-  fetchSingleWisdomPodcastEpisodeList,
-  fetchWisdomCategoryList,
-  fetchWisdomPodcastAlbumList,
-  IWisdomPodcastEpisode,
-  updateWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
@@ -35,7 +27,14 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
-import { IMonthlySubEvent } from '@/redux/slices/events/monthly/monthlySubEventSlice';
+import {
+  addEditMonthlySubEventList,
+  fetchMonthlySubEventList,
+  fetchSingleMonthlySubEventList,
+  IMonthlySubEvent,
+  updateMonthlySubEventListData
+} from '@/redux/slices/events/monthly/monthlySubEventSlice';
+import { Loader2 } from 'lucide-react';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -43,88 +42,40 @@ export default function ListForm() {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const {
-    singleWisdomCategoryState: { data: cData = [] },
-    wisdomCategoryList: { data: categoryList = [] },
-    wisdomPodcastAlbumList: { data: podcastAlbumList = [] },
-    singleWisdomPodcastEpisode: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.wisdom);
-
-  const {
-    tagListState: {
-      loading: tagListLoading,
-      data: tagsList = []
-      // pagination: { totalCount }
-    }
-  } = useAppSelector((state) => state.tags);
-  const [bannerImage, setBannerImage] = React.useState<File | null>(null);
-
-  const contentSubType = ['audio', 'video'];
-
-  // Code for the Multiple Selection on Search For Category DropDown
-  const [categoryQuery, setCategoryQuery] = React.useState<string>('');
-  // Debounced function for searching categories
-  const debouncedSearchCategory = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchWisdomCategoryList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
-  // Handle search input change
-  const handleSearchCategory = (inputValue: string) => {
-    setCategoryQuery(inputValue);
-    debouncedSearchCategory(inputValue);
-  };
-
-  // Code for the Multiple Selection on Search For Tags DropDown
-  const [tagQuery, setTagQuery] = React.useState<string>('');
-  // Debounced function for searching Tags
-  const debouncedSearchTags = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchTagList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
-  // Handle search input change
-  const handleSearchTag = (inputValue: string) => {
-    setTagQuery(inputValue);
-    debouncedSearchTags(inputValue);
-  };
+    singleMonthlySubEventState: { addEditLoading, data: eData }
+  } = useAppSelector((state) => state.monthlySubEvents);
 
   useEffect(() => {
     if (!entityId) {
-      const name = (wData as IMonthlySubEvent)?.name;
+      const name = (eData as IMonthlySubEvent)?.name;
       if (name) {
         const generatedSlug = slugify(name, {
           lower: true,
           strict: true,
           trim: true
         });
-        dispatch(updateMonthlyEventListData({ ['slug']: generatedSlug }));
+        dispatch(updateMonthlySubEventListData({ ['slug']: generatedSlug }));
       }
     }
-  }, [(wData as IMonthlySubEvent)?.name, entityId]);
+  }, [(eData as IMonthlySubEvent)?.name, entityId]);
 
   // useEffect for Fetching the Dropdown data
   useEffect(() => {
-    dispatch(fetchWisdomPodcastAlbumList());
+    dispatch(fetchMonthlySubEventList());
   }, []);
 
   const form = useForm();
 
   useEffect(() => {
     if (entityId) {
-      dispatch(fetchSingleWisdomPodcastEpisodeList(entityId));
+      dispatch(fetchSingleMonthlySubEventList(entityId));
     }
   }, [entityId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updateWisdomPodcastEpisodeData({
+      updateMonthlySubEventListData({
         [name]:
           type === 'file'
             ? files[0]
@@ -137,22 +88,24 @@ export default function ListForm() {
     );
   };
 
+  function formatDateTimeLocal(date: Date) {
+    const pad = (n: number) => n.toString().padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+      date.getDate()
+    )}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
   const handleSubmit = () => {
-    const requiredFields: (keyof IWisdomPodcastEpisode)[] = [
-      'title',
-      'slug',
-      'content_type'
-    ];
+    const requiredFields: (keyof IMonthlySubEvent)[] = ['name', 'slug'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IWisdomPodcastEpisode)?.[field]
+      (field) => !(eData as IMonthlySubEvent)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IWisdomPodcastEpisode]?: string } = {
-        title: 'Title',
-        slug: 'Slug',
-        content_type: 'Content Type'
+      const fieldLabels: { [key in keyof IMonthlySubEvent]?: string } = {
+        name: 'Name',
+        slug: 'Slug'
       };
 
       const missingFieldLabels = missingFields.map(
@@ -165,10 +118,10 @@ export default function ListForm() {
     }
 
     try {
-      dispatch(addEditWisdomPodcastEpisodeList(entityId || null)).then(
+      dispatch(addEditMonthlySubEventList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push('/dashboard/wisdom/podcast/list');
+            router.push('/dashboard/events/monthly/sub-events-list');
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -179,11 +132,6 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-
-  const languageData = [
-    { _id: 'hi', name: 'Hindi' },
-    { _id: 'en', name: 'English' }
-  ];
 
   return (
     <PageContainer scrollable>
@@ -230,7 +178,7 @@ export default function ListForm() {
                               label="Name"
                               required={true}
                               placeholder="Enter your monthly sub event name"
-                              value={(wData as IMonthlySubEvent)?.name}
+                              value={(eData as IMonthlySubEvent)?.name}
                               onChange={handleInputChange}
                             />
                             <CustomTextField
@@ -239,7 +187,7 @@ export default function ListForm() {
                               // control={form.control}
                               label="Slug"
                               placeholder="Enter your Slug"
-                              value={(wData as IMonthlySubEvent)?.slug}
+                              value={(eData as IMonthlySubEvent)?.slug}
                               onChange={handleInputChange}
                             />
                             <CustomTextField
@@ -249,7 +197,7 @@ export default function ListForm() {
                               required={true}
                               placeholder="Enter your Wisdom Podcast Episode Short Description"
                               value={
-                                (wData as IMonthlySubEvent)?.shortDescription
+                                (eData as IMonthlySubEvent)?.shortDescription
                               }
                               onChange={handleInputChange}
                             />
@@ -260,7 +208,7 @@ export default function ListForm() {
                               placeholder="Enter your Sequence"
                               type="number"
                               value={
-                                (wData as IMonthlySubEvent)?.sequence || ''
+                                (eData as IMonthlySubEvent)?.sequence || ''
                               }
                               onChange={handleInputChange}
                             />
@@ -269,28 +217,23 @@ export default function ListForm() {
                               // control={form.control}
                               label="Link"
                               placeholder="Enter your sub event/program link"
-                              type="number"
-                              value={
-                                (wData as IMonthlySubEvent)?.sequence || ''
-                              }
+                              value={(eData as IMonthlySubEvent)?.link || ''}
                               onChange={handleInputChange}
                             />
                             <div className="grid grid-cols-2 gap-4">
                               <div className="grid-cols-1">
                                 <CustomTextField
                                   name="startDateTime"
-                                  // control={form.control}
                                   label="Event Start Date & Time"
                                   type="datetime-local"
                                   value={
-                                    (wData as IMonthlySubEvent)?.startDateTime
-                                      ? new Date(
-                                          (
-                                            wData as IMonthlySubEvent
-                                          ).startDateTime
+                                    (eData as IMonthlySubEvent)?.startDateTime
+                                      ? formatDateTimeLocal(
+                                          new Date(
+                                            (eData as IMonthlySubEvent)
+                                              ?.startDateTime || ''
+                                          )
                                         )
-                                          .toISOString()
-                                          .split('T')[0]
                                       : ''
                                   }
                                   onChange={handleInputChange}
@@ -299,18 +242,16 @@ export default function ListForm() {
                               <div className="grid-cols-1">
                                 <CustomTextField
                                   name="endDateTime"
-                                  // control={form.control}
                                   label="Event End Date"
                                   type="datetime-local"
                                   value={
-                                    (wData as IMonthlySubEvent)?.endDateTime
-                                      ? new Date(
-                                          (
-                                            wData as IMonthlySubEvent
-                                          ).endDateTime
+                                    (eData as IMonthlySubEvent)?.endDateTime
+                                      ? formatDateTimeLocal(
+                                          new Date(
+                                            (eData as IMonthlySubEvent)
+                                              ?.endDateTime || ''
+                                          )
                                         )
-                                          .toISOString()
-                                          .split('T')[0]
                                       : ''
                                   }
                                   onChange={handleInputChange}
@@ -318,11 +259,19 @@ export default function ListForm() {
                               </div>
                             </div>
                             <CustomTextField
+                              name="contact"
+                              // control={form.control}
+                              label="Contact"
+                              placeholder="Enter your Contact"
+                              value={(eData as IMonthlySubEvent)?.contact}
+                              onChange={handleInputChange}
+                            />
+                            <CustomTextField
                               name="metaTitle"
                               // control={form.control}
                               label="Meta Title"
                               placeholder="Enter your Meta Title"
-                              value={(wData as IMonthlySubEvent)?.metaTitle}
+                              value={(eData as IMonthlySubEvent)?.metaTitle}
                               onChange={handleInputChange}
                             />
                             <CustomTextField
@@ -331,7 +280,7 @@ export default function ListForm() {
                               label="Meta Description"
                               placeholder="Enter your Meta Description"
                               value={
-                                (wData as IMonthlySubEvent)?.metaDescription
+                                (eData as IMonthlySubEvent)?.metaDescription
                               }
                               onChange={handleInputChange}
                             />
@@ -341,7 +290,7 @@ export default function ListForm() {
                               label="Meta keywords"
                               placeholder="Enter your Meta Keywords"
                               value={
-                                (wData as IMonthlySubEvent)?.metaKeywords || ''
+                                (eData as IMonthlySubEvent)?.metaKeywords || ''
                               }
                               onChange={handleInputChange}
                             />
@@ -367,61 +316,87 @@ export default function ListForm() {
                               <TabsContent value="English">
                                 <>
                                   <CustomTextField
-                                    name="eventLocation.en"
+                                    name="content.title.en"
                                     // control={form.control}
-                                    label="Event Title English"
-                                    placeholder="Enter Event Title English"
+                                    label="Event Title "
+                                    placeholder="Enter Event Title"
                                     value={
-                                      (wData as IMonthlySubEvent)?.eventLocation
+                                      (eData as IMonthlySubEvent)?.content
+                                        ?.title?.en || ''
+                                    }
+                                    onChange={handleInputChange}
+                                  />
+                                  <CustomTextField
+                                    name="content.location.en"
+                                    // control={form.control}
+                                    label="Event location"
+                                    placeholder="Enter Location"
+                                    value={
+                                      (eData as IMonthlySubEvent)?.content
+                                        ?.location?.en || ''
+                                    }
+                                    onChange={handleInputChange}
+                                  />
+                                  <CustomTextField
+                                    name="content.date.en"
+                                    label="Event Date"
+                                    placeholder="Enter Date"
+                                    value={
+                                      (eData as IMonthlySubEvent)?.content?.date
                                         ?.en || ''
                                     }
                                     onChange={handleInputChange}
                                   />
                                   <CustomTextField
-                                    name="eventLocation.en"
-                                    // control={form.control}
-                                    label="Event Date English"
-                                    placeholder="Enter Event Date English"
+                                    name="content.time.en"
+                                    label="Event Time"
+                                    placeholder="Enter Time"
                                     value={
-                                      (wData as IMonthlySubEvent)?.eventLocation
-                                        ?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                  <CustomTextField
-                                    name="eventLocation.en"
-                                    // control={form.control}
-                                    label="Event Time English"
-                                    placeholder="Enter Event Time English"
-                                    value={
-                                      (wData as IMonthlySubEvent)?.eventLocation
-                                        ?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                  <CustomTextField
-                                    name="eventLocation.en"
-                                    // control={form.control}
-                                    label="Event Location"
-                                    placeholder="Enter event location"
-                                    value={
-                                      (wData as IMonthlySubEvent)?.eventLocation
+                                      (eData as IMonthlySubEvent)?.content?.time
                                         ?.en || ''
                                     }
                                     onChange={handleInputChange}
                                   />
                                 </>
                               </TabsContent>
-
                               <TabsContent value="Hindi">
                                 <>
                                   <CustomTextField
-                                    name="eventLocation.hi"
-                                    // control={form.control}
-                                    label="Event Location"
-                                    placeholder="Enter event location"
+                                    name="content.title.hi"
+                                    label="Event Title "
+                                    placeholder="Enter Event Title"
                                     value={
-                                      (wData as IMonthlySubEvent)?.eventLocation
+                                      (eData as IMonthlySubEvent)?.content
+                                        ?.title?.hi || ''
+                                    }
+                                    onChange={handleInputChange}
+                                  />
+                                  <CustomTextField
+                                    name="content.location.hi"
+                                    label="Event location"
+                                    placeholder="Enter Location"
+                                    value={
+                                      (eData as IMonthlySubEvent)?.content
+                                        ?.location?.hi || ''
+                                    }
+                                    onChange={handleInputChange}
+                                  />
+                                  <CustomTextField
+                                    name="content.date.hi"
+                                    label="Event Date"
+                                    placeholder="Enter Date"
+                                    value={
+                                      (eData as IMonthlySubEvent)?.content?.date
+                                        ?.hi || ''
+                                    }
+                                    onChange={handleInputChange}
+                                  />
+                                  <CustomTextField
+                                    name="content.time.hi"
+                                    label="Event Time"
+                                    placeholder="Enter Time"
+                                    value={
+                                      (eData as IMonthlySubEvent)?.content?.time
                                         ?.hi || ''
                                     }
                                     onChange={handleInputChange}

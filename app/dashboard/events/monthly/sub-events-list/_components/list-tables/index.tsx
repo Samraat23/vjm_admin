@@ -1,30 +1,26 @@
 import { DataTable } from '@/components/ui/table/data-table';
-import {
-  addEditWisdomPodcastEpisodeList,
-  IWisdomPodcastEpisode,
-  updateWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
 import { ColumnDef } from '@tanstack/react-table';
 import { useAppDispatch } from '@/redux/hooks';
 import { toast } from 'sonner';
 import { CellAction } from './cell-action';
 import { Switch } from '@/components/ui/switch';
-import { DataTableSearch } from '@/components/ui/table/data-table-search';
-import { DataTableFilterBox } from '@/components/ui/table/data-table-filter-box';
-import { Button } from '@/components/ui/button';
-import { DataTableResetFilter } from '@/components/ui/table/data-table-reset-filter';
 import {
   FIELD_OPTIONS,
   STATUS_OPTIONS,
   useListTableFilters
 } from './use-lists-table-filters';
+import {
+  addEditMonthlySubEventList,
+  IMonthlySubEvent,
+  updateMonthlySubEventListData
+} from '@/redux/slices/events/monthly/monthlySubEventSlice';
 
 export default function EventListTable({
   data,
   totalData,
   eventId
 }: {
-  data: IWisdomPodcastEpisode[];
+  data: IMonthlySubEvent[];
   totalData: number;
   eventId: any;
 }) {
@@ -41,7 +37,7 @@ export default function EventListTable({
     setSearchQuery
   } = useListTableFilters();
 
-  const columns: ColumnDef<IWisdomPodcastEpisode>[] = [
+  const columns: ColumnDef<IMonthlySubEvent>[] = [
     // {
     //     id: 'select',
     //     header: ({ table }) => (
@@ -78,9 +74,9 @@ export default function EventListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateWisdomPodcastEpisodeData(updatedData));
+            dispatch(updateMonthlySubEventListData(updatedData));
             const result = await dispatch(
-              addEditWisdomPodcastEpisodeList(row.original._id || null)
+              addEditMonthlySubEventList(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {

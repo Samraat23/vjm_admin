@@ -9,10 +9,12 @@ export type IMonthlySubEvent = BaseModel & {
   slug?: string;
   shortDescription?: string;
   sequence?: number;
+  link?: string;
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
   active?: boolean;
+  contact?: string;
   startDateTime?: string;
   endDateTime?: string;
   content?: {
@@ -28,11 +30,15 @@ export type IMonthlySubEvent = BaseModel & {
       en?: string;
       hi?: string;
     };
+    time?: {
+      en?: string;
+      hi?: string;
+    };
   };
 };
 
 const initialState = {
-  monthlyEventList: {
+  monthlySubEventList: {
     data: [],
     loading: false,
     error: null,
@@ -42,28 +48,28 @@ const initialState = {
       totalCount: 0
     }
   } as PaginationState<IMonthlySubEvent[]>,
-  singleMonthlyEventState: {
+  singleMonthlySubEventState: {
     data: null,
     loading: null,
     error: null
   } as BaseState<IMonthlySubEvent | null>
 };
 
-export const addEditMonthlyEventList = createAsyncThunk<
+export const addEditMonthlySubEventList = createAsyncThunk<
   any,
   string | null,
   { state: RootState }
 >(
-  'monthly-event/addEditList',
+  'monthly-sub-event/addEditList',
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
-        monthlyEvents: {
-          singleMonthlyEventState: { data }
+        monthlySubEvents: {
+          singleMonthlySubEventState: { data }
         }
       } = getState();
 
-      dispatch(addEditMonthlyEventListStart());
+      dispatch(addEditMonthlySubEventListStart());
 
       if (!data) {
         return rejectWithValue('Please Provide Details');
@@ -71,20 +77,19 @@ export const addEditMonthlyEventList = createAsyncThunk<
 
       const formData = new FormData();
       const reqData: any = {
-        title: data.title ? JSON.stringify(data.title) : undefined,
-        slug: data.slug,
         name: data.name,
+        slug: data.slug,
+        content: data.content ? JSON.stringify(data.content) : undefined,
         sequence: data.sequence,
+        contact: data.contact,
+        link: data.link,
         shortDescription: data.shortDescription,
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         startDateTime: data.startDateTime,
         endDateTime: data.endDateTime,
         metaKeywords: data.metaKeywords,
-        active: data.active,
-        eventLocation: data.eventLocation
-          ? JSON.stringify(data.eventLocation)
-          : undefined
+        active: data.active
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -95,34 +100,34 @@ export const addEditMonthlyEventList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/monthly-events/create', {
+        response = await fetchApi('/mohly-event', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/monthly-events/update/${entityId}`, {
+        response = await fetchApi(`/monthlydate/${entityId}`, {
           method: 'PUT',
           body: formData
         });
       }
       if (response?.success) {
-        dispatch(addEditMonthlyEventListSuccess());
-        dispatch(fetchMonthlyEventList());
+        dispatch(addEditMonthlySubEventListSuccess());
+        dispatch(fetchMonthlySubEventList());
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
-        dispatch(addEditMonthlyEventListSuccess(errorMsg));
+        dispatch(addEditMonthlySubEventListSuccess(errorMsg));
         return rejectWithValue(errorMsg);
       }
     } catch (error: any) {
       const errorMsg = error?.message ?? 'Something Went Wrong!!';
-      dispatch(addEditMonthlyEventListFailure(errorMsg));
+      dispatch(addEditMonthlySubEventListFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
 );
 
-export const fetchMonthlyEventList = createAsyncThunk<
+export const fetchMonthlySubEventList = createAsyncThunk<
   any,
   {
     page?: number;
@@ -134,16 +139,16 @@ export const fetchMonthlyEventList = createAsyncThunk<
   } | void,
   { state: RootState }
 >(
-  'monthly-event/fetchMonthlyEventList',
+  'monthly-sub-event/fetchMonthlySubEventList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       const { page, pageSize, keyword, field, active, exportData } =
         input || {};
 
-      dispatch(fetchMonthlyEventListStart());
+      dispatch(fetchMonthlySubEventListStart());
 
       const response = await fetchApi(
-        `/monthly-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
+        `/monthly-eveallpage=${page || 1}&limit=${pageSize || 5}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -153,13 +158,13 @@ export const fetchMonthlyEventList = createAsyncThunk<
       if (response?.success) {
         if (!input?.exportData) {
           dispatch(
-            fetchMonthlyEventListSuccess({
-              data: response.monthlyEventList,
-              totalCount: response.totalMonthlyEvents
+            fetchMonthlySubEventListSuccess({
+              data: response.monthlySubEventList,
+              totalCount: response.totalMonthlySubEvents
             })
           );
         } else {
-          dispatch(fetchMonthlyEventExportLoading(false));
+          dispatch(fetchMonthlySubEventExportLoading(false));
         }
         // Always return the response data
         return response;
@@ -168,120 +173,122 @@ export const fetchMonthlyEventList = createAsyncThunk<
       }
     } catch (error: any) {
       const errorMsg = error?.message ?? 'Something Went Wrong!!';
-      dispatch(fetchMonthlyEventListFailure(errorMsg));
+      dispatch(fetchMonthlySubEventListFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
 );
 
-export const fetchSingleMonthlyEventList = createAsyncThunk<
+export const fetchSingleMonthlySubEventList = createAsyncThunk<
   any,
   string | null,
   { state: RootState }
 >(
-  'monthly-event/fetchSingleMonthlyEvent',
+  'monthly-sub-event/fetchSingleMonthlySubEvent',
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
-      dispatch(fetchSingleMonthlyEventListStart());
-      const response = await fetchApi(`/monthly-events/get/${entityId}`, {
+      dispatch(fetchSingleMonthlySubEventListStart());
+      const response = await fetchApi(`/mohly-evnts/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
-        dispatch(fetchSingleMonthlyEventListSuccess(response.monthlyEventData));
+        dispatch(
+          fetchSingleMonthlySubEventListSuccess(response.MonthlySubEventData)
+        );
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';
-        dispatch(fetchSingleMonthlyEventListFailure(errorMsg));
+        dispatch(fetchSingleMonthlySubEventListFailure(errorMsg));
         return rejectWithValue(errorMsg);
       }
     } catch (error: any) {
       let errorMsg = error?.message || 'Something Went Wrong';
-      dispatch(fetchSingleMonthlyEventListFailure(errorMsg));
+      dispatch(fetchSingleMonthlySubEventListFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
 );
 
-const monthlyEventSlice = createSlice({
-  name: 'monthlyEvents',
+const MonthlySubEventSlice = createSlice({
+  name: 'monthlySubEvents',
   initialState,
   reducers: {
-    setMonthyEventListData(state, action) {
-      state.singleMonthlyEventState.data = action.payload;
+    setMonthySubEventListData(state, action) {
+      state.singleMonthlySubEventState.data = action.payload;
     },
-    updateMonthlyEventListData(state, action) {
-      const oldData = state.singleMonthlyEventState.data;
+    updateMonthlySubEventListData(state, action) {
+      const oldData = state.singleMonthlySubEventState.data;
       const keyFirst = Object.keys(action.payload)[0];
 
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };
         setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
-        state.singleMonthlyEventState.data = newData;
+        state.singleMonthlySubEventState.data = newData;
       } else {
-        state.singleMonthlyEventState.data = {
+        state.singleMonthlySubEventState.data = {
           ...oldData,
           ...action.payload
         };
       }
     },
-    addEditMonthlyEventListStart(state) {
-      state.singleMonthlyEventState.loading = true;
-      state.singleMonthlyEventState.error = null;
+    addEditMonthlySubEventListStart(state) {
+      state.singleMonthlySubEventState.loading = true;
+      state.singleMonthlySubEventState.error = null;
     },
-    addEditMonthlyEventListSuccess(state) {
-      state.singleMonthlyEventState.loading = false;
-      state.singleMonthlyEventState.error = null;
+    addEditMonthlySubEventListSuccess(state) {
+      state.singleMonthlySubEventState.loading = false;
+      state.singleMonthlySubEventState.error = null;
     },
-    addEditMonthlyEventListFailure(state, action) {
-      state.singleMonthlyEventState.loading = false;
-      state.singleMonthlyEventState.error = action.payload;
+    addEditMonthlySubEventListFailure(state, action) {
+      state.singleMonthlySubEventState.loading = false;
+      state.singleMonthlySubEventState.error = action.payload;
     },
-    fetchMonthlyEventListStart(state) {
-      state.monthlyEventList.loading = true;
-      state.monthlyEventList.error = null;
+    fetchMonthlySubEventListStart(state) {
+      state.monthlySubEventList.loading = true;
+      state.monthlySubEventList.error = null;
     },
-    fetchMonthlyEventListSuccess(state, action) {
-      state.monthlyEventList.loading = false;
+    fetchMonthlySubEventListSuccess(state, action) {
+      state.monthlySubEventList.loading = false;
       const { data, totalCount } = action.payload;
-      state.monthlyEventList.data = data;
-      state.monthlyEventList.pagination.totalCount = totalCount;
-      state.monthlyEventList.error = null;
+      state.monthlySubEventList.data = data;
+      state.monthlySubEventList.pagination.totalCount = totalCount;
+      state.monthlySubEventList.error = null;
     },
-    fetchMonthlyEventListFailure(state, action) {
-      state.monthlyEventList.loading = false;
-      state.monthlyEventList.error = action.payload;
+    fetchMonthlySubEventListFailure(state, action) {
+      state.monthlySubEventList.loading = false;
+      state.monthlySubEventList.error = action.payload;
     },
-    fetchSingleMonthlyEventListStart(state) {
-      state.singleMonthlyEventState.loading = true;
-      state.singleMonthlyEventState.error = null;
+    fetchSingleMonthlySubEventListStart(state) {
+      state.singleMonthlySubEventState.loading = true;
+      state.singleMonthlySubEventState.error = null;
     },
-    fetchSingleMonthlyEventListSuccess(state, action) {
-      state.singleMonthlyEventState.loading = false;
-      state.singleMonthlyEventState.data = action.payload;
-      state.singleMonthlyEventState.error = null;
+    fetchSingleMonthlySubEventListSuccess(state, action) {
+      state.singleMonthlySubEventState.loading = false;
+      state.singleMonthlySubEventState.data = action.payload;
+      state.singleMonthlySubEventState.error = null;
     },
-    fetchSingleMonthlyEventListFailure(state, action) {
-      state.singleMonthlyEventState.loading = false;
-      state.singleMonthlyEventState.error = action.payload;
+    fetchSingleMonthlySubEventListFailure(state, action) {
+      state.singleMonthlySubEventState.loading = false;
+      state.singleMonthlySubEventState.error = action.payload;
     },
-    fetchMonthlyEventExportLoading(state, action) {
-      state.monthlyEventList.loading = action.payload;
+    fetchMonthlySubEventExportLoading(state, action) {
+      state.monthlySubEventList.loading = action.payload;
     }
   }
 });
 
 export const {
-  setMonthyEventListData,
-  updateMonthlyEventListData,
-  addEditMonthlyEventListStart,
-  addEditMonthlyEventListSuccess,
-  addEditMonthlyEventListFailure,
-  fetchMonthlyEventListStart,
-  fetchMonthlyEventListSuccess,
-  fetchMonthlyEventListFailure,
-  fetchSingleMonthlyEventListStart,
-  fetchSingleMonthlyEventListSuccess,
-  fetchSingleMonthlyEventListFailure,
-  fetchMonthlyEventExportLoading
-} = monthlyEventSlice.actions;
-export default monthlyEventSlice.reducer;
+  setMonthySubEventListData,
+  updateMonthlySubEventListData,
+  addEditMonthlySubEventListStart,
+  addEditMonthlySubEventListSuccess,
+  addEditMonthlySubEventListFailure,
+  fetchMonthlySubEventListStart,
+  fetchMonthlySubEventListSuccess,
+  fetchMonthlySubEventListFailure,
+  fetchSingleMonthlySubEventListStart,
+  fetchSingleMonthlySubEventListSuccess,
+  fetchSingleMonthlySubEventListFailure,
+  fetchMonthlySubEventExportLoading
+} = MonthlySubEventSlice.actions;
+export default MonthlySubEventSlice.reducer;
