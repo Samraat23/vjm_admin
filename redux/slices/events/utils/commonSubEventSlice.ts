@@ -68,7 +68,7 @@ export const addEditCommonSubEventList = createAsyncThunk<
         sequence: data.sequence,
         active: data.active,
         thumbnailImage: data.thumbnailImage,
-        Content: data.content ? JSON.stringify(data.content) : undefined
+        content: data.content ? JSON.stringify(data.content) : undefined
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -174,7 +174,7 @@ export const fetchSingleCommonSubEventList = createAsyncThunk<
       });
       if (response?.success) {
         dispatch(
-          fetchSingleCommonSubEventListSuccess(response.SliderEventData)
+          fetchSingleCommonSubEventListSuccess(response.commonSubEventData)
         );
         return response;
       } else {
