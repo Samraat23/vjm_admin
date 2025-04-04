@@ -56,7 +56,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/event-list/edit?id=${data._id}&eventId=${eventId}`
+                `/dashboard/events/monthly/sub-events-list/edit?id=${data._id}&eventId=${eventId}`
               )
             }
           >
