@@ -103,7 +103,7 @@ export default function EventListPage({
                 hour12: false
               })
             : 'N/A';
-          const wisdomPodcastEpisodeName = row?.title || 'N/A';
+          const wisdomPodcastEpisodeName = row?.name || 'N/A';
           const wisdomPodcastEpisodeSlug = row?.slug || 'N/A';
           const sequence = row?.sequence || `N/A`;
 
