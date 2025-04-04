@@ -59,6 +59,13 @@ export default function ListForm() {
     }
   }, [entityId]);
 
+  function formatDateTimeLocal(date: Date) {
+    const pad = (n: number) => n.toString().padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+      date.getDate()
+    )}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
   const handleInputChange = (e: any) => {
     console.log('The event is:', e.target.value);
     const { name, value, type, files, checked } = e.target;
@@ -196,17 +203,16 @@ export default function ListForm() {
                               <div className="grid-cols-1">
                                 <CustomTextField
                                   name="startDateTime"
-                                  // control={form.control}
                                   label="Event Start Date & Time"
                                   type="datetime-local"
                                   value={
                                     (wData as IMonthlyEvent)?.startDateTime
-                                      ? new Date(
-                                          (wData as IMonthlyEvent)
-                                            ?.startDateTime
+                                      ? formatDateTimeLocal(
+                                          new Date(
+                                            (wData as IMonthlyEvent)
+                                              ?.startDateTime || ''
+                                          )
                                         )
-                                          .toISOString()
-                                          .slice(0, 16) // Keeps "YYYY-MM-DDTHH:mm"
                                       : ''
                                   }
                                   onChange={handleInputChange}
@@ -219,11 +225,12 @@ export default function ListForm() {
                                   type="datetime-local"
                                   value={
                                     (wData as IMonthlyEvent)?.endDateTime
-                                      ? new Date(
-                                          (wData as IMonthlyEvent)?.endDateTime
+                                      ? formatDateTimeLocal(
+                                          new Date(
+                                            (wData as IMonthlyEvent)
+                                              ?.endDateTime || ''
+                                          )
                                         )
-                                          .toISOString()
-                                          .slice(0, 16)
                                       : ''
                                   }
                                   onChange={handleInputChange}
