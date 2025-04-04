@@ -72,7 +72,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           >
             <Settings2 className="mr-2 h-4 w-4" /> Hero Slider
           </DropdownMenuItem>
-          <DropdownMenuItem
+          {/* <DropdownMenuItem
             onClick={() =>
               router.push(
                 `/dashboard/events/monthly/upcoming-program?eventId=${data._id}`
@@ -80,8 +80,8 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
             }
           >
             <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Upcoming Program
-          </DropdownMenuItem>
-          <DropdownMenuItem
+          </DropdownMenuItem> */}
+          {/* <DropdownMenuItem
             onClick={() =>
               router.push(
                 `/dashboard/events/monthly/calendar?eventId=${data._id}`
@@ -89,12 +89,12 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
             }
           >
             <CalendarDays className="mr-2 h-4 w-4" /> Calendar
-          </DropdownMenuItem>
+          </DropdownMenuItem> */}
 
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/events?eventId=${data._id}`
+                `/dashboard/events/monthly/event-list?eventId=${data._id}`
               )
             }
           >
