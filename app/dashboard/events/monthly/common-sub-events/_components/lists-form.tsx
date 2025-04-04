@@ -164,7 +164,7 @@ export default function ListForm() {
         (response: any) => {
           if (!response?.error) {
             router.push(
-              `/dashboard/events/monthly/common-sub-event?eventId=${eventId}`
+              `/dashboard/events/monthly/common-sub-events?eventId=${eventId}`
             );
             toast.success(response?.payload?.message);
           } else {
@@ -196,6 +196,14 @@ export default function ListForm() {
               onSubmit={form.handleSubmit(handleSubmit)}
               className="space-y-8"
             >
+              <CustomTextField
+                name="name"
+                label="Name"
+                required={true}
+                placeholder="Enter your Common Sub Event Name"
+                value={(wData as ICommonSubEvent)?.name}
+                onChange={handleInputChange}
+              />
               <FormItem className="space-y-3">
                 <FormLabel>Thumbanil Image</FormLabel>
                 <FileUploader

@@ -18,73 +18,31 @@ import {
   STATUS_OPTIONS,
   useListTableFilters
 } from './use-lists-table-filters';
+import { IEventTestimonial } from '@/redux/slices/events/utils/eventTestimonial';
+import {
+  addEditCommonSubEventList,
+  updateCommonSubEventListData
+} from '@/redux/slices/events/utils/commonSubEventSlice';
 
 export default function EventListTable({
   data,
   totalData,
   eventId
 }: {
-  data: IWisdomPodcastEpisode[];
+  data: IEventTestimonial[];
   totalData: number;
   eventId: any;
 }) {
   const dispatch = useAppDispatch();
-  const {
-    fieldFilter,
-    setFieldFilter,
-    isAnyFilterActive,
-    resetFilters,
-    searchQuery,
-    activeFilter,
-    setActiveFilter,
-    setPage,
-    setSearchQuery
-  } = useListTableFilters();
 
-  const columns: ColumnDef<IWisdomPodcastEpisode>[] = [
-    // {
-    //     id: 'select',
-    //     header: ({ table }) => (
-    //         <Checkbox
-    //             checked={table.getIsAllPageRowsSelected()}
-    //             onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-    //             aria-label="Select all"
-    //         />
-    //     ),
-    //     cell: ({ row }) => (
-    //         <Checkbox
-    //             checked={row.getIsSelected()}
-    //             onCheckedChange={(value) => row.toggleSelected(!!value)}
-    //             aria-label="Select row"
-    //         />
-    //     ),
-    //     enableSorting: false,
-    //     enableHiding: false
-    // },
+  const columns: ColumnDef<IEventTestimonial>[] = [
     {
-      accessorKey: 'title',
-      header: 'Title',
+      accessorKey: 'name',
+      header: 'Name',
       size: 500,
       maxSize: 700
     },
-    {
-      accessorKey: 'slug',
-      header: 'Slug',
-      size: 300
-    },
-    {
-      accessorKey: 'shortDescription',
-      header: 'Short Description',
-      size: 300
-    },
-    {
-      accessorKey: 'metaTitle',
-      header: 'Meta Title'
-    },
-    {
-      accessorKey: 'metaDescription',
-      header: 'Meta Description'
-    },
+
     {
       accessorKey: 'active',
       header: 'ACTIVE',
@@ -92,9 +50,9 @@ export default function EventListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateWisdomPodcastEpisodeData(updatedData));
+            dispatch(updateCommonSubEventListData(updatedData));
             const result = await dispatch(
-              addEditWisdomPodcastEpisodeList(row.original._id || null)
+              addEditCommonSubEventList(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {

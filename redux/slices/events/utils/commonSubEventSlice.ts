@@ -79,12 +79,12 @@ export const addEditCommonSubEventList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/monthly-events/create', {
+        response = await fetchApi('/common-sub-events/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/monthly-events/update/${entityId}`, {
+        response = await fetchApi(`/common-sub-events/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -127,24 +127,26 @@ export const fetchCommonSubEventList = createAsyncThunk<
       dispatch(fetchCommonSubEventListStart());
 
       const response = await fetchApi(
-        `/monthly-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/common-sub-events/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
         if (!input?.exportData) {
           dispatch(
             fetchCommonSubEventListSuccess({
-              data: response.eventUpcomingProgramList,
-              totalCount: response.totalEventsUpcoming
+              data: response.commonSubEventList,
+              totalCount: response.totalCommonSubEvents
             })
           );
         } else {
           dispatch(fetchCommonSubEventExportLoading(false));
         }
+
+        console.log('commonSub Event', response);
         // Always return the response data
         return response;
       } else {
@@ -167,7 +169,7 @@ export const fetchSingleCommonSubEventList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleCommonSubEventListStart());
-      const response = await fetchApi(`/monthly-events/get/${entityId}`, {
+      const response = await fetchApi(`/common-sub-events/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
