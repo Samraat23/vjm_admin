@@ -145,7 +145,7 @@ export default function ListForm() {
         (response: any) => {
           if (!response?.error) {
             router.push(
-              `/dashboard/events/monthly/event-testimonial?eventId=${eventId}`
+              `/dashboard/events/monthly/testimonial?eventId=${eventId}`
             );
             toast.success(response?.payload?.message);
           } else {
@@ -211,11 +211,11 @@ export default function ListForm() {
                           onChange={handleInputChange}
                         />
                         <CustomTextField
-                          name="videoLink"
+                          name="link"
                           // control={form.control}
-                          label="Testimonial Video Link"
-                          placeholder="Enter your video testimonial Link"
-                          value={(wData as IEventTestimonial)?.videoLink}
+                          label="Testimonial Video link"
+                          placeholder="Enter your video testimonial link"
+                          value={(wData as IEventTestimonial)?.link}
                           onChange={handleInputChange}
                         />
 
@@ -238,13 +238,13 @@ export default function ListForm() {
                           <TabsContent value="English">
                             <>
                               <CustomTextField
-                                name="testimonial.content.en"
+                                name="content.testifier.en"
                                 // control={form.control}
                                 label="Testifier or Witness Name"
                                 placeholder="Enter the Testifier or Wistness Name"
                                 value={
-                                  (wData as IEventTestimonial)?.testimonial
-                                    ?.content?.en || ''
+                                  (wData as IEventTestimonial)?.content
+                                    ?.testifier?.en || ''
                                 }
                                 onChange={handleInputChange}
                               />
@@ -254,13 +254,13 @@ export default function ListForm() {
                           <TabsContent value="Hindi">
                             <>
                               <CustomTextField
-                                name="testimonial.content.hi"
+                                name="content.testifier.hi"
                                 // control={form.control}
                                 label="Testifier or Witness Name"
                                 placeholder="Enter the Testifier or Wistness Name"
                                 value={
-                                  (wData as IEventTestimonial)?.testimonial
-                                    ?.content?.hi
+                                  (wData as IEventTestimonial)?.content
+                                    ?.testifier.hi || ''
                                 }
                                 onChange={handleInputChange}
                               />

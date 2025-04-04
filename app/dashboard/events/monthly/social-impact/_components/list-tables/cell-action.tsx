@@ -8,13 +8,14 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
+import { ISocialImpact } from '@/redux/slices/events/utils/eventSocialImpact';
 import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
 import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: IWisdomPodcastEpisode;
+  data: ISocialImpact;
   eventId: any;
 }
 

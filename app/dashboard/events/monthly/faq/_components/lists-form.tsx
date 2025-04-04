@@ -45,50 +45,8 @@ export default function ListForm() {
 
   console.log('The Data value is:', wData);
 
-  // const {
-  //   tagListState: {
-  //     loading: tagListLoading,
-  //     data: tagsList = []
-  //   }
-  // } = useAppSelector((state) => state.tags);
-
-  // const [bannerImage, setBannerImage] = React.useState<File | null>(null);
-
-  // Code for the Multiple Selection on Search For Category DropDown
-  // const [categoryQuery, setCategoryQuery] = React.useState<string>('');
-  // Debounced function for searching categories
-  // const debouncedSearchCategory = React.useCallback(
-  //   debounce((query) => {
-  //     if (query) {
-  //       dispatch(fetchFaqList({ field: 'name', keyword: query }));
-  //     }
-  //   }, 800),
-  //   [dispatch]
-  // );
-  // Handle search input change
-  // const handleSearchCategory = (inputValue: string) => {
-  //   setCategoryQuery(inputValue);
-  //   debouncedSearchCategory(inputValue);
-  // };
-
   // Code for the Multiple Selection on Search For Tags DropDown
   const [tagQuery, setTagQuery] = React.useState<string>('');
-  // Debounced function for searching Tags
-  // const debouncedSearchTags = React.useCallback(
-  //   debounce((query) => {
-  //     if (query) {
-  //       dispatch(fetchTagList({ field: 'name', keyword: query }));
-  //     }
-  //   }, 800),
-  //   [dispatch]
-  // );
-  // Handle search input change
-  // const handleSearchTag = (inputValue: string) => {
-  //   setTagQuery(inputValue);
-  //   debouncedSearchTags(inputValue);
-  // };
-
-  // useEffect for Fetching the Dropdown data
 
   useEffect(() => {
     dispatch(fetchEventFaqList());
@@ -148,7 +106,7 @@ export default function ListForm() {
     try {
       dispatch(addEditEventFaqList(entityId || null)).then((response: any) => {
         if (!response?.error) {
-          router.push(`/dashboard/events/monthly/event-faq?eventId=${eventId}`);
+          router.push(`/dashboard/events/monthly/faq?eventId=${eventId}`);
           toast.success(response?.payload?.message);
         } else {
           toast.error(response.payload);
@@ -253,10 +211,11 @@ export default function ListForm() {
                           <div className="space-y-1">
                             <Label htmlFor="name">Question</Label>
                             <Input
-                              name="faq.question.en"
+                              name="content.question.en"
                               placeholder="Enter your FAQ question"
                               value={
-                                (wData as IEventFaq)?.faq?.question?.en || ''
+                                (wData as IEventFaq)?.content?.question?.en ||
+                                ''
                               }
                               onChange={handleInputChange}
                             />
@@ -264,11 +223,11 @@ export default function ListForm() {
                           <div className="space-y-1">
                             <Label htmlFor="name">Answer</Label>
                             <Input
-                              name="faq.answer.en"
+                              name="content.answer.en"
                               placeholder="Enter your FAQ answer"
                               // aria-controls={form.control}
                               value={
-                                (wData as IEventFaq)?.faq?.answer?.en || ''
+                                (wData as IEventFaq)?.content?.answer?.en || ''
                               }
                               onChange={handleInputChange}
                             />
@@ -292,10 +251,11 @@ export default function ListForm() {
                             <div className="space-y-1">
                               <Label htmlFor="name">Question</Label>
                               <Input
-                                name="faq.question.hi"
+                                name="content.question.hi"
                                 placeholder="Enter your FAQ question"
                                 value={
-                                  (wData as IEventFaq)?.faq?.question?.hi || ''
+                                  (wData as IEventFaq)?.content?.question?.hi ||
+                                  ''
                                 }
                                 onChange={handleInputChange}
                               />
@@ -303,11 +263,12 @@ export default function ListForm() {
                             <div className="space-y-1">
                               <Label htmlFor="name">Answer</Label>
                               <Input
-                                name="faq.answer.hi"
+                                name="content.answer.hi"
                                 placeholder="Enter your FAQ answer"
                                 // aria-controls={form.control}
                                 value={
-                                  (wData as IEventFaq)?.faq?.answer?.hi || ''
+                                  (wData as IEventFaq)?.content?.answer?.hi ||
+                                  ''
                                 }
                                 onChange={handleInputChange}
                               />

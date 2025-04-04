@@ -9,16 +9,16 @@ import { useAppDispatch } from '@/redux/hooks';
 import { toast } from 'sonner';
 import { CellAction } from './cell-action';
 import { Switch } from '@/components/ui/switch';
-import { DataTableSearch } from '@/components/ui/table/data-table-search';
-import { DataTableFilterBox } from '@/components/ui/table/data-table-filter-box';
-import { Button } from '@/components/ui/button';
-import { DataTableResetFilter } from '@/components/ui/table/data-table-reset-filter';
 import {
   FIELD_OPTIONS,
   STATUS_OPTIONS,
   useListTableFilters
 } from './use-lists-table-filters';
-import { IEventFaq } from '@/redux/slices/events/utils/eventFaqSlice';
+import {
+  addEditEventFaqList,
+  IEventFaq,
+  updateEventFaqListData
+} from '@/redux/slices/events/utils/eventFaqSlice';
 
 export default function EventListTable({
   data,
@@ -44,8 +44,8 @@ export default function EventListTable({
 
   const columns: ColumnDef<IEventFaq>[] = [
     {
-      accessorKey: 'title',
-      header: 'Title',
+      accessorKey: 'name',
+      header: 'Name',
       size: 500,
       maxSize: 700
     },
@@ -54,15 +54,15 @@ export default function EventListTable({
       header: 'Sequence',
       size: 300
     },
-    {
-      accessorKey: 'date',
-      header: 'Date',
-      size: 300
-    },
-    {
-      accessorKey: 'place',
-      header: 'Place'
-    },
+    // {
+    //   accessorKey: 'date',
+    //   header: 'Date',
+    //   size: 300
+    // },
+    // {
+    //   accessorKey: 'place',
+    //   header: 'Place'
+    // },
     {
       accessorKey: 'active',
       header: 'ACTIVE',
@@ -70,9 +70,9 @@ export default function EventListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateWisdomPodcastEpisodeData(updatedData));
+            dispatch(updateEventFaqListData(updatedData));
             const result = await dispatch(
-              addEditWisdomPodcastEpisodeList(row.original._id || null)
+              addEditEventFaqList(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {

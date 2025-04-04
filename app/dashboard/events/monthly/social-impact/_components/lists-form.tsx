@@ -157,7 +157,7 @@ export default function ListForm() {
         (response: any) => {
           if (!response?.error) {
             router.push(
-              `/dashboard/events/monthly/event-faq?eventId=${eventId}`
+              `/dashboard/events/monthly/social-impact?eventId=${eventId}`
             );
             toast.success(response?.payload?.message);
           } else {
@@ -223,31 +223,6 @@ export default function ListForm() {
                           onChange={handleInputChange}
                         />
 
-                        {/* <FormItem className="space-y-3">
-                          <FormLabel>Thumbanil Image</FormLabel>
-                          <FileUploader
-                            value={bannerImage ? [bannerImage] : []}
-                            onValueChange={(newFiles: any) => {
-                              setBannerImage(newFiles[0] || null);
-                              handleInputChange({
-                                target: {
-                                  name: 'general_prayer_content.audio.thumbnail_image',
-                                  type: 'file',
-                                  files: newFiles
-                                }
-                              });
-                            }}
-                            accept={{ 'image/*': [] }}
-                            maxSize={1024 * 1024 * 2}
-                          />{' '}
-                          <>
-                            {typeof (wData as ISocialImpact)?.thumbanil_Image === 'string' && (
-                              <div className="max-h-48 space-y-4">
-                                <FileViewCard existingImageURL={(wData as ISocialImpact)?.thumbanil_Image || ""} />
-                              </div>
-                            )}
-                          </>
-                        </FormItem> */}
                         <Tabs defaultValue="English" className="mt-4 w-full">
                           <TabsList className="flex w-full space-x-2 p-0">
                             <TabsTrigger
@@ -267,13 +242,12 @@ export default function ListForm() {
                           <TabsContent value="English">
                             <>
                               <CustomTextField
-                                name="social_impact.content.en"
-                                // control={form.control}
+                                name="content.title.en"
                                 label="Social Impact English Title"
                                 placeholder="Enter the Social Impact English Title"
                                 value={
-                                  (wData as ISocialImpact)?.social_impact
-                                    ?.content?.en || ''
+                                  (wData as ISocialImpact)?.content?.title
+                                    ?.en || ''
                                 }
                                 onChange={handleInputChange}
                               />
@@ -283,13 +257,12 @@ export default function ListForm() {
                           <TabsContent value="Hindi">
                             <>
                               <CustomTextField
-                                name="social_impact.content.hi"
-                                // control={form.control}
+                                name="content.title.hi"
                                 label="Social Impact Hindi Title"
                                 placeholder="Enter the Social Impact Hindi Title"
                                 value={
-                                  (wData as ISocialImpact)?.social_impact
-                                    ?.content?.hi || ''
+                                  (wData as ISocialImpact)?.content?.title
+                                    ?.hi || ''
                                 }
                                 onChange={handleInputChange}
                               />
