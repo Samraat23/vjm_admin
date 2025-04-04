@@ -84,7 +84,7 @@ export default function EventListPage({
         <div className="space-y-4">
           <div className="flex items-start justify-between">
             <Heading
-              title={`${data?.title} Sub Events (${totalCount})`}
+              title={`${data?.name} Sub Events (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">
