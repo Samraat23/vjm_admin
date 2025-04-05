@@ -34,6 +34,7 @@ import {
 export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
+  const eventId = params.get('eventId');
   const subEventId = params.get('subEventId');
 
   console.log('The entity Id value is:', entityId, subEventId);
@@ -60,7 +61,10 @@ export default function ListForm() {
     if (subEventId) {
       dispatch(updateSilderSubEventListData({ ['subEventId']: subEventId }));
     }
-  }, [subEventId]);
+    if (eventId) {
+      dispatch(updateSilderSubEventListData({ ['eventId']: eventId }));
+    }
+  }, [subEventId, eventId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;

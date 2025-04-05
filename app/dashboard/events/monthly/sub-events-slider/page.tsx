@@ -15,6 +15,7 @@ export const metadata = {
 };
 
 export default async function Page({ searchParams }: PageProps) {
+  const subEventId = searchParams?.subEventId;
   const eventId = searchParams?.eventId;
   searchParamsCache.parse(searchParams);
   const moduleId = `677f75d96ced725ddacb85d0`;
@@ -32,7 +33,8 @@ export default async function Page({ searchParams }: PageProps) {
     <EventListPage
       currentEmp={currentEmp}
       empPermissions={currentModulePermission}
-      subEventId={eventId}
+      subEventId={subEventId}
+      eventId={eventId}
     />
   );
 }

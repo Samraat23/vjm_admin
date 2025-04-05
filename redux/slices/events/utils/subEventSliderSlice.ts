@@ -10,6 +10,7 @@ export type IEventSubSlider = BaseModel & {
   sliderImage?: string;
   active?: string;
   subEventId?: string;
+  eventId?: string;
 };
 
 const initialState = {
@@ -54,6 +55,7 @@ export const addEditEventSubSliderList = createAsyncThunk<
       const reqData: any = {
         name: data.name,
         subEventId: data.subEventId,
+        eventId: data.eventId,
         sequence: data.sequence,
         active: data.active,
         sliderImage: data.sliderImage
@@ -67,19 +69,19 @@ export const addEditEventSubSliderList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/slider-eents/create', {
+        response = await fetchApi('/sub-event-slider/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/slider-eents/update/${entityId}`, {
+        response = await fetchApi(`/sub-event-slider/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
       }
       if (response?.success) {
         dispatch(addEditSliderSubEventListSuccess());
-        dispatch(fetchSliderSubEventList());
+        dispatch(fetchSliderSubEventList({ subEventId: data.subEventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -101,6 +103,7 @@ export const fetchSliderSubEventList = createAsyncThunk<
     pageSize?: number;
     keyword?: string;
     field?: string;
+    subEventId?: string;
     active?: string;
     exportData?: boolean;
   } | void,
@@ -109,17 +112,17 @@ export const fetchSliderSubEventList = createAsyncThunk<
   'monthly-sub-event/fetchSliderSubEventList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, subEventId } =
         input || {};
 
       dispatch(fetchSliderSubEventListStart());
 
       const response = await fetchApi(
-        `/slider-evnts/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/sub-event-slider/all/${subEventId}?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
@@ -155,7 +158,7 @@ export const fetchSingleSliderSubEventList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleSliderSubEventListStart());
-      const response = await fetchApi(`/slider-eents/get/${entityId}`, {
+      const response = await fetchApi(`/sub-event-slider/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
