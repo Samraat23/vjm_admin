@@ -21,10 +21,10 @@ import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';
 import {
-  fetchMonthlyEventList,
-  IMonthlyEvent,
-  setMonthyEventListData
-} from '@/redux/slices/events/monthly/monthyEventSlice';
+  fetchAnnuallyEventList,
+  IAnnuallyEvent,
+  setAnnuallyEventListData
+} from '@/redux/slices/events/annually/utils/annuallyEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -45,20 +45,20 @@ export default function EventListPage({
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
 
   const {
-    monthlyEventList: {
-      loading: monthlyEventLoading,
-      data: monthlyEventsData = [],
+    annuallyEventList: {
+      loading: annuallyEventLoading,
+      data: annuallyEventsData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.monthlyEvents);
+  } = useAppSelector((state) => state.annuallyEvents);
 
   useEffect(() => {
-    dispatch(fetchMonthlyEventList({ page, pageSize }));
-    dispatch(setMonthyEventListData(null));
+    dispatch(fetchAnnuallyEventList({ page, pageSize }));
+    dispatch(setAnnuallyEventListData(null));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const monthlyEventList: IMonthlyEvent[] = monthlyEventsData;
+  const annuallyEventList: IAnnuallyEvent[] = annuallyEventsData;
 
   const handleSearch = () => {
     if (!keyword || !field) {
@@ -66,12 +66,14 @@ export default function EventListPage({
         'Both Keyword and Field is required to Search with Keyword'
       );
     }
-    dispatch(fetchMonthlyEventList({ page, pageSize, keyword, field, active }));
+    dispatch(
+      fetchAnnuallyEventList({ page, pageSize, keyword, field, active })
+    );
   };
 
   const handleExport = async () => {
     dispatch(
-      fetchMonthlyEventList({
+      fetchAnnuallyEventList({
         page,
         pageSize,
         keyword,
@@ -83,14 +85,14 @@ export default function EventListPage({
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong");
       }
-      const allMonthlyEventList = response.payload?.monthlyEventList;
+      const allAnnuallyEventList = response.payload?.annuallyEventList;
       const fileType =
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
-      const fileName = 'monthly_events_lists';
+      const fileName = 'annually_events_lists';
 
       const ws = XLSX.utils.json_to_sheet(
-        allMonthlyEventList?.map((row: any) => {
+        allAnnuallyEventList?.map((row: any) => {
           const id = row?._id || 'N/A';
           const active = row?.active || 'false';
           const createdAt = row?.createdAt
@@ -159,7 +161,7 @@ export default function EventListPage({
               </Button>
               {empPermissions.permission.add ? (
                 <Link
-                  href={'/dashboard/events/monthly/list/add'}
+                  href={'/dashboard/events/annually/list/add'}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New
@@ -171,7 +173,7 @@ export default function EventListPage({
           </div>
           <Separator />
           <EventListTable
-            data={monthlyEventList}
+            data={annuallyEventList}
             totalData={totalCount}
             handleSearch={handleSearch}
           />
