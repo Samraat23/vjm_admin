@@ -46,6 +46,7 @@ import galleryReducer from './slices/events/utils/gallerySlice';
 import monthlySubEventReducer from './slices/events/monthly/monthlySubEventSlice';
 import sliderSubEventsReducer from './slices/events/utils/subEventSliderSlice';
 import monthlyEventConfigReducer from './slices/events/monthly/monthlyConfigSlice';
+import annuallyEventReducer from './slices/events/annually/utils/annuallyEventSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -88,6 +89,7 @@ export const makeStore = () => {
 
       // Event Store
       monthlyEvents: monthlyEventReducer,
+      annuallyEvents: annuallyEventReducer,
       sliderEvents: sliderEventReducer,
       eventUpcomingProgram: upcomingEventReducer,
       eventCalendar: calendarReducer,
