@@ -67,28 +67,6 @@ export default function ListForm() {
     }, 800),
     [dispatch]
   );
-  // Handle search input change
-  // const handleSearchCategory = (inputValue: string) => {
-  //   setCategoryQuery(inputValue);
-  //   debouncedSearchCategory(inputValue);
-  // };
-
-  // Code for the Multiple Selection on Search For Tags DropDown
-  const [tagQuery, setTagQuery] = React.useState<string>('');
-  // Debounced function for searching Tags
-  // const debouncedSearchTags = React.useCallback(
-  //   debounce((query) => {
-  //     if (query) {
-  //       dispatch(fetchTagList({ field: 'name', keyword: query }));
-  //     }
-  //   }, 800),
-  //   [dispatch]
-  // );
-  // Handle search input change
-  // const handleSearchTag = (inputValue: string) => {
-  //   setTagQuery(inputValue);
-  //   debouncedSearchTags(inputValue);
-  // };
 
   // useEffect for Fetching the Dropdown data
   useEffect(() => {
