@@ -46,6 +46,9 @@ import galleryReducer from './slices/events/utils/gallerySlice';
 import monthlySubEventReducer from './slices/events/monthly/monthlySubEventSlice';
 import sliderSubEventsReducer from './slices/events/utils/subEventSliderSlice';
 import monthlyEventConfigReducer from './slices/events/monthly/monthlyConfigSlice';
+import eventScheduleReducer from './slices/events/utils/eventScheduleSlice';
+import eventSpeakingReducer from './slices/events/utils/eventSpeakingSlice';
+import eventSubGalleryReducer from './slices/events/utils/eventSubGallerySlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -99,7 +102,10 @@ export const makeStore = () => {
       eventTestimonial: testimonialReducer,
       SocialImapct: SocialImapctReducer,
       sliderSubEvents: sliderSubEventsReducer,
-      monthlySubEvents: monthlySubEventReducer
+      monthlySubEvents: monthlySubEventReducer,
+      eventSchedule: eventScheduleReducer,
+      eventSpeaking: eventSpeakingReducer,
+      eventSubGallery: eventSubGalleryReducer
     }
   });
 };
