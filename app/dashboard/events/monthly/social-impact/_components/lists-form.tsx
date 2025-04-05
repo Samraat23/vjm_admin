@@ -60,52 +60,18 @@ export default function ListForm() {
 
   console.log('The Data value is:', wData);
 
-  // const {
-  //   tagListState: {
-  //     loading: tagListLoading,
-  //     data: tagsList = []
-  //     // pagination: { totalCount }
-  //   }
-  // } = useAppSelector((state) => state.tags);
-
-  // Code for the Multiple Selection on Search For Category DropDown
-  const [categoryQuery, setCategoryQuery] = React.useState<string>('');
-  // Debounced function for searching categories
-  // const debouncedSearchCategory = React.useCallback(
-  //   debounce((query) => {
-  //     if (query) {
-  //       dispatch(fetchWisdomCategoryList({ field: 'name', keyword: query }));
-  //     }
-  //   }, 800),
-  //   [dispatch]
-  // );
-  // Handle search input change
-  // const handleSearchCategory = (inputValue: string) => {
-  //   setCategoryQuery(inputValue);
-  //   debouncedSearchCategory(inputValue);
-  // };
-
-  // Code for the Multiple Selection on Search For Tags DropDown
-  const [tagQuery, setTagQuery] = React.useState<string>('');
-  // Debounced function for searching Tags
-  // const debouncedSearchTags = React.useCallback(
-  //   debounce((query) => {
-  //     if (query) {
-  //       dispatch(fetchTagList({ field: 'name', keyword: query }));
-  //     }
-  //   }, 800),
-  //   [dispatch]
-  // );
-  // Handle search input change
-  // const handleSearchTag = (inputValue: string) => {
-  //   setTagQuery(inputValue);
-  //   debouncedSearchTags(inputValue);
-  // };
-
   // useEffect for Fetching the Dropdown data
   useEffect(() => {
-    dispatch(fetchEventSocialImpactList());
-  }, []);
+    if (eventId) {
+      dispatch(fetchEventSocialImpactList());
+    }
+  }, [eventId]);
+
+  useEffect(() => {
+    if (eventId) {
+      dispatch(updateeventSocialImpactListData({ ['eventId']: eventId }));
+    }
+  }, [eventId]);
 
   const form = useForm();
 

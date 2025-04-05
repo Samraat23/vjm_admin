@@ -41,6 +41,7 @@ import { Loader2 } from 'lucide-react';
 export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
+  const eventId = params.get('eventId');
   const dispatch = useAppDispatch();
   const router = useRouter();
   const [galleryImage, setGalleryImage] = useState<File | null>(null);
@@ -64,31 +65,13 @@ export default function ListForm() {
     }, 800),
     [dispatch]
   );
-  // Handle search input change
-  const handleSearchCategory = (inputValue: string) => {
-    setCategoryQuery(inputValue);
-    debouncedSearchCategory(inputValue);
-  };
-
-  const [tagQuery, setTagQuery] = React.useState<string>('');
-  const debouncedSearchTags = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchTagList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
-  // Handle search input change
-  const handleSearchTag = (inputValue: string) => {
-    setTagQuery(inputValue);
-    debouncedSearchTags(inputValue);
-  };
 
   // useEffect for Fetching the Dropdown data
   useEffect(() => {
-    dispatch(fetchGalleryEventList());
-  }, [dispatch]);
+    if (eventId) {
+      dispatch(updateGalleryEventListData({ ['eventId']: eventId }));
+    }
+  }, [eventId]);
 
   const form = useForm();
 
@@ -96,7 +79,7 @@ export default function ListForm() {
     if (entityId) {
       dispatch(fetchSingleGalleryEventList(entityId));
     }
-  }, [entityId, dispatch]);
+  }, [entityId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
@@ -139,7 +122,6 @@ export default function ListForm() {
       dispatch(addEditEventGalleryList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            const eventId = params.get('eventId');
             router.push(`/dashboard/events/monthly/gallery?eventId=${eventId}`);
             toast.success(response?.payload?.message);
           } else {
