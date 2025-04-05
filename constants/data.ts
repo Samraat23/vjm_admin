@@ -246,12 +246,12 @@ export const navItems: NavItem[] = [
       },
       {
         title: 'Annually',
-        url: '/dashboard/wisdom/podcast',
+        url: '/dashboard/events/annually',
         icon: 'events',
         items: [
           {
             title: 'List',
-            url: '/dashboard/wisdom/podcast/list',
+            url: '/dashboard/events/annually/list',
             icon: 'listAlbum'
           }
           // {
@@ -263,12 +263,12 @@ export const navItems: NavItem[] = [
       },
       {
         title: 'Special',
-        url: '/dashboard/wisdom/podcast',
+        url: '/dashboard/events/special',
         icon: 'events',
         items: [
           {
             title: 'List',
-            url: '/dashboard/wisdom/podcast/list',
+            url: '/dashboard/events/special/list',
             icon: 'listAlbum'
           }
           // {
