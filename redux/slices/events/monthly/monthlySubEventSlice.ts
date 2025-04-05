@@ -9,6 +9,7 @@ export type IMonthlySubEvent = BaseModel & {
   slug?: string;
   shortDescription?: string;
   sequence?: number;
+  eventId?: string;
   link?: string;
   metaTitle?: string;
   metaDescription?: string;
@@ -81,6 +82,7 @@ export const addEditMonthlySubEventList = createAsyncThunk<
         slug: data.slug,
         content: data.content ? JSON.stringify(data.content) : undefined,
         sequence: data.sequence,
+        eventId: data.eventId,
         contact: data.contact,
         link: data.link,
         shortDescription: data.shortDescription,
@@ -91,7 +93,7 @@ export const addEditMonthlySubEventList = createAsyncThunk<
         metaKeywords: data.metaKeywords,
         active: data.active
       };
-
+      console.log('reqData 2', reqData);
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
           formData.append(key, value as string | Blob);
@@ -100,19 +102,19 @@ export const addEditMonthlySubEventList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/mohly-event', {
+        response = await fetchApi('/monthly-sub-events/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/monthlydate/${entityId}`, {
+        response = await fetchApi(`/monthly-sub-events/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
       }
       if (response?.success) {
         dispatch(addEditMonthlySubEventListSuccess());
-        dispatch(fetchMonthlySubEventList());
+        dispatch(fetchMonthlySubEventList({ eventId: data.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -135,6 +137,7 @@ export const fetchMonthlySubEventList = createAsyncThunk<
     keyword?: string;
     field?: string;
     active?: string;
+    eventId?: string;
     exportData?: boolean;
   } | void,
   { state: RootState }
@@ -142,17 +145,19 @@ export const fetchMonthlySubEventList = createAsyncThunk<
   'monthly-sub-event/fetchMonthlySubEventList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, eventId } =
         input || {};
 
       dispatch(fetchMonthlySubEventListStart());
 
+      console.log('The Event Id Value is 1223:', eventId);
+
       const response = await fetchApi(
-        `/monthly-eveallpage=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/monthly-sub-events/all/${eventId}?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
@@ -188,12 +193,16 @@ export const fetchSingleMonthlySubEventList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleMonthlySubEventListStart());
-      const response = await fetchApi(`/mohly-evnts/get/${entityId}`, {
+      const response = await fetchApi(`/monthly-sub-events/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
         dispatch(
-          fetchSingleMonthlySubEventListSuccess(response.MonthlySubEventData)
+          fetchSingleMonthlySubEventListSuccess(response.monthlySubEventData)
+        );
+        console.log(
+          'The Single Monthly Sub Event List Data is:',
+          response.MonthlySubEventData
         );
         return response;
       } else {
@@ -219,6 +228,8 @@ const MonthlySubEventSlice = createSlice({
     updateMonthlySubEventListData(state, action) {
       const oldData = state.singleMonthlySubEventState.data;
       const keyFirst = Object.keys(action.payload)[0];
+
+      console.log('keyFirst', keyFirst);
 
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };

@@ -39,6 +39,8 @@ import { Loader2 } from 'lucide-react';
 export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
+  const eventId = params.get('eventId');
+  console.log('The Event Id Value is:', eventId);
   const dispatch = useAppDispatch();
   const router = useRouter();
   const {
@@ -63,6 +65,12 @@ export default function ListForm() {
   useEffect(() => {
     dispatch(fetchMonthlySubEventList());
   }, []);
+
+  useEffect(() => {
+    if (eventId) {
+      dispatch(updateMonthlySubEventListData({ ['eventId']: eventId }));
+    }
+  }, [eventId]);
 
   const form = useForm();
 

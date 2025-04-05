@@ -5,7 +5,7 @@ import { setNestedProperty } from '@/utils/SetNestedProperty';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { date } from 'zod';
 
-export type IAnuallyEvent = BaseModel & {
+export type IAnnuallyEvent = BaseModel & {
   name?: string;
   slug?: string;
   title?: {
@@ -36,12 +36,12 @@ const initialState = {
       pageSize: 10,
       totalCount: 0
     }
-  } as PaginationState<IAnuallyEvent[]>,
+  } as PaginationState<IAnnuallyEvent[]>,
   singleAnnuallyEventState: {
     data: null,
     loading: null,
     error: null
-  } as BaseState<IAnuallyEvent | null>
+  } as BaseState<IAnnuallyEvent | null>
 };
 
 export const addEditAnnuallyEventList = createAsyncThunk<
@@ -149,7 +149,7 @@ export const fetchAnnuallyEventList = createAsyncThunk<
         if (!input?.exportData) {
           dispatch(
             fetchAnnuallyEventListSuccess({
-              data: response.annuallyEventList,
+              data: response.AnnuallyEventList,
               totalCount: response.totalAnnuallyEvents
             })
           );

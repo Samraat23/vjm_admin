@@ -65,7 +65,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/sub-events-slider?subEventId=${data._id}`
+                `/dashboard/events/monthly/sub-events-slider?subEventId=${data._id}&eventId=${eventId}`
               )
             }
           >
@@ -74,7 +74,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/event-list?eventId=${data._id}`
+                `/dashboard/events/monthly/event-schedule?eventId=${data._id}`
               )
             }
           >
@@ -83,7 +83,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/common-sub-events?eventId=${data._id}`
+                `/dashboard/events/monthly/event-speaking?eventId=${data._id}`
               )
             }
           >
@@ -92,7 +92,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/gallery?eventId=${data._id}`
+                `/dashboard/events/monthly/event-sub-gallery?eventId=${data._id}`
               )
             }
           >

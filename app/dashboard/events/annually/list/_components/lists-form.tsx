@@ -22,11 +22,11 @@ import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
 import { Loader2 } from 'lucide-react';
 import {
-  addEditMonthlyEventList,
-  fetchSingleMonthlyEventList,
-  IMonthlyEvent,
-  updateMonthlyEventListData
-} from '@/redux/slices/events/monthly/monthyEventSlice';
+  addEditAnnuallyEventList,
+  fetchSingleAnnuallyEventList,
+  IAnnuallyEvent,
+  updateAnnuallyEventListData
+} from '@/redux/slices/events/annually/utils/annuallyEventSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -34,28 +34,28 @@ export default function ListForm() {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const {
-    singleMonthlyEventState: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.monthlyEvents);
+    singleAnnuallyEventState: { addEditLoading, data: wData }
+  } = useAppSelector((state) => state.annuallyEvents);
 
   const form = useForm();
 
   useEffect(() => {
     if (!entityId) {
-      const name = (wData as IMonthlyEvent)?.name;
+      const name = (wData as IAnnuallyEvent)?.name;
       if (name) {
         const generatedSlug = slugify(name, {
           lower: true,
           strict: true,
           trim: true
         });
-        dispatch(updateMonthlyEventListData({ ['slug']: generatedSlug }));
+        dispatch(updateAnnuallyEventListData({ ['slug']: generatedSlug }));
       }
     }
-  }, [(wData as IMonthlyEvent)?.name, entityId]);
+  }, [(wData as IAnnuallyEvent)?.name, entityId]);
 
   useEffect(() => {
     if (entityId) {
-      dispatch(fetchSingleMonthlyEventList(entityId));
+      dispatch(fetchSingleAnnuallyEventList(entityId));
     }
   }, [entityId]);
 
@@ -70,7 +70,7 @@ export default function ListForm() {
     console.log('The event is:', e.target.value);
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updateMonthlyEventListData({
+      updateAnnuallyEventListData({
         [name]:
           type === 'file'
             ? files[0]
@@ -84,14 +84,14 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IMonthlyEvent)[] = ['name', 'slug'];
+    const requiredFields: (keyof IAnnuallyEvent)[] = ['name', 'slug'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IMonthlyEvent)?.[field]
+      (field) => !(wData as IAnnuallyEvent)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IMonthlyEvent]?: string } = {
+      const fieldLabels: { [key in keyof IAnnuallyEvent]?: string } = {
         name: 'Name',
         slug: 'Slug'
       };
@@ -106,10 +106,10 @@ export default function ListForm() {
     }
 
     try {
-      dispatch(addEditMonthlyEventList(entityId || null)).then(
+      dispatch(addEditAnnuallyEventList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push('/dashboard/events/monthly/list');
+            router.push('/dashboard/events/annually/list');
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -128,7 +128,7 @@ export default function ListForm() {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Monthly Event List
+            Annually Event List
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -167,8 +167,8 @@ export default function ListForm() {
                               // control={form.control}
                               label="Name"
                               required={true}
-                              placeholder="Enter your monthly event title"
-                              value={(wData as IMonthlyEvent)?.name}
+                              placeholder="Enter your annually event title"
+                              value={(wData as IAnnuallyEvent)?.name}
                               onChange={handleInputChange}
                             />
                             <CustomTextField
@@ -177,7 +177,7 @@ export default function ListForm() {
                               // control={form.control}
                               label="Slug"
                               placeholder="Enter your Slug"
-                              value={(wData as IMonthlyEvent)?.slug}
+                              value={(wData as IAnnuallyEvent)?.slug}
                               onChange={handleInputChange}
                             />
                             <CustomTextField
@@ -186,7 +186,9 @@ export default function ListForm() {
                               label="Short Description"
                               required={true}
                               placeholder="Enter your Wisdom Podcast Episode Short Description"
-                              value={(wData as IMonthlyEvent)?.shortDescription}
+                              value={
+                                (wData as IAnnuallyEvent)?.shortDescription
+                              }
                               onChange={handleInputChange}
                             />
                             <CustomTextField
@@ -195,7 +197,7 @@ export default function ListForm() {
                               label="Sequence"
                               placeholder="Enter your Sequence"
                               type="number"
-                              value={(wData as IMonthlyEvent)?.sequence || ''}
+                              value={(wData as IAnnuallyEvent)?.sequence || ''}
                               onChange={handleInputChange}
                             />
 
@@ -206,10 +208,10 @@ export default function ListForm() {
                                   label="Event Start Date & Time"
                                   type="datetime-local"
                                   value={
-                                    (wData as IMonthlyEvent)?.startDateTime
+                                    (wData as IAnnuallyEvent)?.startDateTime
                                       ? formatDateTimeLocal(
                                           new Date(
-                                            (wData as IMonthlyEvent)
+                                            (wData as IAnnuallyEvent)
                                               ?.startDateTime || ''
                                           )
                                         )
@@ -224,10 +226,10 @@ export default function ListForm() {
                                   label="Event End Date"
                                   type="datetime-local"
                                   value={
-                                    (wData as IMonthlyEvent)?.endDateTime
+                                    (wData as IAnnuallyEvent)?.endDateTime
                                       ? formatDateTimeLocal(
                                           new Date(
-                                            (wData as IMonthlyEvent)
+                                            (wData as IAnnuallyEvent)
                                               ?.endDateTime || ''
                                           )
                                         )
@@ -243,7 +245,7 @@ export default function ListForm() {
                               // control={form.control}
                               label="Meta Title"
                               placeholder="Enter your Meta Title"
-                              value={(wData as IMonthlyEvent)?.metaTitle}
+                              value={(wData as IAnnuallyEvent)?.metaTitle}
                               onChange={handleInputChange}
                             />
                             <CustomTextField
@@ -251,7 +253,7 @@ export default function ListForm() {
                               // control={form.control}
                               label="Meta Description"
                               placeholder="Enter your Meta Description"
-                              value={(wData as IMonthlyEvent)?.metaDescription}
+                              value={(wData as IAnnuallyEvent)?.metaDescription}
                               onChange={handleInputChange}
                             />
                             <CustomTextField
@@ -260,7 +262,7 @@ export default function ListForm() {
                               label="Meta keywords"
                               placeholder="Enter your Meta Keywords"
                               value={
-                                (wData as IMonthlyEvent)?.metaKeywords || ''
+                                (wData as IAnnuallyEvent)?.metaKeywords || ''
                               }
                               onChange={handleInputChange}
                             />
@@ -291,7 +293,7 @@ export default function ListForm() {
                                     label="Title"
                                     // required={true}
                                     placeholder="Enter your Title"
-                                    value={(wData as IMonthlyEvent)?.title?.en}
+                                    value={(wData as IAnnuallyEvent)?.title?.en}
                                     onChange={handleInputChange}
                                   />
                                   <CustomTextField
@@ -300,7 +302,7 @@ export default function ListForm() {
                                     label="Event Location"
                                     placeholder="Enter event location"
                                     value={
-                                      (wData as IMonthlyEvent)?.eventLocation
+                                      (wData as IAnnuallyEvent)?.eventLocation
                                         ?.en || ''
                                     }
                                     onChange={handleInputChange}
@@ -316,7 +318,7 @@ export default function ListForm() {
                                     label="Title"
                                     placeholder="Enter your Title"
                                     value={
-                                      (wData as IMonthlyEvent)?.title?.hi || ''
+                                      (wData as IAnnuallyEvent)?.title?.hi || ''
                                     }
                                     onChange={handleInputChange}
                                   />
@@ -326,7 +328,7 @@ export default function ListForm() {
                                     label="Event Location"
                                     placeholder="Enter event location"
                                     value={
-                                      (wData as IMonthlyEvent)?.eventLocation
+                                      (wData as IAnnuallyEvent)?.eventLocation
                                         ?.hi || ''
                                     }
                                     onChange={handleInputChange}

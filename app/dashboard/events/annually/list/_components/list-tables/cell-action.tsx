@@ -8,7 +8,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { IMonthlyEvent } from '@/redux/slices/events/monthly/monthyEventSlice';
+import { IAnnuallyEvent } from '@/redux/slices/events/annually/utils/annuallyEventSlice';
 import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
 import { Slider } from '@radix-ui/react-slider';
 import {
@@ -29,7 +29,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: IMonthlyEvent;
+  data: IAnnuallyEvent;
 }
 
 export const CellAction: React.FC<CellActionProps> = ({ data }) => {
@@ -59,7 +59,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuLabel>Actions</DropdownMenuLabel>
           <DropdownMenuItem
             onClick={() =>
-              router.push(`/dashboard/events/monthly/list/edit?id=${data._id}`)
+              router.push(`/dashboard/events/annually/list/edit?id=${data._id}`)
             }
           >
             <Edit className="mr-2 h-4 w-4" /> Update
@@ -67,16 +67,16 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/slider?eventId=${data._id}`
+                `/dashboard/events/annually/header?eventId=${data._id}`
               )
             }
           >
-            <Settings2 className="mr-2 h-4 w-4" /> Hero Slider
+            <Settings2 className="mr-2 h-4 w-4" /> Header
           </DropdownMenuItem>
           {/* <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/upcoming-program?eventId=${data._id}`
+                `/dashboard/events/annually/upcoming-program?eventId=${data._id}`
               )
             }
           >
@@ -85,7 +85,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           {/* <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/calendar?eventId=${data._id}`
+                `/dashboard/events/annually/calendar?eventId=${data._id}`
               )
             }
           >
@@ -95,7 +95,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/sub-events-list?eventId=${data._id}`
+                `/dashboard/events/annually/sub-events-list?eventId=${data._id}`
               )
             }
           >
@@ -104,7 +104,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/common-sub-events?eventId=${data._id}`
+                `/dashboard/events/annually/common-sub-events?eventId=${data._id}`
               )
             }
           >
@@ -112,7 +112,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() =>
-              router.push(`/dashboard/events/monthly/faq?eventId=${data._id}`)
+              router.push(`/dashboard/events/annually/faq?eventId=${data._id}`)
             }
           >
             <FileQuestion className="mr-2 h-4 w-4" /> FAQ's
@@ -120,7 +120,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/testimonial?eventId=${data._id}`
+                `/dashboard/events/annually/testimonial?eventId=${data._id}`
               )
             }
           >
@@ -129,7 +129,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/social-impact?eventId=${data._id}`
+                `/dashboard/events/annually/social-impact?eventId=${data._id}`
               )
             }
           >
@@ -138,7 +138,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/gallery?eventId=${data._id}`
+                `/dashboard/events/annually/gallery?eventId=${data._id}`
               )
             }
           >
@@ -147,7 +147,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/config?eventId=${data._id}`
+                `/dashboard/events/annually/config?eventId=${data._id}`
               )
             }
           >
