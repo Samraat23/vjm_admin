@@ -71,7 +71,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
               )
             }
           >
-            <Settings2 className="mr-2 h-4 w-4" /> Hero Slider
+            <Settings2 className="mr-2 h-4 w-4" /> Header
           </DropdownMenuItem>
           {/* <DropdownMenuItem
             onClick={() =>
