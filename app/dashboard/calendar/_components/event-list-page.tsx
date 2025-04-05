@@ -14,23 +14,19 @@ import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
 import EventListTable from './list-tables';
 import {
   fetchEventCalendarList,
-  IEventCalendar,
+  ICalendar,
   setEventCalendarListData
-} from '@/redux/slices/events/utils/calendarSlice';
-import { fetchSingleMonthlyEventList } from '@/redux/slices/events/monthly/monthyEventSlice';
+} from '@/redux/slices/calendar/calendarSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
   empPermissions: TCurrentEmployeePermission;
-  eventId: any;
 };
 
 export default function EventListPage({
   currentEmp,
-  empPermissions,
-  eventId
+  empPermissions
 }: TEmployeeListingPage) {
-  console.log('The Event Id Value is:', eventId);
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
 
@@ -45,20 +41,13 @@ export default function EventListPage({
     }
   } = useAppSelector((state) => state.eventCalendar);
 
-  const {
-    singleMonthlyEventState: { data }
-  } = useAppSelector((state) => state.monthlyEvents);
-
   useEffect(() => {
     dispatch(fetchEventCalendarList({ page, pageSize }));
     dispatch(setEventCalendarListData(null));
-    dispatch(fetchSingleMonthlyEventList(eventId));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const eventCalendarList: IEventCalendar[] = EventCalendarData;
-
-  console.log('The podcast episode data value is:', eventCalendarList);
+  const eventCalendarList: ICalendar[] = EventCalendarData;
 
   if (empPermissions?.permission?.view === false) {
     return (
@@ -75,14 +64,11 @@ export default function EventListPage({
       <PageContainer scrollable>
         <div className="space-y-4">
           <div className="flex items-start justify-between">
-            <Heading
-              title={`${data?.name} Calendar (${totalCount})`}
-              description=""
-            />
+            <Heading title={`Calendars  (${totalCount})`} description="" />
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/monthly/calendar/add?eventId=${eventId}`}
+                  href={`/dashboard/calendar/add`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New
@@ -93,11 +79,7 @@ export default function EventListPage({
             </div>
           </div>
           <Separator />
-          <EventListTable
-            data={eventCalendarList}
-            totalData={totalCount}
-            eventId={eventId}
-          />
+          <EventListTable data={eventCalendarList} totalData={totalCount} />
         </div>
       </PageContainer>
     );

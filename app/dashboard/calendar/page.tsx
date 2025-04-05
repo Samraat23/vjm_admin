@@ -34,7 +34,6 @@ export default async function Page({ searchParams }: PageProps) {
     <EventListPage
       currentEmp={currentEmp}
       empPermissions={currentModulePermission}
-      eventId={eventId}
     />
   );
 }

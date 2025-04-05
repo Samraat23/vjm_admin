@@ -8,18 +8,16 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { IEventCalendar } from '@/redux/slices/events/utils/calendarSlice';
-import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
+import { ICalendar } from '@/redux/slices/calendar/calendarSlice';
 import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: IEventCalendar;
-  eventId: any;
+  data: ICalendar;
 }
 
-export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
+export const CellAction: React.FC<CellActionProps> = ({ data }) => {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -47,16 +45,11 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
 
           <DropdownMenuItem
             onClick={() =>
-              router.push(
-                `/dashboard/events/monthly/calendar/edit?id=${data._id}&eventId=${eventId}`
-              )
+              router.push(`/dashboard/calendar/edit?id=${data._id}`)
             }
           >
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
-          {/* <DropdownMenuItem onClick={() => router.push(`/dashboard/events/monthly/view/${data._id}`)}>
-            <View className="mr-2 h-4 w-4" /> View
-          </DropdownMenuItem> */}
         </DropdownMenuContent>
       </DropdownMenu>
     </>
