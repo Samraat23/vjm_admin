@@ -108,6 +108,13 @@ const Page = () => {
     );
   };
 
+  function formatDateTimeLocal(date: Date) {
+    const pad = (n: number) => n.toString().padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+      date.getDate()
+    )}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
   const handleSubmit = () => {
     try {
       dispatch(addEditMonthlyEvnetConfig(eventId)).then((response: any) => {
@@ -223,6 +230,23 @@ const Page = () => {
                       aria-label="Toggle Active Status"
                     />
                   </div>
+
+                  <CustomTextField
+                    name="timerCountdownSection.dateTime"
+                    label="Date & Time"
+                    type="datetime-local"
+                    value={
+                      (cData as IMonthlyConfig)?.timerCountdownSection?.dateTime
+                        ? formatDateTimeLocal(
+                            new Date(
+                              (cData as IMonthlyConfig)?.timerCountdownSection
+                                ?.dateTime || ''
+                            )
+                          )
+                        : ''
+                    }
+                    onChange={handleInputChange}
+                  />
                   {(cData as IMonthlyConfig)?.timerCountdownSection
                     ?.buttonActive && (
                     <CustomTextField

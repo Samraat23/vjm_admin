@@ -12,6 +12,7 @@ import { cloneDeep } from 'lodash';
 export type IMonthlyConfig = BaseModel & {
   timerCountdownSection?: {
     active?: boolean;
+    dateTime?: string;
     buttonActive?: boolean;
     title?: {
       en?: string;
