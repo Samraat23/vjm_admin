@@ -83,7 +83,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/event-speaking?eventId=${data._id}`
+                `/dashboard/events/monthly/event-speaking?subEventId=${data._id}&eventId=${eventId}`
               )
             }
           >
@@ -92,7 +92,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/event-sub-gallery?eventId=${data._id}`
+                `/dashboard/events/monthly/event-sub-gallery?subEventId=${data._id}&eventId=${eventId}`
               )
             }
           >

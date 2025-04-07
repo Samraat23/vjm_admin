@@ -15,10 +15,10 @@ import { useState } from 'react';
 
 interface CellActionProps {
   data: IEventSubGallery;
-  eventId: any;
+  subEventId: any;
 }
 
-export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
+export const CellAction: React.FC<CellActionProps> = ({ data, subEventId }) => {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -47,7 +47,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/event-sub-gallery/edit?id=${data._id}&eventId=${eventId}`
+                `/dashboard/events/monthly/event-sub-gallery/edit?id=${data._id}&subEventId=${subEventId}`
               )
             }
           >
