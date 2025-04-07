@@ -228,6 +228,26 @@ export default function ListForm() {
                               value={(eData as IMonthlySubEvent)?.link || ''}
                               onChange={handleInputChange}
                             />
+                            <CustomTextField
+                              name="videoLink"
+                              // control={form.control}
+                              label="Video Link"
+                              placeholder="Enter your sub event/program Video Link"
+                              value={
+                                (eData as IMonthlySubEvent)?.videoLink || ''
+                              }
+                              onChange={handleInputChange}
+                            />
+                            <CustomTextField
+                              name="locationLink"
+                              // control={form.control}
+                              label="Location Link"
+                              placeholder="Enter your sub event/program Location Link"
+                              value={
+                                (eData as IMonthlySubEvent)?.locationLink || ''
+                              }
+                              onChange={handleInputChange}
+                            />
                             <div className="grid grid-cols-2 gap-4">
                               <div className="grid-cols-1">
                                 <CustomTextField

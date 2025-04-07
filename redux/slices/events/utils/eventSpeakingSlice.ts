@@ -76,12 +76,12 @@ export const addEditEventSpeakingList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/caeer-events/create', {
+        response = await fetchApi('/event-schedule/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/caeer-events/update/${entityId}`, {
+        response = await fetchApi(`/event-schedule/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -124,7 +124,7 @@ export const fetchEventSpeakingList = createAsyncThunk<
       dispatch(fetchEventSpeakingListStart());
 
       const response = await fetchApi(
-        `/speaking-evnts/all?page=${page || 1}&limit=${pageSize || 5}&field=${
+        `/event-schedule/all?page=${page || 1}&limit=${pageSize || 5}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -164,7 +164,7 @@ export const fetchSingleEventSpeakingList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleEventSpeakingListStart());
-      const response = await fetchApi(`/speaking-events/get/${entityId}`, {
+      const response = await fetchApi(`/event-schedule/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {

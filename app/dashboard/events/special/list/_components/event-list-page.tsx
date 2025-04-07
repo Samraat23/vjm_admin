@@ -11,20 +11,15 @@ import { useSearchParams } from 'next/navigation';
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
-import {
-  fetchWisdomCategoryList,
-  fetchWisdomPodcastEpisodeList,
-  IWisdomPodcastEpisode,
-  setWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
+
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';
 import {
-  fetchMonthlyEventList,
-  IMonthlyEvent,
-  setMonthyEventListData
-} from '@/redux/slices/events/monthly/monthyEventSlice';
+  fetchSpecialEventList,
+  ISpecialEvent,
+  setSpecialEventListData
+} from '@/redux/slices/events/special/specialEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -45,20 +40,20 @@ export default function EventListPage({
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
 
   const {
-    monthlyEventList: {
-      loading: monthlyEventLoading,
-      data: monthlyEventsData = [],
+    specialEventList: {
+      loading: specialEventLoading,
+      data: specialEventsData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.monthlyEvents);
+  } = useAppSelector((state) => state.specialEvents);
 
   useEffect(() => {
-    dispatch(fetchMonthlyEventList({ page, pageSize }));
-    dispatch(setMonthyEventListData(null));
+    dispatch(fetchSpecialEventList({ page, pageSize }));
+    dispatch(setSpecialEventListData(null));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const monthlyEventList: IMonthlyEvent[] = monthlyEventsData;
+  const specialEventList: ISpecialEvent[] = specialEventsData;
 
   const handleSearch = () => {
     if (!keyword || !field) {
@@ -66,12 +61,12 @@ export default function EventListPage({
         'Both Keyword and Field is required to Search with Keyword'
       );
     }
-    dispatch(fetchMonthlyEventList({ page, pageSize, keyword, field, active }));
+    dispatch(fetchSpecialEventList({ page, pageSize, keyword, field, active }));
   };
 
   const handleExport = async () => {
     dispatch(
-      fetchMonthlyEventList({
+      fetchSpecialEventList({
         page,
         pageSize,
         keyword,
@@ -83,14 +78,14 @@ export default function EventListPage({
       if (response?.error) {
         toast.error("Can't Export The Data Something Went Wrong");
       }
-      const allMonthlyEventList = response.payload?.monthlyEventList;
+      const allSpecialEventList = response.payload?.specialEventList;
       const fileType =
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
       const fileExtension = '.xlsx';
-      const fileName = 'monthly_events_lists';
+      const fileName = 'special_events_lists';
 
       const ws = XLSX.utils.json_to_sheet(
-        allMonthlyEventList?.map((row: any) => {
+        allSpecialEventList?.map((row: any) => {
           const id = row?._id || 'N/A';
           const active = row?.active || 'false';
           const createdAt = row?.createdAt
@@ -159,7 +154,7 @@ export default function EventListPage({
               </Button>
               {empPermissions.permission.add ? (
                 <Link
-                  href={'/dashboard/events/monthly/list/add'}
+                  href={'/dashboard/events/special/list/add'}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New
@@ -171,7 +166,7 @@ export default function EventListPage({
           </div>
           <Separator />
           <EventListTable
-            data={monthlyEventList}
+            data={specialEventList}
             totalData={totalCount}
             handleSearch={handleSearch}
           />
