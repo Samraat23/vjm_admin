@@ -25,9 +25,10 @@ import {
   addEditEventCalendarList,
   fetchEventCalendarList,
   fetchSingleEventCalendarList,
-  IEventCalendar,
+  ICalendar,
   updateEventCalendarListData
-} from '@/redux/slices/events/utils/calendarSlice';
+} from '@/redux/slices/calendar/calendarSlice';
+import CustomTextEditor from '@/utils/CustomTextEditor';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -45,13 +46,7 @@ export default function ListForm() {
   } = useAppSelector((state) => state.eventCalendar);
 
   console.log('The Data value is:', wData);
-  // const {
-  //   tagListState: {
-  //     loading: tagListLoading,
-  //     data: tagsList = []
-  //     // pagination: { totalCount }
-  //   }
-  // } = useAppSelector((state) => state.tags);
+
   const [bannerImage, setBannerImage] = React.useState<File | null>(null);
 
   const contentSubType = ['audio', 'video'];
@@ -114,14 +109,14 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IEventCalendar)[] = ['name'];
+    const requiredFields: (keyof ICalendar)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IEventCalendar)?.[field]
+      (field) => !(wData as ICalendar)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IEventCalendar]?: string } = {
+      const fieldLabels: { [key in keyof ICalendar]?: string } = {
         name: 'name'
       };
 
@@ -138,9 +133,7 @@ export default function ListForm() {
       dispatch(addEditEventCalendarList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push(
-              `/dashboard/events/monthly/calendar?eventId=${eventId}`
-            );
+            router.push(`/dashboard/calendar`);
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -162,7 +155,7 @@ export default function ListForm() {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Monthly Event Calendar List
+            Calendar Form
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -177,8 +170,8 @@ export default function ListForm() {
                 // control={form.control}
                 label="Name"
                 required={true}
-                placeholder="Enter your monthly event name"
-                value={(wData as IEventCalendar)?.name}
+                placeholder="Enter your Calendar Name"
+                value={(wData as ICalendar)?.name}
                 onChange={handleInputChange}
               />
               <div className="grid grid-cols-2 gap-4">
@@ -188,12 +181,10 @@ export default function ListForm() {
                     label="Event Start Date & Time"
                     type="datetime-local"
                     value={
-                      (wData as IEventCalendar)?.startDateTime
-                        ? new Date(
-                            (wData as IEventCalendar)?.startDateTime || ''
-                          )
+                      (wData as ICalendar)?.startDateTime
+                        ? new Date((wData as ICalendar)?.startDateTime || '')
                             .toISOString()
-                            .slice(0, 16) // Ensures correct format YYYY-MM-DDTHH:MM
+                            .slice(0, 16)
                         : ''
                     }
                     onChange={handleInputChange}
@@ -206,8 +197,8 @@ export default function ListForm() {
                     label="Event End Date"
                     type="datetime-local"
                     value={
-                      (wData as IEventCalendar)?.endDateTime
-                        ? new Date((wData as IEventCalendar)?.endDateTime || '')
+                      (wData as ICalendar)?.endDateTime
+                        ? new Date((wData as ICalendar)?.endDateTime || '')
                             .toISOString()
                             .slice(0, 16)
                         : ''
@@ -237,23 +228,27 @@ export default function ListForm() {
                     <CustomTextField
                       name="content.title.en"
                       // control={form.control}
-                      label="Enter Calendar Event Name"
-                      placeholder="Enter Calendar Event Name"
-                      value={
-                        (wData as IEventCalendar)?.content?.title?.en || ''
-                      }
+                      label="Calendar Event Title English"
+                      placeholder="Calendar Event Title English"
+                      value={(wData as ICalendar)?.content?.title?.en || ''}
                       onChange={handleInputChange}
                     />
-                    <CustomTextField
+                    <CustomTextEditor
                       name="content.shortDescription.en"
-                      // control={form.control}
-                      label="Enter Calendar Event Short Description"
-                      placeholder="Enter Event Calendar Short Description"
+                      label="Calendar Event Short Description English"
                       value={
-                        (wData as IEventCalendar)?.content?.shortDescription
-                          ?.en || ''
+                        (wData as ICalendar)?.content?.shortDescription?.en ||
+                        ''
                       }
-                      onChange={handleInputChange}
+                      onChange={(value: string) =>
+                        handleInputChange({
+                          target: {
+                            name: 'content.shortDescription.en',
+                            value: value,
+                            type: 'text'
+                          }
+                        } as React.ChangeEvent<HTMLInputElement>)
+                      }
                     />
                   </div>
                 </TabsContent>
@@ -263,23 +258,27 @@ export default function ListForm() {
                     <CustomTextField
                       name="content.title.hi"
                       // control={form.control}
-                      label="Event Calendar Event Name"
-                      placeholder="Enter Calendar Event Name"
-                      value={
-                        (wData as IEventCalendar)?.content?.title?.hi || ''
-                      }
+                      label="Calendar Event Title Hindi"
+                      placeholder="Calendar Event Title Hindi"
+                      value={(wData as ICalendar)?.content?.title?.hi || ''}
                       onChange={handleInputChange}
                     />
-                    <CustomTextField
+                    <CustomTextEditor
                       name="content.shortDescription.hi"
-                      // control={form.control}
-                      label="Event Calendar Short Description"
-                      placeholder="Enter Event Calendar Short Description"
+                      label="Calendar Event Short Description Hindi"
                       value={
-                        (wData as IEventCalendar)?.content?.shortDescription
-                          ?.hi || ''
+                        (wData as ICalendar)?.content?.shortDescription?.hi ||
+                        ''
                       }
-                      onChange={handleInputChange}
+                      onChange={(value: string) =>
+                        handleInputChange({
+                          target: {
+                            name: 'content.shortDescription.hi',
+                            value: value,
+                            type: 'text'
+                          }
+                        } as React.ChangeEvent<HTMLInputElement>)
+                      }
                     />
                   </div>
                 </TabsContent>

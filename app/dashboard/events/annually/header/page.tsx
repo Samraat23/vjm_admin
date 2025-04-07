@@ -11,14 +11,12 @@ type PageProps = {
 };
 
 export const metadata = {
-  title: 'Dashboard : Monthly Event Calendar List'
+  title: 'Dashboard : Header Event FAQ List'
 };
 
 export default async function Page({ searchParams }: PageProps) {
-  console.log('The Hero Slider Search Params Value is:', searchParams);
-
-  const eventId = searchParams?.eventId;
   searchParamsCache.parse(searchParams);
+  const eventId = searchParams?.eventId;
   const moduleId = `677f75d96ced725ddacb85d0`;
   const currentEmp = await getCurrentEmployee();
   if (!currentEmp) {
@@ -32,9 +30,9 @@ export default async function Page({ searchParams }: PageProps) {
   }
   return (
     <EventListPage
+      eventId={eventId}
       currentEmp={currentEmp}
       empPermissions={currentModulePermission}
-      eventId={eventId}
     />
   );
 }

@@ -12,7 +12,6 @@ import { Form, FormItem, FormLabel } from '@/components/ui/form';
 import slugify from 'slugify';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
@@ -95,7 +94,6 @@ export default function ListForm() {
         name: 'Name',
         slug: 'Slug'
       };
-
       const missingFieldLabels = missingFields.map(
         (field) => fieldLabels[field] || field
       );
@@ -239,7 +237,6 @@ export default function ListForm() {
                                 />
                               </div>
                             </div>
-
                             <CustomTextField
                               name="metaTitle"
                               // control={form.control}
