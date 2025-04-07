@@ -19,17 +19,17 @@ import {
   useListTableFilters
 } from './use-lists-table-filters';
 import {
-  addEditMonthlyEventList,
-  IMonthlyEvent,
-  updateMonthlyEventListData
-} from '@/redux/slices/events/monthly/monthyEventSlice';
+  addEditSpecialEventList,
+  ISpecialEvent,
+  updateSpecialEventListData
+} from '@/redux/slices/events/special/specialEventSlice';
 
 export default function EventListTable({
   data,
   totalData,
   handleSearch
 }: {
-  data: IMonthlyEvent[];
+  data: ISpecialEvent[];
   totalData: number;
   handleSearch: any;
 }) {
@@ -46,7 +46,7 @@ export default function EventListTable({
     setSearchQuery
   } = useListTableFilters();
 
-  const columns: ColumnDef<IMonthlyEvent>[] = [
+  const columns: ColumnDef<ISpecialEvent>[] = [
     // {
     //     id: 'select',
     //     header: ({ table }) => (
@@ -97,9 +97,9 @@ export default function EventListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateMonthlyEventListData(updatedData));
+            dispatch(updateSpecialEventListData(updatedData));
             const result = await dispatch(
-              addEditMonthlyEventList(row.original._id || null)
+              addEditSpecialEventList(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {

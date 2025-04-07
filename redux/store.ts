@@ -50,6 +50,7 @@ import eventScheduleReducer from './slices/events/utils/eventScheduleSlice';
 import eventSpeakingReducer from './slices/events/utils/eventSpeakingSlice';
 import eventSubGalleryReducer from './slices/events/utils/eventSubGallerySlice';
 import annuallyEventReducer from './slices/events/annually/utils/annuallyEventSlice';
+import specialEventReducer from './slices/events/special/specialEventSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -107,7 +108,8 @@ export const makeStore = () => {
       monthlySubEvents: monthlySubEventReducer,
       eventSchedule: eventScheduleReducer,
       eventSpeaking: eventSpeakingReducer,
-      eventSubGallery: eventSubGalleryReducer
+      eventSubGallery: eventSubGalleryReducer,
+      specialEvents: specialEventReducer
     }
   });
 };
