@@ -52,6 +52,8 @@ import eventSubGalleryReducer from './slices/events/utils/eventSubGallerySlice';
 import annuallyEventReducer from './slices/events/annually/utils/annuallyEventSlice';
 import specialEventReducer from './slices/events/special/specialEventSlice';
 import headerEventReducer from './slices/events/annually/utils/headerEventSlice';
+import homeSliderEventReducer from './slices/events/special/utils/eventSliderSlice';
+import homeAboutEventReducer from './slices/events/special/utils/eventAboutSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -111,7 +113,9 @@ export const makeStore = () => {
       specialEvents: specialEventReducer,
 
       annuallyEvents: annuallyEventReducer,
-      headerEvents: headerEventReducer
+      headerEvents: headerEventReducer,
+      homeSliderEvents: homeSliderEventReducer,
+      specialAboutEvents: homeAboutEventReducer
     }
   });
 };
