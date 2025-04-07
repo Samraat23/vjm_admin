@@ -54,7 +54,7 @@ export const addEditEventSubGalleryList = createAsyncThunk<
       if (!data) {
         return rejectWithValue('Please Provide Details');
       }
-      console.log('cloneDeep data', data);
+
       const clonedData = cloneDeep(data);
 
       if (clonedData.value && clonedData.type === 'image') {
@@ -73,7 +73,6 @@ export const addEditEventSubGalleryList = createAsyncThunk<
         type: clonedData.type
       };
 
-      console.log('cloneDeep data 3', reqData);
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
           formData.append(key, value as string | Blob);

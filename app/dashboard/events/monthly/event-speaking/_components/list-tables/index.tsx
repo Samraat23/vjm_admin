@@ -27,11 +27,13 @@ import {
 export default function EventListTable({
   data,
   totalData,
-  subEventId
+  subEventId,
+  eventId
 }: {
   data: IEventSpeaking[];
   totalData: number;
   subEventId: any;
+  eventId: any;
 }) {
   const dispatch = useAppDispatch();
   const {
@@ -108,7 +110,11 @@ export default function EventListTable({
       header: 'ACTIONS',
       id: 'actions',
       cell: ({ row }) => (
-        <CellAction data={row.original} subEventId={subEventId} />
+        <CellAction
+          data={row.original}
+          eventId={eventId}
+          subEventId={subEventId}
+        />
       )
     }
   ];

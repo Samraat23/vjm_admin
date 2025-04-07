@@ -16,9 +16,14 @@ import { useState } from 'react';
 interface CellActionProps {
   data: IEventSpeaking;
   subEventId: any;
+  eventId: any;
 }
 
-export const CellAction: React.FC<CellActionProps> = ({ data, subEventId }) => {
+export const CellAction: React.FC<CellActionProps> = ({
+  data,
+  eventId,
+  subEventId
+}) => {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -47,7 +52,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, subEventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/event-speaking/edit?id=${data._id}&subEventId=${subEventId}`
+                `/dashboard/events/monthly/event-speaking/edit?id=${data._id}&subEventId=${subEventId}&eventId${eventId}`
               )
             }
           >

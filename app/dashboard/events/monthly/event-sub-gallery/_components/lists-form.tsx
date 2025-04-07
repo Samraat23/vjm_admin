@@ -60,7 +60,6 @@ export default function ListForm() {
 
   const handleDropdownChange = (e: any) => {
     const { name, value } = e;
-    console.log('namenmsckhas', name, value);
     dispatch(updateEventSubGalleryListData({ [name]: value }));
   };
 
@@ -168,14 +167,16 @@ export default function ListForm() {
                   { value: 'video', label: 'Video' }
                 ]}
                 onChange={handleDropdownChange}
+                value={(eData as IEventSubGallery)?.type || ''}
               />
-              {(eData as IEventSubGallery)?.type === 'image' ? (
+              {(eData as IEventSubGallery)?.type === 'image' && (
                 <FormItem className="space-y-3">
-                  <FormLabel> Image</FormLabel>
+                  <FormLabel>Image</FormLabel>
                   <FileUploader
                     value={galleryImage ? [galleryImage] : []}
                     onValueChange={(newFiles: any) => {
-                      setGalleryImage(newFiles[0] || null);
+                      const file = newFiles?.[0] || null;
+                      setGalleryImage(file);
                       handleInputChange({
                         target: {
                           name: 'value',
@@ -185,7 +186,7 @@ export default function ListForm() {
                       });
                     }}
                     accept={{ 'image/*': [] }}
-                    maxSize={1024 * 1024 * 2}
+                    maxSize={1024 * 1024 * 2} // 2 MB
                   />
                   {typeof (eData as IEventSubGallery)?.value === 'string' && (
                     <div className="max-h-48 space-y-4">
@@ -195,7 +196,9 @@ export default function ListForm() {
                     </div>
                   )}
                 </FormItem>
-              ) : (
+              )}
+
+              {(eData as IEventSubGallery)?.type === 'video' && (
                 <CustomTextField
                   name="value"
                   label="Video Link"

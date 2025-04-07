@@ -32,7 +32,6 @@ export default function EventListPage({
   eventId,
   subEventId
 }: TEmployeeListingPage) {
-  console.log('The Event Id Value is:', subEventId);
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
 
@@ -99,6 +98,7 @@ export default function EventListPage({
             data={eventSubGalleryList}
             totalData={totalCount}
             subEventId={subEventId}
+            eventId={eventId}
           />
         </div>
       </PageContainer>

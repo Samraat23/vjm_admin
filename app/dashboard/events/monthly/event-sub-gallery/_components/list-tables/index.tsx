@@ -27,11 +27,13 @@ import {
 export default function EventListTable({
   data,
   totalData,
-  subEventId
+  subEventId,
+  eventId
 }: {
   data: IEventSubGallery[];
   totalData: number;
   subEventId: any;
+  eventId: any;
 }) {
   const dispatch = useAppDispatch();
   const {

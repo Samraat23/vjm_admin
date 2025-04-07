@@ -99,6 +99,7 @@ export default function EventListPage({
             data={eventSpeakingList}
             totalData={totalCount}
             subEventId={subEventId}
+            eventId={eventId}
           />
         </div>
       </PageContainer>
