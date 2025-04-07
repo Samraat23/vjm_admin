@@ -35,6 +35,7 @@ import {
   updateMonthlySubEventListData
 } from '@/redux/slices/events/monthly/monthlySubEventSlice';
 import { Loader2 } from 'lucide-react';
+import CustomTextEditor from '@/utils/CustomTextEditor';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -73,6 +74,8 @@ export default function ListForm() {
   }, [eventId]);
 
   const form = useForm();
+
+  console.log('The eData value is:', eData as IMonthlySubEvent);
 
   useEffect(() => {
     if (entityId) {
@@ -129,7 +132,9 @@ export default function ListForm() {
       dispatch(addEditMonthlySubEventList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push('/dashboard/events/monthly/sub-events-list');
+            router.push(
+              `/dashboard/events/monthly/sub-events-list?eventId=${eventId}`
+            );
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -385,6 +390,24 @@ export default function ListForm() {
                                     }
                                     onChange={handleInputChange}
                                   />
+
+                                  <CustomTextEditor
+                                    name="content.about.en"
+                                    label="Sub Event About English"
+                                    value={
+                                      (eData as IMonthlySubEvent)?.content
+                                        ?.about?.en || ''
+                                    }
+                                    onChange={(value) =>
+                                      handleInputChange({
+                                        target: {
+                                          name: 'content.about.en',
+                                          type: 'text',
+                                          value: value
+                                        }
+                                      })
+                                    }
+                                  />
                                 </>
                               </TabsContent>
                               <TabsContent value="Hindi">
@@ -428,6 +451,23 @@ export default function ListForm() {
                                         ?.hi || ''
                                     }
                                     onChange={handleInputChange}
+                                  />
+                                  <CustomTextEditor
+                                    name="content.about.hi"
+                                    label="Sub Event About Hindi"
+                                    value={
+                                      (eData as IMonthlySubEvent)?.content
+                                        ?.about?.hi || ''
+                                    }
+                                    onChange={(value) =>
+                                      handleInputChange({
+                                        target: {
+                                          name: 'content.about.hi',
+                                          type: 'text',
+                                          value: value
+                                        }
+                                      })
+                                    }
                                   />
                                 </>
                               </TabsContent>
