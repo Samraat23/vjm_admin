@@ -26,8 +26,9 @@ export type IEventAbout = BaseModel & {
     en?: string;
     hi?: string;
   };
-
-  time?: string;
+  imageAlignment?: string;
+  isCenterAligned?: string;
+  position?: string;
 };
 
 const initialState = {
@@ -81,7 +82,9 @@ export const addEditEventAboutList = createAsyncThunk<
           : undefined,
         subTitle: data.subTitle ? JSON.stringify(data.subTitle) : undefined,
         quotes: data.quotes ? JSON.stringify(data.quotes) : undefined,
-        time: data.time
+        imageAlignment: data.imageAlignment,
+        isCenterAligned: data.isCenterAligned,
+        position: data.position
       };
 
       Object.entries(reqData).forEach(([key, value]) => {

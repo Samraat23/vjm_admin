@@ -30,6 +30,7 @@ import {
   IEventAbout,
   updateAboutEventListData
 } from '@/redux/slices/events/special/utils/eventAboutSlice';
+import CustomDropdown from '@/utils/CustomDropdown';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -47,6 +48,7 @@ export default function ListForm() {
   console.log('The wData value is:', wData);
 
   const [sideImage, setSideImage] = React.useState<File | null>(null);
+  const [isCentered, setisCentered] = React.useState<boolean>(false);
 
   const form = useForm();
 
@@ -113,6 +115,16 @@ export default function ListForm() {
     } catch (error) {
       toast.error('Something Went Wrong');
     }
+  };
+
+  const handleDropdownChange = (e: { name: string; value: string }) => {
+    const { name, value } = e;
+
+    if (name === 'imageAlignment') {
+      setisCentered(value === 'center');
+    }
+
+    dispatch(updateAboutEventListData({ [name]: value }));
   };
 
   return (
@@ -191,6 +203,32 @@ export default function ListForm() {
                             )}
                           </>
                         </FormItem>
+                        <CustomDropdown
+                          label="Image Alignment"
+                          name="imageAlignment"
+                          defaultValue="right"
+                          data={[
+                            { name: 'Left', _id: 'left' },
+                            { name: 'Center', _id: 'center' },
+                            { name: 'Right', _id: 'right' }
+                          ]}
+                          value={(wData as IEventAbout)?.imageAlignment || ''}
+                          onChange={handleDropdownChange}
+                        />
+
+                        {isCentered && (
+                          <CustomDropdown
+                            label="Image Position"
+                            name="position"
+                            defaultValue="top"
+                            data={[
+                              { name: 'Top', _id: 'top' },
+                              { name: 'Bottom', _id: 'bottom' }
+                            ]}
+                            value={(wData as IEventAbout)?.position || ''}
+                            onChange={handleDropdownChange}
+                          />
+                        )}
 
                         <Tabs defaultValue="English" className="mt-4 w-full">
                           <TabsList className="flex w-full space-x-2 p-0">
