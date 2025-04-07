@@ -67,7 +67,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/annually/slider?eventId=${data._id}`
+                `/dashboard/events/annually/header?eventId=${data._id}`
               )
             }
           >
@@ -99,55 +99,12 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
               )
             }
           >
-            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Sub Events
+            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Overview
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() =>
               router.push(
                 `/dashboard/events/annually/common-sub-events?eventId=${data._id}`
-              )
-            }
-          >
-            <MailOpen className="mr-2 h-4 w-4" /> General & Common Events
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(`/dashboard/events/annually/faq?eventId=${data._id}`)
-            }
-          >
-            <FileQuestion className="mr-2 h-4 w-4" /> FAQ's
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/annually/testimonial?eventId=${data._id}`
-              )
-            }
-          >
-            <View className="mr-2 h-4 w-4" /> Testimonial
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/annually/social-impact?eventId=${data._id}`
-              )
-            }
-          >
-            <SeparatorVertical className="mr-2 h-4 w-4" /> Social Impact
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/annually/gallery?eventId=${data._id}`
-              )
-            }
-          >
-            <GalleryHorizontal className="mr-2 h-4 w-4" /> Gallery
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/annually/config?eventId=${data._id}`
               )
             }
           >
