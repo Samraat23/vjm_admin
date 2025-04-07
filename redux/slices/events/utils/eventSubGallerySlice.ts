@@ -9,9 +9,8 @@ import { cloneDeep } from 'lodash';
 export type IEventSubGallery = BaseModel & {
   name?: string;
   type?: string;
-  value?: string;
+  value?: File | string;
   sequence?: number;
-  galleryImage?: string;
   eventId?: string;
   subEventId?: string;
   active?: string;
@@ -57,9 +56,11 @@ export const addEditEventSubGalleryList = createAsyncThunk<
 
       const clonedData = cloneDeep(data);
 
-      if (clonedData.value && clonedData.type === 'image') {
-        const updatedUrl = await uploadAWSFile(clonedData.value);
-        clonedData.value = updatedUrl;
+      if (clonedData?.value) {
+        if (clonedData.type === 'image' && clonedData.value instanceof File) {
+          const uploadedUrl = await uploadAWSFile(clonedData.value);
+          clonedData.value = uploadedUrl;
+        }
       }
 
       const formData = new FormData();
