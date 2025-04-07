@@ -4,12 +4,11 @@ import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
-export type IEventCalendar = BaseModel & {
+export type ICalendar = BaseModel & {
   name?: string;
   sequence?: number;
   startDateTime?: string;
   endDateTime?: string;
-  eventId?: string;
   content?: {
     title: {
       en?: string;
@@ -33,12 +32,12 @@ const initialState = {
       pageSize: 10,
       totalCount: 0
     }
-  } as PaginationState<IEventCalendar[]>,
+  } as PaginationState<ICalendar[]>,
   singleEventCalendarState: {
     data: null,
     loading: null,
     error: null
-  } as BaseState<IEventCalendar | null>
+  } as BaseState<ICalendar | null>
 };
 
 export const addEditEventCalendarList = createAsyncThunk<
@@ -64,7 +63,6 @@ export const addEditEventCalendarList = createAsyncThunk<
       const formData = new FormData();
       const reqData: any = {
         name: data.name,
-        eventId: data.eventId,
         sequence: data.sequence,
         active: data.active,
         startDateTime: data.startDateTime,

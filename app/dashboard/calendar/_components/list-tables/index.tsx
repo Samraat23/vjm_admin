@@ -19,19 +19,17 @@ import {
   useListTableFilters
 } from './use-lists-table-filters';
 import {
-  IEventCalendar,
+  ICalendar,
   updateEventCalendarListData,
   addEditEventCalendarList
-} from '@/redux/slices/events/utils/calendarSlice';
+} from '@/redux/slices/calendar/calendarSlice';
 
 export default function EventListTable({
   data,
-  totalData,
-  eventId
+  totalData
 }: {
-  data: IEventCalendar[];
+  data: ICalendar[];
   totalData: number;
-  eventId: any;
 }) {
   const dispatch = useAppDispatch();
   const {
@@ -46,45 +44,74 @@ export default function EventListTable({
     setSearchQuery
   } = useListTableFilters();
 
-  const columns: ColumnDef<IEventCalendar>[] = [
-    // {
-    //     id: 'select',
-    //     header: ({ table }) => (
-    //         <Checkbox
-    //             checked={table.getIsAllPageRowsSelected()}
-    //             onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-    //             aria-label="Select all"
-    //         />
-    //     ),
-    //     cell: ({ row }) => (
-    //         <Checkbox
-    //             checked={row.getIsSelected()}
-    //             onCheckedChange={(value) => row.toggleSelected(!!value)}
-    //             aria-label="Select row"
-    //         />
-    //     ),
-    //     enableSorting: false,
-    //     enableHiding: false
-    // },
+  const columns: ColumnDef<ICalendar>[] = [
     {
       accessorKey: 'name',
       header: 'Name',
       size: 500,
       maxSize: 700
     },
-
-    {
-      accessorKey: 'shortDescription',
-      header: 'Short Description',
-      size: 300
-    },
     {
       accessorKey: 'startDateTime',
-      header: 'Start Date Time'
+      header: () => (
+        <div className="flex flex-col">
+          <span className="font-medium">Start Date</span>
+          <span className="text-sm text-muted-foreground">Start Time</span>
+        </div>
+      ),
+      cell: ({ row }) => {
+        const dateTime = new Date(row.getValue('startDateTime'));
+        const date = dateTime.toISOString().split('T')[0];
+
+        // Format time with AM/PM
+        let hours = dateTime.getHours();
+        const minutes = dateTime.getMinutes().toString().padStart(2, '0');
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+
+        // Convert 24-hour to 12-hour format
+        hours = hours % 12;
+        hours = hours ? hours : 12;
+
+        return (
+          <div className="flex flex-col">
+            <span className="font-medium">{date}</span>
+            <span className="text-sm text-muted-foreground">
+              {hours}:{minutes} {ampm}
+            </span>
+          </div>
+        );
+      }
     },
     {
       accessorKey: 'endDateTime',
-      header: 'End Date Time'
+      header: () => (
+        <div className="flex flex-col">
+          <span className="font-medium">End Date</span>
+          <span className="text-sm text-muted-foreground">End Time</span>
+        </div>
+      ),
+      cell: ({ row }) => {
+        const dateTime = new Date(row.getValue('endDateTime'));
+        const date = dateTime.toISOString().split('T')[0];
+
+        // Format time with AM/PM
+        let hours = dateTime.getHours();
+        const minutes = dateTime.getMinutes().toString().padStart(2, '0');
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+
+        // Convert 24-hour to 12-hour format
+        hours = hours % 12;
+        hours = hours ? hours : 12;
+
+        return (
+          <div className="flex flex-col">
+            <span className="font-medium">{date}</span>
+            <span className="text-sm text-muted-foreground">
+              {hours}:{minutes} {ampm}
+            </span>
+          </div>
+        );
+      }
     },
     {
       accessorKey: 'active',
@@ -116,7 +143,7 @@ export default function EventListTable({
     {
       header: 'ACTIONS',
       id: 'actions',
-      cell: ({ row }) => <CellAction data={row.original} eventId={eventId} />
+      cell: ({ row }) => <CellAction data={row.original} />
     }
   ];
 

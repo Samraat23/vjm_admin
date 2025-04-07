@@ -222,6 +222,13 @@ export const navItems: NavItem[] = [
     ]
   },
   {
+    title: 'Calendar',
+    url: '/dashboard/calendar',
+    icon: 'events',
+    isActive: false,
+    items: []
+  },
+  {
     title: `Event`,
     url: `#`,
     icon: 'sun',

@@ -23,12 +23,14 @@ type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
   empPermissions: TCurrentEmployeePermission;
   subEventId: any;
+  eventId: any;
 };
 
 export default function EventListPage({
   currentEmp,
   empPermissions,
-  subEventId
+  subEventId,
+  eventId
 }: TEmployeeListingPage) {
   console.log('The Event Id Value is:', subEventId);
   const dispatch = useAppDispatch();
@@ -52,7 +54,7 @@ export default function EventListPage({
   console.log('The Data value is:', data);
 
   useEffect(() => {
-    dispatch(fetchSliderSubEventList({ page, pageSize }));
+    dispatch(fetchSliderSubEventList({ page, pageSize, subEventId }));
     dispatch(setSliderSubEventListData(null));
     dispatch(fetchSingleMonthlySubEventList(subEventId));
   }, [page, pageSize]);
@@ -78,13 +80,13 @@ export default function EventListPage({
         <div className="space-y-4">
           <div className="flex items-start justify-between">
             <Heading
-              title={`${data?.name} Slider (${totalCount})`}
+              title={`${data?.name} Sub Slider (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/monthly/sub-events-slider/add?subEventId=${subEventId}`}
+                  href={`/dashboard/events/monthly/sub-events-slider/add?subEventId=${subEventId}&eventId=${data?.eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New

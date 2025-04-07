@@ -11,13 +11,6 @@ import { useSearchParams } from 'next/navigation';
 import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
-import {
-  fetchSingleWisdomPodcastEpisodeList,
-  fetchWisdomCategoryList,
-  fetchWisdomPodcastEpisodeList,
-  IWisdomPodcastEpisode,
-  setWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';
@@ -25,6 +18,11 @@ import {
   fetchSingleMonthlyEventList,
   IMonthlyEvent
 } from '@/redux/slices/events/monthly/monthyEventSlice';
+import {
+  fetchMonthlySubEventList,
+  IMonthlySubEvent,
+  setMonthySubEventListData
+} from '@/redux/slices/events/monthly/monthlySubEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -45,21 +43,21 @@ export default function EventListPage({
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
 
   const {
-    wisdomPodcastEpisodeList: {
-      loading: wisdomPodcastEpisodeLoading,
-      data: wisdomPodcastEpisodeData = [],
+    monthlySubEventList: {
+      loading: monthlySubEventListLoading,
+      data: monthlySubEventListData = [],
       pagination: { totalCount }
     },
-    singleWisdomPodcastEpisode: { data: podcastData }
-  } = useAppSelector((state) => state.wisdom);
+    singleMonthlySubEventState: { data: podcastData }
+  } = useAppSelector((state) => state.monthlySubEvents);
 
   const {
     singleMonthlyEventState: { data }
   } = useAppSelector((state) => state.monthlyEvents);
 
   useEffect(() => {
-    dispatch(fetchWisdomPodcastEpisodeList({ page, pageSize }));
-    dispatch(setWisdomPodcastEpisodeData(null));
+    dispatch(fetchMonthlySubEventList({ page, pageSize, eventId }));
+    dispatch(setMonthySubEventListData(null));
   }, [page, pageSize]);
 
   useEffect(() => {
@@ -67,8 +65,7 @@ export default function EventListPage({
   }, [eventId]);
 
   // You can safely assume `eData` is populated now
-  const wisdomPodcastEpisodeList: IWisdomPodcastEpisode[] =
-    wisdomPodcastEpisodeData;
+  const monthlySubEventListList: IMonthlySubEvent[] = monthlySubEventListData;
 
   console.log('The main event Data  data value is:', data);
 
@@ -89,7 +86,7 @@ export default function EventListPage({
           <div className="flex items-start justify-between">
             <Heading
               title={`${(data as IMonthlyEvent)
-                ?.name} EventList (${totalCount})`}
+                ?.name} Sub Event List (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">
@@ -107,7 +104,7 @@ export default function EventListPage({
           </div>
           <Separator />
           <EventListTable
-            data={wisdomPodcastEpisodeList}
+            data={monthlySubEventListList}
             totalData={totalCount}
             eventId={eventId}
           />
