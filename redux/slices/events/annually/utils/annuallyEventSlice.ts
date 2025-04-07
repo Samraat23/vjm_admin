@@ -183,7 +183,7 @@ export const fetchSingleAnnuallyEventList = createAsyncThunk<
       });
       if (response?.success) {
         dispatch(
-          fetchSingleAnnuallyEventListSuccess(response.annuallyEventData)
+          fetchSingleAnnuallyEventListSuccess(response.AnnuallyEventData)
         );
         return response;
       } else {

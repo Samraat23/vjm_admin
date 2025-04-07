@@ -11,7 +11,7 @@ type PageProps = {
 };
 
 export const metadata = {
-  title: 'Dashboard : Monthly Event FAQ List'
+  title: 'Dashboard : Annually Event FAQ List'
 };
 
 export default async function Page({ searchParams }: PageProps) {
