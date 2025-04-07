@@ -67,28 +67,15 @@ export default function EventListTable({
     //     enableHiding: false
     // },
     {
-      accessorKey: 'name',
-      header: 'Name',
+      accessorKey: 'title.en',
+      header: 'Title',
       size: 500,
       maxSize: 700
     },
     {
-      accessorKey: 'slug',
-      header: 'Slug',
+      accessorKey: 'sequence',
+      header: 'Sequence',
       size: 300
-    },
-    {
-      accessorKey: 'shortDescription',
-      header: 'Short Description',
-      size: 300
-    },
-    {
-      accessorKey: 'metaTitle',
-      header: 'Meta Title'
-    },
-    {
-      accessorKey: 'metaDescription',
-      header: 'Meta Description'
     },
     {
       accessorKey: 'active',

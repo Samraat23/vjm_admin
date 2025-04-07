@@ -27,10 +27,12 @@ import {
 export default function EventListTable({
   data,
   totalData,
+  subEventId,
   eventId
 }: {
   data: IEventSubGallery[];
   totalData: number;
+  subEventId: any;
   eventId: any;
 }) {
   const dispatch = useAppDispatch();
@@ -83,6 +85,7 @@ export default function EventListTable({
       cell: ({ row }) => {
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
+          console.log('The udpatedData value is:', updatedData);
           try {
             dispatch(updateEventSubGalleryListData(updatedData));
             const result = await dispatch(
@@ -107,7 +110,9 @@ export default function EventListTable({
     {
       header: 'ACTIONS',
       id: 'actions',
-      cell: ({ row }) => <CellAction data={row.original} eventId={eventId} />
+      cell: ({ row }) => (
+        <CellAction data={row.original} subEventId={subEventId} />
+      )
     }
   ];
 

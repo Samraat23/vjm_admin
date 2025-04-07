@@ -37,6 +37,7 @@ import CustomReactSelect from '@/utils/CustomReactSelect';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
 import { Loader2 } from 'lucide-react';
+import CustomRadioSelector from '@/utils/CustomRadioSelector';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -95,6 +96,11 @@ export default function ListForm() {
             : value
       })
     );
+  };
+
+  const handleDropdownChange = (e: any) => {
+    const { name, value } = e;
+    dispatch(updateGalleryEventListData({ [name]: value }));
   };
 
   const handleSubmit = () => {
@@ -179,35 +185,56 @@ export default function ListForm() {
                         value={(wData as IEventGallery)?.sequence || ''}
                         onChange={handleInputChange}
                       />
-
-                      <FormItem className="space-y-3">
-                        <FormLabel>Gallery Image</FormLabel>
-                        <FileUploader
-                          value={galleryImage ? [galleryImage] : []}
-                          onValueChange={(newFiles: any) => {
-                            setGalleryImage(newFiles[0] || null);
-                            handleInputChange({
-                              target: {
-                                name: 'galleryImage',
-                                type: 'file',
-                                files: newFiles
-                              }
-                            });
-                          }}
-                          accept={{ 'image/*': [] }}
-                          maxSize={1024 * 1024 * 2}
+                      <CustomRadioSelector
+                        name="type"
+                        control={form.control}
+                        label="Image/Video"
+                        options={[
+                          { value: 'image', label: 'Image' },
+                          { value: 'video', label: 'Video' }
+                        ]}
+                        onChange={handleDropdownChange}
+                        value={(wData as IEventGallery)?.type || ''}
+                      />
+                      {(wData as IEventGallery)?.type === 'image' && (
+                        <FormItem className="space-y-3">
+                          <FormLabel>Gallery Image</FormLabel>
+                          <FileUploader
+                            value={galleryImage ? [galleryImage] : []}
+                            onValueChange={(newFiles: any) => {
+                              setGalleryImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'value',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            accept={{ 'image/*': [] }}
+                            maxSize={1024 * 1024 * 2}
+                          />
+                          {typeof (wData as IEventGallery)?.value ===
+                            'string' && (
+                            <div className="max-h-48 space-y-4">
+                              <FileViewCard
+                                existingImageURL={
+                                  (wData as IEventGallery)?.value || ''
+                                }
+                              />
+                            </div>
+                          )}
+                        </FormItem>
+                      )}
+                      {(wData as IEventGallery)?.type === 'video' && (
+                        <CustomTextField
+                          name="value"
+                          label="Video Link"
+                          placeholder="Enter your Video Link"
+                          value={(wData as IEventGallery)?.value || ''}
+                          onChange={handleInputChange}
                         />
-                        {typeof (wData as IEventGallery)?.galleryImage ===
-                          'string' && (
-                          <div className="max-h-48 space-y-4">
-                            <FileViewCard
-                              existingImageURL={
-                                (wData as IEventGallery)?.galleryImage || ''
-                              }
-                            />
-                          </div>
-                        )}
-                      </FormItem>
+                      )}
                     </div>
                   </CardContent>
                 </Card>

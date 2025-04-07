@@ -2,12 +2,15 @@ import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
+import { uploadAWSFile } from '@/utils/UploadNestedFiles';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { cloneDeep } from 'lodash';
 
 export type IEventSubGallery = BaseModel & {
   name?: string;
+  type?: string;
+  value?: File | string;
   sequence?: number;
-  galleryImage?: string;
   eventId?: string;
   subEventId?: string;
   active?: string;
@@ -51,14 +54,24 @@ export const addEditEventSubGalleryList = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
+      const clonedData = cloneDeep(data);
+
+      if (clonedData?.value) {
+        if (clonedData.type === 'image' && clonedData.value instanceof File) {
+          const uploadedUrl = await uploadAWSFile(clonedData.value);
+          clonedData.value = uploadedUrl;
+        }
+      }
+
       const formData = new FormData();
       const reqData: any = {
-        name: data.name,
-        galleryImage: data.galleryImage,
-        subEventId: data.subEventId,
-        sequence: data.sequence,
-        eventId: data.eventId,
-        active: data.active
+        name: clonedData.name,
+        subEventId: clonedData.subEventId,
+        sequence: clonedData.sequence,
+        eventId: clonedData.eventId,
+        active: clonedData.active,
+        value: clonedData.value,
+        type: clonedData.type
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -69,19 +82,19 @@ export const addEditEventSubGalleryList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/caeer-events/create', {
+        response = await fetchApi('/event-sub-gallery/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/caeer-events/update/${entityId}`, {
+        response = await fetchApi(`/event-sub-gallery/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
       }
       if (response?.success) {
         dispatch(addEditEventSubGalleryListSuccess());
-        dispatch(fetchEventSubGalleryList());
+        dispatch(fetchEventSubGalleryList({ subEventId: data.subEventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -104,6 +117,7 @@ export const fetchEventSubGalleryList = createAsyncThunk<
     keyword?: string;
     field?: string;
     active?: string;
+    subEventId?: string;
     exportData?: boolean;
   } | void,
   { state: RootState }
@@ -111,25 +125,25 @@ export const fetchEventSubGalleryList = createAsyncThunk<
   'subGallery-event/fetchEventUpcomingList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, subEventId } =
         input || {};
 
       dispatch(fetchEventSubGalleryListStart());
 
       const response = await fetchApi(
-        `/subGallery-evnts/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/event-sub-gallery/all/${subEventId}?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
         if (!input?.exportData) {
           dispatch(
             fetchEventSubGalleryListSuccess({
-              data: response.subGalleryList,
-              totalCount: response.totalSubGallerys
+              data: response.monthlyEventSubGalleryList,
+              totalCount: response.totalMonthlyEventSubGallery
             })
           );
         } else {
@@ -157,12 +171,12 @@ export const fetchSingleEventSubGalleryList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleEventSubGalleryListStart());
-      const response = await fetchApi(`/subGallery-events/get/${entityId}`, {
+      const response = await fetchApi(`/event-sub-gallery/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
         dispatch(
-          fetchSingleEventSubGalleryListSuccess(response.subGalleryData)
+          fetchSingleEventSubGalleryListSuccess(response.eventSubGalleryData)
         );
         return response;
       } else {
