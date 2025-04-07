@@ -48,6 +48,10 @@ export type IMonthlyConfig = BaseModel & {
         en?: string;
         hi?: string;
       };
+      eventTime?: {
+        en?: string;
+        hi?: string;
+      };
       buttonLabel?: {
         en?: string;
         hi?: string;

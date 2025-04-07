@@ -37,6 +37,10 @@ export type IMonthlySubEvent = BaseModel & {
       en?: string;
       hi?: string;
     };
+    about?: {
+      en?: string;
+      hi?: string;
+    };
   };
 };
 
