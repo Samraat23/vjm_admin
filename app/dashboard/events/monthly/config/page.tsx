@@ -81,7 +81,11 @@ const Page = () => {
 
   useEffect(() => {
     if (cData as IMonthlyConfig) {
-      setContentItems(cData?.aboutEventMultipleVideoSection?.contentItems);
+      if (!Array.isArray(cData)) {
+        setContentItems(
+          cData?.aboutEventMultipleVideoSection?.contentItems || []
+        );
+      }
     }
   }, [cData]);
 
@@ -505,6 +509,17 @@ const Page = () => {
                             onChange={handleInputChange}
                           />
 
+                          <CustomTextField
+                            name="aboutEventMultipleVideoSection.content.eventTime.en"
+                            label="Event Time (English)"
+                            value={
+                              (cData as IMonthlyConfig)
+                                ?.aboutEventMultipleVideoSection?.content
+                                ?.eventTime?.en || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+
                           {/* Event Location */}
                           <CustomTextField
                             name="aboutEventMultipleVideoSection.content.eventLocation.en"
@@ -574,6 +589,17 @@ const Page = () => {
                               (cData as IMonthlyConfig)
                                 ?.aboutEventMultipleVideoSection?.content
                                 ?.endDate?.hi || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+
+                          <CustomTextField
+                            name="aboutEventMultipleVideoSection.content.eventTime.hi"
+                            label="Event Time (Hindi)"
+                            value={
+                              (cData as IMonthlyConfig)
+                                ?.aboutEventMultipleVideoSection?.content
+                                ?.eventTime?.hi || ''
                             }
                             onChange={handleInputChange}
                           />
