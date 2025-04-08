@@ -56,6 +56,8 @@ import annualFaqReducer from './slices/events/annually/utils/annuallyFaqSlice';
 import homeSliderEventReducer from './slices/events/special/utils/eventSliderSlice';
 import homeAboutEventReducer from './slices/events/special/utils/eventAboutSlice';
 
+import annualOverviewReducer from './slices/events/annually/utils/overviewEventSlice';
+
 export const makeStore = () => {
   return configureStore({
     reducer: {
@@ -117,7 +119,9 @@ export const makeStore = () => {
       headerEvents: headerEventReducer,
       annualEventsFaq: annualFaqReducer,
       homeSliderEvents: homeSliderEventReducer,
-      specialAboutEvents: homeAboutEventReducer
+      specialAboutEvents: homeAboutEventReducer,
+
+      annualyOverview: annualOverviewReducer
     }
   });
 };
