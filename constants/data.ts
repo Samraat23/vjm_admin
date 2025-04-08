@@ -236,71 +236,71 @@ export const navItems: NavItem[] = [
     items: [
       {
         title: 'Monthly',
-        url: '/dashboard/events/monthly',
-        icon: 'events',
-        items: [
-          {
-            title: 'List',
-            url: '/dashboard/events/monthly/list',
-            icon: 'listAlbum'
-          }
-          // {
-          //   title: 'Page Details',
-          //   url: '/dashboard/events/monthly/pagedetail',
-          //   icon: 'config'
-          // }
-        ]
+        url: '/dashboard/events/monthly/list',
+        icon: 'events'
+        // items: [
+        //   {
+        //     title: 'List',
+        //     url: '/dashboard/events/monthly/list',
+        //     icon: 'listAlbum'
+        //   }
+        //   // {
+        //   //   title: 'Page Details',
+        //   //   url: '/dashboard/events/monthly/pagedetail',
+        //   //   icon: 'config'
+        //   // }
+        // ]
       },
       {
         title: 'Annually',
-        url: '/dashboard/events/annually',
-        icon: 'events',
-        items: [
-          {
-            title: 'List',
-            url: '/dashboard/events/annually/list',
-            icon: 'listAlbum'
-          }
-          // {
-          //   title: 'Page Details',
-          //   url: '/dashboard/wisdom/podcast/pagedetail',
-          //   icon: 'config'
-          // }
-        ]
+        url: '/dashboard/events/annually/list',
+        icon: 'events'
+        // items: [
+        //   {
+        //     title: 'List',
+        //     url: '/dashboard/events/annually/list',
+        //     icon: 'listAlbum'
+        //   }
+        //   // {
+        //   //   title: 'Page Details',
+        //   //   url: '/dashboard/wisdom/podcast/pagedetail',
+        //   //   icon: 'config'
+        //   // }
+        // ]
       },
       {
         title: 'Special',
-        url: '/dashboard/events/special',
-        icon: 'events',
-        items: [
-          {
-            title: 'List',
-            url: '/dashboard/events/special/list',
-            icon: 'listAlbum'
-          }
-          // {
-          //   title: 'Page Details',
-          //   url: '/dashboard/wisdom/podcast/pagedetail',
-          //   icon: 'config'
-          // }
-        ]
+        url: '/dashboard/events/special/list',
+        icon: 'events'
+        // items: [
+        //   {
+        //     title: 'List',
+        //     url: '/dashboard/events/special/list',
+        //     icon: 'listAlbum'
+        //   }
+        //   // {
+        //   //   title: 'Page Details',
+        //   //   url: '/dashboard/wisdom/podcast/pagedetail',
+        //   //   icon: 'config'
+        //   // }
+        // ]
       },
       {
         title: 'Meditation',
-        url: '/dashboard/wisdom/podcast',
-        icon: 'events',
-        items: [
-          {
-            title: 'List',
-            url: '/dashboard/wisdom/podcast/list',
-            icon: 'listAlbum'
-          }
-          // {
-          //   title: 'Page Details',
-          //   url: '/dashboard/wisdom/podcast/pagedetail',
-          //   icon: 'config'
-          // }
-        ]
+        url: '/dashboard/wisdom/podcast/list',
+        icon: 'events'
+        // items: [
+        //   {
+        //     title: 'List',
+        //     url: '/dashboard/wisdom/podcast/list',
+        //     icon: 'listAlbum'
+        //   }
+        //   // {
+        //   //   title: 'Page Details',
+        //   //   url: '/dashboard/wisdom/podcast/pagedetail',
+        //   //   icon: 'config'
+        //   // }
+        // ]
       }
     ]
   },
