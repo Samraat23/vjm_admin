@@ -16,12 +16,14 @@ import {
   CalendarDays,
   Edit,
   FileQuestion,
+  FileQuestionIcon,
   GalleryHorizontal,
   MailOpen,
   MonitorCog,
   MoreHorizontal,
   SeparatorVertical,
   Settings2,
+  Settings2Icon,
   Trash,
   View
 } from 'lucide-react';
@@ -71,7 +73,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
               )
             }
           >
-            <Settings2 className="mr-2 h-4 w-4" /> Header
+            <Settings2 className="mr-2 h-4  w-4" /> Header
           </DropdownMenuItem>
           {/* <DropdownMenuItem
             onClick={() =>
@@ -101,10 +103,27 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           >
             <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Overview
           </DropdownMenuItem>
+
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(`/dashboard/events/annually/faq?eventId=${data._id}`)
+            }
+          >
+            <Settings2Icon className="mr-2 h-4 w-4" /> Gift Slider
+          </DropdownMenuItem>
+
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(`/dashboard/events/annually/faq?eventId=${data._id}`)
+            }
+          >
+            <FileQuestionIcon className="mr-2 h-4 w-4" /> FAQ's
+          </DropdownMenuItem>
+
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/annually/common-sub-events?eventId=${data._id}`
+                `/dashboard/events/annually/overview?eventId=${data._id}`
               )
             }
           >

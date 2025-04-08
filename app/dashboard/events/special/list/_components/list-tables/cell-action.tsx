@@ -71,16 +71,14 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
               )
             }
           >
-            <Settings2 className="mr-2 h-4 w-4" /> Home
+            <Settings2 className="mr-2 h-4 w-4" /> Home Slider
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() =>
-              router.push(
-                `/dashboard/events/special/upcoming-program?eventId=${data._id}`
-              )
+              router.push(`/dashboard/events/special/about?eventId=${data._id}`)
             }
           >
-            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Upcoming Program
+            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> About
           </DropdownMenuItem>
           {/* <DropdownMenuItem
             onClick={() =>
@@ -99,42 +97,9 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
               )
             }
           >
-            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Sub Events
+            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Why Join
           </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/special/common-sub-events?eventId=${data._id}`
-              )
-            }
-          >
-            <MailOpen className="mr-2 h-4 w-4" /> General & Common Events
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(`/dashboard/events/special/faq?eventId=${data._id}`)
-            }
-          >
-            <FileQuestion className="mr-2 h-4 w-4" /> FAQ's
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/special/testimonial?eventId=${data._id}`
-              )
-            }
-          >
-            <View className="mr-2 h-4 w-4" /> Testimonial
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/special/social-impact?eventId=${data._id}`
-              )
-            }
-          >
-            <SeparatorVertical className="mr-2 h-4 w-4" /> Social Impact
-          </DropdownMenuItem>
+
           <DropdownMenuItem
             onClick={() =>
               router.push(
