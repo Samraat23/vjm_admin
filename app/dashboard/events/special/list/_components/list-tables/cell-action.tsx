@@ -80,15 +80,15 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           >
             <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> About
           </DropdownMenuItem>
-          {/* <DropdownMenuItem
+          <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/special/calendar?eventId=${data._id}`
+                `/dashboard/events/special/competition?eventId=${data._id}`
               )
             }
           >
-            <CalendarDays className="mr-2 h-4 w-4" /> Calendar
-          </DropdownMenuItem> */}
+            <CalendarDays className="mr-2 h-4 w-4" /> Competition
+          </DropdownMenuItem>
 
           <DropdownMenuItem
             onClick={() =>
