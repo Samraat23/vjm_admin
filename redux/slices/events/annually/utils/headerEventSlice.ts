@@ -87,15 +87,18 @@ export const addEditHeaderEventList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/annually/header/create', {
+        response = await fetchApi('/annually-events/header/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/annually/header/update/${entityId}`, {
-          method: 'PUT',
-          body: formData
-        });
+        response = await fetchApi(
+          `/annually-events/header/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: formData
+          }
+        );
       }
       if (response?.success) {
         dispatch(addEditHeaderEventListSuccess());
@@ -135,18 +138,18 @@ export const fetchHeaderEventList = createAsyncThunk<
       dispatch(fetchHeaderEventListStart());
 
       const response = await fetchApi(
-        `/annually/header/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/annually-events/header/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
         if (!input?.exportData) {
           dispatch(
             fetchHeaderEventListSuccess({
-              data: response.HeaderEventList,
+              data: response.HeaderList,
               totalCount: response.totalHeaderEvents
             })
           );
@@ -175,9 +178,12 @@ export const fetchSingleHeaderEventList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleHeaderEventListStart());
-      const response = await fetchApi(`/annually/header/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/annually-events/header/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(fetchSingleHeaderEventListSuccess(response.HeaderEventData));
         return response;

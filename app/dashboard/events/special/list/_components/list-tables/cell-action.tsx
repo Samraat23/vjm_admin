@@ -8,7 +8,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { IMonthlyEvent } from '@/redux/slices/events/monthly/monthyEventSlice';
+import { ISpecialEvent } from '@/redux/slices/events/special/specialEventSlice';
 import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
 import { Slider } from '@radix-ui/react-slider';
 import {
@@ -29,7 +29,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: IMonthlyEvent;
+  data: ISpecialEvent;
 }
 
 export const CellAction: React.FC<CellActionProps> = ({ data }) => {
@@ -59,7 +59,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuLabel>Actions</DropdownMenuLabel>
           <DropdownMenuItem
             onClick={() =>
-              router.push(`/dashboard/events/monthly/list/edit?id=${data._id}`)
+              router.push(`/dashboard/events/special/list/edit?id=${data._id}`)
             }
           >
             <Edit className="mr-2 h-4 w-4" /> Update
@@ -67,25 +67,23 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/slider?eventId=${data._id}`
+                `/dashboard/events/special/slider?eventId=${data._id}`
               )
             }
           >
-            <Settings2 className="mr-2 h-4 w-4" /> Hero Slider
+            <Settings2 className="mr-2 h-4 w-4" /> Home Slider
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(`/dashboard/events/special/about?eventId=${data._id}`)
+            }
+          >
+            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> About
           </DropdownMenuItem>
           {/* <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/upcoming-program?eventId=${data._id}`
-              )
-            }
-          >
-            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Upcoming Program
-          </DropdownMenuItem> */}
-          {/* <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/monthly/calendar?eventId=${data._id}`
+                `/dashboard/events/special/calendar?eventId=${data._id}`
               )
             }
           >
@@ -95,50 +93,17 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/sub-events-list?eventId=${data._id}`
+                `/dashboard/events/special/sub-events-list?eventId=${data._id}`
               )
             }
           >
-            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Sub Events
+            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Why Join
           </DropdownMenuItem>
+
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/common-sub-events?eventId=${data._id}`
-              )
-            }
-          >
-            <MailOpen className="mr-2 h-4 w-4" /> General & Common Events
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(`/dashboard/events/monthly/faq?eventId=${data._id}`)
-            }
-          >
-            <FileQuestion className="mr-2 h-4 w-4" /> FAQ's
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/monthly/testimonial?eventId=${data._id}`
-              )
-            }
-          >
-            <View className="mr-2 h-4 w-4" /> Testimonial
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/monthly/social-impact?eventId=${data._id}`
-              )
-            }
-          >
-            <SeparatorVertical className="mr-2 h-4 w-4" /> Social Impact
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/monthly/gallery?eventId=${data._id}`
+                `/dashboard/events/special/gallery?eventId=${data._id}`
               )
             }
           >
@@ -147,7 +112,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/config?eventId=${data._id}`
+                `/dashboard/events/special/config?eventId=${data._id}`
               )
             }
           >

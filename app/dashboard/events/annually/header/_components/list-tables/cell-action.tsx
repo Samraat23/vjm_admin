@@ -59,7 +59,9 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuLabel>Actions</DropdownMenuLabel>
           <DropdownMenuItem
             onClick={() =>
-              router.push(`/dashboard/events/annually/list/edit?id=${data._id}`)
+              router.push(
+                `/dashboard/events/annually/header/list/edit?id=${data._id}`
+              )
             }
           >
             <Edit className="mr-2 h-4 w-4" /> Update

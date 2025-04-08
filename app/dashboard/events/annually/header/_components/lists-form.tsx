@@ -526,7 +526,7 @@ export default function ListForm() {
                                     // control={form.control}
                                     label="Title"
                                     // required={true}
-                                    placeholder="Enter your Title"
+                                    placeholder="Enter your Title in English"
                                     value={(wData as IHeaderEvent)?.title?.en}
                                     onChange={handleInputChange}
                                   />
@@ -539,7 +539,7 @@ export default function ListForm() {
                                     name="title.hi"
                                     // control={form.control}
                                     label="Title"
-                                    placeholder="Enter your Title"
+                                    placeholder="Enter your Title in Hindi"
                                     value={
                                       (wData as IHeaderEvent)?.title?.hi || ''
                                     }
@@ -555,13 +555,6 @@ export default function ListForm() {
                               placeholder="Enter your Sequence"
                               type="number"
                               value={(wData as IHeaderEvent)?.sequence || ''}
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
-                              name="eventId"
-                              label="Event ID"
-                              placeholder="Enter Parent ID"
-                              value={(wData as IHeaderEvent)?.eventId || ''}
                               onChange={handleInputChange}
                             />
 
@@ -600,7 +593,7 @@ export default function ListForm() {
                             )}
                             <div className="space-y-1 ">
                               <Label htmlFor="name" className="space-x-3">
-                                Read Button Status
+                                Button Status
                               </Label>
                               <Switch
                                 className="!m-0"
@@ -620,32 +613,58 @@ export default function ListForm() {
 
                             {(wData as IHeaderEvent)?.button && (
                               <>
-                                <div className="!mt-3">
-                                  <Label htmlFor="name">
-                                    Button English Title
-                                  </Label>
-                                  <Input
-                                    name="buttonText.en"
-                                    placeholder="Enter English Button Titlte"
-                                    value={
-                                      (wData as IHeaderEvent)?.buttonText?.en
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                                <div className="!mt-3">
-                                  <Label htmlFor="name">
-                                    Button Hindi Title
-                                  </Label>
-                                  <Input
-                                    name="buttonText.hi"
-                                    placeholder="Enter Hindi Button Title"
-                                    value={
-                                      (wData as IHeaderEvent)?.buttonText?.hi
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
+                                <Tabs
+                                  defaultValue="English"
+                                  className="mt-4 w-full"
+                                >
+                                  <TabsList className="flex w-full space-x-2 p-0">
+                                    <TabsTrigger
+                                      value="English"
+                                      className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                    >
+                                      English
+                                    </TabsTrigger>
+                                    <TabsTrigger
+                                      value="Hindi"
+                                      className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                    >
+                                      Hindi
+                                    </TabsTrigger>
+                                  </TabsList>
+
+                                  <TabsContent value="English">
+                                    <>
+                                      <CustomTextField
+                                        name="buttonText.en"
+                                        // control={form.control}
+                                        label="Button Text"
+                                        // required={true}
+                                        placeholder="Enter your Title in English"
+                                        value={
+                                          (wData as IHeaderEvent)?.buttonText
+                                            ?.en
+                                        }
+                                        onChange={handleInputChange}
+                                      />
+                                    </>
+                                  </TabsContent>
+
+                                  <TabsContent value="Hindi">
+                                    <>
+                                      <CustomTextField
+                                        name="buttonText.hi"
+                                        // control={form.control}
+                                        label="Button Text"
+                                        placeholder="Enter your Button Text in Hindi"
+                                        value={
+                                          (wData as IHeaderEvent)?.buttonText
+                                            ?.hi || ''
+                                        }
+                                        onChange={handleInputChange}
+                                      />
+                                    </>
+                                  </TabsContent>
+                                </Tabs>
                                 <div className="space-y-3">
                                   <Label htmlFor="readTextColor">
                                     Read Text Color

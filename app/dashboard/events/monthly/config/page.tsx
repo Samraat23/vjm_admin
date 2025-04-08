@@ -81,7 +81,11 @@ const Page = () => {
 
   useEffect(() => {
     if (cData as IMonthlyConfig) {
-      setContentItems(cData?.aboutEventMultipleVideoSection?.contentItems);
+      if (!Array.isArray(cData)) {
+        setContentItems(
+          cData?.aboutEventMultipleVideoSection?.contentItems || []
+        );
+      }
     }
   }, [cData]);
 
@@ -103,6 +107,13 @@ const Page = () => {
       })
     );
   };
+
+  function formatDateTimeLocal(date: Date) {
+    const pad = (n: number) => n.toString().padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(
+      date.getDate()
+    )}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
 
   const handleSubmit = () => {
     try {
@@ -219,6 +230,23 @@ const Page = () => {
                       aria-label="Toggle Active Status"
                     />
                   </div>
+
+                  <CustomTextField
+                    name="timerCountdownSection.dateTime"
+                    label="Date & Time"
+                    type="datetime-local"
+                    value={
+                      (cData as IMonthlyConfig)?.timerCountdownSection?.dateTime
+                        ? formatDateTimeLocal(
+                            new Date(
+                              (cData as IMonthlyConfig)?.timerCountdownSection
+                                ?.dateTime || ''
+                            )
+                          )
+                        : ''
+                    }
+                    onChange={handleInputChange}
+                  />
                   {(cData as IMonthlyConfig)?.timerCountdownSection
                     ?.buttonActive && (
                     <CustomTextField
@@ -505,6 +533,17 @@ const Page = () => {
                             onChange={handleInputChange}
                           />
 
+                          <CustomTextField
+                            name="aboutEventMultipleVideoSection.content.eventTime.en"
+                            label="Event Time (English)"
+                            value={
+                              (cData as IMonthlyConfig)
+                                ?.aboutEventMultipleVideoSection?.content
+                                ?.eventTime?.en || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+
                           {/* Event Location */}
                           <CustomTextField
                             name="aboutEventMultipleVideoSection.content.eventLocation.en"
@@ -574,6 +613,17 @@ const Page = () => {
                               (cData as IMonthlyConfig)
                                 ?.aboutEventMultipleVideoSection?.content
                                 ?.endDate?.hi || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+
+                          <CustomTextField
+                            name="aboutEventMultipleVideoSection.content.eventTime.hi"
+                            label="Event Time (Hindi)"
+                            value={
+                              (cData as IMonthlyConfig)
+                                ?.aboutEventMultipleVideoSection?.content
+                                ?.eventTime?.hi || ''
                             }
                             onChange={handleInputChange}
                           />

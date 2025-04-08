@@ -2,11 +2,15 @@ import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
+import { uploadAWSFile } from '@/utils/UploadNestedFiles';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { cloneDeep, values } from 'lodash';
 
 export type IEventGallery = BaseModel & {
   name?: string;
   sequence?: number;
+  type?: string;
+  value?: string | File;
   galleryImage?: string;
   eventId?: string;
 };
@@ -50,13 +54,22 @@ export const addEditEventGalleryList = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
+      const clonedData = cloneDeep(data);
+
+      if (clonedData.type === 'image' && clonedData?.value instanceof File) {
+        const updatedUrl = await uploadAWSFile(clonedData.value);
+        clonedData.value = updatedUrl;
+      }
+
       const formData = new FormData();
       const reqData: any = {
-        name: data.name,
-        eventId: data.eventId,
-        sequence: data.sequence,
-        active: data.active,
-        galleryImage: data.galleryImage
+        name: clonedData.name,
+        eventId: clonedData.eventId,
+        sequence: clonedData.sequence,
+        active: clonedData.active,
+        type: clonedData.type,
+        value: clonedData.value,
+        galleryImage: clonedData.galleryImage
       };
 
       Object.entries(reqData).forEach(([key, value]) => {

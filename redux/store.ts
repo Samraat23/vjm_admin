@@ -37,7 +37,7 @@ import authResetReducer from './slices/auth/reset-passwordSlice';
 import monthlyEventReducer from './slices/events/monthly/monthyEventSlice';
 import sliderEventReducer from './slices/events/utils/eventSliderSlice';
 import upcomingEventReducer from './slices/events/utils/upcomingProgramSlice';
-import calendarReducer from './slices/calendar/calendarSlice';
+// import calendarReducer from './slices/calendar/calendarSlice';
 import commonSubEventReducer from './slices/events/utils/commonSubEventSlice';
 import faqEventReducer from './slices/events/utils/eventFaqSlice';
 import testimonialReducer from './slices/events/utils/eventTestimonial';
@@ -50,8 +50,11 @@ import eventScheduleReducer from './slices/events/utils/eventScheduleSlice';
 import eventSpeakingReducer from './slices/events/utils/eventSpeakingSlice';
 import eventSubGalleryReducer from './slices/events/utils/eventSubGallerySlice';
 import annuallyEventReducer from './slices/events/annually/utils/annuallyEventSlice';
+import specialEventReducer from './slices/events/special/specialEventSlice';
 import headerEventReducer from './slices/events/annually/utils/headerEventSlice';
 import annualFaqReducer from './slices/events/annually/utils/annuallyFaqSlice';
+import homeSliderEventReducer from './slices/events/special/utils/eventSliderSlice';
+import homeAboutEventReducer from './slices/events/special/utils/eventAboutSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -96,7 +99,7 @@ export const makeStore = () => {
       monthlyEvents: monthlyEventReducer,
       sliderEvents: sliderEventReducer,
       eventUpcomingProgram: upcomingEventReducer,
-      eventCalendar: calendarReducer,
+      // eventCalendar: calendarReducer,
       galleryEvents: galleryReducer,
       monthlyEventConfig: monthlyEventConfigReducer,
       commonSubEvent: commonSubEventReducer,
@@ -108,10 +111,13 @@ export const makeStore = () => {
       eventSchedule: eventScheduleReducer,
       eventSpeaking: eventSpeakingReducer,
       eventSubGallery: eventSubGalleryReducer,
+      specialEvents: specialEventReducer,
 
       annuallyEvents: annuallyEventReducer,
       headerEvents: headerEventReducer,
-      annualEventsFaq: annualFaqReducer
+      annualEventsFaq: annualFaqReducer,
+      homeSliderEvents: homeSliderEventReducer,
+      specialAboutEvents: homeAboutEventReducer
     }
   });
 };

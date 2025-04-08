@@ -111,10 +111,10 @@ export default function ListForm() {
   const form = useForm();
 
   useEffect(() => {
-    if (eventId) {
-      dispatch(fetchSingleCommonSubEventList(eventId));
+    if (entityId) {
+      dispatch(fetchSingleCommonSubEventList(entityId));
     }
-  }, [eventId]);
+  }, [entityId]);
 
   useEffect(() => {
     if (eventId) {
