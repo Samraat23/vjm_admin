@@ -75,7 +75,7 @@ export const addEditEventAboutList = createAsyncThunk<
         eventId: data.eventId,
         sequence: data.sequence,
         active: data.active,
-        aboutImage: data.sideImage,
+        sideImage: data.sideImage,
         title: data.title ? JSON.stringify(data.title) : undefined,
         description: data.description
           ? JSON.stringify(data.description)

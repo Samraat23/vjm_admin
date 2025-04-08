@@ -50,7 +50,7 @@ export default function EventListPage({
   } = useAppSelector((state) => state.headerEvents);
 
   useEffect(() => {
-    dispatch(fetchHeaderEventList({ page, pageSize }));
+    dispatch(fetchHeaderEventList({ page, pageSize, eventId }));
     dispatch(setHeaderEventListData(null));
   }, [page, pageSize]);
 

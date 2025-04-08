@@ -13,6 +13,7 @@ export type IHeaderEvent = BaseModel & {
   sequence?: number;
   active?: boolean;
   parent?: boolean;
+  sectionId?: [];
   parentId?: [];
   eventId?: [];
   button?: boolean;
@@ -68,6 +69,7 @@ export const addEditHeaderEventList = createAsyncThunk<
         title: data.title ? JSON.stringify(data.title) : undefined,
         sequence: data.sequence,
         parent: data.parent,
+        sectionId: data.sectionId,
         parentId: data.parentId,
         eventId: data.eventId,
         active: data.active,
@@ -126,19 +128,20 @@ export const fetchHeaderEventList = createAsyncThunk<
     field?: string;
     active?: string;
     exportData?: boolean;
+    eventId?: string;
   } | void,
   { state: RootState }
 >(
   'header/fetchHeaderEventList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, eventId } =
         input || {};
 
       dispatch(fetchHeaderEventListStart());
 
       const response = await fetchApi(
-        `/annually-events/header/all?page=${page || 1}&limit=${
+        `/annually-events/header/all/${eventId}?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''
@@ -150,7 +153,7 @@ export const fetchHeaderEventList = createAsyncThunk<
           dispatch(
             fetchHeaderEventListSuccess({
               data: response.HeaderList,
-              totalCount: response.totalHeaderEvents
+              totalCount: response.totalHeaders
             })
           );
         } else {
