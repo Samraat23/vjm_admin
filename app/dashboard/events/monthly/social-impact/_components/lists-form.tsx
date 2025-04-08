@@ -24,7 +24,7 @@ import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import CustomDropdown from '@/utils/CustomDropdown';
@@ -49,6 +49,8 @@ export default function ListForm() {
   const dispatch = useAppDispatch();
   const eventId = params.get('eventId');
   const router = useRouter();
+
+  const [galleryImage, setGalleryImage] = useState<File | null>(null);
 
   const {
     singleEventSocialImpactState: {
@@ -186,6 +188,35 @@ export default function ListForm() {
                           value={(wData as ISocialImpact)?.sequence || ''}
                           onChange={handleInputChange}
                         />
+
+                        <FormItem className="space-y-3">
+                          <FormLabel>Gallery Image</FormLabel>
+                          <FileUploader
+                            value={galleryImage ? [galleryImage] : []}
+                            onValueChange={(newFiles: any) => {
+                              setGalleryImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'thumbnailImage',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            accept={{ 'image/*': [] }}
+                            maxSize={1024 * 1024 * 2}
+                          />
+                          {typeof (wData as ISocialImpact)?.thumbnailImage ===
+                            'string' && (
+                            <div className="max-h-48 space-y-4">
+                              <FileViewCard
+                                existingImageURL={
+                                  (wData as ISocialImpact)?.thumbnailImage || ''
+                                }
+                              />
+                            </div>
+                          )}
+                        </FormItem>
 
                         <Tabs defaultValue="English" className="mt-4 w-full">
                           <TabsList className="flex w-full space-x-2 p-0">
