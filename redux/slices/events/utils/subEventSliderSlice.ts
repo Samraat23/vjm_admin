@@ -7,7 +7,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 export type IEventSubSlider = BaseModel & {
   name?: string;
   sequence?: number;
-  sliderImage?: string;
+  sliderImage?: File[] | string;
   active?: string;
   subEventId?: string;
   eventId?: string;
