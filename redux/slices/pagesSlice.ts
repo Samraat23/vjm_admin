@@ -299,8 +299,6 @@ export const addEditTermConditionsPage = createAsyncThunk<
         }
       } = getState();
 
-      console.log('addEdit data', data);
-
       dispatch(addEditTermConditionsPageStart());
 
       if (!data) {
@@ -314,15 +312,9 @@ export const addEditTermConditionsPage = createAsyncThunk<
         web: data.web ? JSON.stringify(data.web) : undefined,
         app: data.app ? JSON.stringify(data.app) : undefined
       };
-
-      console.log('reqData', reqData);
-      console.log('start 1');
       Object.entries(reqData).forEach(([key, value]) => {
-        console.log('start 2', key, value);
         if (value !== undefined && value !== null) {
-          console.log('start 3');
           formData.append(key, value as string | Blob);
-          console.log('start 4', formData);
         }
       });
 
@@ -362,7 +354,6 @@ export const fetchTermConditionsPage = createAsyncThunk<
       });
       if (response?.success) {
         dispatch(fetchTermConditionsPageSuccess(response?.data));
-        console.log('resp', response);
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';

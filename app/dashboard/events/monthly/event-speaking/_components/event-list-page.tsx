@@ -32,7 +32,6 @@ export default function EventListPage({
   subEventId,
   eventId
 }: TEmployeeListingPage) {
-  console.log('The Event Id Value is:', eventId);
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
 
@@ -50,8 +49,6 @@ export default function EventListPage({
   const {
     singleMonthlySubEventState: { data }
   } = useAppSelector((state) => state.monthlySubEvents);
-
-  console.log('The Data value is:', data);
 
   useEffect(() => {
     dispatch(fetchEventSpeakingList({ page, pageSize, subEventId }));

@@ -32,7 +32,6 @@ export default function EventListPage({
   empPermissions,
   eventId
 }: TEmployeeListingPage) {
-  console.log('The Event Id Value is:', eventId);
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
 
@@ -51,8 +50,6 @@ export default function EventListPage({
     singleMonthlyEventState: { data }
   } = useAppSelector((state) => state.monthlyEvents);
 
-  console.log('The Data value is:', data);
-
   useEffect(() => {
     dispatch(fetchSliderEventList({ page, pageSize }));
     dispatch(setSliderEventListData(null));
@@ -61,8 +58,6 @@ export default function EventListPage({
 
   // You can safely assume `eData` is populated now
   const sliderEventList: IEventSlider[] = sliderEventData;
-
-  console.log('The podcast episode data value is:', sliderEventList);
 
   if (empPermissions?.permission?.view === false) {
     return (

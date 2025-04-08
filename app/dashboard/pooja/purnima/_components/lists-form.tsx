@@ -128,7 +128,6 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-  console.log('The Purnima Data value is:', cData as IPoojaPurnima);
 
   return (
     <PageContainer scrollable>

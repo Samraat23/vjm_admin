@@ -47,7 +47,6 @@ export default function EventListTable({
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {
-            console.error('Error updating active status:', error);
             toast.error('Failed to Update Status');
           }
         };

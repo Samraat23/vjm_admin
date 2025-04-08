@@ -50,8 +50,6 @@ export default function EventListPage({
     singleMonthlySubEventState: { data }
   } = useAppSelector((state) => state.monthlySubEvents);
 
-  console.log('The Data value is:', data);
-
   useEffect(() => {
     dispatch(fetchEventSubGalleryList({ page, pageSize, subEventId }));
     dispatch(setEventSubGalleryListData(null));

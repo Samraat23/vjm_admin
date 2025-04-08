@@ -496,12 +496,6 @@ export const addEditPublicationConfigPage = createAsyncThunk<
         clonedData.app.app_images = updatedAppContent; // Update cloned data
       }
 
-      console.log(
-        'The Updated web and app content value is:',
-        updatedWebContent,
-        updatedAppContent
-      );
-
       const formData = new FormData();
       const reqData: any = {
         metaTitle: clonedData.metaTitle,

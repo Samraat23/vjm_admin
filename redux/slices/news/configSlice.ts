@@ -147,8 +147,6 @@ export const addEditFeaturedStoriesConfig = createAsyncThunk<
           featuredStoriesConfigState: { data }
         }
       } = getState();
-
-      console.log('Test');
       dispatch(addEditFeaturedStoriesStart());
 
       if (!data) {

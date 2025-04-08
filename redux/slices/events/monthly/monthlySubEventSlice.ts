@@ -101,7 +101,6 @@ export const addEditMonthlySubEventList = createAsyncThunk<
         metaKeywords: data.metaKeywords,
         active: data.active
       };
-      console.log('reqData 2', reqData);
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
           formData.append(key, value as string | Blob);
@@ -158,8 +157,6 @@ export const fetchMonthlySubEventList = createAsyncThunk<
 
       dispatch(fetchMonthlySubEventListStart());
 
-      console.log('The Event Id Value is 1223:', eventId);
-
       const response = await fetchApi(
         `/monthly-sub-events/all/${eventId}?page=${page || 1}&limit=${
           pageSize || 5
@@ -208,10 +205,6 @@ export const fetchSingleMonthlySubEventList = createAsyncThunk<
         dispatch(
           fetchSingleMonthlySubEventListSuccess(response.monthlySubEventData)
         );
-        console.log(
-          'The Single Monthly Sub Event List Data is:',
-          response.MonthlySubEventData
-        );
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';
@@ -236,8 +229,6 @@ const MonthlySubEventSlice = createSlice({
     updateMonthlySubEventListData(state, action) {
       const oldData = state.singleMonthlySubEventState.data;
       const keyFirst = Object.keys(action.payload)[0];
-
-      console.log('keyFirst', keyFirst);
 
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };

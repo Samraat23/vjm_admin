@@ -146,7 +146,6 @@ export const fetchCommonSubEventList = createAsyncThunk<
           dispatch(fetchCommonSubEventExportLoading(false));
         }
 
-        console.log('commonSub Event', response);
         // Always return the response data
         return response;
       } else {
