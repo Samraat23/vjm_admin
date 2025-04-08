@@ -193,7 +193,6 @@ export const addEditMonthlyEvnetConfig = createAsyncThunk<
         }
       } = getState();
 
-      console.log('Test');
       dispatch(addEditMonthlyEvnetConfigStart());
 
       if (!data) {
@@ -248,8 +247,6 @@ export const addEditMonthlyEvnetConfig = createAsyncThunk<
           clonedData.aboutEventMultipleVideoSection.contentItems = updatedItems;
         }
       }
-
-      console.log('The clonedData value is:', clonedData);
 
       const formData = new FormData();
       const reqData: any = {

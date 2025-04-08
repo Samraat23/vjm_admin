@@ -75,7 +75,6 @@ export const addEditEventScheduleList = createAsyncThunk<
         logoImage: data.logoImage,
         content: data.content ? JSON.stringify(data.content) : undefined
       };
-      console.log('reqData Schedule', reqData);
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {

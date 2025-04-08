@@ -43,8 +43,6 @@ export default function ListForm() {
     }
   } = useAppSelector((state) => state.eventFaq);
 
-  console.log('The Data value is:', wData);
-
   // Code for the Multiple Selection on Search For Tags DropDown
   const [tagQuery, setTagQuery] = React.useState<string>('');
 

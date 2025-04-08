@@ -80,8 +80,6 @@ const Page = () => {
     );
   };
 
-  console.log('The cData FeatureStories value is:', cData);
-
   const handleSubmit = () => {
     const requiredFields: (keyof IFeaturedStoriesConfigPage)[] = [
       'metaTitle',

@@ -56,8 +56,6 @@ export default function ListForm() {
     }
   } = useAppSelector((state) => state.commonSubEvent);
 
-  console.log('The Data value is:', wData);
-
   // const {
   //   tagListState: {
   //     loading: tagListLoading,

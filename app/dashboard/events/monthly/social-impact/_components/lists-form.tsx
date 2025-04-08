@@ -58,8 +58,6 @@ export default function ListForm() {
     }
   } = useAppSelector((state) => state.SocialImapct);
 
-  console.log('The Data value is:', wData);
-
   // useEffect for Fetching the Dropdown data
   useEffect(() => {
     if (eventId) {

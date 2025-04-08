@@ -85,7 +85,6 @@ export default function EventListTable({
       cell: ({ row }) => {
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
-          console.log('The udpatedData value is:', updatedData);
           try {
             dispatch(updateEventSubGalleryListData(updatedData));
             const result = await dispatch(

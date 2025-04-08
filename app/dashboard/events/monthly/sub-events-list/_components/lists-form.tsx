@@ -41,7 +41,6 @@ export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
   const eventId = params.get('eventId');
-  console.log('The Event Id Value is:', eventId);
   const dispatch = useAppDispatch();
   const router = useRouter();
   const {
@@ -74,8 +73,6 @@ export default function ListForm() {
   }, [eventId]);
 
   const form = useForm();
-
-  console.log('The eData value is:', eData as IMonthlySubEvent);
 
   useEffect(() => {
     if (entityId) {

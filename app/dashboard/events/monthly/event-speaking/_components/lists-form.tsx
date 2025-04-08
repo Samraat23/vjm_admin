@@ -36,15 +36,12 @@ export default function ListForm() {
   const entityId = params.get('id');
   const subEventId = params.get('subEventId');
   const eventId = params.get('eventId');
-  console.log('The entity Id value is:', entityId, subEventId);
   const dispatch = useAppDispatch();
   const router = useRouter();
 
   const {
     singleEventSpeakingState: { addEditLoading, data: eData }
   } = useAppSelector((state) => state.eventSpeaking);
-
-  console.log('The eData value is:', eData);
 
   const [logoImage, setLogoImage] = React.useState<File | null>(null);
 

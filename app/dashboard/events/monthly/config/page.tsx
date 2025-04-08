@@ -43,7 +43,6 @@ const Page = () => {
 
   const eventId = searchParams.get('eventId');
 
-  console.log('The Event Id Value is:', eventId);
   const {
     monthlyEventConfigState: { loading, addEditLoading, data: cData = [] }
   } = useAppSelector((state) => state.monthlyEventConfig);
@@ -70,8 +69,6 @@ const Page = () => {
     dispatch(fetchMonthlyEventConfig(eventId));
   }, []);
 
-  console.log('The cData value is monthly Event Page Config:', cData);
-
   useEffect(() => {
     if (eventId) {
       dispatch(fetchSingleMonthlyEventList(eventId));
@@ -93,7 +90,6 @@ const Page = () => {
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-    console.log('The name and value is:', name, value);
     dispatch(
       updateMonthlyConfigData({
         [name]:
@@ -137,8 +133,6 @@ const Page = () => {
   const handleAddContent = () => {
     setContentItems([...contentItems, { type: 'video', value: '' }]);
   };
-
-  console.log('The contentItems Value is:', contentItems);
 
   const handleRemoveContent = (index: number) => {
     if (contentItems.length > 1) {
