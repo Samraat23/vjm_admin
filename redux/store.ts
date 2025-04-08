@@ -57,6 +57,13 @@ import homeSliderEventReducer from './slices/events/special/utils/eventSliderSli
 import homeAboutEventReducer from './slices/events/special/utils/eventAboutSlice';
 
 import annualOverviewReducer from './slices/events/annually/utils/overviewEventSlice';
+import giftSlidersEventReducer from './slices/events/annually/utils/annuallyGiftSliderSlice';
+import annuallyEventConfigReducer from './slices/events/annually/utils/annuallyConfigSlice';
+import benefitsSlidersEventsReducer from './slices/events/annually/utils/annuallyBenefitsSlice';
+import meditationEventsReducer from './slices/events/meditation/meditationEventSlice';
+import specialGalleryReducer from './slices/events/special/utils/galleryEventSlice';
+import specialWhyJoinReducer from './slices/events/special/utils/whyJoinSlice';
+import specialCompetitonReducer from './slices/events/special/utils/eventCompetitonSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -115,13 +122,22 @@ export const makeStore = () => {
       eventSubGallery: eventSubGalleryReducer,
       specialEvents: specialEventReducer,
 
+      //annually
       annuallyEvents: annuallyEventReducer,
       headerEvents: headerEventReducer,
       annualEventsFaq: annualFaqReducer,
       homeSliderEvents: homeSliderEventReducer,
       specialAboutEvents: homeAboutEventReducer,
 
-      annualyOverview: annualOverviewReducer
+      annualyOverview: annualOverviewReducer,
+
+      meditationEvents: meditationEventsReducer,
+      specialGalleryEvent: specialGalleryReducer,
+      specialWhyJoin: specialWhyJoinReducer,
+      specialCompetitionEvent: specialCompetitonReducer,
+      giftSlidersEvents: giftSlidersEventReducer,
+      annuallyEventConfig: annuallyEventConfigReducer,
+      benefitsSlidersEvents: benefitsSlidersEventsReducer
     }
   });
 };
