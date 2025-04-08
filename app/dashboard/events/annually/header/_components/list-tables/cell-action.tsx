@@ -30,9 +30,10 @@ import { useState } from 'react';
 
 interface CellActionProps {
   data: IHeaderEvent;
+  eventId: any;
 }
 
-export const CellAction: React.FC<CellActionProps> = ({ data }) => {
+export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -60,49 +61,13 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/annually/header/list/edit?id=${data._id}`
+                `/dashboard/events/annually/header/list/edit?eventId=${data._id}`
               )
             }
           >
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/annually/header?eventId=${data._id}`
-              )
-            }
-          >
-            <Settings2 className="mr-2 h-4 w-4" /> Header
-          </DropdownMenuItem>
-          {/* <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/annually/upcoming-program?eventId=${data._id}`
-              )
-            }
-          >
-            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Upcoming Program
-          </DropdownMenuItem> */}
-          {/* <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/annually/calendar?eventId=${data._id}`
-              )
-            }
-          >
-            <CalendarDays className="mr-2 h-4 w-4" /> Calendar
-          </DropdownMenuItem> */}
 
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/annually/sub-events-list?eventId=${data._id}`
-              )
-            }
-          >
-            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Overview
-          </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() =>
               router.push(

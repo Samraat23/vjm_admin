@@ -64,15 +64,12 @@ export const addEditRegisterPage = createAsyncThunk<
         return rejectWithValue('Please Provide Register Details');
       }
 
-      console.log('data is comming', data);
-
       const clonedData = cloneDeep(data);
 
       let updatedData = {} as IRegisterPage;
       if (clonedData) {
         updatedData = await processNestedAWSFields(clonedData);
       }
-      console.log('The updatedData Value is:', updatedData);
 
       const formData = new FormData();
       const reqData: any = {
@@ -83,7 +80,6 @@ export const addEditRegisterPage = createAsyncThunk<
         web: updatedData.web ? JSON.stringify(updatedData.web) : undefined,
         app: updatedData.app ? JSON.stringify(updatedData.app) : undefined
       };
-      console.log('data is comming 2', reqData);
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {

@@ -145,7 +145,6 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-  console.log('The Event Data value is:', cData as IPoojaEvent);
 
   return (
     <PageContainer scrollable>

@@ -47,7 +47,7 @@ export default function ListForm() {
 
   console.log('The wData value is:', wData);
 
-  const [sliderImage, setSliderImage] = React.useState<File | null>(null);
+  const [sliderImageUrl, setSliderImage] = React.useState<File | null>(null);
 
   const form = useForm();
 
@@ -155,7 +155,7 @@ export default function ListForm() {
               <FormItem className="space-y-3">
                 <FormLabel>Slider Image</FormLabel>
                 <FileUploader
-                  value={sliderImage ? [sliderImage] : []}
+                  value={sliderImageUrl ? [sliderImageUrl] : []}
                   onValueChange={(newFiles: any) => {
                     setSliderImage(newFiles[0] || null);
                     handleInputChange({

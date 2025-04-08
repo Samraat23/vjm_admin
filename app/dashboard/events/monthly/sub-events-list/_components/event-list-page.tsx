@@ -35,7 +35,6 @@ export default function EventListPage({
   empPermissions,
   eventId
 }: TEmployeeListingPage) {
-  console.log('The Event Id Value is:', eventId);
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
 
@@ -66,8 +65,6 @@ export default function EventListPage({
 
   // You can safely assume `eData` is populated now
   const monthlySubEventListList: IMonthlySubEvent[] = monthlySubEventListData;
-
-  console.log('The main event Data  data value is:', data);
 
   if (empPermissions?.permission?.view === false) {
     return (

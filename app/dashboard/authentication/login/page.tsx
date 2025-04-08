@@ -74,8 +74,6 @@ const Page = () => {
     );
   };
 
-  console.log('The cData login value is:', cData);
-
   const handleSubmit = () => {
     const requiredFields: (keyof ILoginPage)[] = [
       'metaTitle',

@@ -34,7 +34,6 @@ export default function EventListPage({
   empPermissions,
   eventId
 }: TEmployeeListingPage) {
-  console.log('The Event Id Value is:', eventId);
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
 

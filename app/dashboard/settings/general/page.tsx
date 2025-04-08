@@ -79,7 +79,6 @@ const Page = () => {
     }
 
     dispatch(addEditSettingPage(null)).then((response: any) => {
-      console.log('The response value is:', response);
       if (!response?.error) {
         setAddImage(null);
         setFavIcon(null);
