@@ -57,6 +57,7 @@ import homeSliderEventReducer from './slices/events/special/utils/eventSliderSli
 import homeAboutEventReducer from './slices/events/special/utils/eventAboutSlice';
 import meditationEventsReducer from './slices/events/meditation/meditationEventSlice';
 import specialGalleryReducer from './slices/events/special/utils/galleryEventSlice';
+import specialWhyJoinReducer from './slices/events/special/utils/whyJoinSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -122,7 +123,8 @@ export const makeStore = () => {
       specialAboutEvents: homeAboutEventReducer,
 
       meditationEvents: meditationEventsReducer,
-      specialGalleryEvent: specialGalleryReducer
+      specialGalleryEvent: specialGalleryReducer,
+      specialWhyJoin: specialWhyJoinReducer
     }
   });
 };
