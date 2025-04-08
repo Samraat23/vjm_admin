@@ -14,7 +14,6 @@ import { Dialog, DialogContent, DialogClose } from '@/components/ui/dialog';
 import { Form, FormField, FormItem, FormLabel } from '@/components/ui/form';
 import { Loader2, Plus, Trash2, X } from 'lucide-react';
 import { useForm } from 'react-hook-form';
-import * as z from 'zod';
 import PageContainer from '@/components/layout/page-container';
 import design1 from '../overview/utils/sec1.png';
 import design2 from '../overview/utils/sec2.png';
@@ -22,7 +21,7 @@ import design3 from '../overview/utils/sec3.png';
 import { toast } from 'sonner';
 import { Switch } from '@/components/ui/switch';
 import { IMonthlyConfig } from '@/redux/slices/events/monthly/monthlyConfigSlice';
-import { useAppSelector } from '@/redux/hooks';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import CustomTextField from '@/utils/CustomTextField';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
@@ -49,10 +48,11 @@ const defaultDesignState = {
   design3: false
 };
 
-const page = () => {
+const Page = () => {
   const [designState, setDesignState] = useState<{ [key: string]: boolean }>(
     defaultDesignState
   );
+  const dispatch = useAppDispatch();
   const [showForm, setShowForm] = useState(true);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -2581,4 +2581,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;
