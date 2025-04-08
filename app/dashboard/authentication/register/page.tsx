@@ -74,8 +74,6 @@ const Page = () => {
     );
   };
 
-  console.log('The cData Register value is:', cData);
-
   const handleSubmit = () => {
     const requiredFields: (keyof IRegisterPage)[] = [
       'metaTitle',

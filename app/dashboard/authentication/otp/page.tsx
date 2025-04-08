@@ -74,8 +74,6 @@ const Page = () => {
     );
   };
 
-  console.log('The cData OTP value is:', cData);
-
   const handleSubmit = () => {
     const requiredFields: (keyof IOTPPage)[] = [
       'metaTitle',
