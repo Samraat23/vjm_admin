@@ -149,10 +149,7 @@ export default function EventListPage({
       <PageContainer scrollable>
         <div className="space-y-4">
           <div className="flex items-start justify-between">
-            <Heading
-              title={`Monthly Event List (${totalCount})`}
-              description=""
-            />
+            <Heading title={`Monthly Events (${totalCount})`} description="" />
             <div className="flex gap-5">
               <Button variant="default" onClick={handleExport}>
                 Export All

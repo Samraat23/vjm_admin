@@ -106,7 +106,9 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
 
           <DropdownMenuItem
             onClick={() =>
-              router.push(`/dashboard/events/annually/faq?eventId=${data._id}`)
+              router.push(
+                `/dashboard/events/annually/gift-slider?eventId=${data._id}`
+              )
             }
           >
             <Settings2Icon className="mr-2 h-4 w-4" /> Gift Slider
@@ -123,7 +125,17 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/annually/overview?eventId=${data._id}`
+                `/dashboard/events/annually/benefits-slider?eventId=${data._id}`
+              )
+            }
+          >
+            <FileQuestionIcon className="mr-2 h-4 w-4" /> Benefits
+          </DropdownMenuItem>
+
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/annually/config?eventId=${data._id}`
               )
             }
           >
