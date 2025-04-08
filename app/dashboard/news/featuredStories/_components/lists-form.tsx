@@ -52,8 +52,6 @@ export default function ListForm() {
       dispatch(fetchSingleFeaturedStoriesList(entityId));
     }
   }, [entityId]);
-
-  console.log('The jData FeaturedStories value is:', jData);
   useEffect(() => {
     const title = (jData as IFeaturedStories)?.title;
     if (title) {

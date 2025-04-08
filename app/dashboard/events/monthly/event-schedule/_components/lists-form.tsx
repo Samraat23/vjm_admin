@@ -35,16 +35,13 @@ export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
   const subEventId = params.get('subEventId');
-
-  console.log('The entity Id value is:', entityId, subEventId);
+  const eventId = params.get('eventId');
   const dispatch = useAppDispatch();
   const router = useRouter();
 
   const {
     singleEventScheduleState: { addEditLoading, data: eData }
   } = useAppSelector((state) => state.eventSchedule);
-
-  console.log('The eData value is:', eData);
 
   const [logoImage, setLogoImage] = React.useState<File | null>(null);
 
@@ -60,7 +57,10 @@ export default function ListForm() {
     if (subEventId) {
       dispatch(updateEventScheduleListData({ ['subEventId']: subEventId }));
     }
-  }, [subEventId]);
+    if (eventId) {
+      dispatch(updateEventScheduleListData({ ['eventId']: eventId }));
+    }
+  }, [subEventId, eventId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;

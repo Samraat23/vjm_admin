@@ -30,21 +30,19 @@ import {
   IEventSubGallery,
   updateEventSubGalleryListData
 } from '@/redux/slices/events/utils/eventSubGallerySlice';
+import CustomRadioSelector from '@/utils/CustomRadioSelector';
 
 export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
   const subEventId = params.get('subEventId');
-
-  console.log('The entity Id value is:', entityId, subEventId);
+  const eventId = params.get('eventId');
   const dispatch = useAppDispatch();
   const router = useRouter();
 
   const {
     singleEventSubGalleryState: { addEditLoading, data: eData }
   } = useAppSelector((state) => state.eventSubGallery);
-
-  console.log('The eData value is:', eData);
 
   const [galleryImage, setGalleryImage] = React.useState<File | null>(null);
 
@@ -56,11 +54,19 @@ export default function ListForm() {
     }
   }, [entityId]);
 
+  const handleDropdownChange = (e: any) => {
+    const { name, value } = e;
+    dispatch(updateEventSubGalleryListData({ [name]: value }));
+  };
+
   useEffect(() => {
     if (subEventId) {
       dispatch(updateEventSubGalleryListData({ ['subEventId']: subEventId }));
     }
-  }, [subEventId]);
+    if (eventId) {
+      dispatch(updateEventSubGalleryListData({ ['eventId']: eventId }));
+    }
+  }, [subEventId, eventId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
@@ -148,34 +154,55 @@ export default function ListForm() {
                 onChange={handleInputChange}
               />
 
-              <FormItem className="space-y-3">
-                <FormLabel> Image</FormLabel>
-                <FileUploader
-                  value={galleryImage ? [galleryImage] : []}
-                  onValueChange={(newFiles: any) => {
-                    setGalleryImage(newFiles[0] || null);
-                    handleInputChange({
-                      target: {
-                        name: 'galleryImage',
-                        type: 'file',
-                        files: newFiles
-                      }
-                    });
-                  }}
-                  accept={{ 'image/*': [] }}
-                  maxSize={1024 * 1024 * 2}
+              <CustomRadioSelector
+                name="type"
+                control={form.control}
+                label="Image/Video"
+                options={[
+                  { value: 'image', label: 'Image' },
+                  { value: 'video', label: 'Video' }
+                ]}
+                onChange={handleDropdownChange}
+                value={(eData as IEventSubGallery)?.type || ''}
+              />
+              {(eData as IEventSubGallery)?.type === 'image' && (
+                <FormItem className="space-y-3">
+                  <FormLabel>Image</FormLabel>
+                  <FileUploader
+                    value={galleryImage ? [galleryImage] : []}
+                    onValueChange={(newFiles: any) => {
+                      const file = newFiles?.[0] || null;
+                      setGalleryImage(file);
+                      handleInputChange({
+                        target: {
+                          name: 'value',
+                          type: 'file',
+                          files: newFiles
+                        }
+                      });
+                    }}
+                    accept={{ 'image/*': [] }}
+                    maxSize={1024 * 1024 * 2} // 2 MB
+                  />
+                  {typeof (eData as IEventSubGallery)?.value === 'string' && (
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={(eData as IEventSubGallery)?.value}
+                      />
+                    </div>
+                  )}
+                </FormItem>
+              )}
+
+              {(eData as IEventSubGallery)?.type === 'video' && (
+                <CustomTextField
+                  name="value"
+                  label="Video Link"
+                  placeholder="Enter the Monthly Event Video Link"
+                  value={(eData as IEventSubGallery)?.value || ''}
+                  onChange={handleInputChange}
                 />
-                {typeof (eData as IEventSubGallery)?.galleryImage ===
-                  'string' && (
-                  <div className="max-h-48 space-y-4">
-                    <FileViewCard
-                      existingImageURL={
-                        (eData as IEventSubGallery)?.galleryImage
-                      }
-                    />
-                  </div>
-                )}
-              </FormItem>
+              )}
             </form>
           </Form>
         </CardContent>

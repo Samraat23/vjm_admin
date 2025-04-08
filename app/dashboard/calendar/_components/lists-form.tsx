@@ -45,8 +45,6 @@ export default function ListForm() {
     }
   } = useAppSelector((state) => state.eventCalendar);
 
-  console.log('The Data value is:', wData);
-
   const [bannerImage, setBannerImage] = React.useState<File | null>(null);
 
   const contentSubType = ['audio', 'video'];

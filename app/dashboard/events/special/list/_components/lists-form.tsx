@@ -67,7 +67,6 @@ export default function ListForm() {
   }
 
   const handleInputChange = (e: any) => {
-    console.log('The event is:', e.target.value);
     const { name, value, type, files, checked } = e.target;
     dispatch(
       updateSpecialEventListData({
@@ -120,8 +119,6 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-
-  console.log('The wData value is:', wData);
 
   return (
     <PageContainer scrollable>

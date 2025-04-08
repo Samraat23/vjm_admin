@@ -12,6 +12,7 @@ import { cloneDeep } from 'lodash';
 export type IMonthlyConfig = BaseModel & {
   timerCountdownSection?: {
     active?: boolean;
+    dateTime?: string;
     buttonActive?: boolean;
     title?: {
       en?: string;
@@ -45,6 +46,10 @@ export type IMonthlyConfig = BaseModel & {
         hi?: string;
       };
       eventLocation?: {
+        en?: string;
+        hi?: string;
+      };
+      eventTime?: {
         en?: string;
         hi?: string;
       };
@@ -188,7 +193,6 @@ export const addEditMonthlyEvnetConfig = createAsyncThunk<
         }
       } = getState();
 
-      console.log('Test');
       dispatch(addEditMonthlyEvnetConfigStart());
 
       if (!data) {
@@ -243,8 +247,6 @@ export const addEditMonthlyEvnetConfig = createAsyncThunk<
           clonedData.aboutEventMultipleVideoSection.contentItems = updatedItems;
         }
       }
-
-      console.log('The clonedData value is:', clonedData);
 
       const formData = new FormData();
       const reqData: any = {

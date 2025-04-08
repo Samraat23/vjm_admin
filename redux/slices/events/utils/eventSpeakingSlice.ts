@@ -76,19 +76,19 @@ export const addEditEventSpeakingList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/caeer-events/create', {
+        response = await fetchApi('/event-speaking/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/caeer-events/update/${entityId}`, {
+        response = await fetchApi(`/event-speaking/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
       }
       if (response?.success) {
         dispatch(addEditEventSpeakingListSuccess());
-        dispatch(fetchEventSpeakingList());
+        dispatch(fetchEventSpeakingList({ subEventId: data.subEventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -111,6 +111,7 @@ export const fetchEventSpeakingList = createAsyncThunk<
     keyword?: string;
     field?: string;
     active?: string;
+    subEventId?: string;
     exportData?: boolean;
   } | void,
   { state: RootState }
@@ -118,25 +119,25 @@ export const fetchEventSpeakingList = createAsyncThunk<
   'speaking-event/fetchEventUpcomingList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, subEventId } =
         input || {};
 
       dispatch(fetchEventSpeakingListStart());
 
       const response = await fetchApi(
-        `/speaking-evnts/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/event-speaking/all/${subEventId}?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
         if (!input?.exportData) {
           dispatch(
             fetchEventSpeakingListSuccess({
-              data: response.speakingList,
-              totalCount: response.totalSpeakings
+              data: response.monthlyEventSpeakingList,
+              totalCount: response.totalMonthlyEventSpeaking
             })
           );
         } else {
@@ -164,11 +165,13 @@ export const fetchSingleEventSpeakingList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleEventSpeakingListStart());
-      const response = await fetchApi(`/speaking-events/get/${entityId}`, {
+      const response = await fetchApi(`/event-speaking/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
-        dispatch(fetchSingleEventSpeakingListSuccess(response.speakingData));
+        dispatch(
+          fetchSingleEventSpeakingListSuccess(response.eventSpeakingtData)
+        );
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';

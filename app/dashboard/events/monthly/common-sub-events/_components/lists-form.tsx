@@ -56,8 +56,6 @@ export default function ListForm() {
     }
   } = useAppSelector((state) => state.commonSubEvent);
 
-  console.log('The Data value is:', wData);
-
   // const {
   //   tagListState: {
   //     loading: tagListLoading,
@@ -111,10 +109,10 @@ export default function ListForm() {
   const form = useForm();
 
   useEffect(() => {
-    if (eventId) {
-      dispatch(fetchSingleCommonSubEventList(eventId));
+    if (entityId) {
+      dispatch(fetchSingleCommonSubEventList(entityId));
     }
-  }, [eventId]);
+  }, [entityId]);
 
   useEffect(() => {
     if (eventId) {

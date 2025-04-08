@@ -15,8 +15,6 @@ export const metadata = {
 };
 
 export default async function Page({ searchParams }: PageProps) {
-  console.log('The Hero Slider Search Params Value is:', searchParams);
-
   const eventId = searchParams?.eventId;
   searchParamsCache.parse(searchParams);
   const moduleId = `677f75d96ced725ddacb85d0`;

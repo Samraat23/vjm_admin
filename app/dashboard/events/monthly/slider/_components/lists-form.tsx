@@ -35,16 +35,12 @@ export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
   const eventId = params.get('eventId');
-
-  console.log('The entity Id value is:', entityId, eventId);
   const dispatch = useAppDispatch();
   const router = useRouter();
 
   const {
     singleSliderEventState: { addEditLoading, data: wData }
   } = useAppSelector((state) => state.sliderEvents);
-
-  console.log('The wData value is:', wData);
 
   const [sliderImage, setSliderImage] = React.useState<File | null>(null);
 

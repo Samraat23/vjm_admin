@@ -84,19 +84,19 @@ export const addEditEventScheduleList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/caeder-events/create', {
+        response = await fetchApi('/event-schedule/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/caleer-events/update/${entityId}`, {
+        response = await fetchApi(`/event-schedule/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
       }
       if (response?.success) {
         dispatch(addEditEventScheduleListSuccess());
-        dispatch(fetchEventScheduleList());
+        dispatch(fetchEventScheduleList({ subEventId: data.subEventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -119,6 +119,7 @@ export const fetchEventScheduleList = createAsyncThunk<
     keyword?: string;
     field?: string;
     active?: string;
+    subEventId?: string;
     exportData?: boolean;
   } | void,
   { state: RootState }
@@ -126,25 +127,25 @@ export const fetchEventScheduleList = createAsyncThunk<
   'schedule-event/fetchEventUpcomingList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, subEventId } =
         input || {};
 
       dispatch(fetchEventScheduleListStart());
 
       const response = await fetchApi(
-        `/schedule-evnts/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/event-schedule/all/${subEventId}?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
         if (!input?.exportData) {
           dispatch(
             fetchEventScheduleListSuccess({
-              data: response.scheduleList,
-              totalCount: response.totalSchedules
+              data: response.monthlySubEventScheduleList,
+              totalCount: response.totalMonthlyEventSchedule
             })
           );
         } else {
@@ -172,11 +173,13 @@ export const fetchSingleEventScheduleList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleEventScheduleListStart());
-      const response = await fetchApi(`/schedule-events/get/${entityId}`, {
+      const response = await fetchApi(`/event-schedule/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
-        dispatch(fetchSingleEventScheduleListSuccess(response.scheduleData));
+        dispatch(
+          fetchSingleEventScheduleListSuccess(response.subEventScheduletData)
+        );
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';

@@ -27,10 +27,12 @@ import {
 export default function EventListTable({
   data,
   totalData,
+  subEventId,
   eventId
 }: {
   data: IEventSubGallery[];
   totalData: number;
+  subEventId: any;
   eventId: any;
 }) {
   const dispatch = useAppDispatch();
@@ -107,7 +109,9 @@ export default function EventListTable({
     {
       header: 'ACTIONS',
       id: 'actions',
-      cell: ({ row }) => <CellAction data={row.original} eventId={eventId} />
+      cell: ({ row }) => (
+        <CellAction data={row.original} subEventId={subEventId} />
+      )
     }
   ];
 

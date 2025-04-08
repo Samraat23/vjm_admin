@@ -23,14 +23,15 @@ type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
   empPermissions: TCurrentEmployeePermission;
   eventId: any;
+  subEventId: any;
 };
 
 export default function EventListPage({
   currentEmp,
   empPermissions,
-  eventId
+  eventId,
+  subEventId
 }: TEmployeeListingPage) {
-  console.log('The Event Id Value is:', eventId);
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
 
@@ -49,12 +50,10 @@ export default function EventListPage({
     singleMonthlySubEventState: { data }
   } = useAppSelector((state) => state.monthlySubEvents);
 
-  console.log('The Data value is:', data);
-
   useEffect(() => {
-    dispatch(fetchEventSubGalleryList({ page, pageSize }));
+    dispatch(fetchEventSubGalleryList({ page, pageSize, subEventId }));
     dispatch(setEventSubGalleryListData(null));
-    dispatch(fetchSingleMonthlySubEventList(eventId));
+    dispatch(fetchSingleMonthlySubEventList(subEventId));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
@@ -82,7 +81,7 @@ export default function EventListPage({
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/monthly/event-sub-gallery/add?eventId=${eventId}`}
+                  href={`/dashboard/events/monthly/event-sub-gallery/add?eventId=${eventId}&subEventId=${subEventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New
@@ -96,6 +95,7 @@ export default function EventListPage({
           <EventListTable
             data={eventSubGalleryList}
             totalData={totalCount}
+            subEventId={subEventId}
             eventId={eventId}
           />
         </div>
