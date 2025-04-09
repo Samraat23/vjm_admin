@@ -31,6 +31,8 @@ import {
   updateCompetitionEventListData
 } from '@/redux/slices/events/special/utils/eventCompetitonSlice';
 import CustomDropdown from '@/utils/CustomDropdown';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -45,7 +47,10 @@ export default function ListForm() {
 
   console.log('The wData value is:', wData);
 
-  const [sideImage, setSideImage] = React.useState<File | null>(null);
+  const [iconImage, setIconImage] = React.useState<File | null>(null);
+  const [competitionImage, setCompetitionImage] = React.useState<File | null>(
+    null
+  );
 
   const form = useForm();
 
@@ -134,295 +139,353 @@ export default function ListForm() {
         <CardContent>
           <Form {...form}>
             <div className="flex items-center space-x-2">
-              <Card className="mx-auto mb-16 w-full">
-                <CardContent>
-                  <Form {...form}>
-                    <form
-                      onSubmit={form.handleSubmit(handleSubmit)}
-                      className="space-y-8"
-                    >
-                      {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-                      <CustomTextField
-                        name="name"
-                        // control={form.control}
-                        label="Name"
-                        required={true}
-                        placeholder="Enter the Special Event Competition Name"
-                        value={(wData as ISpecialCompetition)?.name || ''}
-                        onChange={handleInputChange}
+              <div className="mx-auto mb-16 w-full">
+                {/* <CardContent> */}
+                <Form {...form}>
+                  <form
+                    onSubmit={form.handleSubmit(handleSubmit)}
+                    className="space-y-8"
+                  >
+                    {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
+                    <CustomTextField
+                      name="name"
+                      // control={form.control}
+                      label="Name"
+                      required={true}
+                      placeholder="Enter the Special Event Competition Name"
+                      value={(wData as ISpecialCompetition)?.name || ''}
+                      onChange={handleInputChange}
+                    />
+                    <CustomTextField
+                      name="sequence"
+                      label="Sequence"
+                      placeholder="Enter your Sequence"
+                      type="number"
+                      value={(wData as ISpecialCompetition)?.sequence || ''}
+                      onChange={handleInputChange}
+                    />
+                    <FormItem className="space-y-3">
+                      <FormLabel>Icon Image</FormLabel>
+                      <FileUploader
+                        value={iconImage ? [iconImage] : []}
+                        onValueChange={(newFiles: any) => {
+                          setIconImage(newFiles[0] || null);
+                          handleInputChange({
+                            target: {
+                              name: 'iconImage',
+                              type: 'file',
+                              files: newFiles
+                            }
+                          });
+                        }}
+                        // onUpload={handleInputChange}
+                        accept={{ 'image/*': [] }}
+                        // maxFiles={2}
+                        maxSize={1024 * 1024 * 2}
+                        // multiple
                       />
-                      <CustomTextField
-                        name="sequence"
-                        label="Sequence"
-                        placeholder="Enter your Sequence"
-                        type="number"
-                        value={(wData as ISpecialCompetition)?.sequence || ''}
-                        onChange={handleInputChange}
+                      <>
+                        {typeof (wData as ISpecialCompetition)?.iconImage ===
+                          'string' && (
+                          <>
+                            <div className="max-h-48 space-y-4">
+                              <FileViewCard
+                                existingImageURL={
+                                  (wData as ISpecialCompetition)?.iconImage
+                                }
+                              />
+                            </div>
+                          </>
+                        )}
+                      </>
+                    </FormItem>
+                    <FormItem className="space-y-3">
+                      <FormLabel>Competition Image</FormLabel>
+                      <FileUploader
+                        value={competitionImage ? [competitionImage] : []}
+                        onValueChange={(newFiles: any) => {
+                          setCompetitionImage(newFiles[0] || null);
+                          handleInputChange({
+                            target: {
+                              name: 'competitionImage',
+                              type: 'file',
+                              files: newFiles
+                            }
+                          });
+                        }}
+                        // onUpload={handleInputChange}
+                        accept={{ 'image/*': [] }}
+                        // maxFiles={2}
+                        maxSize={1024 * 1024 * 2}
+                        // multiple
                       />
+                      <>
+                        {typeof (wData as ISpecialCompetition)
+                          ?.competitionImage === 'string' && (
+                          <>
+                            <div className="max-h-48 space-y-4">
+                              <FileViewCard
+                                existingImageURL={
+                                  (wData as ISpecialCompetition)
+                                    ?.competitionImage
+                                }
+                              />
+                            </div>
+                          </>
+                        )}
+                      </>
+                    </FormItem>
 
-                      <FormItem className="space-y-3">
-                        <FormLabel>Icon Image</FormLabel>
-                        <FileUploader
-                          value={sideImage ? [sideImage] : []}
-                          onValueChange={(newFiles: any) => {
-                            setSideImage(newFiles[0] || null);
-                            handleInputChange({
-                              target: {
-                                name: 'iconImage',
-                                type: 'file',
-                                files: newFiles
-                              }
-                            });
-                          }}
-                          // onUpload={handleInputChange}
-                          accept={{ 'image/*': [] }}
-                          // maxFiles={2}
-                          maxSize={1024 * 1024 * 2}
-                          // multiple
+                    <Tabs defaultValue="English" className="mt-4 w-full">
+                      <TabsList className="flex w-full space-x-2 p-0">
+                        <TabsTrigger
+                          value="English"
+                          className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                        >
+                          English
+                        </TabsTrigger>
+                        <TabsTrigger
+                          value="Hindi"
+                          className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                        >
+                          Hindi
+                        </TabsTrigger>
+                      </TabsList>
+
+                      <TabsContent value="English">
+                        <CustomTextField
+                          name="content.title.en"
+                          label="Title"
+                          placeholder="Enter your Title"
+                          value={
+                            (wData as ISpecialCompetition)?.content?.title
+                              ?.en || ''
+                          }
+                          onChange={handleInputChange}
                         />
-                        <>
-                          {typeof (wData as ISpecialCompetition)?.mainSection
-                            ?.iconImage === 'string' && (
-                            <>
-                              <div className="max-h-48 space-y-4">
-                                <FileViewCard
-                                  existingImageURL={
-                                    (wData as ISpecialCompetition)?.mainSection
-                                      ?.iconImage
-                                  }
-                                />
-                              </div>
-                            </>
-                          )}
-                        </>
-                      </FormItem>
 
-                      <Tabs defaultValue="English" className="mt-4 w-full">
-                        <TabsList className="flex w-full space-x-2 p-0">
-                          <TabsTrigger
-                            value="English"
-                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                          >
-                            English
-                          </TabsTrigger>
-                          <TabsTrigger
-                            value="Hindi"
-                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                          >
-                            Hindi
-                          </TabsTrigger>
-                        </TabsList>
+                        <div className="my-4">
+                          <CustomTextEditor
+                            name="content.competitonTitle.en"
+                            // control={form.control}
+                            label="Main Title"
+                            value={
+                              (wData as ISpecialCompetition)?.content
+                                ?.competitonTitle?.en || ''
+                            }
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'content.competitonTitle.en',
+                                  value: value,
+                                  type: 'text'
+                                }
+                              })
+                            }
+                          />
+                        </div>
+                        <div className="mb-4">
+                          <CustomTextEditor
+                            name="content.competitonDesciption.en"
+                            // control={form.control}
+                            label="Main Desciption"
+                            value={
+                              (wData as ISpecialCompetition)?.content
+                                ?.competitonDesciption?.en || ''
+                            }
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'content.competitonDesciption.en',
+                                  value: value,
+                                  type: 'text'
+                                }
+                              })
+                            }
+                          />
+                        </div>
+                        <div className="mb-4">
+                          <CustomTextEditor
+                            name="content.topic.en"
+                            // control={form.control}
+                            label="Top"
+                            value={
+                              (wData as ISpecialCompetition)?.content?.topic
+                                ?.en || ''
+                            }
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'content.topic.en',
+                                  value: value,
+                                  type: 'text'
+                                }
+                              })
+                            }
+                          />
+                        </div>
+                        <div className="mb-4">
+                          <CustomTextEditor
+                            name="content.topicDesciption.en"
+                            // control={form.control}
+                            label="Topic Description"
+                            value={
+                              (wData as ISpecialCompetition)?.content
+                                ?.topicDesciption?.en || ''
+                            }
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'content.topicDesciption.en',
+                                  value: value,
+                                  type: 'text'
+                                }
+                              })
+                            }
+                          />
+                        </div>
+                      </TabsContent>
 
-                        <TabsContent value="English">
-                          <div className="mb-4">
-                            <CustomTextEditor
-                              name="mainSection.title.en"
-                              // control={form.control}
-                              label="Title"
-                              value={
-                                (wData as ISpecialCompetition)?.mainSection
-                                  ?.title?.en || ''
-                              }
-                              onChange={(value) =>
-                                handleInputChange({
-                                  target: {
-                                    name: 'mainSection.title.en',
-                                    value: value,
-                                    type: 'text'
-                                  }
-                                })
-                              }
-                            />
-                          </div>
-                          <div className="mb-4">
-                            <CustomTextEditor
-                              name="mainSection.competitonTitle.en"
-                              // control={form.control}
-                              label="Competiton Title"
-                              value={
-                                (wData as ISpecialCompetition)?.mainSection
-                                  ?.competitonTitle?.en || ''
-                              }
-                              onChange={(value) =>
-                                handleInputChange({
-                                  target: {
-                                    name: 'mainSection.competitonTitle.en',
-                                    value: value,
-                                    type: 'text'
-                                  }
-                                })
-                              }
-                            />
-                          </div>
-                          <div className="mb-4">
-                            <CustomTextEditor
-                              name="mainSection.competitonDesciption.en"
-                              // control={form.control}
-                              label="Competiton Desciption"
-                              value={
-                                (wData as ISpecialCompetition)?.mainSection
-                                  ?.competitonDesciption?.en || ''
-                              }
-                              onChange={(value) =>
-                                handleInputChange({
-                                  target: {
-                                    name: 'mainSection.competitonDesciption.en',
-                                    value: value,
-                                    type: 'text'
-                                  }
-                                })
-                              }
-                            />
-                          </div>
-                          <div className="mb-4">
-                            <CustomTextEditor
-                              name="mainSection.topic.en"
-                              // control={form.control}
-                              label="Topic"
-                              value={
-                                (wData as ISpecialCompetition)?.mainSection
-                                  ?.topic?.en || ''
-                              }
-                              onChange={(value) =>
-                                handleInputChange({
-                                  target: {
-                                    name: 'mainSection.topic.en',
-                                    value: value,
-                                    type: 'text'
-                                  }
-                                })
-                              }
-                            />
-                          </div>
-                          <div className="mb-4">
-                            <CustomTextEditor
-                              name="mainSection.topicDesciption.en"
-                              // control={form.control}
-                              label="Topic Desciption"
-                              value={
-                                (wData as ISpecialCompetition)?.mainSection
-                                  ?.topicDesciption?.en || ''
-                              }
-                              onChange={(value) =>
-                                handleInputChange({
-                                  target: {
-                                    name: 'mainSection.topicDesciption.en',
-                                    value: value,
-                                    type: 'text'
-                                  }
-                                })
-                              }
-                            />
-                          </div>
-                        </TabsContent>
-
-                        <TabsContent value="Hindi">
-                          <div className="mb-4">
-                            <CustomTextEditor
-                              name="title.hi"
-                              // control={form.control}
-                              label="Title Hindi"
-                              value={
-                                (wData as ISpecialCompetition)?.mainSection
-                                  ?.title?.hi || ''
-                              }
-                              onChange={(value) =>
-                                handleInputChange({
-                                  target: {
-                                    name: 'mainSection.title.hi',
-                                    value: value,
-                                    type: 'text'
-                                  }
-                                })
-                              }
-                            />
-                          </div>
-                          <div className="mb-4">
-                            <CustomTextEditor
-                              name="mainSection.competitonTitle.hi"
-                              // control={form.control}
-                              label="Description"
-                              value={
-                                (wData as ISpecialCompetition)?.mainSection
-                                  ?.competitonTitle?.hi || ''
-                              }
-                              onChange={(value) =>
-                                handleInputChange({
-                                  target: {
-                                    name: 'mainSection.competitonTitle.hi',
-                                    value: value,
-                                    type: 'text'
-                                  }
-                                })
-                              }
-                            />
-                          </div>
-                          <div className="mb-4">
-                            <CustomTextEditor
-                              name="mainSection.competitonDesciption.hi"
-                              // control={form.control}
-                              label="Description"
-                              value={
-                                (wData as ISpecialCompetition)?.mainSection
-                                  ?.competitonDesciption?.hi || ''
-                              }
-                              onChange={(value) =>
-                                handleInputChange({
-                                  target: {
-                                    name: 'mainSection.competitonDesciption.hi',
-                                    value: value,
-                                    type: 'text'
-                                  }
-                                })
-                              }
-                            />
-                          </div>
-                          <div className="mb-4">
-                            <CustomTextEditor
-                              name="mainSection.topic.hi"
-                              // control={form.control}
-                              label="Topic"
-                              value={
-                                (wData as ISpecialCompetition)?.mainSection
-                                  ?.topic?.hi || ''
-                              }
-                              onChange={(value) =>
-                                handleInputChange({
-                                  target: {
-                                    name: 'mainSection.topic.hi',
-                                    value: value,
-                                    type: 'text'
-                                  }
-                                })
-                              }
-                            />
-                          </div>
-                          <div className="mb-4">
-                            <CustomTextEditor
-                              name="mainSection.topicDesciption.hi"
-                              // control={form.control}
-                              label="SubTitle"
-                              value={
-                                (wData as ISpecialCompetition)?.mainSection
-                                  ?.topicDesciption?.hi || ''
-                              }
-                              onChange={(value) =>
-                                handleInputChange({
-                                  target: {
-                                    name: 'mainSection.topicDesciption.hi',
-                                    value: value,
-                                    type: 'text'
-                                  }
-                                })
-                              }
-                            />
-                          </div>
-                        </TabsContent>
-                      </Tabs>
-                    </form>
-                  </Form>
-                </CardContent>
-              </Card>
+                      <TabsContent value="Hindi">
+                        <CustomTextField
+                          name="content.title.hi"
+                          label="Title"
+                          placeholder="Enter your Title"
+                          value={
+                            (wData as ISpecialCompetition)?.content?.title
+                              ?.hi || ''
+                          }
+                          onChange={handleInputChange}
+                        />
+                        <div className="my-4">
+                          <CustomTextEditor
+                            name="content.competitonTitle.hi"
+                            // control={form.control}
+                            label="Main Title"
+                            value={
+                              (wData as ISpecialCompetition)?.content
+                                ?.competitonTitle?.hi || ''
+                            }
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'content.competitonTitle.hi',
+                                  value: value,
+                                  type: 'text'
+                                }
+                              })
+                            }
+                          />
+                        </div>
+                        <div className="mb-4">
+                          <CustomTextEditor
+                            name="content.competitonDesciption.hi"
+                            // control={form.control}
+                            label="Main Desciption"
+                            value={
+                              (wData as ISpecialCompetition)?.content
+                                ?.competitonDesciption?.hi || ''
+                            }
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'content.competitonDesciption.hi',
+                                  value: value,
+                                  type: 'text'
+                                }
+                              })
+                            }
+                          />
+                        </div>
+                        <div className="mb-4">
+                          <CustomTextEditor
+                            name="content.topic.hi"
+                            // control={form.control}
+                            label="Top"
+                            value={
+                              (wData as ISpecialCompetition)?.content?.topic
+                                ?.hi || ''
+                            }
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'content.topic.hi',
+                                  value: value,
+                                  type: 'text'
+                                }
+                              })
+                            }
+                          />
+                        </div>
+                        <div className="mb-4">
+                          <CustomTextEditor
+                            name="content.topicDesciption.hi"
+                            // control={form.control}
+                            label="Topic Description"
+                            value={
+                              (wData as ISpecialCompetition)?.content
+                                ?.topicDesciption?.hi || ''
+                            }
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'content.topicDesciption.hi',
+                                  value: value,
+                                  type: 'text'
+                                }
+                              })
+                            }
+                          />
+                        </div>
+                      </TabsContent>
+                    </Tabs>
+                    <div className="gap-2 space-y-1">
+                      <Label htmlFor="parent" className="space-x-3">
+                        Button Status
+                      </Label>
+                      <Switch
+                        className="!m-0"
+                        checked={(wData as ISpecialCompetition)?.buttonStatus}
+                        onCheckedChange={(checked: any) =>
+                          handleInputChange({
+                            target: {
+                              type: 'checkbox',
+                              name: 'buttonStatus',
+                              checked
+                            }
+                          })
+                        }
+                        aria-label="Toggle Parent Status"
+                      />
+                    </div>
+                    {(wData as ISpecialCompetition)?.buttonStatus && (
+                      <div className="">
+                        <CustomTextField
+                          name="content.buttonText.en"
+                          label="Button Text English"
+                          placeholder="Enter your Button Text"
+                          value={
+                            (wData as ISpecialCompetition)?.content?.buttonText
+                              ?.en || ''
+                          }
+                          onChange={handleInputChange}
+                        />
+                        <CustomTextField
+                          name="content.buttonText.hi"
+                          label="Button Text English"
+                          placeholder="Enter your Button Text"
+                          value={
+                            (wData as ISpecialCompetition)?.content?.buttonText
+                              ?.hi || ''
+                          }
+                          onChange={handleInputChange}
+                        />
+                      </div>
+                    )}
+                  </form>
+                </Form>
+                {/* </CardContent> */}
+              </div>
             </div>
           </Form>
         </CardContent>

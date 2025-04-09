@@ -36,6 +36,8 @@ export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
   const eventId = params.get('eventId');
+
+  console.log('eventId', eventId);
   const dispatch = useAppDispatch();
   const router = useRouter();
 
@@ -212,7 +214,8 @@ export default function ListForm() {
                           onChange={handleDropdownChange}
                         />
 
-                        {isCentered && (
+                        {(wData as IEventAbout)?.imageAlignment ===
+                          'center' && (
                           <CustomDropdown
                             label="Image Position"
                             name="position"

@@ -78,8 +78,8 @@ export default function EventListTable({
       size: 300
     },
     {
-      accessorKey: 'shortDescription',
-      header: 'Short Description',
+      accessorKey: 'title.en',
+      header: 'Title',
       size: 300
     },
     {
