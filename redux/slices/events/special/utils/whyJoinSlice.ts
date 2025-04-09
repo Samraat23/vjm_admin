@@ -88,8 +88,8 @@ export const addEditWhyJoin = createAsyncThunk<
       });
       if (response?.success) {
         dispatch(addEditSpecialWhyJoinSuccess());
-        // dispatch(setSpecialWhyJoinData(null));
-        // dispatch(fetchSpecialWhyJoin(null));
+        dispatch(setSpecialWhyJoinData(null));
+        dispatch(fetchSpecialWhyJoin(eventId));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong1!!';

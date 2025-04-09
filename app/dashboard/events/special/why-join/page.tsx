@@ -50,8 +50,10 @@ const Page = () => {
   const [galleryImage, setGalleryImage] = useState<File | null>(null);
 
   useEffect(() => {
-    dispatch(fetchSpecialWhyJoin(eventId));
-  }, [dispatch]);
+    if (eventId) {
+      dispatch(fetchSpecialWhyJoin(eventId));
+    }
+  }, [eventId]);
 
   useEffect(() => {
     if (eventId) {
