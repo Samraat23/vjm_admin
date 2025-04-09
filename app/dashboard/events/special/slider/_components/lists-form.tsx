@@ -156,7 +156,6 @@ export default function ListForm() {
                           name="time"
                           label="Time"
                           placeholder="Enter time"
-                          type="number"
                           value={(wData as IEventSlider)?.time || ''}
                           onChange={handleInputChange}
                         />

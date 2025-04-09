@@ -109,7 +109,7 @@ export const addEditEventSliderList = createAsyncThunk<
       }
       if (response?.success) {
         dispatch(addEditSliderEventListSuccess());
-        dispatch(fetchSliderEventList());
+        dispatch(fetchSliderEventList({ eventId: data.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -132,6 +132,7 @@ export const fetchSliderEventList = createAsyncThunk<
     keyword?: string;
     field?: string;
     active?: string;
+    eventId?: string;
     exportData?: boolean;
   } | void,
   { state: RootState }
@@ -139,17 +140,17 @@ export const fetchSliderEventList = createAsyncThunk<
   'special-event/fetchSliderEventList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, eventId } =
         input || {};
 
       dispatch(fetchSliderEventListStart());
 
       const response = await fetchApi(
-        `/home-slider/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/home-slider/all/${eventId}?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {

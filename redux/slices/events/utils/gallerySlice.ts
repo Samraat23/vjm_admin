@@ -114,6 +114,7 @@ export const fetchGalleryEventList = createAsyncThunk<
     pageSize?: number;
     keyword?: string;
     field?: string;
+    eventId: string;
     active?: string;
     exportData?: boolean;
   } | void,
@@ -122,17 +123,17 @@ export const fetchGalleryEventList = createAsyncThunk<
   'gallery-events/fetchGalleryEventList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, eventId } =
         input || {};
 
       dispatch(fetchGalleryEventListStart());
 
       const response = await fetchApi(
-        `/gallery-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/gallery-events/all/${eventId}?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {

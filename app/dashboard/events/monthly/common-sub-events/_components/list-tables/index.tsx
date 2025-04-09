@@ -21,6 +21,7 @@ import {
 import { IEventTestimonial } from '@/redux/slices/events/utils/eventTestimonial';
 import {
   addEditCommonSubEventList,
+  ICommonSubEvent,
   updateCommonSubEventListData
 } from '@/redux/slices/events/utils/commonSubEventSlice';
 
@@ -29,13 +30,13 @@ export default function EventListTable({
   totalData,
   eventId
 }: {
-  data: IEventTestimonial[];
+  data: ICommonSubEvent[];
   totalData: number;
   eventId: any;
 }) {
   const dispatch = useAppDispatch();
 
-  const columns: ColumnDef<IEventTestimonial>[] = [
+  const columns: ColumnDef<ICommonSubEvent>[] = [
     {
       accessorKey: 'name',
       header: 'Name',

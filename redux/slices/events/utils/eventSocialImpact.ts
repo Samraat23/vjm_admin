@@ -110,6 +110,7 @@ export const fetchEventSocialImpactList = createAsyncThunk<
     keyword?: string;
     field?: string;
     active?: string;
+    eventId?: string;
     exportData?: boolean;
   } | void,
   { state: RootState }
@@ -117,13 +118,13 @@ export const fetchEventSocialImpactList = createAsyncThunk<
   'social-impact-events/fetchEventSocialImpactList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, eventId } =
         input || {};
 
       dispatch(fetchEventSocialImpactListStart());
 
       const response = await fetchApi(
-        `/social-impact-events/all?page=${page || 1}&limit=${
+        `/social-impact-events/all/${eventId}?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''

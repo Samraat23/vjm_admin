@@ -49,10 +49,10 @@ export default function EventListPage({
   } = useAppSelector((state) => state.monthlyEvents);
 
   useEffect(() => {
-    dispatch(fetchEventFaqList({ page, pageSize }));
+    dispatch(fetchEventFaqList({ page, pageSize, eventId }));
     dispatch(setEventFaqListData(null));
     dispatch(fetchSingleMonthlyEventList(eventId));
-  }, [page, pageSize]);
+  }, [page, pageSize, eventId]);
 
   // You can safely assume `eData` is populated now
   const eventFaqList: IEventFaq[] = eventFaqData;
