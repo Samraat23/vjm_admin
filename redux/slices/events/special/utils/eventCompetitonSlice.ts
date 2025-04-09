@@ -7,23 +7,17 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 export type ISpecialCompetition = BaseModel & {
   name?: string;
   sequence?: number;
-  active?: boolean | string;
+  active?: boolean;
   eventId?: string;
-  title?: {
-    en?: string;
-    hi?: string;
-  };
-  desciption?: {
-    en?: string;
-    hi?: string;
-  };
-  mainSection?: {
-    iconImage?: string;
+  iconImage?: string;
+  competitionImage?: string;
+  buttonStatus?: boolean;
+  links?: string;
+  content?: {
     title?: {
       en?: string;
       hi?: string;
     };
-    serialNo?: number;
     competitonTitle?: {
       en?: string;
       hi?: string;
@@ -44,10 +38,6 @@ export type ISpecialCompetition = BaseModel & {
       en?: string;
       hi?: string;
     };
-    link?: string;
-    buttonTextColor?: string;
-    buttonBgColor?: string;
-    competitionImage?: string;
   };
 };
 
@@ -92,39 +82,14 @@ export const addEditEventCompetitionList = createAsyncThunk<
       const formData = new FormData();
       const reqData: any = {
         name: data.name,
-        eventId: data.eventId,
         sequence: data.sequence,
         active: data.active,
-        title: data.title ? JSON.stringify(data.title) : undefined,
-        desciption: data.desciption
-          ? JSON.stringify(data.desciption)
-          : undefined,
-        mainSection: {
-          iconImage: data?.mainSection?.iconImage,
-          title: data?.mainSection?.title
-            ? JSON.stringify(data.mainSection.title)
-            : undefined,
-          serialNo: data?.mainSection?.serialNo,
-          competitonTitle: data?.mainSection?.competitonTitle
-            ? JSON.stringify(data.mainSection.competitonTitle)
-            : undefined,
-          competitonDesciption: data?.mainSection?.competitonDesciption
-            ? JSON.stringify(data.mainSection.competitonDesciption)
-            : undefined,
-          topic: data?.mainSection?.topic
-            ? JSON.stringify(data.mainSection.topic)
-            : undefined,
-          topicDesciption: data?.mainSection?.topicDesciption
-            ? JSON.stringify(data.mainSection.topicDesciption)
-            : undefined,
-          buttonText: data?.mainSection?.buttonText
-            ? JSON.stringify(data.mainSection.buttonText)
-            : undefined,
-          link: data?.mainSection?.link,
-          buttonTextColor: data?.mainSection?.buttonTextColor,
-          buttonBgColor: data?.mainSection?.buttonBgColor,
-          competitionImage: data?.mainSection?.competitionImage
-        }
+        eventId: data.eventId,
+        iconImage: data.iconImage,
+        competitionImage: data.competitionImage,
+        links: data.links,
+        buttonStatus: data.buttonStatus,
+        content: data.content ? JSON.stringify(data.content) : undefined
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -148,7 +113,7 @@ export const addEditEventCompetitionList = createAsyncThunk<
 
       if (response?.success) {
         dispatch(addEditCompetitionEventListSuccess());
-        dispatch(fetchCompetitionEventList());
+        dispatch(fetchCompetitionEventList({ eventId: data.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -171,6 +136,7 @@ export const fetchCompetitionEventList = createAsyncThunk<
     keyword?: string;
     field?: string;
     active?: string;
+    eventId?: string;
     exportData?: boolean;
   } | void,
   { state: RootState }
@@ -178,13 +144,13 @@ export const fetchCompetitionEventList = createAsyncThunk<
   'special-event/fetchCompetitionEventList',
   async (input, { dispatch, rejectWithValue }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, eventId } =
         input || {};
 
       dispatch(fetchCompetitionEventListStart());
 
       const response = await fetchApi(
-        `/special-competiton/all?page=${page || 1}&limit=${
+        `/special-competiton/all/${eventId}?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''

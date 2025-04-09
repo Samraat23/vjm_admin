@@ -12,7 +12,7 @@ export type ISpecialEvent = BaseModel & {
     en?: string;
     hi?: string;
   };
-  shortDescription?: string;
+  links?: string;
   sequence?: number;
   metaTitle?: string;
   metaDescription?: string;
@@ -20,7 +20,11 @@ export type ISpecialEvent = BaseModel & {
   active?: boolean;
   startDateTime?: string;
   endDateTime?: string;
-  eventLocation?: {
+  shortDescription?: {
+    en?: string;
+    hi?: string;
+  };
+  fullDescription?: {
     en?: string;
     hi?: string;
   };
@@ -70,15 +74,18 @@ export const addEditSpecialEventList = createAsyncThunk<
         slug: data.slug,
         name: data.name,
         sequence: data.sequence,
-        shortDescription: data.shortDescription,
+        links: data.links,
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         startDateTime: data.startDateTime,
         endDateTime: data.endDateTime,
         metaKeywords: data.metaKeywords,
         active: data.active,
-        eventLocation: data.eventLocation
-          ? JSON.stringify(data.eventLocation)
+        shortDescription: data.shortDescription
+          ? JSON.stringify(data.shortDescription)
+          : undefined,
+        fullDescription: data.fullDescription
+          ? JSON.stringify(data.fullDescription)
           : undefined
       };
 
