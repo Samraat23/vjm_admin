@@ -55,10 +55,10 @@ export default function EventListPage({
   } = useAppSelector((state) => state.monthlyEvents);
 
   useEffect(() => {
-    dispatch(fetchCommonSubEventList({ page, pageSize }));
+    dispatch(fetchCommonSubEventList({ page, pageSize, eventId }));
     dispatch(setCommonSubEventListData(null));
     dispatch(fetchSingleMonthlyEventList(eventId));
-  }, [page, pageSize, dispatch]);
+  }, [page, pageSize, dispatch, eventId]);
 
   // You can safely assume `eData` is populated now
   const commonSubEventList: ICommonSubEvent[] = commonSubEventData;

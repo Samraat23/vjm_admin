@@ -50,10 +50,10 @@ export default function EventListPage({
   } = useAppSelector((state) => state.monthlyEvents);
 
   useEffect(() => {
-    dispatch(fetchEventTestomonialList({ page, pageSize }));
+    dispatch(fetchEventTestomonialList({ page, pageSize, eventId }));
     dispatch(setEventTestimonialListData(null));
     dispatch(fetchSingleMonthlyEventList(eventId));
-  }, [page, pageSize]);
+  }, [page, pageSize, eventId]);
 
   // You can safely assume `eData` is populated now
   const eventTestimonialList: IEventTestimonial[] = eventTestimonialData;

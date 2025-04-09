@@ -106,6 +106,7 @@ export const fetchSliderEventList = createAsyncThunk<
     pageSize?: number;
     keyword?: string;
     field?: string;
+    eventId?: string;
     active?: string;
     exportData?: boolean;
   } | void,
@@ -114,17 +115,17 @@ export const fetchSliderEventList = createAsyncThunk<
   'monthly-event/fetchSliderEventList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, eventId } =
         input || {};
 
       dispatch(fetchSliderEventListStart());
 
       const response = await fetchApi(
-        `/slider-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/slider-events/all/${eventId}?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {

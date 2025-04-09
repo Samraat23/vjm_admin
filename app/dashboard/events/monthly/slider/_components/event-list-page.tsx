@@ -51,10 +51,10 @@ export default function EventListPage({
   } = useAppSelector((state) => state.monthlyEvents);
 
   useEffect(() => {
-    dispatch(fetchSliderEventList({ page, pageSize }));
+    dispatch(fetchSliderEventList({ page, pageSize, eventId }));
     dispatch(setSliderEventListData(null));
     dispatch(fetchSingleMonthlyEventList(eventId));
-  }, [page, pageSize]);
+  }, [page, pageSize, eventId]);
 
   // You can safely assume `eData` is populated now
   const sliderEventList: IEventSlider[] = sliderEventData;
