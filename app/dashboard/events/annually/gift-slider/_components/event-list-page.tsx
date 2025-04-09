@@ -56,10 +56,10 @@ export default function EventListPage({
   console.log('The Data value is:', data);
 
   useEffect(() => {
-    dispatch(fetchGiftSliderList({ page, pageSize }));
+    dispatch(fetchGiftSliderList({ page, pageSize, eventId }));
     dispatch(setGiftSliderData(null));
     dispatch(fetchSingleAnnuallyEventList(eventId));
-  }, [page, pageSize]);
+  }, [page, pageSize, eventId]);
 
   // You can safely assume `eData` is populated now
   const giftSliderEventList: IGiftSlider[] = giftSliderEventData;

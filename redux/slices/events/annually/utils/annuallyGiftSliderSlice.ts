@@ -113,17 +113,19 @@ export const fetchGiftSliderList = createAsyncThunk<
     keyword?: string;
     field?: string;
     active?: boolean;
+    eventId?: string;
     exportData?: boolean;
   } | void,
   { state: RootState }
 >('gift-slider/fetchList', async (input, { dispatch, rejectWithValue }) => {
   try {
-    const { page, pageSize, keyword, field, active, exportData } = input || {};
+    const { page, pageSize, keyword, field, active, exportData, eventId } =
+      input || {};
 
     dispatch(fetchGiftSliderListStart());
 
     const response = await fetchApi(
-      `/gift-slider-annually/all?page=${page || 1}&limit=${
+      `/gift-slider-annually/all/${eventId}?page=${page || 1}&limit=${
         pageSize || 5
       }&field=${field || ''}&text=${keyword || ''}&active=${
         active || ''

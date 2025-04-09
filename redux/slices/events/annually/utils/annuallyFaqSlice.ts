@@ -113,6 +113,7 @@ export const fetchEventFaqList = createAsyncThunk<
     keyword?: string;
     field?: string;
     active?: string;
+    eventId?: string;
     exportData?: boolean;
   } | void,
   { state: RootState }
@@ -120,17 +121,17 @@ export const fetchEventFaqList = createAsyncThunk<
   'faq-annually/fetchEventFaqList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, eventId } =
         input || {};
 
       dispatch(fetchEventFaqListStart());
 
       const response = await fetchApi(
-        `/faq-annually/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/faq-annually/all/${eventId}?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
