@@ -178,12 +178,12 @@ export default function ListForm() {
                               onChange={handleInputChange}
                             />
                             <CustomTextField
-                              name="shortDescription"
+                              name="links"
                               // control={form.control}
-                              label="Short Description"
+                              label="Links"
                               required={true}
-                              placeholder="Enter your Wisdom Podcast Episode Short Description"
-                              value={(wData as ISpecialEvent)?.shortDescription}
+                              placeholder="Enter your Video Links"
+                              value={(wData as ISpecialEvent)?.links}
                               onChange={handleInputChange}
                             />
                             <CustomTextField
@@ -292,12 +292,23 @@ export default function ListForm() {
                                     onChange={handleInputChange}
                                   />
                                   <CustomTextField
-                                    name="eventLocation.en"
+                                    name="shortDescription.en"
                                     // control={form.control}
-                                    label="Event Location"
-                                    placeholder="Enter event location"
+                                    label="Event Short Description"
+                                    placeholder="Enter Short Description"
                                     value={
-                                      (wData as ISpecialEvent)?.eventLocation
+                                      (wData as ISpecialEvent)?.shortDescription
+                                        ?.en || ''
+                                    }
+                                    onChange={handleInputChange}
+                                  />
+                                  <CustomTextField
+                                    name="fullDescription.en"
+                                    // control={form.control}
+                                    label="Event Full Description"
+                                    placeholder="Enter Full Description"
+                                    value={
+                                      (wData as ISpecialEvent)?.fullDescription
                                         ?.en || ''
                                     }
                                     onChange={handleInputChange}
@@ -318,12 +329,23 @@ export default function ListForm() {
                                     onChange={handleInputChange}
                                   />
                                   <CustomTextField
-                                    name="eventLocation.hi"
+                                    name="shortDescription.hi"
                                     // control={form.control}
-                                    label="Event Location"
+                                    label="Event Short Description"
                                     placeholder="Enter event location"
                                     value={
-                                      (wData as ISpecialEvent)?.eventLocation
+                                      (wData as ISpecialEvent)?.shortDescription
+                                        ?.hi || ''
+                                    }
+                                    onChange={handleInputChange}
+                                  />
+                                  <CustomTextField
+                                    name="fullDescription.hi"
+                                    // control={form.control}
+                                    label="Event Full Description"
+                                    placeholder="Enter Full Description"
+                                    value={
+                                      (wData as ISpecialEvent)?.fullDescription
                                         ?.hi || ''
                                     }
                                     onChange={handleInputChange}

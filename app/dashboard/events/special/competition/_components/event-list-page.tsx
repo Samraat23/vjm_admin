@@ -51,7 +51,7 @@ export default function EventListPage({
   } = useAppSelector((state) => state.specialEvents);
 
   useEffect(() => {
-    dispatch(fetchCompetitionEventList({ page, pageSize }));
+    dispatch(fetchCompetitionEventList({ page, pageSize, eventId }));
     dispatch(setCompetitionEventListData(null));
     dispatch(fetchSingleSpecialEventList(eventId));
   }, [page, pageSize]);

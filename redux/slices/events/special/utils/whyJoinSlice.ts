@@ -9,7 +9,7 @@ import { cloneDeep } from 'lodash';
 export type ISpecialJoin = BaseModel & {
   name?: string;
   type?: string;
-  value?: string;
+  value?: string | File;
   description?: {
     en?: string;
     hi?: string;
@@ -88,8 +88,8 @@ export const addEditWhyJoin = createAsyncThunk<
       });
       if (response?.success) {
         dispatch(addEditSpecialWhyJoinSuccess());
-        // dispatch(setSpecialWhyJoinData(null));
-        // dispatch(fetchSpecialWhyJoin(null));
+        dispatch(setSpecialWhyJoinData(null));
+        dispatch(fetchSpecialWhyJoin(eventId));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong1!!';

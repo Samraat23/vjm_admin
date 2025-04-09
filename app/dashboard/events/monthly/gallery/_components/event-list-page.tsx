@@ -53,10 +53,10 @@ export default function EventListPage({
   } = useAppSelector((state) => state.monthlyEvents);
 
   useEffect(() => {
-    dispatch(fetchGalleryEventList({ page, pageSize }));
+    dispatch(fetchGalleryEventList({ page, pageSize, eventId }));
     dispatch(setGalleryEventListData(null));
     dispatch(fetchSingleMonthlyEventList(eventId));
-  }, [page, pageSize]);
+  }, [page, pageSize, eventId]);
 
   // You can safely assume `eData` is populated now
   const galleryEventList: IEventGallery[] = galleryEventData;
