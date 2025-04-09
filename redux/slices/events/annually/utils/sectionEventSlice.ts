@@ -1,0 +1,397 @@
+import { RootState } from '@/redux/store';
+import { fetchApi } from '@/services/utlis/fetchApi';
+import { BaseModel, BaseState, PaginationState } from '@/types/globals';
+import { setNestedProperty } from '@/utils/SetNestedProperty';
+import {
+  processNestedAWSFields,
+  uploadAWSFile
+} from '@/utils/UploadNestedFiles';
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { cloneDeep } from 'lodash';
+
+export type IAnnuallySection = BaseModel & {
+  eventId?: string;
+  designState?: {
+    design1: boolean;
+    design2: boolean;
+    design3: boolean;
+    design4: boolean;
+  };
+  design1?: {
+    headerSection?: {
+      active?: boolean;
+      leftImage?: File | string;
+      rightImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    featuredImageSection?: {
+      featuredImage?: File | string;
+      imageAlignment?: 'left' | 'right';
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design2?: {
+    headerSection?: {
+      active?: boolean;
+      bottomImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    backgroundSection?: {
+      sequence: number;
+      backgroundImage: string;
+    };
+    detailSection?: {
+      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design3?: {
+    backgroundSection?: {
+      backgroundImage: string;
+      sequence: number;
+    };
+    detailSection?: {
+      titleAlignment?: 'left' | 'right';
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    logoSection?: Array<{
+      logoTitle: {
+        en: string;
+        hi: string;
+      };
+      logoImage: string;
+    }>;
+  };
+  design4?: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    featuredImageSection?: {
+      featuredImage?: File | string;
+      imageAlignment?: 'left' | 'right';
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+};
+
+const initialState = {
+  annuallySectionList: {
+    data: [],
+    loading: false,
+    error: null,
+    pagination: {
+      page: 1,
+      pageSize: 10,
+      totalCount: 0
+    }
+  } as PaginationState<IAnnuallySection[]>,
+  singleAnnuallySection: {
+    data: null,
+    loading: false,
+    error: null
+  } as BaseState<IAnnuallySection | null>
+};
+
+//add or edit annually section slice
+export const addEditAnnuallySection = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'annually-section/addEdit',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      const {
+        annuallySections: {
+          singleAnnuallySection: { data }
+        }
+      } = getState();
+
+      dispatch(addEditAnnuallySectionStart());
+
+      if (!data) {
+        return rejectWithValue('Please Provide Details');
+      }
+
+      const clonedData = cloneDeep(data);
+
+      // Process all nested AWS file fields
+      await processNestedAWSFields(clonedData);
+
+      let response;
+      if (!entityId) {
+        response = await fetchApi('/annually-sections/create', {
+          method: 'POST',
+          body: JSON.stringify(clonedData),
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        });
+      } else {
+        response = await fetchApi(`/annually-sections/update/${entityId}`, {
+          method: 'PUT',
+          body: JSON.stringify(clonedData),
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        });
+      }
+
+      if (response?.success) {
+        dispatch(addEditAnnuallySectionSuccess());
+        dispatch(fetchAnnuallySectionList());
+        return response;
+      } else {
+        const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
+        dispatch(addEditAnnuallySectionFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(addEditAnnuallySectionFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const fetchAnnuallySectionList = createAsyncThunk<
+  any,
+  {
+    page?: number;
+    pageSize?: number;
+    keyword?: string;
+    field?: string;
+    active?: string;
+    exportData?: boolean;
+  } | void,
+  { state: RootState }
+>(
+  'annually-sections/fetchList',
+  async (input, { dispatch, rejectWithValue }) => {
+    try {
+      const { page, pageSize, keyword, field, active, exportData } =
+        input || {};
+
+      dispatch(fetchAnnuallySectionListStart());
+
+      const response = await fetchApi(
+        `/annually-sections/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
+        { method: 'GET' }
+      );
+
+      if (response?.success) {
+        if (!input?.exportData) {
+          dispatch(
+            fetchAnnuallySectionListSuccess({
+              data: response.sectionList,
+              totalCount: response.totalSections
+            })
+          );
+        } else {
+          dispatch(fetchAnnuallySectionExportLoading(false));
+        }
+        return response;
+      } else {
+        throw new Error('No status or invalid response');
+      }
+    } catch (error: any) {
+      const errorMsg = error?.message ?? 'Something Went Wrong!!';
+      dispatch(fetchAnnuallySectionListFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+//single fetch annually section slice
+export const fetchSingleAnnuallySection = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'annually-sections/fetchSingle',
+  async (entityId, { dispatch, rejectWithValue }) => {
+    try {
+      dispatch(fetchSingleAnnuallySectionStart());
+      const response = await fetchApi(`/annually-sections/get/${entityId}`, {
+        method: 'GET'
+      });
+
+      if (response?.success) {
+        dispatch(fetchSingleAnnuallySectionSuccess(response.sectionData));
+        return response;
+      } else {
+        let errorMsg = response?.data?.message || 'Something Went Wrong';
+        dispatch(fetchSingleAnnuallySectionFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      let errorMsg = error?.message || 'Something Went Wrong';
+      dispatch(fetchSingleAnnuallySectionFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+const annuallySectionSlice = createSlice({
+  name: 'annuallySections',
+  initialState,
+  reducers: {
+    setAnnuallySectionData(state, action) {
+      state.singleAnnuallySection.data = action.payload;
+    },
+    updateAnnuallySectionData(state, action) {
+      const oldData = state.singleAnnuallySection.data;
+      const keyFirst = Object.keys(action.payload)[0];
+
+      if (keyFirst.includes('.')) {
+        const newData = { ...oldData };
+        setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
+        state.singleAnnuallySection.data = newData;
+      } else {
+        state.singleAnnuallySection.data = {
+          ...oldData,
+          ...action.payload
+        };
+      }
+    },
+    addEditAnnuallySectionStart(state) {
+      state.singleAnnuallySection.loading = true;
+      state.singleAnnuallySection.error = null;
+    },
+    addEditAnnuallySectionSuccess(state) {
+      state.singleAnnuallySection.loading = false;
+      state.singleAnnuallySection.error = null;
+    },
+    addEditAnnuallySectionFailure(state, action) {
+      state.singleAnnuallySection.loading = false;
+      state.singleAnnuallySection.error = action.payload;
+    },
+
+    //list events
+    fetchAnnuallySectionListStart(state) {
+      state.annuallySectionList.loading = true;
+      state.annuallySectionList.error = null;
+    },
+    fetchAnnuallySectionListSuccess(state, action) {
+      state.annuallySectionList.loading = false;
+      const { data, totalCount } = action.payload;
+      state.annuallySectionList.data = data;
+      state.annuallySectionList.pagination.totalCount = totalCount;
+      state.annuallySectionList.error = null;
+    },
+    fetchAnnuallySectionListFailure(state, action) {
+      state.annuallySectionList.loading = false;
+      state.annuallySectionList.error = action.payload;
+    },
+    fetchSingleAnnuallySectionStart(state) {
+      state.singleAnnuallySection.loading = true;
+      state.singleAnnuallySection.error = null;
+    },
+    fetchSingleAnnuallySectionSuccess(state, action) {
+      state.singleAnnuallySection.loading = false;
+      state.singleAnnuallySection.data = action.payload;
+      state.singleAnnuallySection.error = null;
+    },
+    fetchSingleAnnuallySectionFailure(state, action) {
+      state.singleAnnuallySection.loading = false;
+      state.singleAnnuallySection.error = action.payload;
+    },
+    fetchAnnuallySectionExportLoading(state, action) {
+      state.annuallySectionList.loading = action.payload;
+    }
+  }
+});
+
+export const {
+  setAnnuallySectionData,
+  updateAnnuallySectionData,
+  addEditAnnuallySectionStart,
+  addEditAnnuallySectionSuccess,
+  addEditAnnuallySectionFailure,
+  fetchAnnuallySectionListStart,
+  fetchAnnuallySectionListSuccess,
+  fetchAnnuallySectionListFailure,
+  fetchAnnuallySectionExportLoading,
+  fetchSingleAnnuallySectionStart,
+  fetchSingleAnnuallySectionSuccess,
+  fetchSingleAnnuallySectionFailure
+} = annuallySectionSlice.actions;
+
+export default annuallySectionSlice.reducer;
