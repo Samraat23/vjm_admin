@@ -45,7 +45,10 @@ export default function ListForm() {
 
   console.log('The wData value is:', wData);
 
-  const [sideImage, setSideImage] = React.useState<File | null>(null);
+  const [iconImage, setIconImage] = React.useState<File | null>(null);
+  const [competitionImage, setCompetitionImage] = React.useState<File | null>(
+    null
+  );
 
   const form = useForm();
 
@@ -159,13 +162,81 @@ export default function ListForm() {
                         value={(wData as ISpecialCompetition)?.sequence || ''}
                         onChange={handleInputChange}
                       />
+                      <Tabs defaultValue="English" className="mt-4 w-full">
+                        <TabsList className="flex w-full space-x-2 p-0">
+                          <TabsTrigger
+                            value="English"
+                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                          >
+                            English
+                          </TabsTrigger>
+                          <TabsTrigger
+                            value="Hindi"
+                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                          >
+                            Hindi
+                          </TabsTrigger>
+                        </TabsList>
+
+                        <TabsContent value="English">
+                          <CustomTextField
+                            name="title.en"
+                            // control={form.control}
+                            label="Title"
+                            required={true}
+                            placeholder="Enter the Title"
+                            value={
+                              (wData as ISpecialCompetition)?.title?.en || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+                          <CustomTextField
+                            name="description"
+                            // control={form.control}
+                            label="Description"
+                            required={true}
+                            placeholder="Enter the Description"
+                            value={
+                              (wData as ISpecialCompetition)?.desciption?.en ||
+                              ''
+                            }
+                            onChange={handleInputChange}
+                          />
+                        </TabsContent>
+
+                        <TabsContent value="Hindi">
+                          <CustomTextField
+                            name="title.hi"
+                            // control={form.control}
+                            label="Title"
+                            required={true}
+                            placeholder="Enter the Title"
+                            value={
+                              (wData as ISpecialCompetition)?.title?.hi || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+                          <CustomTextField
+                            name="description.hi"
+                            // control={form.control}
+                            label="Description"
+                            required={true}
+                            placeholder="Enter the Description"
+                            value={
+                              (wData as ISpecialCompetition)?.desciption?.hi ||
+                              ''
+                            }
+                            onChange={handleInputChange}
+                          />
+                        </TabsContent>
+                      </Tabs>
 
                       <FormItem className="space-y-3">
                         <FormLabel>Icon Image</FormLabel>
                         <FileUploader
-                          value={sideImage ? [sideImage] : []}
+                          value={iconImage ? [iconImage] : []}
                           onValueChange={(newFiles: any) => {
-                            setSideImage(newFiles[0] || null);
+                            setIconImage(newFiles[0] || null);
                             handleInputChange({
                               target: {
                                 name: 'iconImage',
@@ -196,6 +267,42 @@ export default function ListForm() {
                           )}
                         </>
                       </FormItem>
+                      <FormItem className="space-y-3">
+                        <FormLabel>Competition Image</FormLabel>
+                        <FileUploader
+                          value={competitionImage ? [competitionImage] : []}
+                          onValueChange={(newFiles: any) => {
+                            setCompetitionImage(newFiles[0] || null);
+                            handleInputChange({
+                              target: {
+                                name: 'competitionImage',
+                                type: 'file',
+                                files: newFiles
+                              }
+                            });
+                          }}
+                          // onUpload={handleInputChange}
+                          accept={{ 'image/*': [] }}
+                          // maxFiles={2}
+                          maxSize={1024 * 1024 * 2}
+                          // multiple
+                        />
+                        <>
+                          {typeof (wData as ISpecialCompetition)?.mainSection
+                            ?.competitionImage === 'string' && (
+                            <>
+                              <div className="max-h-48 space-y-4">
+                                <FileViewCard
+                                  existingImageURL={
+                                    (wData as ISpecialCompetition)?.mainSection
+                                      ?.competitionImage
+                                  }
+                                />
+                              </div>
+                            </>
+                          )}
+                        </>
+                      </FormItem>
 
                       <Tabs defaultValue="English" className="mt-4 w-full">
                         <TabsList className="flex w-full space-x-2 p-0">
@@ -214,27 +321,17 @@ export default function ListForm() {
                         </TabsList>
 
                         <TabsContent value="English">
-                          <div className="mb-4">
-                            <CustomTextEditor
-                              name="mainSection.title.en"
-                              // control={form.control}
-                              label="Title"
-                              value={
-                                (wData as ISpecialCompetition)?.mainSection
-                                  ?.title?.en || ''
-                              }
-                              onChange={(value) =>
-                                handleInputChange({
-                                  target: {
-                                    name: 'mainSection.title.en',
-                                    value: value,
-                                    type: 'text'
-                                  }
-                                })
-                              }
-                            />
-                          </div>
-                          <div className="mb-4">
+                          <CustomTextField
+                            name="title"
+                            label="Icon Title"
+                            placeholder="Enter your Title"
+                            value={
+                              (wData as ISpecialCompetition)?.mainSection?.title
+                                ?.en || ''
+                            }
+                            onChange={handleInputChange}
+                          />
+                          <div className="my-4">
                             <CustomTextEditor
                               name="mainSection.competitonTitle.en"
                               // control={form.control}
@@ -317,26 +414,25 @@ export default function ListForm() {
                         </TabsContent>
 
                         <TabsContent value="Hindi">
-                          <div className="mb-4">
-                            <CustomTextEditor
-                              name="title.hi"
-                              // control={form.control}
-                              label="Title Hindi"
-                              value={
-                                (wData as ISpecialCompetition)?.mainSection
-                                  ?.title?.hi || ''
-                              }
-                              onChange={(value) =>
-                                handleInputChange({
-                                  target: {
-                                    name: 'mainSection.title.hi',
-                                    value: value,
-                                    type: 'text'
-                                  }
-                                })
-                              }
-                            />
-                          </div>
+                          <CustomTextField
+                            name="title.hi"
+                            // control={form.control}
+                            label="Title Hindi"
+                            value={
+                              (wData as ISpecialCompetition)?.mainSection?.title
+                                ?.hi || ''
+                            }
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'mainSection.title.hi',
+                                  value: value,
+                                  type: 'text'
+                                }
+                              })
+                            }
+                          />
+
                           <div className="mb-4">
                             <CustomTextEditor
                               name="mainSection.competitonTitle.hi"
