@@ -51,7 +51,7 @@ const Page = () => {
 
   useEffect(() => {
     dispatch(fetchSpecialWhyJoin(eventId));
-  }, []);
+  }, [dispatch]);
 
   useEffect(() => {
     if (eventId) {
@@ -96,6 +96,8 @@ const Page = () => {
       toast.error('Something Went Wrong');
     }
   };
+
+  console.log('sData is ', sData);
 
   return (
     <PageContainer scrollable>
@@ -191,8 +193,7 @@ const Page = () => {
                   <FileUploader
                     value={galleryImage ? [galleryImage] : []}
                     onValueChange={(newFiles: any) => {
-                      const file = newFiles?.[0] || null;
-                      setGalleryImage(file);
+                      setGalleryImage(newFiles[0] || null);
                       handleInputChange({
                         target: {
                           name: 'value',
@@ -201,16 +202,23 @@ const Page = () => {
                         }
                       });
                     }}
+                    // onUpload={handleInputChange}
                     accept={{ 'image/*': [] }}
-                    maxSize={1024 * 1024 * 2} // 2 MB
+                    // maxFiles={2}
+                    maxSize={1024 * 1024 * 2}
+                    // multiple
                   />
-                  {typeof (sData as ISpecialJoin)?.value === 'string' && (
-                    <div className="max-h-48 space-y-4">
-                      <FileViewCard
-                        existingImageURL={(sData as ISpecialJoin)?.value}
-                      />
-                    </div>
-                  )}
+                  <>
+                    {typeof (sData as ISpecialJoin)?.value === 'string' && (
+                      <>
+                        <div className="max-h-48 space-y-4">
+                          <FileViewCard
+                            existingImageURL={(sData as ISpecialJoin)?.value}
+                          />
+                        </div>
+                      </>
+                    )}
+                  </>
                 </FormItem>
               )}
 

@@ -9,7 +9,7 @@ import { cloneDeep } from 'lodash';
 export type ISpecialJoin = BaseModel & {
   name?: string;
   type?: string;
-  value?: string;
+  value?: string | File;
   description?: {
     en?: string;
     hi?: string;
