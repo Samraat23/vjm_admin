@@ -65,6 +65,7 @@ import meditationEventsReducer from './slices/events/meditation/meditationEventS
 import specialGalleryReducer from './slices/events/special/utils/galleryEventSlice';
 import specialWhyJoinReducer from './slices/events/special/utils/whyJoinSlice';
 import specialCompetitonReducer from './slices/events/special/utils/eventCompetitonSlice';
+import annuallySectionsEventReducer from './slices/events/annually/utils/sectionEventSlice';
 import annuallyGalleryReducer from './slices/events/annually/utils/gallerySlice';
 
 export const makeStore = () => {
@@ -140,6 +141,7 @@ export const makeStore = () => {
       giftSlidersEvents: giftSlidersEventReducer,
       annuallyEventConfig: annuallyEventConfigReducer,
       benefitsSlidersEvents: benefitsSlidersEventsReducer,
+      annuallySections: annuallySectionsEventReducer,
       annuallyGallaryEvents: annuallyGalleryReducer,
       specialEventConfig: specialEventConfigReducer
     }
