@@ -287,7 +287,7 @@ export const navItems: NavItem[] = [
       },
       {
         title: 'Meditation',
-        url: '/dashboard/wisdom/podcast/list',
+        url: '/dashboard/events/meditation/list',
         icon: 'events'
         // items: [
         //   {

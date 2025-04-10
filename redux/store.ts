@@ -46,6 +46,7 @@ import galleryReducer from './slices/events/utils/gallerySlice';
 import monthlySubEventReducer from './slices/events/monthly/monthlySubEventSlice';
 import sliderSubEventsReducer from './slices/events/utils/subEventSliderSlice';
 import monthlyEventConfigReducer from './slices/events/monthly/monthlyConfigSlice';
+import specialEventConfigReducer from './slices/events/special/specialConfigSlice';
 import eventScheduleReducer from './slices/events/utils/eventScheduleSlice';
 import eventSpeakingReducer from './slices/events/utils/eventSpeakingSlice';
 import eventSubGalleryReducer from './slices/events/utils/eventSubGallerySlice';
@@ -55,7 +56,6 @@ import headerEventReducer from './slices/events/annually/utils/headerEventSlice'
 import annualFaqReducer from './slices/events/annually/utils/annuallyFaqSlice';
 import homeSliderEventReducer from './slices/events/special/utils/eventSliderSlice';
 import homeAboutEventReducer from './slices/events/special/utils/eventAboutSlice';
-
 import annualOverviewReducer from './slices/events/annually/utils/overviewEventSlice';
 import giftSlidersEventReducer from './slices/events/annually/utils/annuallyGiftSliderSlice';
 import annuallyEventConfigReducer from './slices/events/annually/utils/annuallyConfigSlice';
@@ -133,7 +133,9 @@ export const makeStore = () => {
 
       annualyOverview: annualOverviewReducer,
 
+      // Meditation
       meditationEvents: meditationEventsReducer,
+
       specialGalleryEvent: specialGalleryReducer,
       specialWhyJoin: specialWhyJoinReducer,
       specialCompetitionEvent: specialCompetitonReducer,
@@ -141,7 +143,8 @@ export const makeStore = () => {
       annuallyEventConfig: annuallyEventConfigReducer,
       benefitsSlidersEvents: benefitsSlidersEventsReducer,
       annuallySections: annuallySectionsEventReducer,
-      annuallyGallaryEvents: annuallyGalleryReducer
+      annuallyGallaryEvents: annuallyGalleryReducer,
+      specialEventConfig: specialEventConfigReducer
     }
   });
 };
