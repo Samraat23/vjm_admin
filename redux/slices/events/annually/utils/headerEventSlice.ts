@@ -15,7 +15,7 @@ export type IHeaderEvent = BaseModel & {
   parent?: boolean;
   sectionId?: [];
   parentId?: [];
-  eventId?: [];
+  eventId?: string;
   button?: boolean;
   buttonTextColor?: string;
   buttonBgColor?: string;
@@ -104,7 +104,7 @@ export const addEditHeaderEventList = createAsyncThunk<
       }
       if (response?.success) {
         dispatch(addEditHeaderEventListSuccess());
-        dispatch(fetchHeaderEventList());
+        dispatch(fetchHeaderEventList({ eventId: data.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
