@@ -2,62 +2,47 @@ import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
-import { uploadAWSFile } from '@/utils/UploadNestedFiles';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { cloneDeep } from 'lodash';
+import { date } from 'zod';
 
 export type IMeditationEvent = BaseModel & {
   name?: string;
   slug?: string;
-  backgroundType?: string;
-  value?: string | File;
-  scrollId?: string;
-  featheredImage?: string;
-  featheredImageAlignment?: string;
-  buttonStatus?: boolean;
-  buttonTitle?: {
-    en?: string;
-    hi?: string;
-  };
-  buttonLink?: string;
-  buttonAlignment?: string;
-  buttonTitleColor?: string;
-  buttonBackgroundColor?: string;
-  buttonIcon?: string;
-
-  contentSection?: {
+  content?: {
     title?: {
       en?: string;
       hi?: string;
     };
-    shortDescription?: {
-      en?: string;
-      hi?: string;
-    };
-  }[];
-
-  headerSectionStatus?: boolean;
-  headerContent?: {
-    title?: {
-      en?: string;
-      hi?: string;
-    };
-    shortDescription?: {
+    eventLocation?: {
       en?: string;
       hi?: string;
     };
   };
+  sequence?: number;
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeywords?: string;
+  active?: boolean;
 };
 
 const initialState = {
-  meditationEventState: {
+  meditationEventList: {
+    data: [],
+    loading: false,
+    error: null,
+    pagination: {
+      page: 1,
+      pageSize: 10,
+      totalCount: 0
+    }
+  } as PaginationState<IMeditationEvent[]>,
+  singleMeditationEventState: {
     data: null,
     loading: null,
     error: null
   } as BaseState<IMeditationEvent | null>
 };
 
-//add or edit Meditation Slice
 export const addEditMeditationEventList = createAsyncThunk<
   any,
   string | null,
@@ -68,7 +53,7 @@ export const addEditMeditationEventList = createAsyncThunk<
     try {
       const {
         meditationEvents: {
-          meditationEventState: { data }
+          singleMeditationEventState: { data }
         }
       } = getState();
 
@@ -78,35 +63,16 @@ export const addEditMeditationEventList = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
-      const clonedData = cloneDeep(data);
-
-      if (
-        clonedData.backgroundType === 'image' &&
-        clonedData?.value instanceof File
-      ) {
-        const updatedUrl = await uploadAWSFile(clonedData.value);
-        clonedData.value = updatedUrl;
-      }
-
       const formData = new FormData();
       const reqData: any = {
-        name: clonedData.name,
-        slug: clonedData.slug,
-        backgroundType: clonedData.backgroundType,
-        value: clonedData.value,
-        scrollId: clonedData.scrollId,
-        featheredImage: clonedData.featheredImage,
-        featheredImageAlignment: clonedData.featheredImageAlignment,
-        buttonStatus: clonedData.buttonStatus,
-        buttonTitle: clonedData.buttonTitle,
-        buttonLink: clonedData.buttonLink,
-        buttonAlignment: clonedData.buttonAlignment,
-        buttonTitleColor: clonedData.buttonTitleColor,
-        buttonBackgroundColor: clonedData.buttonBackgroundColor,
-        buttonIcon: clonedData.buttonIcon,
-        contentSection: clonedData.contentSection,
-        headerSectionStatus: clonedData.headerSectionStatus,
-        headerContent: clonedData.headerContent
+        name: data.name,
+        slug: data.slug,
+        sequence: data.sequence,
+        metaTitle: data.metaTitle,
+        metaDescription: data.metaDescription,
+        metaKeywords: data.metaKeywords,
+        active: data.active,
+        content: data.content ? JSON.stringify(data.content) : undefined
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -114,13 +80,25 @@ export const addEditMeditationEventList = createAsyncThunk<
           formData.append(key, value as string | Blob);
         }
       });
-      let response = await fetchApi('/meditation-events/create-or-update', {
-        method: 'POST',
-        body: formData
-      });
+
+      let response;
+      if (!entityId) {
+        response = await fetchApi('/meditation-events-list/create', {
+          method: 'POST',
+          body: formData
+        });
+      } else {
+        response = await fetchApi(
+          `/meditation-events-list/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: formData
+          }
+        );
+      }
       if (response?.success) {
         dispatch(addEditMeditationEventListSuccess());
-        dispatch(fetchMeditationEventList(null));
+        dispatch(fetchMeditationEventList());
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -135,31 +113,86 @@ export const addEditMeditationEventList = createAsyncThunk<
   }
 );
 
-// Get all Meditation Event
 export const fetchMeditationEventList = createAsyncThunk<
   any,
-  string | null,
+  {
+    page?: number;
+    pageSize?: number;
+    keyword?: string;
+    field?: string;
+    active?: string;
+    exportData?: boolean;
+  } | void,
   { state: RootState }
 >(
-  'meditation-events/fetchMeditationEventList',
+  'meditation-event/fetchMeditationEventList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
+      const { page, pageSize, keyword, field, active, exportData } =
+        input || {};
+
       dispatch(fetchMeditationEventListStart());
 
-      const response = await fetchApi(`/meditation-events/get`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/meditation-events-list/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
+        { method: 'GET' }
+      );
       if (response?.success) {
-        dispatch(fetchMeditationEventListSuccess(response?.galleryList));
+        if (!input?.exportData) {
+          dispatch(
+            fetchMeditationEventListSuccess({
+              data: response.meditationEventList,
+              totalCount: response.totalMeditationEvents
+            })
+          );
+        } else {
+          dispatch(fetchMeditationEventExportLoading(false));
+        }
+        // Always return the response data
         return response;
       } else {
-        const errorMsg = response?.message ?? 'Something Went Wrong!!';
-        dispatch(fetchMeditationEventListFailure(errorMsg));
-        return rejectWithValue(errorMsg);
+        throw new Error('No status or invalid response');
       }
     } catch (error: any) {
       const errorMsg = error?.message ?? 'Something Went Wrong!!';
       dispatch(fetchMeditationEventListFailure(errorMsg));
+      return rejectWithValue(errorMsg);
+    }
+  }
+);
+
+export const fetchSingleMeditationEventList = createAsyncThunk<
+  any,
+  string | null,
+  { state: RootState }
+>(
+  'meditation-event/fetchSingleMeditationEvent',
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
+    try {
+      dispatch(fetchSingleMeditationEventListStart());
+      const response = await fetchApi(
+        `/meditation-events-list/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
+      if (response?.success) {
+        dispatch(
+          fetchSingleMeditationEventListSuccess(response.meditationEventData)
+        );
+        return response;
+      } else {
+        let errorMsg = response?.data?.message || 'Something Went Wrong';
+        dispatch(fetchSingleMeditationEventListFailure(errorMsg));
+        return rejectWithValue(errorMsg);
+      }
+    } catch (error: any) {
+      let errorMsg = error?.message || 'Something Went Wrong';
+      dispatch(fetchSingleMeditationEventListFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
@@ -170,53 +203,65 @@ const meditationEventSlice = createSlice({
   initialState,
   reducers: {
     setMeditationEventListData(state, action) {
-      state.meditationEventState.data = action.payload;
+      state.singleMeditationEventState.data = action.payload;
     },
     updateMeditationEventListData(state, action) {
-      const oldData = state.meditationEventState.data;
+      const oldData = state.singleMeditationEventState.data;
       const keyFirst = Object.keys(action.payload)[0];
 
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };
         setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
-        state.meditationEventState.data = newData;
+        state.singleMeditationEventState.data = newData;
       } else {
-        state.meditationEventState.data = {
+        state.singleMeditationEventState.data = {
           ...oldData,
           ...action.payload
         };
       }
     },
     addEditMeditationEventListStart(state) {
-      state.meditationEventState.loading = true;
-      state.meditationEventState.error = null;
+      state.singleMeditationEventState.loading = true;
+      state.singleMeditationEventState.error = null;
     },
     addEditMeditationEventListSuccess(state) {
-      state.meditationEventState.loading = false;
-      state.meditationEventState.error = null;
+      state.singleMeditationEventState.loading = false;
+      state.singleMeditationEventState.error = null;
     },
     addEditMeditationEventListFailure(state, action) {
-      state.meditationEventState.loading = false;
-      state.meditationEventState.error = action.payload;
+      state.singleMeditationEventState.loading = false;
+      state.singleMeditationEventState.error = action.payload;
     },
-
-    //list event
-
     fetchMeditationEventListStart(state) {
-      state.meditationEventState.loading = true;
-      state.meditationEventState.error = null;
+      state.meditationEventList.loading = true;
+      state.meditationEventList.error = null;
     },
     fetchMeditationEventListSuccess(state, action) {
-      state.meditationEventState.loading = false;
-      state.meditationEventState.data = action.payload;
-      state.meditationEventState.error = null;
+      state.meditationEventList.loading = false;
+      const { data, totalCount } = action.payload;
+      state.meditationEventList.data = data;
+      state.meditationEventList.pagination.totalCount = totalCount;
+      state.meditationEventList.error = null;
     },
     fetchMeditationEventListFailure(state, action) {
-      state.meditationEventState.loading = false;
-      state.meditationEventState.error = action.payload;
+      state.meditationEventList.loading = false;
+      state.meditationEventList.error = action.payload;
+    },
+    fetchSingleMeditationEventListStart(state) {
+      state.singleMeditationEventState.loading = true;
+      state.singleMeditationEventState.error = null;
+    },
+    fetchSingleMeditationEventListSuccess(state, action) {
+      state.singleMeditationEventState.loading = false;
+      state.singleMeditationEventState.data = action.payload;
+      state.singleMeditationEventState.error = null;
+    },
+    fetchSingleMeditationEventListFailure(state, action) {
+      state.singleMeditationEventState.loading = false;
+      state.singleMeditationEventState.error = action.payload;
     },
     fetchMeditationEventExportLoading(state, action) {
-      state.meditationEventState.loading = action.payload;
+      state.meditationEventList.loading = action.payload;
     }
   }
 });
@@ -230,6 +275,9 @@ export const {
   fetchMeditationEventListStart,
   fetchMeditationEventListSuccess,
   fetchMeditationEventListFailure,
+  fetchSingleMeditationEventListStart,
+  fetchSingleMeditationEventListSuccess,
+  fetchSingleMeditationEventListFailure,
   fetchMeditationEventExportLoading
 } = meditationEventSlice.actions;
 export default meditationEventSlice.reducer;

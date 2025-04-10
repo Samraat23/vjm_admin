@@ -56,7 +56,6 @@ import headerEventReducer from './slices/events/annually/utils/headerEventSlice'
 import annualFaqReducer from './slices/events/annually/utils/annuallyFaqSlice';
 import homeSliderEventReducer from './slices/events/special/utils/eventSliderSlice';
 import homeAboutEventReducer from './slices/events/special/utils/eventAboutSlice';
-
 import annualOverviewReducer from './slices/events/annually/utils/overviewEventSlice';
 import giftSlidersEventReducer from './slices/events/annually/utils/annuallyGiftSliderSlice';
 import annuallyEventConfigReducer from './slices/events/annually/utils/annuallyConfigSlice';
@@ -134,7 +133,9 @@ export const makeStore = () => {
 
       annualyOverview: annualOverviewReducer,
 
+      // Meditation
       meditationEvents: meditationEventsReducer,
+
       specialGalleryEvent: specialGalleryReducer,
       specialWhyJoin: specialWhyJoinReducer,
       specialCompetitionEvent: specialCompetitonReducer,
