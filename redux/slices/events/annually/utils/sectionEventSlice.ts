@@ -161,6 +161,70 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+  design7?: {
+    sectiontype?: {
+      name?: 'full' | 'container';
+    };
+    backgroundSection?: {
+      name: string;
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    detailSection?: {
+      titleAlignment?: 'left' | 'right';
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    catdSection?: Array<{
+      cardImage: string;
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    }>;
+  };
+  design9?: {
+    sectiontype?: {
+      name?: 'full' | 'container';
+    };
+    backgroundSection?: {
+      name: string;
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    detailSection?: {
+      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      appleLink: string;
+      googleLink: string;
+      leftImage?: File | string;
+      rightImage?: File | string;
+    };
+  };
+
   design15?: {
     backgroundSection?: {
       type: 'color';

@@ -10,7 +10,7 @@ import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { Button } from '@/components/ui/button';
-import { Loader2, Plus, Trash2, X } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 
 export default function Design7({
   cData,
@@ -25,16 +25,17 @@ export default function Design7({
 }) {
   const [design7BackgroundImage, setDesign7BackgroundImage] =
     useState<File | null>(null);
-  const [Design7DetailSectionBtImage, setDesign7DetailSectionBtImage] =
+  const [design7ButtonLogoImage, setDesign7ButtonLogoImage] =
     useState<File | null>(null);
 
   const addItem = () => {
     setItems([
       ...items,
       {
-        logoImage: null,
+        cardImage: null,
+        buttonActive: false,
         title: { en: '', hi: '' },
-        description: { en: '', hi: '' }
+        shortDescription: { en: '', hi: '' }
       }
     ]);
   };
@@ -44,6 +45,7 @@ export default function Design7({
     updatedItems.splice(index, 1);
     setItems(updatedItems);
   };
+
   return (
     <>
       <Card>
@@ -52,25 +54,28 @@ export default function Design7({
         </CardHeader>
         <CustomDropdown
           label="Section Type"
-          name="Design7.sectiontype"
+          name="design7.sectiontype.name"
           required={true}
           placeholder="Select Section Type"
-          value={(cData as IAnnuallySection)?.Design7?.sectiontype}
-          defaultValue={(cData as IAnnuallySection)?.Design7?.sectiontype || ''}
+          value={(cData as IAnnuallySection)?.design7?.sectiontype?.name}
+          defaultValue={
+            (cData as IAnnuallySection)?.design7?.sectiontype?.name || ''
+          }
           data={[
             { _id: 'full', name: 'Full' },
-            { _id: 'container', name: 'Contanier' }
+            { _id: 'container', name: 'Container' }
           ]}
           onChange={(value) =>
             handleInputChange({
               target: {
-                name: 'Design7.sectiontype',
+                name: 'design7.sectiontype.name',
                 value: value.value
               }
             })
           }
-        />{' '}
+        />
       </Card>
+
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -79,6 +84,16 @@ export default function Design7({
         <CardContent>
           <form className="space-y-8">
             <FormItem className="space-y-3">
+              <CustomTextField
+                className="pb-3"
+                name="design7.backgroundSection.name"
+                label="Name"
+                value={
+                  (cData as IAnnuallySection)?.design7?.backgroundSection
+                    ?.name || ''
+                }
+                onChange={handleInputChange}
+              />
               <CustomTextField
                 className="pb-3"
                 name="design7.backgroundSection.sequence"
@@ -97,7 +112,7 @@ export default function Design7({
                   setDesign7BackgroundImage(newFiles[0] || null);
                   handleInputChange({
                     target: {
-                      name: 'design7.backgroundSection.backgroundImage',
+                      name: 'design7.backgroundSection.value',
                       type: 'file',
                       files: newFiles
                     }
@@ -105,28 +120,24 @@ export default function Design7({
                 }}
                 accept={{ 'image/*': [] }}
                 maxSize={1024 * 1024 * 2}
-              />{' '}
-              <>
-                {typeof (cData as IAnnuallySection)?.design7?.backgroundSection
-                  ?.backgroundImage === 'string' && (
-                  <>
-                    <div className="max-h-48 space-y-4">
-                      <FileViewCard
-                        existingImageURL={
-                          (cData as IAnnuallySection)?.design7
-                            ?.backgroundSection?.backgroundImage
-                        }
-                      />
-                    </div>
-                  </>
-                )}
-              </>
+              />
+              {typeof (cData as IAnnuallySection)?.design7?.backgroundSection
+                ?.value === 'string' && (
+                <div className="max-h-48 space-y-4">
+                  <FileViewCard
+                    existingImageURL={
+                      (cData as IAnnuallySection)?.design7?.backgroundSection
+                        ?.value
+                    }
+                  />
+                </div>
+              )}
               <CustomTextField
                 name="design7.backgroundSection.scrollCSSId"
                 label="Scroll CSS ID"
                 value={
                   (cData as IAnnuallySection)?.design7?.backgroundSection
-                    ?.scrollCSSId
+                    ?.scrollCSSId || ''
                 }
                 type="text"
                 onChange={handleInputChange}
@@ -271,20 +282,20 @@ export default function Design7({
         </CardContent>
       </Card>
 
-      {/* Extra Details List Section */}
+      {/* Card Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
-          <CardTitle>Cards</CardTitle>
+          <CardTitle>CARDS</CardTitle>
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
-            {/* // Map through items for each logo entry */}
+            {/* Map through items for each card entry */}
             {items?.map((item: any, index: any) => (
               <div
                 key={index}
                 className="relative mb-6 gap-5 rounded-md border p-4 shadow-sm"
               >
-                {/* Remove Button - Now completely outside the tabs structure */}
+                {/* Remove Button */}
                 {items.length > 1 && (
                   <Button
                     type="button"
@@ -297,11 +308,151 @@ export default function Design7({
                   </Button>
                 )}
 
-                {/* Everything below is re-structured to ensure tabs don't affect the delete button */}
-                <div className="mt-8">
-                  <Tabs defaultValue="english" className="w-full">
-                    {/* Tabs Header */}
-                    <TabsList className="mb-4 flex w-full space-x-2 p-0">
+                {/* File Upload for Card Image */}
+                <FormItem className="mt-4 space-y-3">
+                  <FormLabel>Card Image</FormLabel>
+                  <FileUploader
+                    value={item.cardImage ? [item.cardImage] : []}
+                    onValueChange={(newFiles) => {
+                      const updatedItems = [...items];
+                      updatedItems[index] = {
+                        ...updatedItems[index],
+                        cardImage: newFiles[0] || null
+                      };
+                      setItems(updatedItems);
+                    }}
+                    accept={{ 'image/*': [] }}
+                    maxSize={1024 * 1024 * 2}
+                  />
+                  {typeof item.cardImage === 'string' && (
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard existingImageURL={item.cardImage} />
+                    </div>
+                  )}
+
+                  <div className="itmes-center mt-5 flex gap-10">
+                    <FormLabel className="mb-5 text-sm font-normal">
+                      Display Button
+                    </FormLabel>
+                    <Switch
+                      className="!m-0"
+                      checked={item.buttonActive}
+                      onCheckedChange={(checked: boolean) => {
+                        const updatedItems = [...items];
+                        updatedItems[index] = {
+                          ...updatedItems[index],
+                          buttonActive: checked
+                        };
+                        setItems(updatedItems);
+                      }}
+                      aria-label="Toggle Active Status"
+                    />
+                  </div>
+
+                  {item.buttonActive && (
+                    <>
+                      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                        {/* Button Link */}
+                        <CustomTextField
+                          name={`design7.cardSection[${index}].buttonLink`}
+                          label="Button Link"
+                          value={item.buttonLink || ''}
+                          onChange={(e) => {
+                            const updatedItems = [...items];
+                            updatedItems[index] = {
+                              ...updatedItems[index],
+                              buttonLink: e.target.value
+                            };
+                            setItems(updatedItems);
+                          }}
+                        />
+
+                        {/* Button Alignment */}
+                        <CustomDropdown
+                          label="Button Alignment"
+                          name={`design7.cardSection[${index}].buttonAlignment`}
+                          required={true}
+                          placeholder="Select Button Alignment"
+                          value={item.buttonAlignment}
+                          defaultValue={item.buttonAlignment || ''}
+                          data={[
+                            { _id: 'left', name: 'Left' },
+                            { _id: 'right', name: 'Right' },
+                            { _id: 'center', name: 'Center' }
+                          ]}
+                          onChange={(value) => {
+                            const updatedItems = [...items];
+                            updatedItems[index] = {
+                              ...updatedItems[index],
+                              buttonAlignment: value.value
+                            };
+                            setItems(updatedItems);
+                          }}
+                        />
+
+                        {/* Button Label Color */}
+                        <CustomTextField
+                          name={`design7.cardSection[${index}].buttonLabelColor`}
+                          label="Button Label Color"
+                          type="color"
+                          value={item.buttonLabelColor || ''}
+                          onChange={(e) => {
+                            const updatedItems = [...items];
+                            updatedItems[index] = {
+                              ...updatedItems[index],
+                              buttonLabelColor: e.target.value
+                            };
+                            setItems(updatedItems);
+                          }}
+                        />
+
+                        {/* Button Background Color */}
+                        <CustomTextField
+                          name={`design7.cardSection[${index}].buttonBgColor`}
+                          label="Button Background Color"
+                          type="color"
+                          value={item.buttonBgColor || ''}
+                          onChange={(e) => {
+                            const updatedItems = [...items];
+                            updatedItems[index] = {
+                              ...updatedItems[index],
+                              buttonBgColor: e.target.value
+                            };
+                            setItems(updatedItems);
+                          }}
+                        />
+                      </div>
+
+                      <FormItem className="space-y-3">
+                        <FormLabel>Button Logo Image</FormLabel>
+                        <FileUploader
+                          value={
+                            item.buttonLogoImage ? [item.buttonLogoImage] : []
+                          }
+                          onValueChange={(newFiles: any) => {
+                            const updatedItems = [...items];
+                            updatedItems[index] = {
+                              ...updatedItems[index],
+                              buttonLogoImage: newFiles[0] || null
+                            };
+                            setItems(updatedItems);
+                          }}
+                          accept={{ 'image/*': [] }}
+                          maxSize={1024 * 1024 * 2}
+                        />
+                        {typeof item.buttonLogoImage === 'string' && (
+                          <div className="max-h-48 space-y-4">
+                            <FileViewCard
+                              existingImageURL={item.buttonLogoImage}
+                            />
+                          </div>
+                        )}
+                      </FormItem>
+                    </>
+                  )}
+
+                  <Tabs defaultValue="english" className="mt-4 w-full">
+                    <TabsList className="flex w-full space-x-2 p-0">
                       <TabsTrigger
                         value="english"
                         className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
@@ -316,314 +467,118 @@ export default function Design7({
                       </TabsTrigger>
                     </TabsList>
 
-                    {/* English Inputs */}
                     <TabsContent value="english">
-                      <div className="pb-4">
-                        <CustomTextField
-                          name=""
-                          label="Card Title (English)"
-                          placeholder="Enter title in English"
-                          value={
-                            (cData as IAnnuallySection)?.design7?.logoSection
-                              ?.logoTitle?.en || ''
-                          }
-                          onChange={handleInputChange}
+                      <div className="space-y-3">
+                        <CustomTextEditor
+                          name={`design7.cardSection[${index}].title.en`}
+                          label="Title English"
+                          value={item.title?.en || ''}
+                          onChange={(value: any) => {
+                            const updatedItems = [...items];
+                            updatedItems[index] = {
+                              ...updatedItems[index],
+                              title: {
+                                ...updatedItems[index].title,
+                                en: value
+                              }
+                            };
+                            setItems(updatedItems);
+                          }}
                         />
+                        <CustomTextEditor
+                          name={`design7.cardSection[${index}].shortDescription.en`}
+                          label="Short Description English"
+                          placeholder="Enter Short Description English"
+                          value={item.shortDescription?.en || ''}
+                          onChange={(value: any) => {
+                            const updatedItems = [...items];
+                            updatedItems[index] = {
+                              ...updatedItems[index],
+                              shortDescription: {
+                                ...updatedItems[index].shortDescription,
+                                en: value
+                              }
+                            };
+                            setItems(updatedItems);
+                          }}
+                        />
+                        {item.buttonActive && (
+                          <CustomTextField
+                            name={`design7.cardSection[${index}].buttonLabel.en`}
+                            label="Button Label English"
+                            value={item.buttonLabel?.en || ''}
+                            onChange={(e) => {
+                              const updatedItems = [...items];
+                              updatedItems[index] = {
+                                ...updatedItems[index],
+                                buttonLabel: {
+                                  ...updatedItems[index].buttonLabel,
+                                  en: e.target.value
+                                }
+                              };
+                              setItems(updatedItems);
+                            }}
+                          />
+                        )}
                       </div>
                     </TabsContent>
 
-                    {/* Hindi Inputs */}
                     <TabsContent value="hindi">
-                      <div className="pb-4">
-                        <CustomTextField
-                          name={`items[${index}].title.hi`}
-                          label="Logo Title (Hindi)"
-                          placeholder="Enter title in Hindi"
+                      <div className="space-y-3">
+                        <CustomTextEditor
+                          name={`design7.cardSection[${index}].title.hi`}
+                          label="Title Hindi"
                           value={item.title?.hi || ''}
-                          onChange={(e) =>
-                            handleItemChange(index, 'title.hi', e.target.value)
-                          }
+                          onChange={(value) => {
+                            const updatedItems = [...items];
+                            updatedItems[index] = {
+                              ...updatedItems[index],
+                              title: {
+                                ...updatedItems[index].title,
+                                hi: value
+                              }
+                            };
+                            setItems(updatedItems);
+                          }}
                         />
+                        <CustomTextEditor
+                          name={`design7.cardSection[${index}].shortDescription.hi`}
+                          label="Short Description Hindi"
+                          placeholder="Enter Short Description Hindi"
+                          value={item.shortDescription?.hi || ''}
+                          onChange={(value) => {
+                            const updatedItems = [...items];
+                            updatedItems[index] = {
+                              ...updatedItems[index],
+                              shortDescription: {
+                                ...updatedItems[index].shortDescription,
+                                hi: value
+                              }
+                            };
+                            setItems(updatedItems);
+                          }}
+                        />
+                        {item.buttonActive && (
+                          <CustomTextField
+                            name={`design7.cardSection[${index}].buttonLabel.hi`}
+                            label="Button Label Hindi"
+                            value={item.buttonLabel?.hi || ''}
+                            onChange={(e) => {
+                              const updatedItems = [...items];
+                              updatedItems[index] = {
+                                ...updatedItems[index],
+                                buttonLabel: {
+                                  ...updatedItems[index].buttonLabel,
+                                  hi: e.target.value
+                                }
+                              };
+                              setItems(updatedItems);
+                            }}
+                          />
+                        )}
                       </div>
                     </TabsContent>
                   </Tabs>
-                </div>
-
-                {/* File Upload for Logo Image */}
-                <FormItem className="mt-4 space-y-3">
-                  <FormLabel>Card Image</FormLabel>
-                  <FileUploader
-                    value={item.logoImage ? [item.logoImage] : []}
-                    onValueChange={(newFiles) => {
-                      const updatedItems = [...items];
-                      updatedItems[index] = {
-                        ...updatedItems[index],
-                        logoImage: newFiles[0] || null
-                      };
-                      setItems(updatedItems);
-                    }}
-                    accept={{ 'image/*': [] }}
-                    maxSize={1024 * 1024 * 2}
-                  />
-                  {typeof item.logoImage === 'string' && (
-                    <div className="max-h-48 space-y-4">
-                      <FileViewCard existingImageURL={item.logoImage} />
-                    </div>
-                  )}
-
-                  <CardContent>
-                    <div className="itmes-center mt-5 flex gap-10">
-                      <FormLabel className="mb-5 text-sm font-normal">
-                        Display Button
-                      </FormLabel>
-                      <Switch
-                        className="!m-0"
-                        checked={
-                          (cData as IAnnuallySection)?.Design7?.detailSection
-                            ?.buttonActive
-                        }
-                        // onCheckedChange={handleToggle}
-                        onCheckedChange={(checked: any) =>
-                          handleInputChange({
-                            target: {
-                              type: 'checkbox',
-                              name: 'Design7.detailSection.buttonActive',
-                              checked
-                            }
-                          })
-                        }
-                        aria-label="Toggle Active Status"
-                      />
-                    </div>
-                    {(cData as IAnnuallySection)?.Design7?.detailSection
-                      ?.buttonActive && (
-                      <>
-                        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                          {/* Button Link */}
-                          <CustomTextField
-                            name="Design7.detailSection.buttonLink"
-                            label="Button Link"
-                            value={
-                              (cData as IAnnuallySection)?.Design7
-                                ?.detailSection?.buttonLink || ''
-                            }
-                            onChange={handleInputChange}
-                          />
-
-                          {/* Button Alignment */}
-                          <CustomDropdown
-                            label="Button Alignment"
-                            name="Design7.detailSection.buttonAlignment"
-                            required={true}
-                            placeholder="Select Button Alignment Type"
-                            value={
-                              (cData as IAnnuallySection)?.Design7
-                                ?.detailSection?.buttonAlignment
-                            }
-                            defaultValue={''}
-                            data={[
-                              { _id: 'left', name: 'Left' },
-                              { _id: 'right', name: 'Right' },
-                              { _id: 'center', name: 'Center' }
-                            ]}
-                            onChange={(value) =>
-                              handleInputChange({
-                                target: {
-                                  name: 'Design7.detailSection.buttonAlignment',
-                                  value: value.value
-                                }
-                              })
-                            }
-                          />
-                          {/* Button Label Color */}
-                          <CustomTextField
-                            name="Design7.detailSection.buttonLabelColor"
-                            label="Button Label Color"
-                            type="color"
-                            value={
-                              (cData as IAnnuallySection)?.Design7
-                                ?.detailSection?.buttonLabelColor || ''
-                            }
-                            onChange={handleInputChange}
-                          />
-
-                          {/* Button Background Color */}
-                          <CustomTextField
-                            name="Design7.detailSection.buttonBackgroundColor"
-                            label="Button Background Color"
-                            type="color"
-                            value={
-                              (cData as IAnnuallySection)?.Design7
-                                ?.detailSection?.buttonBackgroundColor || ''
-                            }
-                            onChange={handleInputChange}
-                          />
-                        </div>
-
-                        <FormItem className="space-y-3">
-                          <FormLabel>Button Logo Image</FormLabel>
-                          <FileUploader
-                            value={
-                              Design7DetailSectionBtImage
-                                ? [Design7DetailSectionBtImage]
-                                : []
-                            }
-                            onValueChange={(newFiles: any) => {
-                              setDesign7DetailSectionBtImage(
-                                newFiles[0] || null
-                              );
-                              handleInputChange({
-                                target: {
-                                  name: 'Design7.detailSection.buttonLogoImage',
-                                  type: 'file',
-                                  files: newFiles
-                                }
-                              });
-                            }}
-                            accept={{ 'image/*': [] }}
-                            maxSize={1024 * 1024 * 2}
-                          />{' '}
-                          <>
-                            {typeof (cData as IAnnuallySection)?.Design7
-                              ?.detailSection?.buttonLogoImage === 'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileViewCard
-                                    existingImageURL={
-                                      (cData as IAnnuallySection)?.Design7
-                                        ?.detailSection?.buttonLogoImage
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
-                          </>
-                        </FormItem>
-                      </>
-                    )}
-
-                    <Tabs defaultValue="english" className="mt-4 w-full">
-                      <TabsList className="flex w-full space-x-2 p-0">
-                        <TabsTrigger
-                          value="english"
-                          className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                        >
-                          English
-                        </TabsTrigger>
-                        <TabsTrigger
-                          value="hindi"
-                          className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                        >
-                          Hindi
-                        </TabsTrigger>
-                      </TabsList>
-
-                      <TabsContent value="english">
-                        <div className="space-y-3">
-                          <CustomTextEditor
-                            name="Design7.detailSection.title.en"
-                            label="Title English"
-                            value={
-                              (cData as IAnnuallySection)?.Design7
-                                ?.detailSection?.title?.en || ''
-                            }
-                            onChange={(value: any) =>
-                              handleInputChange({
-                                target: {
-                                  name: 'Design7.detailSection.title.en',
-                                  value: value,
-                                  type: 'text'
-                                }
-                              })
-                            }
-                          />
-                          <CustomTextEditor
-                            name="Design7.detailSection.description.en"
-                            // control={form.control}
-                            label="Description English"
-                            placeholder="Enter Description English"
-                            value={
-                              (cData as IAnnuallySection)?.Design7
-                                ?.detailSection?.description?.en
-                            }
-                            onChange={(value: any) =>
-                              handleInputChange({
-                                target: {
-                                  name: 'Design7.detailSection.description.en',
-                                  value: value,
-                                  type: 'text'
-                                }
-                              })
-                            }
-                          />
-                        </div>
-                        {(cData as IAnnuallySection)?.Design7?.detailSection
-                          ?.buttonActive && (
-                          <CustomTextField
-                            name="Design7.detailSection.buttonLabel.en"
-                            label="Button Label English"
-                            value={
-                              (cData as IAnnuallySection)?.Design7
-                                ?.detailSection?.buttonLabel?.en || ''
-                            }
-                            onChange={handleInputChange}
-                          />
-                        )}
-                      </TabsContent>
-
-                      <TabsContent value="hindi">
-                        <div className="space-y-3">
-                          <CustomTextEditor
-                            name="Design7.detailSection.title.hi"
-                            label="Title Hindi"
-                            value={
-                              (cData as IAnnuallySection)?.Design7
-                                ?.detailSection?.title?.hi || ''
-                            }
-                            onChange={(value) =>
-                              handleInputChange({
-                                target: {
-                                  name: 'Design7.detailSection.title.hi',
-                                  value: value,
-                                  type: 'text'
-                                }
-                              })
-                            }
-                          />
-                          <CustomTextEditor
-                            name="Design7.detailSection.description.hi"
-                            label="Description Hindi"
-                            placeholder="Enter Description Hindi"
-                            value={
-                              (cData as IAnnuallySection)?.Design7
-                                ?.detailSection?.description?.hi || ''
-                            }
-                            onChange={(value) =>
-                              handleInputChange({
-                                target: {
-                                  name: 'Design7.detailSection.description.hi',
-                                  value: value,
-                                  type: 'text'
-                                }
-                              })
-                            }
-                          />
-                          {(cData as IAnnuallySection)?.Design7?.detailSection
-                            ?.buttonActive && (
-                            <CustomTextField
-                              name="Design7.detailSection.buttonLabel.hi"
-                              label="Button Label Hindi"
-                              value={
-                                (cData as IAnnuallySection)?.Design7
-                                  ?.detailSection?.buttonLabel?.hi || ''
-                              }
-                              onChange={handleInputChange}
-                            />
-                          )}
-                        </div>
-                      </TabsContent>
-                    </Tabs>
-                  </CardContent>
                 </FormItem>
               </div>
             ))}
@@ -632,7 +587,7 @@ export default function Design7({
             <div className="flex justify-center">
               <Button
                 type="button"
-                onClick={() => addItem()}
+                onClick={addItem}
                 variant="outline"
                 className="flex items-center gap-2"
               >
