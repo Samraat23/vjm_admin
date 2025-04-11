@@ -419,14 +419,12 @@ const ListForm = () => {
                       handleInputChange={handleInputChange}
                     />
                   )}
-
                   {designState?.design2 && (
                     <Design2
                       cData={cData}
                       handleInputChange={handleInputChange}
                     />
                   )}
-
                   {designState?.design3 && (
                     <Design3
                       cData={cData}
@@ -435,7 +433,6 @@ const ListForm = () => {
                       setItems={setItems}
                     />
                   )}
-
                   {designState?.design4 && (
                     <Design4
                       cData={cData}
@@ -454,7 +451,90 @@ const ListForm = () => {
                       handleInputChange={handleInputChange}
                     />
                   )}
-
+                  {designState?.design7 && (
+                    <Design7
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design9 && (
+                    <Design9
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design11 && (
+                    <Design11
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design15 && (
+                    <Design15
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design16 && (
+                    <Design16
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design17 && (
+                    <Design17
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design18 && (
+                    <Design18
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design19 && (
+                    <Design19
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design20 && (
+                    <Design20
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design21 && (
+                    <Design21
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design22 && (
+                    <Design22
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.heading1 && (
+                    <Heading1
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.heading2 && (
+                    <Heading2
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.heading3 && (
+                    <Heading3
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
                   {designState?.faq1 && (
                     <Faq1
                       cData={cData}
@@ -463,22 +543,6 @@ const ListForm = () => {
                       setItems={setItems}
                     />
                   )}
-                  <CardFooter className="flex justify-center px-0 pb-4">
-                    <Button
-                      type="submit"
-                      onClick={() => handleSubmit}
-                      disabled={addEditLoading || !selectedDesign}
-                    >
-                      {addEditLoading ? (
-                        <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Submitting...
-                        </>
-                      ) : (
-                        'Submit'
-                      )}
-                    </Button>
-                  </CardFooter>
                 </>
               </Form>
             )}
