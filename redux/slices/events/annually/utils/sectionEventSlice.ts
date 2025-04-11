@@ -13,6 +13,8 @@ export type IAnnuallySection = BaseModel & {
     design2: boolean;
     design3: boolean;
     design4: boolean;
+
+    design11: boolean;
     heading1: boolean;
   };
   design1?: {
@@ -24,8 +26,6 @@ export type IAnnuallySection = BaseModel & {
     };
     headerSection?: {
       active?: boolean;
-      leftImage?: File | string;
-      rightImage?: File | string;
       title: {
         en: string;
         hi: string;
@@ -132,11 +132,64 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
-  design15?: {
+  design11?: {
+    backgroundSection?: {
+      name: string;
+      color: string;
+      sequence: number;
+      scrollCSSId?: string;
+    };
+    quoteSection?: {
+      active: boolean;
+      quote: {
+        en: string;
+        hi: string;
+      };
+    };
+    headerSection?: {
+      active?: boolean;
+      leftImage?: File | string;
+      rightImage?: File | string;
+      bottomImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+    detailSection?: {
+      description: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+    multiVideoSection?: {
+      videoLink: string;
+    }[];
+  };
+  design5?: {
+    backgroundSection?: {
+      sequence: number;
+      scrollCSSId: string;
+      title?: string;
+    };
+    featuredVideoSection?: {
+      featuredVideo?: string;
+    };
+  };
+  design6?: {
+    sectiontype?: {
+      name?: 'full' | 'container';
+    };
     backgroundSection?: {
       type: 'color';
       value: File | string;
-      backgroundImage: string;
       sequence: number;
       scrollCSSId: string;
     };
@@ -147,7 +200,271 @@ export type IAnnuallySection = BaseModel & {
     detailSection?: {
       title: { en?: string; hi?: string };
       description: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design7?: {
+    sectiontype?: {
+      name?: 'full' | 'container';
+    };
+    backgroundSection?: {
+      name: string;
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    detailSection?: {
+      titleAlignment?: 'left' | 'right';
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    catdSection?: Array<{
+      cardImage: string;
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    }>;
+  };
+  design9?: {
+    sectiontype?: {
+      name?: 'full' | 'container';
+    };
+    backgroundSection?: {
+      name: string;
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    detailSection?: {
+      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      appleLink: string;
+      googleLink: string;
+      leftImage?: File | string;
+      rightImage?: File | string;
+    };
+  };
+
+  design15?: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      backgroundImage: string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headerSection?: {
+      active?: boolean;
+      leftImage?: File | string;
+      rightImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+    detailSection?: {
+      type: 'color';
+      value: File | string;
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
       detailAlignment?: 'left' | 'right';
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design16: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    featuredImageSection?: {
+      featuredImage?: File | string;
+      imageAlignment?: 'left' | 'right';
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      backgrounImage: string;
+      description: { en?: string; hi?: string };
+      detailAlignment?: 'left' | 'right';
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design17: {
+    cardSection?: {
+      title: { en?: string; hi?: string };
+      backgrounImage: string;
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design18: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headingSection?: {
+      topImage?: File | string;
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+    };
+    featuredImageSection?: {
+      featuredImage?: File | string;
+      title: { en?: string; hi?: string };
+      imageAlignment?: 'left' | 'right';
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design19: {
+    cardSection?: {
+      backgrounImage: string;
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design20: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      name: { en?: string; hi?: string };
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headingSection?: {
+      belowImage?: File | string;
+      title: { en?: string; hi?: string };
+    };
+    detailSection?: {
+      featuredImage?: File | string;
+      title: { en?: string; hi?: string };
+      imageAlignment?: 'left' | 'right';
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design21: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      name: { en?: string; hi?: string };
+      sequence: number;
+      scrollCSSId: string;
+    };
+    detailSection?: {
+      name: { en?: string; hi?: string };
+      email: { en?: string; hi?: string };
+      phoneNumber: { en?: string; hi?: string };
+      title: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design22: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      name: { en?: string; hi?: string };
+      sequence: number;
+      scrollCSSId: string;
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      galleryImage?: File | string;
       buttonActive: boolean;
       buttonLink: string;
       buttonAlignment?: 'left' | 'right' | 'center';
@@ -258,36 +575,36 @@ const initialState: AnnuallySectionState = {
       pageSize: 10,
       totalCount: 0
     }
-  },
+  } as PaginationState<IAnnuallySection[]>,
   singleAnnuallySection: {
     data: null,
+    addEditLoading: false,
     loading: false,
     error: null
-  }
+  } as BaseState<IAnnuallySection | null>
 };
 
 // Add or edit annually section thunk
 export const addEditAnnuallySection = createAsyncThunk<
   any,
-  string | null,
+  { eventId: string | null; entityId?: string | null },
   { state: RootState }
 >(
   'annually-section/addEdit',
-  async (entityId, { dispatch, rejectWithValue, getState }) => {
+  async ({ eventId, entityId }, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
         annuallySections: {
           singleAnnuallySection: { data }
         }
       } = getState();
-
       dispatch(addEditAnnuallySectionStart());
 
       if (!data) {
         return rejectWithValue('Please Provide Details');
       }
-
       const clonedData = cloneDeep(data) as IAnnuallySection;
+      clonedData.eventId = eventId ?? '';
 
       // Process all nested AWS file fields
       await processNestedAWSFields(clonedData);
@@ -336,6 +653,7 @@ export const fetchAnnuallySectionList = createAsyncThunk<
     pageSize?: number;
     keyword?: string;
     field?: string;
+    eventId?: string;
     active?: string;
     exportData?: boolean;
   } | void,
@@ -344,13 +662,13 @@ export const fetchAnnuallySectionList = createAsyncThunk<
   'annually-sections/fetchList',
   async (input, { dispatch, rejectWithValue }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, eventId } =
         input || {};
 
       dispatch(fetchAnnuallySectionListStart());
 
       const response = await fetchApi(
-        `/annually-sections/all?page=${page || 1}&limit=${
+        `/annually-sections/all/${eventId}?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''
@@ -429,7 +747,6 @@ const annuallySectionSlice = createSlice({
       state.singleAnnuallySection.data = action.payload as IAnnuallySection;
     },
     updateAnnuallySectionData(state, action) {
-      console.log('action data is .............', action);
       const oldData = state.singleAnnuallySection.data;
       const keyFirst = Object.keys(action.payload)[0];
 
@@ -446,14 +763,17 @@ const annuallySectionSlice = createSlice({
     },
     addEditAnnuallySectionStart(state) {
       state.singleAnnuallySection.loading = true;
+      state.singleAnnuallySection.addEditLoading = true;
       state.singleAnnuallySection.error = null;
     },
     addEditAnnuallySectionSuccess(state) {
       state.singleAnnuallySection.loading = false;
+      state.singleAnnuallySection.addEditLoading = false;
       state.singleAnnuallySection.error = null;
     },
     addEditAnnuallySectionFailure(state, action) {
       state.singleAnnuallySection.loading = false;
+      state.singleAnnuallySection.addEditLoading = false;
       state.singleAnnuallySection.error = action.payload;
     },
     fetchAnnuallySectionListStart(state) {
