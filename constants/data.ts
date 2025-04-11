@@ -653,6 +653,11 @@ export const navItems: NavItem[] = [
         title: 'General',
         url: '/dashboard/settings/general',
         icon: 'settings'
+      },
+      {
+        title: 'Intro Screen',
+        url: '/dashboard/settings/intro-screen',
+        icon: 'settings'
       }
     ]
   }
