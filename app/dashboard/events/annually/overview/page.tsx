@@ -29,6 +29,7 @@ import CustomDropdown from '@/utils/CustomDropdown';
 import { useSearchParams } from 'next/navigation';
 import {
   addEditAnnualOverviewConfig,
+  fetchAnnualOverview,
   IAnnuallyOverview,
   updateAnnualOverviewData
 } from '@/redux/slices/events/annually/utils/overviewEventSlice';
@@ -90,8 +91,6 @@ const Page = () => {
   const [design3ButtonLogoImage, setDesign3ButtonLogoImage] =
     useState<File | null>(null);
 
-  const [design2LogoImage, setDesign2LogoImage] = useState<File | null>(null);
-
   const {
     annuallyOverviewState: { data: cData, addEditLoading }
   } = useAppSelector((state) => state.annualyOverview);
@@ -124,7 +123,7 @@ const Page = () => {
 
   React.useEffect(() => {
     if (eventId) {
-      // dispatch(fetchAnnualOverview(eventId));
+      dispatch(fetchAnnualOverview(eventId));
       dispatch(updateAnnualOverviewData({ eventId: eventId }));
     }
   }, [eventId]);
@@ -148,6 +147,26 @@ const Page = () => {
       dispatch(updateAnnualOverviewData({ designState: designState }));
     }
   }, [(cData as IAnnuallyOverview)?.designState, dispatch, designState]);
+
+  React.useEffect(() => {
+    if (cData && !Array.isArray(cData)) {
+      const fetchedList =
+        (cData as IAnnuallyOverview)?.design1?.overviewListSection || [];
+
+      const normalizedList = fetchedList.map((item) => ({
+        title: {
+          en: item.title?.en ?? '',
+          hi: item.title?.hi ?? ''
+        },
+        description: {
+          en: item.description?.en ?? '',
+          hi: item.description?.hi ?? ''
+        }
+      }));
+
+      setOverviewList(normalizedList);
+    }
+  }, [(cData as IAnnuallyOverview)?.design1?.overviewListSection]);
 
   console.log(
     'The selectedDesign and designState value is:',
@@ -202,6 +221,9 @@ const Page = () => {
     const updated = [...overviewList];
     updated.splice(index, 1);
     setOverviewList(updated);
+    dispatch(
+      updateAnnualOverviewData({ ['design1.overviewListSection']: updated })
+    );
   };
 
   const handleOverviewChange = (
