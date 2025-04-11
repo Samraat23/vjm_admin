@@ -1,4 +1,5 @@
-import React from 'react';
+'use client';
+import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
 import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
@@ -11,19 +12,15 @@ import CustomDropdown from '@/utils/CustomDropdown';
 
 export default function Design2({
   cData,
-  handleInputChange,
-  design2DetailSectionBtImage,
-  setDesign2DetailSectionBtImage,
-  design2BackgroundImage,
-  setDesign2BackgroundImage
+  handleInputChange
 }: {
   cData: any;
   handleInputChange: any;
-  design2DetailSectionBtImage: any;
-  setDesign2DetailSectionBtImage: any;
-  setDesign2BackgroundImage: any;
-  design2BackgroundImage: any;
 }) {
+  const [design2DetailSectionBtImage, setDesign2DetailSectionBtImage] =
+    useState<File | null>(null);
+  const [design2BackgroundImage, setDesign2BackgroundImage] =
+    useState<File | null>(null);
   return (
     <>
       {/* Background Section */}

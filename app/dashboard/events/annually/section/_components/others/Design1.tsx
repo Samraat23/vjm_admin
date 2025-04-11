@@ -12,12 +12,10 @@ import CustomDropdown from '@/utils/CustomDropdown';
 
 export default function Design1({
   cData,
-  handleInputChange,
-  setDesign2DetailSectionBtImage
+  handleInputChange
 }: {
   cData: any;
   handleInputChange: any;
-  setDesign2DetailSectionBtImage: (image: any) => void;
 }) {
   const [design1LeftImage, setDesign1LeftImage] = useState<File | null>(null);
   const [design1RightImage, setDesign1RightImage] = useState<File | null>(null);
@@ -26,6 +24,7 @@ export default function Design1({
   );
   const [design1DetailSectionBtImage, setDesign1DetailSectionBtImage] =
     useState<File | null>(null);
+
   return (
     <>
       {/* Background Section */}
@@ -433,7 +432,7 @@ export default function Design1({
                       : []
                   }
                   onValueChange={(newFiles: any) => {
-                    setDesign2DetailSectionBtImage(newFiles[0] || null);
+                    setDesign1DetailSectionBtImage(newFiles[0] || null);
                     handleInputChange({
                       target: {
                         name: 'design1.detailSection.buttonLogoImage',
