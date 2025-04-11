@@ -17,44 +17,14 @@ export default function Design6({
   cData: any;
   handleInputChange: any;
 }) {
-  const [Design6LeftImage, setDesign6LeftImage] = useState<File | null>(null);
-  const [Design6RightImage, setDesign6RightImage] = useState<File | null>(null);
-  const [Design6FeaturedImage, setDesign6FeaturedImage] = useState<File | null>(
+  const [design6FeaturedImage, setDesign6FeaturedImage] = useState<File | null>(
     null
   );
-  const [Design6DetailSectionBtImage, setDesign6DetailSectionBtImage] =
+  const [design6DetailSectionBtImage, setDesign6DetailSectionBtImage] =
     useState<File | null>(null);
 
   return (
     <>
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-center gap-10">
-          <CardTitle>Section</CardTitle>
-        </CardHeader>
-        <CustomDropdown
-          label="Section Type"
-          name="design6.sectiontype.name"
-          required={true}
-          placeholder="Select Section Type"
-          value={(cData as IAnnuallySection)?.design6?.sectiontype?.name}
-          defaultValue={
-            (cData as IAnnuallySection)?.design6?.sectiontype?.name || ''
-          }
-          data={[
-            { _id: 'full', name: 'Full' },
-            { _id: 'container', name: 'Container' }
-          ]}
-          onChange={(value) =>
-            handleInputChange({
-              target: {
-                name: 'design6.sectiontype.name',
-                value: value.value
-              }
-            })
-          }
-        />{' '}
-      </Card>
-
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -108,7 +78,7 @@ export default function Design6({
             <FormItem className="space-y-3">
               <FormLabel>Featured Image</FormLabel>
               <FileUploader
-                value={Design6FeaturedImage ? [Design6FeaturedImage] : []}
+                value={design6FeaturedImage ? [design6FeaturedImage] : []}
                 onValueChange={(newFiles: any) => {
                   setDesign6FeaturedImage(newFiles[0] || null);
                   handleInputChange({
@@ -153,7 +123,7 @@ export default function Design6({
               }
               data={[
                 { _id: 'left', name: 'Left' },
-                { _id: 'right', name: 'Right' }
+                { _id: 'right', name: 'right' }
               ]}
               onChange={(value) =>
                 handleInputChange({
@@ -168,7 +138,7 @@ export default function Design6({
         </CardContent>
       </Card>
 
-      {/* Detail Section */}
+      {/* Detail Section 6*/}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
           <CardTitle>DETAIL SECTION</CardTitle>
@@ -185,6 +155,7 @@ export default function Design6({
                 (cData as IAnnuallySection)?.design6?.detailSection
                   ?.buttonActive
               }
+              // onCheckedChange={handleToggle}
               onCheckedChange={(checked: any) =>
                 handleInputChange({
                   target: {
@@ -251,12 +222,12 @@ export default function Design6({
 
                 {/* Button Background Color */}
                 <CustomTextField
-                  name="design6.detailSection.buttonBgColor"
+                  name="design6.detailSection.buttonLabelColor"
                   label="Button Background Color"
                   type="color"
                   value={
                     (cData as IAnnuallySection)?.design6?.detailSection
-                      ?.buttonBgColor || ''
+                      ?.buttonLabelColor || ''
                   }
                   onChange={handleInputChange}
                 />
@@ -266,8 +237,8 @@ export default function Design6({
                 <FormLabel>Button Logo Image</FormLabel>
                 <FileUploader
                   value={
-                    Design6DetailSectionBtImage
-                      ? [Design6DetailSectionBtImage]
+                    design6DetailSectionBtImage
+                      ? [design6DetailSectionBtImage]
                       : []
                   }
                   onValueChange={(newFiles: any) => {
@@ -339,6 +310,7 @@ export default function Design6({
                 />
                 <CustomTextEditor
                   name="design6.detailSection.description.en"
+                  // control={form.control}
                   label="Description English"
                   placeholder="Enter Description English"
                   value={
