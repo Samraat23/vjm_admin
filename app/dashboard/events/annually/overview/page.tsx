@@ -20,16 +20,18 @@ import design2 from '../overview/utils/sec2.png';
 import design3 from '../overview/utils/sec3.png';
 import { toast } from 'sonner';
 import { Switch } from '@/components/ui/switch';
-import { IMonthlyConfig } from '@/redux/slices/events/monthly/monthlyConfigSlice';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import CustomTextField from '@/utils/CustomTextField';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
-import CustomRadioSelector from '@/utils/CustomRadioSelector';
-import { IEventGallery } from '@/redux/slices/events/utils/gallerySlice';
 import CustomDropdown from '@/utils/CustomDropdown';
-import { IWisdom } from '@/redux/slices/wisdomSlice';
+import { useSearchParams } from 'next/navigation';
+import {
+  addEditAnnualOverviewConfig,
+  IAnnuallyOverview,
+  updateAnnualOverviewData
+} from '@/redux/slices/events/annually/utils/overviewEventSlice';
 
 type DesignOption = {
   id: string;
@@ -53,15 +55,47 @@ const Page = () => {
     defaultDesignState
   );
   const dispatch = useAppDispatch();
+  const searchParams = useSearchParams();
+
+  const eventId = searchParams.get('eventId');
   const [showForm, setShowForm] = useState(true);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
-  const [galleryImage, setGalleryImage] = useState<File | null>(null);
-  const {
-    monthlyEventConfigState: { data: cData }
-  } = useAppSelector((state) => state.monthlyEventConfig);
-  const [overviewBackgroundImage, setOverviewBackgroundImage] =
+
+  const [design1BackgroundImage, setDesign1BackgroundImage] =
     useState<File | null>(null);
+  const [design2BackgroundImage, setDesign2BackgroundImage] =
+    useState<File | null>(null);
+  const [design3BackgroundImage, setDesign3BackgroundImage] =
+    useState<File | null>(null);
+
+  const [design1FeaturedImage, setDesign1FeaturedImage] = useState<File | null>(
+    null
+  );
+  const [design2FeaturedImage, setDesign2FeaturedImage] = useState<File | null>(
+    null
+  );
+
+  const [design1HeaderBottomImage, setDesign1HeaderBottomImage] =
+    useState<File | null>(null);
+  const [design2HeaderBottomImage, setDesign2HeaderBottomImage] =
+    useState<File | null>(null);
+  const [design3HeaderBottomImage, setDesign3HeaderBottomImage] =
+    useState<File | null>(null);
+
+  const [design1ButtonLogoImage, setDesign1ButtonLogoImage] =
+    useState<File | null>(null);
+  const [design2ButtonLogoImage, setDesign2ButtonLogoImage] =
+    useState<File | null>(null);
+  const [design3ButtonLogoImage, setDesign3ButtonLogoImage] =
+    useState<File | null>(null);
+
+  const [design2LogoImage, setDesign2LogoImage] = useState<File | null>(null);
+
+  const {
+    annuallyOverviewState: { data: cData, addEditLoading }
+  } = useAppSelector((state) => state.annualyOverview);
+
   const [overviewList, setOverviewList] = useState([
     {
       title: { en: '', hi: '' },
@@ -69,16 +103,31 @@ const Page = () => {
     }
   ]);
 
-  console.log('The Design State Value is:', designState);
-  const {
-    singleGalleryEventState: {
-      loading: singleGalleryEventLoading,
-      addEditLoading,
-      data: wData = []
+  type ItemType = {
+    logoImage: File | null;
+    title: { en: string; hi: string };
+    description: { en: string; hi: string };
+  };
+
+  const [items, setItems] = useState<ItemType[]>([
+    {
+      logoImage: null,
+      title: { en: '', hi: '' },
+      description: { en: '', hi: '' }
     }
-  } = useAppSelector((state) => state.galleryEvents);
+  ]);
+
+  console.log('The cData value is:', cData);
+  console.log('The Design State Value is:', designState);
 
   const form = useForm([]);
+
+  React.useEffect(() => {
+    if (eventId) {
+      // dispatch(fetchAnnualOverview(eventId));
+      dispatch(updateAnnualOverviewData({ eventId: eventId }));
+    }
+  }, [eventId]);
 
   const handleDesignSelect = (id: string) => {
     const updatedState = Object.fromEntries(
@@ -86,52 +135,62 @@ const Page = () => {
     );
     setDesignState(updatedState);
     setShowForm(true);
+    dispatch(updateAnnualOverviewData({ ['designState']: updatedState }));
   };
+
   const selectedDesign = Object.keys(designState).find(
     (key) => designState[key]
   );
 
-  const handleDropdownChange = (e: any) => {
-    const { name, value } = e;
-    // dispatch(updateGalleryEventListData({ [name]: value }));
-  };
+  React.useEffect(() => {
+    // If the Redux state is empty, initialize it with the local state
+    if (!(cData as IAnnuallyOverview)?.designState) {
+      dispatch(updateAnnualOverviewData({ designState: designState }));
+    }
+  }, [(cData as IAnnuallyOverview)?.designState, dispatch, designState]);
 
+  console.log(
+    'The selectedDesign and designState value is:',
+    selectedDesign,
+    designState
+  );
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
-    // dispatch(
-    //   updateMonthlyConfigData({
-    //     [name]:
-    //       type === 'file'
-    //         ? files[0]
-    //         : type === 'checkbox'
-    //           ? checked
-    //           : type === 'number'
-    //             ? Number(value)
-    //             : value
-    //   })
-    // );
+    dispatch(
+      updateAnnualOverviewData({
+        [name]:
+          type === 'file'
+            ? files[0]
+            : type === 'checkbox'
+            ? checked
+            : type === 'number'
+            ? Number(value)
+            : value
+      })
+    );
   };
 
   const handleSubmit = () => {
     try {
       console.log('The Handle Submit Button is Called');
-      // dispatch(addEditMonthlyEvnetConfig(eventId)).then((response: any) => {
-      //   if (!response?.error) {
-      //     setOverviewBackgroundImage(null);
-      //     setFaqBottomImage(null);
-      //     setArticleNewsBlogLogoImage(null);
-      //     setSocialImpactLogoImage(null);
-      //     setGalleryLogoImage(null);
-      //     toast.success(response?.payload?.message);
-      //   } else {
-      //     toast.error(response.payload);
-      //   }
-      // });
+      dispatch(addEditAnnualOverviewConfig(eventId)).then((response: any) => {
+        if (!response?.error) {
+          // setDesign1HeaderBottomImage(null);
+          // setFaqBottomImage(null);
+          // setArticleNewsBlogLogoImage(null);
+          // setSocialImpactLogoImage(null);
+          // setGalleryLogoImage(null);
+          toast.success(response?.payload?.message);
+        } else {
+          toast.error(response.payload);
+        }
+      });
     } catch (error: any) {
       toast.error('Something Went Wrong');
     }
   };
 
+  // For Design 1 Overview List
   const addOverviewItem = () => {
     setOverviewList([
       ...overviewList,
@@ -151,18 +210,25 @@ const Page = () => {
     lang: 'en' | 'hi',
     value: string
   ) => {
-    const updated = [...overviewList];
-    updated[index][field][lang] = value;
-    setOverviewList(updated);
-  };
+    console.log('The HandleOverView Changed is Called');
 
-  const [items, setItems] = useState([
-    {
-      logoImage: null,
-      title: { en: '', hi: '' },
-      description: { en: '', hi: '' }
-    }
-  ]);
+    // Deep clone the target object
+    const updated = overviewList.map((item, i) => {
+      if (i !== index) return item;
+      return {
+        ...item,
+        [field]: {
+          ...item[field],
+          [lang]: value
+        }
+      };
+    });
+
+    setOverviewList(updated);
+    dispatch(
+      updateAnnualOverviewData({ ['design1.overviewListSection']: updated })
+    );
+  };
 
   const handleItemsInputChange = (
     index: number,
@@ -170,15 +236,50 @@ const Page = () => {
     field: 'title' | 'description',
     value: string
   ) => {
+    // Deep clone the array
     const updatedItems = [...items];
-    updatedItems[index][field][lang] = value;
+
+    // Clone the specific item at index and then the nested objects
+    const updatedItem = { ...updatedItems[index] };
+
+    // Deep clone the 'title' or 'description' fields
+    updatedItem[field] = {
+      ...updatedItem[field],
+      [lang]: value
+    };
+
+    // Replace the modified item with the updated item
+    updatedItems[index] = updatedItem;
+
+    // Update the state and dispatch the update
     setItems(updatedItems);
+    dispatch(
+      updateAnnualOverviewData({
+        [`${selectedDesign}.extraDetailListSection.extraDetails`]: updatedItems
+      })
+    );
   };
 
-  const handleFileChange = (index: number, file: File) => {
+  const handleFileChange = (index: number, file: File | null) => {
+    // Deep clone the array
     const updatedItems = [...items];
-    updatedItems[index].logoImage = file;
+
+    // Clone the specific item at index
+    const updatedItem = { ...updatedItems[index] };
+
+    // Update the logoImage field (handling the mutable file object)
+    updatedItem.logoImage = file;
+
+    // Replace the modified item with the updated item
+    updatedItems[index] = updatedItem;
+
+    // Update the state and dispatch the update
     setItems(updatedItems);
+    dispatch(
+      updateAnnualOverviewData({
+        [`${selectedDesign}.extraDetailListSection.extraDetails`]: updatedItems
+      })
+    );
   };
 
   const addItem = () => {
@@ -198,7 +299,7 @@ const Page = () => {
     setItems(updatedItems);
   };
 
-  console.log('The Overveiw List value is:', overviewList);
+  console.log('The items List value is:', items);
 
   return (
     <PageContainer>
@@ -262,15 +363,15 @@ const Page = () => {
                           <Switch
                             className="!m-0"
                             checked={
-                              (cData as IMonthlyConfig)?.timerCountdownSection
-                                ?.active
+                              (cData as IAnnuallyOverview)?.design1
+                                ?.headerSection?.active
                             }
                             // onCheckedChange={handleToggle}
                             onCheckedChange={(checked: any) =>
                               handleInputChange({
                                 target: {
                                   type: 'checkbox',
-                                  name: 'timerCountdownSection.active',
+                                  name: 'design1.headerSection.active',
                                   checked
                                 }
                               })
@@ -278,198 +379,191 @@ const Page = () => {
                             aria-label="Toggle Active Status"
                           />
                         </CardHeader>
-                        <CardContent>
-                          <form className="space-y-8">
-                            <FormItem className="space-y-3">
-                              <FormLabel>Heading Bottom Image</FormLabel>
-                              <FileUploader
-                                value={
-                                  overviewBackgroundImage
-                                    ? [overviewBackgroundImage]
-                                    : []
-                                }
-                                onValueChange={(newFiles: any) => {
-                                  setOverviewBackgroundImage(
-                                    newFiles[0] || null
-                                  );
-                                  handleInputChange({
-                                    target: {
-                                      name: 'overviewSection.backgroundImage',
-                                      type: 'file',
-                                      files: newFiles
-                                    }
-                                  });
-                                }}
-                                accept={{ 'image/*': [] }}
-                                maxSize={1024 * 1024 * 2}
-                              />{' '}
-                              <>
-                                {typeof (cData as IMonthlyConfig)
-                                  ?.overviewSection?.backgroundImage ===
-                                  'string' && (
-                                  <>
-                                    <div className="max-h-48 space-y-4">
-                                      <FileViewCard
-                                        existingImageURL={
-                                          (cData as IMonthlyConfig)
-                                            ?.overviewSection?.backgroundImage
-                                        }
-                                      />
-                                    </div>
-                                  </>
-                                )}
-                              </>
-                            </FormItem>
-                            <Tabs
-                              defaultValue="english"
-                              className="mt-4 w-full"
-                            >
-                              <TabsList className="flex w-full space-x-2 p-0">
-                                <TabsTrigger
-                                  value="english"
-                                  className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                                >
-                                  English
-                                </TabsTrigger>
-                                <TabsTrigger
-                                  value="hindi"
-                                  className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                                >
-                                  Hindi
-                                </TabsTrigger>
-                              </TabsList>
+                        {(cData as IAnnuallyOverview)?.design1?.headerSection
+                          ?.active && (
+                          <CardContent>
+                            <form className="space-y-8">
+                              <FormItem className="space-y-3">
+                                <FormLabel>Heading Bottom Image</FormLabel>
+                                <FileUploader
+                                  value={
+                                    design1HeaderBottomImage
+                                      ? [design1HeaderBottomImage]
+                                      : []
+                                  }
+                                  onValueChange={(newFiles: any) => {
+                                    setDesign1HeaderBottomImage(
+                                      newFiles[0] || null
+                                    );
+                                    handleInputChange({
+                                      target: {
+                                        name: 'design1.headerSection.bottomImage',
+                                        type: 'file',
+                                        files: newFiles
+                                      }
+                                    });
+                                  }}
+                                  accept={{ 'image/*': [] }}
+                                  maxSize={1024 * 1024 * 2}
+                                />{' '}
+                                <>
+                                  {typeof (cData as IAnnuallyOverview)?.design1
+                                    ?.headerSection?.bottomImage ===
+                                    'string' && (
+                                    <>
+                                      <div className="max-h-48 space-y-4">
+                                        <FileViewCard
+                                          existingImageURL={
+                                            (cData as IAnnuallyOverview)
+                                              ?.design1?.headerSection
+                                              ?.bottomImage
+                                          }
+                                        />
+                                      </div>
+                                    </>
+                                  )}
+                                </>
+                              </FormItem>
+                              <Tabs
+                                defaultValue="english"
+                                className="mt-4 w-full"
+                              >
+                                <TabsList className="flex w-full space-x-2 p-0">
+                                  <TabsTrigger
+                                    value="english"
+                                    className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                  >
+                                    English
+                                  </TabsTrigger>
+                                  <TabsTrigger
+                                    value="hindi"
+                                    className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                  >
+                                    Hindi
+                                  </TabsTrigger>
+                                </TabsList>
 
-                              <TabsContent value="english">
-                                <div className="space-y-3">
-                                  <CustomTextEditor
-                                    name="timerCountdownSection.title.en"
-                                    label="Timer Countdown Title English"
-                                    value={
-                                      (cData as IMonthlyConfig)
-                                        ?.timerCountdownSection?.title?.en || ''
-                                    }
-                                    onChange={(value: any) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'timerCountdownSection.title.en',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                  <CustomTextField
-                                    name="timerCountdownSection.shortDescription.en"
-                                    // control={form.control}
-                                    label="Timer Short Description English"
-                                    placeholder="Enter timer short description english"
-                                    value={
-                                      (cData as IMonthlyConfig)
-                                        ?.timerCountdownSection
-                                        ?.shortDescription?.en
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                              </TabsContent>
-
-                              <TabsContent value="hindi">
-                                <div className="space-y-3">
-                                  <CustomTextEditor
-                                    name="timerCountdownSection.title.hi"
-                                    label="Timer Countdown Title Hindi"
-                                    value={
-                                      (cData as IMonthlyConfig)
-                                        ?.timerCountdownSection?.title?.hi || ''
-                                    }
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'timerCountdownSection.title.hi',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                  <CustomTextField
-                                    name="timerCountdownSection.shortDescription.hi"
-                                    label="Timer Short Description Hindi"
-                                    placeholder="Enter timer short description hindi"
-                                    value={
-                                      (cData as IMonthlyConfig)
-                                        ?.timerCountdownSection
-                                        ?.shortDescription?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                  {(cData as IMonthlyConfig)
-                                    ?.timerCountdownSection?.buttonActive && (
-                                    <CustomTextField
-                                      name="timerCountdownSection.button.buttonLabel.hi"
-                                      // control={form.control}
-                                      label="Button Label Title Hindi"
-                                      placeholder="Enter button label title hindi"
+                                <TabsContent value="english">
+                                  <div className="space-y-3">
+                                    <CustomTextEditor
+                                      name="design1.headerSection.title.en"
+                                      label="Header Section Title English"
                                       value={
-                                        (cData as IMonthlyConfig)
-                                          ?.timerCountdownSection?.button
-                                          ?.buttonLabel?.hi
+                                        (cData as IAnnuallyOverview)?.design1
+                                          ?.headerSection?.title?.en || ''
+                                      }
+                                      onChange={(value: any) =>
+                                        handleInputChange({
+                                          target: {
+                                            name: 'design1.headerSection.title.en',
+                                            value: value,
+                                            type: 'text'
+                                          }
+                                        })
+                                      }
+                                    />
+                                    <CustomTextField
+                                      name="design1.headerSection.shortDescription.en"
+                                      // control={form.control}
+                                      label="Header Short Description English"
+                                      placeholder="Enter Header Short Description English"
+                                      value={
+                                        (cData as IAnnuallyOverview)?.design1
+                                          ?.headerSection?.shortDescription
+                                          ?.en || ''
                                       }
                                       onChange={handleInputChange}
                                     />
-                                  )}
-                                </div>
-                              </TabsContent>
-                            </Tabs>
-                          </form>
-                        </CardContent>
+                                  </div>
+                                </TabsContent>
+
+                                <TabsContent value="hindi">
+                                  <div className="space-y-3">
+                                    <CustomTextEditor
+                                      name="design1.header.title.hi"
+                                      label="Header Section Title Hindi"
+                                      value={
+                                        (cData as IAnnuallyOverview)?.design1
+                                          ?.headerSection?.title?.hi || ''
+                                      }
+                                      onChange={(value: any) =>
+                                        handleInputChange({
+                                          target: {
+                                            name: 'design1.headerSection.title.hi',
+                                            value: value,
+                                            type: 'text'
+                                          }
+                                        })
+                                      }
+                                    />
+                                    <CustomTextField
+                                      name="design1.headerSection.shortDescription.hi"
+                                      // control={form.control}
+                                      label="Header Short Description Hindi"
+                                      placeholder="Enter Header Short Description Hindi"
+                                      value={
+                                        (cData as IAnnuallyOverview)?.design1
+                                          ?.headerSection?.shortDescription
+                                          ?.hi || ''
+                                      }
+                                      onChange={handleInputChange}
+                                    />
+                                  </div>
+                                </TabsContent>
+                              </Tabs>
+                            </form>
+                          </CardContent>
+                        )}
                       </Card>
 
                       {/* Background Section */}
                       <Card className="mx-auto mb-16 w-full">
                         <CardHeader className="flex flex-row items-center justify-center gap-10">
                           <CardTitle>BACKGROUND SECTION</CardTitle>
-                          {/* <Switch
-                            className="!m-0"
-                            checked={
-                              (cData as IMonthlyConfig)?.timerCountdownSection?.active
-                            }
-                            // onCheckedChange={handleToggle}
-                            onCheckedChange={(checked: any) =>
-                              handleInputChange({
-                                target: {
-                                  type: 'checkbox',
-                                  name: 'timerCountdownSection.active',
-                                  checked
-                                }
-                              })
-                            }
-                            aria-label="Toggle Active Status"
-                          /> */}
                         </CardHeader>
                         <CardContent>
                           <form className="space-y-8">
-                            <CustomRadioSelector
-                              name="type"
-                              control={form.control}
-                              label="Background Type:"
-                              options={[
-                                { value: 'image', label: 'Image' },
-                                { value: 'color', label: 'Color' }
-                              ]}
-                              onChange={handleDropdownChange}
-                              value={(wData as IEventGallery)?.type || ''}
-                            />
-                            {(wData as IEventGallery)?.type === 'image' && (
+                            <RadioGroup
+                              className="flex space-x-4"
+                              value={
+                                (cData as IAnnuallyOverview)?.design1
+                                  ?.backgroundSection?.type || ''
+                              }
+                              onValueChange={(value: 'image' | 'color') =>
+                                handleInputChange({
+                                  target: {
+                                    name: 'design1.backgroundSection.type',
+                                    value: value
+                                  }
+                                })
+                              }
+                            >
+                              <label className="flex cursor-pointer items-center space-x-2">
+                                <RadioGroupItem value="image" />
+                                <span>Image</span>
+                              </label>
+                              <label className="flex cursor-pointer items-center space-x-2">
+                                <RadioGroupItem value="color" />
+                                <span>Color</span>
+                              </label>
+                            </RadioGroup>
+                            {(cData as IAnnuallyOverview)?.design1
+                              ?.backgroundSection?.type === 'image' && (
                               <FormItem className="space-y-3">
                                 <FormLabel>Background Image</FormLabel>
                                 <FileUploader
-                                  value={galleryImage ? [galleryImage] : []}
+                                  value={
+                                    design1BackgroundImage
+                                      ? [design1BackgroundImage]
+                                      : []
+                                  }
                                   onValueChange={(newFiles: any) => {
-                                    setGalleryImage(newFiles[0] || null);
+                                    setDesign1BackgroundImage(
+                                      newFiles[0] || null
+                                    );
                                     handleInputChange({
                                       target: {
-                                        name: 'value',
+                                        name: 'design1.backgroundSection.value',
                                         type: 'file',
                                         files: newFiles
                                       }
@@ -478,31 +572,39 @@ const Page = () => {
                                   accept={{ 'image/*': [] }}
                                   maxSize={1024 * 1024 * 2}
                                 />
-                                {typeof (wData as IEventGallery)?.value ===
-                                  'string' && (
+                                {typeof (cData as IAnnuallyOverview)?.design1
+                                  ?.backgroundSection?.value === 'string' && (
                                   <div className="max-h-48 space-y-4">
                                     <FileViewCard
                                       existingImageURL={
-                                        (wData as IEventGallery)?.value || ''
+                                        (cData as IAnnuallyOverview)?.design2
+                                          ?.backgroundSection?.value || ''
                                       }
                                     />
                                   </div>
                                 )}
                               </FormItem>
                             )}
-                            {(wData as IEventGallery)?.type === 'color' && (
+                            {(cData as IAnnuallyOverview)?.design1
+                              ?.backgroundSection?.type === 'color' && (
                               <CustomTextField
-                                name="value"
+                                name="design1.backgroundSection.value"
                                 label="Background Color"
                                 type="color"
-                                value={(wData as IEventGallery)?.value || ''}
+                                value={
+                                  (cData as IAnnuallyOverview)?.design1
+                                    ?.backgroundSection?.value || ''
+                                }
                                 onChange={handleInputChange}
                               />
                             )}
                             <CustomTextField
-                              name="scrollId"
+                              name="design1.backgroundSection.scrollCSSId"
                               label="Scroll CSS ID"
-                              value=""
+                              value={
+                                (cData as IAnnuallyOverview)?.design1
+                                  ?.backgroundSection?.scrollCSSId || ''
+                              }
                               type="text"
                               onChange={handleInputChange}
                             />
@@ -514,23 +616,6 @@ const Page = () => {
                       <Card className="mx-auto mb-16 w-full">
                         <CardHeader className="flex flex-row items-center justify-center gap-10">
                           <CardTitle>FEATURED IMAGE SECTION</CardTitle>
-                          {/* <Switch
-                            className="!m-0"
-                            checked={
-                              (cData as IMonthlyConfig)?.timerCountdownSection?.active
-                            }
-                            // onCheckedChange={handleToggle}
-                            onCheckedChange={(checked: any) =>
-                              handleInputChange({
-                                target: {
-                                  type: 'checkbox',
-                                  name: 'timerCountdownSection.active',
-                                  checked
-                                }
-                              })
-                            }
-                            aria-label="Toggle Active Status"
-                          /> */}
                         </CardHeader>
                         <CardContent>
                           <form className="space-y-8">
@@ -538,17 +623,15 @@ const Page = () => {
                               <FormLabel>Featured Image</FormLabel>
                               <FileUploader
                                 value={
-                                  overviewBackgroundImage
-                                    ? [overviewBackgroundImage]
+                                  design1FeaturedImage
+                                    ? [design1FeaturedImage]
                                     : []
                                 }
                                 onValueChange={(newFiles: any) => {
-                                  setOverviewBackgroundImage(
-                                    newFiles[0] || null
-                                  );
+                                  setDesign1FeaturedImage(newFiles[0] || null);
                                   handleInputChange({
                                     target: {
-                                      name: 'overviewSection.backgroundImage',
+                                      name: 'design1.featuredImageSection.featuredImage',
                                       type: 'file',
                                       files: newFiles
                                     }
@@ -558,15 +641,16 @@ const Page = () => {
                                 maxSize={1024 * 1024 * 2}
                               />{' '}
                               <>
-                                {typeof (cData as IMonthlyConfig)
-                                  ?.overviewSection?.backgroundImage ===
+                                {typeof (cData as IAnnuallyOverview)?.design1
+                                  ?.featuredImageSection?.featuredImage ===
                                   'string' && (
                                   <>
                                     <div className="max-h-48 space-y-4">
                                       <FileViewCard
                                         existingImageURL={
-                                          (cData as IMonthlyConfig)
-                                            ?.overviewSection?.backgroundImage
+                                          (cData as IAnnuallyOverview)?.design1
+                                            ?.featuredImageSection
+                                            ?.featuredImage
                                         }
                                       />
                                     </div>
@@ -577,21 +661,25 @@ const Page = () => {
                             <CustomDropdown
                               // control={form.control}
                               label="Image Alignment"
-                              name="content_type"
+                              name="design1.featuredImageSection.imageAlignment"
                               required={true}
                               placeholder="Select Content Type"
-                              value={(wData as IWisdom)?.content_type}
+                              value={
+                                (cData as IAnnuallyOverview)?.design1
+                                  ?.featuredImageSection?.imageAlignment
+                              }
                               defaultValue={
-                                (wData as IWisdom)?.content_type || ''
+                                (cData as IAnnuallyOverview)?.design1
+                                  ?.featuredImageSection?.imageAlignment || ''
                               }
                               data={[
                                 { _id: 'left', name: 'Left' },
-                                { _id: 'right', name: 'right' }
+                                { _id: 'right', name: 'Right' }
                               ]}
                               onChange={(value) =>
                                 handleInputChange({
                                   target: {
-                                    name: 'featuredImageSection.imageAlignment',
+                                    name: 'design1.featuredImageSection.imageAlignment',
                                     value: value.value
                                   }
                                 })
@@ -604,15 +692,14 @@ const Page = () => {
                               <Switch
                                 className="!m-0"
                                 checked={
-                                  (cData as IMonthlyConfig)
-                                    ?.timerCountdownSection?.buttonActive
+                                  (cData as IAnnuallyOverview)?.design1
+                                    ?.featuredImageSection?.buttonActive
                                 }
-                                // onCheckedChange={handleToggle}
                                 onCheckedChange={(checked: any) =>
                                   handleInputChange({
                                     target: {
                                       type: 'checkbox',
-                                      name: 'timerCountdownSection.buttonActive',
+                                      name: 'design1.featuredImageSection.buttonActive',
                                       checked
                                     }
                                   })
@@ -620,17 +707,17 @@ const Page = () => {
                                 aria-label="Toggle Active Status"
                               />
                             </div>
-                            {1 == 1 && (
+                            {(cData as IAnnuallyOverview)?.design1
+                              ?.featuredImageSection?.buttonActive && (
                               <>
                                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                                   {/* Button Link */}
                                   <CustomTextField
-                                    name="aboutEventMultipleVideoSection.content.startDate.en"
+                                    name="design1.featuredImageSection.buttonLink"
                                     label="Button Link"
                                     value={
-                                      (cData as IMonthlyConfig)
-                                        ?.aboutEventMultipleVideoSection
-                                        ?.content?.startDate?.en || ''
+                                      (cData as IAnnuallyOverview)?.design1
+                                        ?.featuredImageSection?.buttonLink
                                     }
                                     onChange={handleInputChange}
                                   />
@@ -638,12 +725,17 @@ const Page = () => {
                                   {/* Button Alignment */}
                                   <CustomDropdown
                                     label="Button Alignment"
-                                    name="content_type"
+                                    name="design1.featuredImageSection.buttonAlignment"
                                     required={true}
                                     placeholder="Select Button Alignment Type"
-                                    value={(wData as IWisdom)?.content_type}
+                                    value={
+                                      (cData as IAnnuallyOverview)?.design1
+                                        ?.featuredImageSection?.buttonAlignment
+                                    }
                                     defaultValue={
-                                      (wData as IWisdom)?.content_type || ''
+                                      (cData as IAnnuallyOverview)?.design1
+                                        ?.featuredImageSection
+                                        ?.buttonAlignment || ''
                                     }
                                     data={[
                                       { _id: 'left', name: 'Left' },
@@ -653,7 +745,7 @@ const Page = () => {
                                     onChange={(value) =>
                                       handleInputChange({
                                         target: {
-                                          name: 'featuredImageSection.imageAlignment',
+                                          name: 'design1.featuredImageSection.buttonAlignment',
                                           value: value.value
                                         }
                                       })
@@ -661,26 +753,26 @@ const Page = () => {
                                   />
                                   {/* Button Label Color */}
                                   <CustomTextField
-                                    name="aboutEventMultipleVideoSection.content.endDate.en"
+                                    name="design1.featuredImageSection.buttonLabelColor"
                                     label="Button Label Color"
                                     type="color"
                                     value={
-                                      (cData as IMonthlyConfig)
-                                        ?.aboutEventMultipleVideoSection
-                                        ?.content?.endDate?.en || ''
+                                      (cData as IAnnuallyOverview)?.design1
+                                        ?.featuredImageSection
+                                        ?.buttonLabelColor || ''
                                     }
                                     onChange={handleInputChange}
                                   />
 
                                   {/* Button Background Color */}
                                   <CustomTextField
-                                    name="aboutEventMultipleVideoSection.content.endDate.en"
+                                    name="design1.featuredImageSection.buttonBgColor"
                                     label="Button Background Color"
                                     type="color"
                                     value={
-                                      (cData as IMonthlyConfig)
-                                        ?.aboutEventMultipleVideoSection
-                                        ?.content?.endDate?.en || ''
+                                      (cData as IAnnuallyOverview)?.design1
+                                        ?.featuredImageSection?.buttonBgColor ||
+                                      ''
                                     }
                                     onChange={handleInputChange}
                                   />
@@ -690,17 +782,17 @@ const Page = () => {
                                   <FormLabel>Button Logo Image</FormLabel>
                                   <FileUploader
                                     value={
-                                      overviewBackgroundImage
-                                        ? [overviewBackgroundImage]
+                                      design1ButtonLogoImage
+                                        ? [design1ButtonLogoImage]
                                         : []
                                     }
                                     onValueChange={(newFiles: any) => {
-                                      setOverviewBackgroundImage(
+                                      setDesign1ButtonLogoImage(
                                         newFiles[0] || null
                                       );
                                       handleInputChange({
                                         target: {
-                                          name: 'overviewSection.backgroundImage',
+                                          name: 'design1.featuredImageSection.design1ButtonLogoImage',
                                           type: 'file',
                                           files: newFiles
                                         }
@@ -710,16 +802,16 @@ const Page = () => {
                                     maxSize={1024 * 1024 * 2}
                                   />{' '}
                                   <>
-                                    {typeof (cData as IMonthlyConfig)
-                                      ?.overviewSection?.backgroundImage ===
-                                      'string' && (
+                                    {typeof (cData as IAnnuallyOverview)
+                                      ?.design1?.featuredImageSection
+                                      ?.featuredImage === 'string' && (
                                       <>
                                         <div className="max-h-48 space-y-4">
                                           <FileViewCard
                                             existingImageURL={
-                                              (cData as IMonthlyConfig)
-                                                ?.overviewSection
-                                                ?.backgroundImage
+                                              (cData as IAnnuallyOverview)
+                                                ?.design1?.featuredImageSection
+                                                ?.featuredImage
                                             }
                                           />
                                         </div>
@@ -748,48 +840,34 @@ const Page = () => {
 
                                   <TabsContent value="english">
                                     <div className="space-y-3">
-                                      <CustomTextEditor
-                                        name="timerCountdownSection.title.en"
+                                      <CustomTextField
+                                        name="design1.featuredImageSection.buttonLabel.en"
                                         label="Button Label English"
+                                        placeholder="Enter the Button Label English"
                                         value={
-                                          (cData as IMonthlyConfig)
-                                            ?.timerCountdownSection?.title
+                                          (cData as IAnnuallyOverview)?.design1
+                                            ?.featuredImageSection?.buttonLabel
                                             ?.en || ''
                                         }
-                                        onChange={(value) =>
-                                          handleInputChange({
-                                            target: {
-                                              name: 'timerCountdownSection.title.en',
-                                              value: value,
-                                              type: 'text'
-                                            }
-                                          })
-                                        }
+                                        onChange={handleInputChange}
                                       />
                                     </div>
                                   </TabsContent>
 
                                   <TabsContent value="hindi">
-                                    <>
-                                      <CustomTextEditor
-                                        name="timerCountdownSection.title.hi"
+                                    <div className="space-y-3">
+                                      <CustomTextField
+                                        name="design1.featuredImageSection.buttonLabel.hi"
                                         label="Button Label Hindi"
+                                        placeholder="Enter the Button Label Hindi"
                                         value={
-                                          (cData as IMonthlyConfig)
-                                            ?.timerCountdownSection?.title
+                                          (cData as IAnnuallyOverview)?.design1
+                                            ?.featuredImageSection?.buttonLabel
                                             ?.hi || ''
                                         }
-                                        onChange={(value) =>
-                                          handleInputChange({
-                                            target: {
-                                              name: 'timerCountdownSection.title.hi',
-                                              value: value,
-                                              type: 'text'
-                                            }
-                                          })
-                                        }
+                                        onChange={handleInputChange}
                                       />
-                                    </>
+                                    </div>
                                   </TabsContent>
                                 </Tabs>
                               </>
@@ -830,6 +908,7 @@ const Page = () => {
                                   {/* English Inputs */}
                                   <TabsContent value="english">
                                     <CustomTextField
+                                      name="item.title.en"
                                       label="Overview Title (English)"
                                       placeholder="Enter title in English"
                                       value={item.title.en}
@@ -859,6 +938,7 @@ const Page = () => {
                                   {/* Hindi Inputs */}
                                   <TabsContent value="hindi">
                                     <CustomTextField
+                                      name="item.title.hi"
                                       label="Overview Title (Hindi)"
                                       placeholder="Enter title in Hindi"
                                       value={item.title.hi}
@@ -922,15 +1002,14 @@ const Page = () => {
                           <Switch
                             className="!m-0"
                             checked={
-                              (cData as IMonthlyConfig)?.timerCountdownSection
-                                ?.active
+                              (cData as IAnnuallyOverview)?.design2
+                                ?.headerSection?.active
                             }
-                            // onCheckedChange={handleToggle}
                             onCheckedChange={(checked: any) =>
                               handleInputChange({
                                 target: {
                                   type: 'checkbox',
-                                  name: 'timerCountdownSection.active',
+                                  name: 'design2.headerSection.active',
                                   checked
                                 }
                               })
@@ -938,198 +1017,189 @@ const Page = () => {
                             aria-label="Toggle Active Status"
                           />
                         </CardHeader>
-                        <CardContent>
-                          <form className="space-y-8">
-                            <FormItem className="space-y-3">
-                              <FormLabel>Heading Bottom Image</FormLabel>
-                              <FileUploader
-                                value={
-                                  overviewBackgroundImage
-                                    ? [overviewBackgroundImage]
-                                    : []
-                                }
-                                onValueChange={(newFiles: any) => {
-                                  setOverviewBackgroundImage(
-                                    newFiles[0] || null
-                                  );
-                                  handleInputChange({
-                                    target: {
-                                      name: 'overviewSection.backgroundImage',
-                                      type: 'file',
-                                      files: newFiles
-                                    }
-                                  });
-                                }}
-                                accept={{ 'image/*': [] }}
-                                maxSize={1024 * 1024 * 2}
-                              />{' '}
-                              <>
-                                {typeof (cData as IMonthlyConfig)
-                                  ?.overviewSection?.backgroundImage ===
-                                  'string' && (
-                                  <>
-                                    <div className="max-h-48 space-y-4">
-                                      <FileViewCard
-                                        existingImageURL={
-                                          (cData as IMonthlyConfig)
-                                            ?.overviewSection?.backgroundImage
-                                        }
-                                      />
-                                    </div>
-                                  </>
-                                )}
-                              </>
-                            </FormItem>
-                            <Tabs
-                              defaultValue="english"
-                              className="mt-4 w-full"
-                            >
-                              <TabsList className="flex w-full space-x-2 p-0">
-                                <TabsTrigger
-                                  value="english"
-                                  className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                                >
-                                  English
-                                </TabsTrigger>
-                                <TabsTrigger
-                                  value="hindi"
-                                  className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                                >
-                                  Hindi
-                                </TabsTrigger>
-                              </TabsList>
+                        {(cData as IAnnuallyOverview)?.design2?.headerSection
+                          ?.active && (
+                          <CardContent>
+                            <form className="space-y-8">
+                              <FormItem className="space-y-3">
+                                <FormLabel>Heading Bottom Image</FormLabel>
+                                <FileUploader
+                                  value={
+                                    design2HeaderBottomImage
+                                      ? [design2HeaderBottomImage]
+                                      : []
+                                  }
+                                  onValueChange={(newFiles: any) => {
+                                    setDesign2HeaderBottomImage(
+                                      newFiles[0] || null
+                                    );
+                                    handleInputChange({
+                                      target: {
+                                        name: 'design2.headerSection.bottomImage',
+                                        type: 'file',
+                                        files: newFiles
+                                      }
+                                    });
+                                  }}
+                                  accept={{ 'image/*': [] }}
+                                  maxSize={1024 * 1024 * 2}
+                                />{' '}
+                                <>
+                                  {typeof (cData as IAnnuallyOverview)?.design2
+                                    ?.headerSection?.bottomImage ===
+                                    'string' && (
+                                    <>
+                                      <div className="max-h-48 space-y-4">
+                                        <FileViewCard
+                                          existingImageURL={
+                                            (cData as IAnnuallyOverview)
+                                              ?.design2?.headerSection
+                                              ?.bottomImage
+                                          }
+                                        />
+                                      </div>
+                                    </>
+                                  )}
+                                </>
+                              </FormItem>
+                              <Tabs
+                                defaultValue="english"
+                                className="mt-4 w-full"
+                              >
+                                <TabsList className="flex w-full space-x-2 p-0">
+                                  <TabsTrigger
+                                    value="english"
+                                    className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                  >
+                                    English
+                                  </TabsTrigger>
+                                  <TabsTrigger
+                                    value="hindi"
+                                    className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                  >
+                                    Hindi
+                                  </TabsTrigger>
+                                </TabsList>
 
-                              <TabsContent value="english">
-                                <div className="space-y-3">
-                                  <CustomTextEditor
-                                    name="timerCountdownSection.title.en"
-                                    label="Timer Countdown Title English"
-                                    value={
-                                      (cData as IMonthlyConfig)
-                                        ?.timerCountdownSection?.title?.en || ''
-                                    }
-                                    onChange={(value: any) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'timerCountdownSection.title.en',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                  <CustomTextField
-                                    name="timerCountdownSection.shortDescription.en"
-                                    // control={form.control}
-                                    label="Timer Short Description English"
-                                    placeholder="Enter timer short description english"
-                                    value={
-                                      (cData as IMonthlyConfig)
-                                        ?.timerCountdownSection
-                                        ?.shortDescription?.en
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                              </TabsContent>
-
-                              <TabsContent value="hindi">
-                                <div className="space-y-3">
-                                  <CustomTextEditor
-                                    name="timerCountdownSection.title.hi"
-                                    label="Timer Countdown Title Hindi"
-                                    value={
-                                      (cData as IMonthlyConfig)
-                                        ?.timerCountdownSection?.title?.hi || ''
-                                    }
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'timerCountdownSection.title.hi',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                  <CustomTextField
-                                    name="timerCountdownSection.shortDescription.hi"
-                                    label="Timer Short Description Hindi"
-                                    placeholder="Enter timer short description hindi"
-                                    value={
-                                      (cData as IMonthlyConfig)
-                                        ?.timerCountdownSection
-                                        ?.shortDescription?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                  {(cData as IMonthlyConfig)
-                                    ?.timerCountdownSection?.buttonActive && (
-                                    <CustomTextField
-                                      name="timerCountdownSection.button.buttonLabel.hi"
-                                      // control={form.control}
-                                      label="Button Label Title Hindi"
-                                      placeholder="Enter button label title hindi"
+                                <TabsContent value="english">
+                                  <div className="space-y-3">
+                                    <CustomTextEditor
+                                      name="design2.headerSection.title.en"
+                                      label="Header Section Title English"
                                       value={
-                                        (cData as IMonthlyConfig)
-                                          ?.timerCountdownSection?.button
-                                          ?.buttonLabel?.hi
+                                        (cData as IAnnuallyOverview)?.design2
+                                          ?.headerSection?.title?.en || ''
+                                      }
+                                      onChange={(value: any) =>
+                                        handleInputChange({
+                                          target: {
+                                            name: 'design2.headerSection.title.en',
+                                            value: value,
+                                            type: 'text'
+                                          }
+                                        })
+                                      }
+                                    />
+                                    <CustomTextField
+                                      name="design2.headerSection.shortDescription.en"
+                                      label="Header Short Description English"
+                                      placeholder="Enter header short description english"
+                                      value={
+                                        (cData as IAnnuallyOverview)?.design2
+                                          ?.headerSection?.shortDescription
+                                          ?.en || ''
                                       }
                                       onChange={handleInputChange}
                                     />
-                                  )}
-                                </div>
-                              </TabsContent>
-                            </Tabs>
-                          </form>
-                        </CardContent>
+                                  </div>
+                                </TabsContent>
+
+                                <TabsContent value="hindi">
+                                  <div className="space-y-3">
+                                    <CustomTextEditor
+                                      name="design2.headerSection.title.hi"
+                                      label="Header Section Title Hindi"
+                                      value={
+                                        (cData as IAnnuallyOverview)?.design2
+                                          ?.headerSection?.title?.hi || ''
+                                      }
+                                      onChange={(value: any) =>
+                                        handleInputChange({
+                                          target: {
+                                            name: 'design2.headerSection.title.hi',
+                                            value: value,
+                                            type: 'text'
+                                          }
+                                        })
+                                      }
+                                    />
+                                    <CustomTextField
+                                      name="design2.headerSection.shortDescription.hi"
+                                      label="Header Short Description Hindi"
+                                      placeholder="Enter header short description hindi"
+                                      value={
+                                        (cData as IAnnuallyOverview)?.design2
+                                          ?.headerSection?.shortDescription
+                                          ?.hi || ''
+                                      }
+                                      onChange={handleInputChange}
+                                    />
+                                  </div>
+                                </TabsContent>
+                              </Tabs>
+                            </form>
+                          </CardContent>
+                        )}
                       </Card>
 
                       {/* Background Section */}
                       <Card className="mx-auto mb-16 w-full">
                         <CardHeader className="flex flex-row items-center justify-center gap-10">
                           <CardTitle>BACKGROUND SECTION</CardTitle>
-                          {/* <Switch
-                         className="!m-0"
-                         checked={
-                           (cData as IMonthlyConfig)?.timerCountdownSection?.active
-                         }
-                         // onCheckedChange={handleToggle}
-                         onCheckedChange={(checked: any) =>
-                           handleInputChange({
-                             target: {
-                               type: 'checkbox',
-                               name: 'timerCountdownSection.active',
-                               checked
-                             }
-                           })
-                         }
-                         aria-label="Toggle Active Status"
-                       /> */}
                         </CardHeader>
                         <CardContent>
                           <form className="space-y-8">
-                            <CustomRadioSelector
-                              name="type"
-                              control={form.control}
-                              label="Background Type:"
-                              options={[
-                                { value: 'image', label: 'Image' },
-                                { value: 'color', label: 'Color' }
-                              ]}
-                              onChange={handleDropdownChange}
-                              value={(wData as IEventGallery)?.type || ''}
-                            />
-                            {(wData as IEventGallery)?.type === 'image' && (
+                            <RadioGroup
+                              className="flex space-x-4"
+                              value={
+                                (cData as IAnnuallyOverview)?.design2
+                                  ?.backgroundSection?.type || ''
+                              }
+                              onValueChange={(value: 'image' | 'color') =>
+                                handleInputChange({
+                                  target: {
+                                    name: 'design2.backgroundSection.type',
+                                    value: value
+                                  }
+                                })
+                              }
+                            >
+                              <label className="flex cursor-pointer items-center space-x-2">
+                                <RadioGroupItem value="image" />
+                                <span>Image</span>
+                              </label>
+                              <label className="flex cursor-pointer items-center space-x-2">
+                                <RadioGroupItem value="color" />
+                                <span>Color</span>
+                              </label>
+                            </RadioGroup>
+                            {(cData as IAnnuallyOverview)?.design2
+                              ?.backgroundSection?.type === 'image' && (
                               <FormItem className="space-y-3">
                                 <FormLabel>Background Image</FormLabel>
                                 <FileUploader
-                                  value={galleryImage ? [galleryImage] : []}
+                                  value={
+                                    design2BackgroundImage
+                                      ? [design2BackgroundImage]
+                                      : []
+                                  }
                                   onValueChange={(newFiles: any) => {
-                                    setGalleryImage(newFiles[0] || null);
+                                    setDesign2BackgroundImage(
+                                      newFiles[0] || null
+                                    );
                                     handleInputChange({
                                       target: {
-                                        name: 'value',
+                                        name: 'design2.backgroundSection.value',
                                         type: 'file',
                                         files: newFiles
                                       }
@@ -1138,31 +1208,39 @@ const Page = () => {
                                   accept={{ 'image/*': [] }}
                                   maxSize={1024 * 1024 * 2}
                                 />
-                                {typeof (wData as IEventGallery)?.value ===
-                                  'string' && (
+                                {typeof (cData as IAnnuallyOverview)?.design2
+                                  ?.backgroundSection?.value === 'string' && (
                                   <div className="max-h-48 space-y-4">
                                     <FileViewCard
                                       existingImageURL={
-                                        (wData as IEventGallery)?.value || ''
+                                        (cData as IAnnuallyOverview)?.design2
+                                          ?.backgroundSection?.value || ''
                                       }
                                     />
                                   </div>
                                 )}
                               </FormItem>
                             )}
-                            {(wData as IEventGallery)?.type === 'color' && (
+                            {(cData as IAnnuallyOverview)?.design2
+                              ?.backgroundSection?.type === 'color' && (
                               <CustomTextField
-                                name="value"
+                                name="design2.backgroundSection.value"
                                 label="Background Color"
                                 type="color"
-                                value={(wData as IEventGallery)?.value || ''}
+                                value={
+                                  (cData as IAnnuallyOverview)?.design2
+                                    ?.backgroundSection?.value || ''
+                                }
                                 onChange={handleInputChange}
                               />
                             )}
                             <CustomTextField
-                              name="scrollId"
+                              name="design2.backgroundSection.scrollCSSId"
                               label="Scroll CSS ID"
-                              value=""
+                              value={
+                                (cData as IAnnuallyOverview)?.design2
+                                  ?.backgroundSection?.scrollCSSId
+                              }
                               type="text"
                               onChange={handleInputChange}
                             />
@@ -1173,15 +1251,14 @@ const Page = () => {
                               <Switch
                                 className="!m-0"
                                 checked={
-                                  (cData as IMonthlyConfig)
-                                    ?.timerCountdownSection?.buttonActive
+                                  (cData as IAnnuallyOverview)?.design2
+                                    ?.backgroundSection?.overlayColorActive
                                 }
-                                // onCheckedChange={handleToggle}
                                 onCheckedChange={(checked: any) =>
                                   handleInputChange({
                                     target: {
                                       type: 'checkbox',
-                                      name: 'timerCountdownSection.buttonActive',
+                                      name: 'design2.backgroundSection.overlayColorActive',
                                       checked
                                     }
                                   })
@@ -1189,13 +1266,17 @@ const Page = () => {
                                 aria-label="Toggle Active Status"
                               />
                             </div>
-                            {1 == 1 && (
+                            {(cData as IAnnuallyOverview)?.design2
+                              ?.backgroundSection?.overlayColorActive && (
                               <>
                                 <CustomTextField
-                                  name="value"
+                                  name="design2.backgroundSection.overlayColor"
                                   label="Background Color"
                                   type="color"
-                                  value={(wData as IEventGallery)?.value || ''}
+                                  value={
+                                    (cData as IAnnuallyOverview)?.design2
+                                      ?.backgroundSection?.overlayColor || ''
+                                  }
                                   onChange={handleInputChange}
                                 />
                               </>
@@ -1208,23 +1289,6 @@ const Page = () => {
                       <Card className="mx-auto mb-16 w-full">
                         <CardHeader className="flex flex-row items-center justify-center gap-10">
                           <CardTitle>FEATURED IMAGE SECTION</CardTitle>
-                          {/* <Switch
-                         className="!m-0"
-                         checked={
-                           (cData as IMonthlyConfig)?.timerCountdownSection?.active
-                         }
-                         // onCheckedChange={handleToggle}
-                         onCheckedChange={(checked: any) =>
-                           handleInputChange({
-                             target: {
-                               type: 'checkbox',
-                               name: 'timerCountdownSection.active',
-                               checked
-                             }
-                           })
-                         }
-                         aria-label="Toggle Active Status"
-                       /> */}
                         </CardHeader>
                         <CardContent>
                           <form className="space-y-8">
@@ -1232,17 +1296,15 @@ const Page = () => {
                               <FormLabel>Featured Image</FormLabel>
                               <FileUploader
                                 value={
-                                  overviewBackgroundImage
-                                    ? [overviewBackgroundImage]
+                                  design2FeaturedImage
+                                    ? [design2FeaturedImage]
                                     : []
                                 }
                                 onValueChange={(newFiles: any) => {
-                                  setOverviewBackgroundImage(
-                                    newFiles[0] || null
-                                  );
+                                  setDesign2FeaturedImage(newFiles[0] || null);
                                   handleInputChange({
                                     target: {
-                                      name: 'overviewSection.backgroundImage',
+                                      name: 'design2.featuredImageSection.featuredImage',
                                       type: 'file',
                                       files: newFiles
                                     }
@@ -1252,15 +1314,16 @@ const Page = () => {
                                 maxSize={1024 * 1024 * 2}
                               />{' '}
                               <>
-                                {typeof (cData as IMonthlyConfig)
-                                  ?.overviewSection?.backgroundImage ===
+                                {typeof (cData as IAnnuallyOverview)?.design2
+                                  ?.featuredImageSection?.featuredImage ===
                                   'string' && (
                                   <>
                                     <div className="max-h-48 space-y-4">
                                       <FileViewCard
                                         existingImageURL={
-                                          (cData as IMonthlyConfig)
-                                            ?.overviewSection?.backgroundImage
+                                          (cData as IAnnuallyOverview)?.design2
+                                            ?.featuredImageSection
+                                            ?.featuredImage
                                         }
                                       />
                                     </div>
@@ -1269,23 +1332,26 @@ const Page = () => {
                               </>
                             </FormItem>
                             <CustomDropdown
-                              // control={form.control}
                               label="Image Alignment"
-                              name="content_type"
+                              name="design2.featuredImageSection.imageAlignment"
                               required={true}
                               placeholder="Select Content Type"
-                              value={(wData as IWisdom)?.content_type}
+                              value={
+                                (cData as IAnnuallyOverview)?.design2
+                                  ?.featuredImageSection?.imageAlignment
+                              }
                               defaultValue={
-                                (wData as IWisdom)?.content_type || ''
+                                (cData as IAnnuallyOverview)?.design2
+                                  ?.featuredImageSection?.imageAlignment || ''
                               }
                               data={[
                                 { _id: 'left', name: 'Left' },
-                                { _id: 'right', name: 'right' }
+                                { _id: 'right', name: 'Right' }
                               ]}
                               onChange={(value) =>
                                 handleInputChange({
                                   target: {
-                                    name: 'featuredImageSection.imageAlignment',
+                                    name: 'design2.featuredImageSection.imageAlignment',
                                     value: value.value
                                   }
                                 })
@@ -1309,15 +1375,14 @@ const Page = () => {
                               <Switch
                                 className="!m-0"
                                 checked={
-                                  (cData as IMonthlyConfig)
-                                    ?.timerCountdownSection?.buttonActive
+                                  (cData as IAnnuallyOverview)?.design2
+                                    ?.overviewSection?.buttonActive
                                 }
-                                // onCheckedChange={handleToggle}
                                 onCheckedChange={(checked: any) =>
                                   handleInputChange({
                                     target: {
                                       type: 'checkbox',
-                                      name: 'timerCountdownSection.buttonActive',
+                                      name: 'design2.overviewSection.buttonActive',
                                       checked
                                     }
                                   })
@@ -1325,30 +1390,31 @@ const Page = () => {
                                 aria-label="Toggle Active Status"
                               />
                             </div>
-                            {1 == 1 && (
+                            {(cData as IAnnuallyOverview)?.design2
+                              ?.overviewSection?.buttonActive && (
                               <>
                                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                                  {/* Button Link */}
                                   <CustomTextField
-                                    name="aboutEventMultipleVideoSection.content.startDate.en"
+                                    name="design2.overviewSection.buttonLink"
                                     label="Button Link"
                                     value={
-                                      (cData as IMonthlyConfig)
-                                        ?.aboutEventMultipleVideoSection
-                                        ?.content?.startDate?.en || ''
+                                      (cData as IAnnuallyOverview)?.design2
+                                        ?.overviewSection?.buttonLink || ''
                                     }
                                     onChange={handleInputChange}
                                   />
-
-                                  {/* Button Alignment */}
                                   <CustomDropdown
                                     label="Button Alignment"
-                                    name="content_type"
+                                    name="design2.overviewSection.buttonAlignment"
                                     required={true}
                                     placeholder="Select Button Alignment Type"
-                                    value={(wData as IWisdom)?.content_type}
+                                    value={
+                                      (cData as IAnnuallyOverview)?.design2
+                                        ?.overviewSection?.buttonAlignment
+                                    }
                                     defaultValue={
-                                      (wData as IWisdom)?.content_type || ''
+                                      (cData as IAnnuallyOverview)?.design2
+                                        ?.overviewSection?.buttonAlignment || ''
                                     }
                                     data={[
                                       { _id: 'left', name: 'Left' },
@@ -1358,34 +1424,31 @@ const Page = () => {
                                     onChange={(value) =>
                                       handleInputChange({
                                         target: {
-                                          name: 'featuredImageSection.imageAlignment',
+                                          name: 'design2.overviewSection.buttonAlignment',
                                           value: value.value
                                         }
                                       })
                                     }
                                   />
-                                  {/* Button Label Color */}
                                   <CustomTextField
-                                    name="aboutEventMultipleVideoSection.content.endDate.en"
+                                    name="design2.overviewSection.buttonLabelColor"
                                     label="Button Label Color"
                                     type="color"
                                     value={
-                                      (cData as IMonthlyConfig)
-                                        ?.aboutEventMultipleVideoSection
-                                        ?.content?.endDate?.en || ''
+                                      (cData as IAnnuallyOverview)?.design2
+                                        ?.overviewSection?.buttonLabelColor ||
+                                      ''
                                     }
                                     onChange={handleInputChange}
                                   />
 
-                                  {/* Button Background Color */}
                                   <CustomTextField
-                                    name="aboutEventMultipleVideoSection.content.endDate.en"
+                                    name="design2.overviewSection.buttonBgColor"
                                     label="Button Background Color"
                                     type="color"
                                     value={
-                                      (cData as IMonthlyConfig)
-                                        ?.aboutEventMultipleVideoSection
-                                        ?.content?.endDate?.en || ''
+                                      (cData as IAnnuallyOverview)?.design2
+                                        ?.overviewSection?.buttonBgColor || ''
                                     }
                                     onChange={handleInputChange}
                                   />
@@ -1395,17 +1458,17 @@ const Page = () => {
                                   <FormLabel>Button Logo Image</FormLabel>
                                   <FileUploader
                                     value={
-                                      overviewBackgroundImage
-                                        ? [overviewBackgroundImage]
+                                      design2ButtonLogoImage
+                                        ? [design2ButtonLogoImage]
                                         : []
                                     }
                                     onValueChange={(newFiles: any) => {
-                                      setOverviewBackgroundImage(
+                                      setDesign2ButtonLogoImage(
                                         newFiles[0] || null
                                       );
                                       handleInputChange({
                                         target: {
-                                          name: 'overviewSection.backgroundImage',
+                                          name: 'design2.overviewSection.buttonLogoImage',
                                           type: 'file',
                                           files: newFiles
                                         }
@@ -1415,16 +1478,16 @@ const Page = () => {
                                     maxSize={1024 * 1024 * 2}
                                   />{' '}
                                   <>
-                                    {typeof (cData as IMonthlyConfig)
-                                      ?.overviewSection?.backgroundImage ===
-                                      'string' && (
+                                    {typeof (cData as IAnnuallyOverview)
+                                      ?.design2?.overviewSection
+                                      ?.buttonLogoImage === 'string' && (
                                       <>
                                         <div className="max-h-48 space-y-4">
                                           <FileViewCard
                                             existingImageURL={
-                                              (cData as IMonthlyConfig)
-                                                ?.overviewSection
-                                                ?.backgroundImage
+                                              (cData as IAnnuallyOverview)
+                                                ?.design2?.overviewSection
+                                                ?.buttonLogoImage
                                             }
                                           />
                                         </div>
@@ -1435,7 +1498,6 @@ const Page = () => {
                               </>
                             )}
                             <Tabs defaultValue="english" className="w-full">
-                              {/* Tabs Header */}
                               <TabsList className="mb-4 flex w-full space-x-2 p-0">
                                 <TabsTrigger
                                   value="english"
@@ -1451,85 +1513,79 @@ const Page = () => {
                                 </TabsTrigger>
                               </TabsList>
 
-                              {/* English Inputs */}
                               <TabsContent value="english">
                                 <CustomTextField
-                                  name="item.title.en"
+                                  name="design2.overviewSection.title.en"
                                   label="Overview Title (English)"
                                   placeholder="Enter title in English"
-                                  value={'item.title.en'}
+                                  value={
+                                    (cData as IAnnuallyOverview)?.design2
+                                      ?.overviewSection?.title?.en || ''
+                                  }
                                   onChange={handleInputChange}
                                 />
                                 <CustomTextEditor
                                   label="Overview Description (English)"
-                                  value={'item.description.en'}
+                                  value={
+                                    (cData as IAnnuallyOverview)?.design2
+                                      ?.overviewSection?.description?.en || ''
+                                  }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'description',
+                                        name: 'design2.overviewSection.description.en',
                                         type: 'text',
                                         value: value
                                       }
                                     })
                                   }
                                 />
-                                <CustomTextEditor
-                                  name="timerCountdownSection.title.en"
+                                <CustomTextField
+                                  name="design2.overviewSection.buttonLabel.en"
                                   label="Button Label English"
                                   value={
-                                    (cData as IMonthlyConfig)
-                                      ?.timerCountdownSection?.title?.en || ''
+                                    (cData as IAnnuallyOverview)?.design2
+                                      ?.overviewSection?.buttonLabel?.en || ''
                                   }
-                                  onChange={(value) =>
-                                    handleInputChange({
-                                      target: {
-                                        name: 'timerCountdownSection.title.en',
-                                        value: value,
-                                        type: 'text'
-                                      }
-                                    })
-                                  }
+                                  onChange={handleInputChange}
                                 />
                               </TabsContent>
 
-                              {/* Hindi Inputs */}
                               <TabsContent value="hindi">
                                 <CustomTextField
-                                  name="item.title.en"
-                                  label="Overview Title (English)"
-                                  placeholder="Enter title in English"
-                                  value={'item.title.en'}
+                                  name="design2.overviewSection.title.hi"
+                                  label="Overview Title (Hindi)"
+                                  placeholder="Enter title in Hindi"
+                                  value={
+                                    (cData as IAnnuallyOverview)?.design2
+                                      ?.overviewSection?.title?.hi || ''
+                                  }
                                   onChange={handleInputChange}
                                 />
                                 <CustomTextEditor
-                                  label="Overview Description (English)"
-                                  value={'item.description.en'}
+                                  label="Overview Description (Hindi)"
+                                  value={
+                                    (cData as IAnnuallyOverview)?.design2
+                                      ?.overviewSection?.description?.hi || ''
+                                  }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'description',
+                                        name: 'design2.overviewSection.description.hi',
                                         type: 'text',
                                         value: value
                                       }
                                     })
                                   }
                                 />
-                                <CustomTextEditor
-                                  name="timerCountdownSection.title.en"
-                                  label="Button Label English"
+                                <CustomTextField
+                                  name="design2.overviewSection.buttonLabel.hi"
+                                  label="Button Label Hindi"
                                   value={
-                                    (cData as IMonthlyConfig)
-                                      ?.timerCountdownSection?.title?.en || ''
+                                    (cData as IAnnuallyOverview)?.design2
+                                      ?.overviewSection?.buttonLabel?.hi || ''
                                   }
-                                  onChange={(value) =>
-                                    handleInputChange({
-                                      target: {
-                                        name: 'timerCountdownSection.title.en',
-                                        value: value,
-                                        type: 'text'
-                                      }
-                                    })
-                                  }
+                                  onChange={handleInputChange}
                                 />
                               </TabsContent>
                             </Tabs>
@@ -1541,11 +1597,27 @@ const Page = () => {
                       <Card className="mx-auto mb-16 w-full">
                         <CardHeader className="flex flex-row items-center justify-center gap-10">
                           <CardTitle>EXTRA DETAILS SECTION</CardTitle>
+                          <Switch
+                            className="!m-0"
+                            checked={
+                              (cData as IAnnuallyOverview)?.design2
+                                ?.extraDetailListSection?.active
+                            }
+                            onCheckedChange={(checked: any) =>
+                              handleInputChange({
+                                target: {
+                                  type: 'checkbox',
+                                  name: 'design2.extraDetailListSection.active',
+                                  checked
+                                }
+                              })
+                            }
+                            aria-label="Toggle Active Status"
+                          />
                         </CardHeader>
                         <CardContent>
                           <form className="space-y-8">
                             <Tabs defaultValue="english" className="w-full">
-                              {/* Tabs Header */}
                               <TabsList className="mb-4 flex w-full space-x-2 p-0">
                                 <TabsTrigger
                                   value="english"
@@ -1561,22 +1633,28 @@ const Page = () => {
                                 </TabsTrigger>
                               </TabsList>
 
-                              {/* English Inputs */}
                               <TabsContent value="english">
                                 <CustomTextField
-                                  name="item.title.en"
-                                  label="Overview Title (English)"
+                                  name="design2.extraDetailListSection.title.en"
+                                  label="Extra Detail List Title (English)"
                                   placeholder="Enter title in English"
-                                  value={'item.title.en'}
+                                  value={
+                                    (cData as IAnnuallyOverview)?.design2
+                                      ?.extraDetailListSection?.title?.en || ''
+                                  }
                                   onChange={handleInputChange}
                                 />
                                 <CustomTextEditor
-                                  label="Overview Description (English)"
-                                  value={'item.description.en'}
+                                  label="Extra Detail Description (English)"
+                                  value={
+                                    (cData as IAnnuallyOverview)?.design2
+                                      ?.extraDetailListSection?.description
+                                      ?.en || ''
+                                  }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'description',
+                                        name: 'design2.extraDetailListSection.description.en',
                                         type: 'text',
                                         value: value
                                       }
@@ -1585,22 +1663,28 @@ const Page = () => {
                                 />
                               </TabsContent>
 
-                              {/* Hindi Inputs */}
                               <TabsContent value="hindi">
                                 <CustomTextField
-                                  name="item.title.en"
-                                  label="Overview Title (English)"
-                                  placeholder="Enter title in English"
-                                  value={'item.title.en'}
+                                  name="design2.extraDetailListSection.title.hi"
+                                  label="Extra Detail List Title (Hindi)"
+                                  placeholder="Enter title in Hindi"
+                                  value={
+                                    (cData as IAnnuallyOverview)?.design2
+                                      ?.extraDetailListSection?.title?.hi || ''
+                                  }
                                   onChange={handleInputChange}
                                 />
                                 <CustomTextEditor
-                                  label="Overview Description (English)"
-                                  value={'item.description.en'}
+                                  label="Extra Detail Description (Hindi)"
+                                  value={
+                                    (cData as IAnnuallyOverview)?.design2
+                                      ?.extraDetailListSection?.description
+                                      ?.hi || ''
+                                  }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'description',
+                                        name: 'design2.extraDetailListSection.description.hi',
                                         type: 'text',
                                         value: value
                                       }
@@ -1610,13 +1694,11 @@ const Page = () => {
                               </TabsContent>
                             </Tabs>
 
-                            {/* // here i want the multiple plus minus button to add the logoImage and in the Tab same english hindi title desciption */}
                             {items?.map((item, index) => (
                               <div
                                 key={index}
                                 className="relative gap-5 rounded-md border p-4 shadow-sm"
                               >
-                                {/* Remove Button */}
                                 {items.length > 1 && (
                                   <Button
                                     type="button"
@@ -1629,50 +1711,35 @@ const Page = () => {
                                   </Button>
                                 )}
 
-                                {/* File Upload */}
                                 <FormItem className="space-y-3">
                                   <FormLabel>Logo Image</FormLabel>
                                   <FileUploader
                                     value={
-                                      overviewBackgroundImage
-                                        ? [overviewBackgroundImage]
-                                        : []
+                                      item.logoImage ? [item.logoImage] : []
                                     }
-                                    onValueChange={(newFiles: any) => {
-                                      setOverviewBackgroundImage(
-                                        newFiles[0] || null
-                                      );
-                                      handleInputChange({
-                                        target: {
-                                          name: 'overviewSection.backgroundImage',
-                                          type: 'file',
-                                          files: newFiles
-                                        }
-                                      });
+                                    onValueChange={(value) => {
+                                      if (Array.isArray(value)) {
+                                        handleFileChange(
+                                          index,
+                                          value[0] || null
+                                        );
+                                      }
+                                      return value;
                                     }}
                                     accept={{ 'image/*': [] }}
                                     maxSize={1024 * 1024 * 2}
-                                  />{' '}
-                                  <>
-                                    {typeof (cData as IMonthlyConfig)
-                                      ?.overviewSection?.backgroundImage ===
-                                      'string' && (
-                                      <>
-                                        <div className="max-h-48 space-y-4">
-                                          <FileViewCard
-                                            existingImageURL={
-                                              (cData as IMonthlyConfig)
-                                                ?.overviewSection
-                                                ?.backgroundImage
-                                            }
-                                          />
-                                        </div>
-                                      </>
-                                    )}
-                                  </>
+                                  />
+
+                                  {/* Optional Preview if needed */}
+                                  {typeof item.logoImage === 'string' && (
+                                    <div className="max-h-48 space-y-4">
+                                      <FileViewCard
+                                        existingImageURL={item.logoImage}
+                                      />
+                                    </div>
+                                  )}
                                 </FormItem>
 
-                                {/* Tabs for Languages */}
                                 <Tabs
                                   defaultValue="english"
                                   className="my-4 w-full"
@@ -1692,7 +1759,6 @@ const Page = () => {
                                     </TabsTrigger>
                                   </TabsList>
 
-                                  {/* English Fields */}
                                   <TabsContent value="english">
                                     <CustomTextField
                                       name={`item.title.en.${index}`}
@@ -1722,7 +1788,6 @@ const Page = () => {
                                     />
                                   </TabsContent>
 
-                                  {/* Hindi Fields */}
                                   <TabsContent value="hindi">
                                     <CustomTextField
                                       name={`item.title.hi.${index}`}
@@ -1755,7 +1820,6 @@ const Page = () => {
                               </div>
                             ))}
 
-                            {/* Add Button */}
                             <div className="flex justify-center">
                               <Button
                                 type="button"
@@ -1782,15 +1846,14 @@ const Page = () => {
                           <Switch
                             className="!m-0"
                             checked={
-                              (cData as IMonthlyConfig)?.timerCountdownSection
-                                ?.active
+                              (cData as IAnnuallyOverview)?.design3
+                                ?.headerSection?.active
                             }
-                            // onCheckedChange={handleToggle}
                             onCheckedChange={(checked: any) =>
                               handleInputChange({
                                 target: {
                                   type: 'checkbox',
-                                  name: 'timerCountdownSection.active',
+                                  name: 'design3.headerSection.active',
                                   checked
                                 }
                               })
@@ -1798,198 +1861,189 @@ const Page = () => {
                             aria-label="Toggle Active Status"
                           />
                         </CardHeader>
-                        <CardContent>
-                          <form className="space-y-8">
-                            <FormItem className="space-y-3">
-                              <FormLabel>Heading Bottom Image</FormLabel>
-                              <FileUploader
-                                value={
-                                  overviewBackgroundImage
-                                    ? [overviewBackgroundImage]
-                                    : []
-                                }
-                                onValueChange={(newFiles: any) => {
-                                  setOverviewBackgroundImage(
-                                    newFiles[0] || null
-                                  );
-                                  handleInputChange({
-                                    target: {
-                                      name: 'overviewSection.backgroundImage',
-                                      type: 'file',
-                                      files: newFiles
-                                    }
-                                  });
-                                }}
-                                accept={{ 'image/*': [] }}
-                                maxSize={1024 * 1024 * 2}
-                              />{' '}
-                              <>
-                                {typeof (cData as IMonthlyConfig)
-                                  ?.overviewSection?.backgroundImage ===
-                                  'string' && (
-                                  <>
-                                    <div className="max-h-48 space-y-4">
-                                      <FileViewCard
-                                        existingImageURL={
-                                          (cData as IMonthlyConfig)
-                                            ?.overviewSection?.backgroundImage
-                                        }
-                                      />
-                                    </div>
-                                  </>
-                                )}
-                              </>
-                            </FormItem>
-                            <Tabs
-                              defaultValue="english"
-                              className="mt-4 w-full"
-                            >
-                              <TabsList className="flex w-full space-x-2 p-0">
-                                <TabsTrigger
-                                  value="english"
-                                  className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                                >
-                                  English
-                                </TabsTrigger>
-                                <TabsTrigger
-                                  value="hindi"
-                                  className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                                >
-                                  Hindi
-                                </TabsTrigger>
-                              </TabsList>
+                        {(cData as IAnnuallyOverview)?.design3?.headerSection
+                          ?.active && (
+                          <CardContent>
+                            <form className="space-y-8">
+                              <FormItem className="space-y-3">
+                                <FormLabel>Heading Bottom Image</FormLabel>
+                                <FileUploader
+                                  value={
+                                    design3HeaderBottomImage
+                                      ? [design3HeaderBottomImage]
+                                      : []
+                                  }
+                                  onValueChange={(newFiles: any) => {
+                                    setDesign3HeaderBottomImage(
+                                      newFiles[0] || null
+                                    );
+                                    handleInputChange({
+                                      target: {
+                                        name: 'design3.headerSection.bottomImage',
+                                        type: 'file',
+                                        files: newFiles
+                                      }
+                                    });
+                                  }}
+                                  accept={{ 'image/*': [] }}
+                                  maxSize={1024 * 1024 * 2}
+                                />{' '}
+                                <>
+                                  {typeof (cData as IAnnuallyOverview)?.design3
+                                    ?.headerSection?.bottomImage ===
+                                    'string' && (
+                                    <>
+                                      <div className="max-h-48 space-y-4">
+                                        <FileViewCard
+                                          existingImageURL={
+                                            (cData as IAnnuallyOverview)
+                                              ?.design3?.headerSection
+                                              ?.bottomImage
+                                          }
+                                        />
+                                      </div>
+                                    </>
+                                  )}
+                                </>
+                              </FormItem>
+                              <Tabs
+                                defaultValue="english"
+                                className="mt-4 w-full"
+                              >
+                                <TabsList className="flex w-full space-x-2 p-0">
+                                  <TabsTrigger
+                                    value="english"
+                                    className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                  >
+                                    English
+                                  </TabsTrigger>
+                                  <TabsTrigger
+                                    value="hindi"
+                                    className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                                  >
+                                    Hindi
+                                  </TabsTrigger>
+                                </TabsList>
 
-                              <TabsContent value="english">
-                                <div className="space-y-3">
-                                  <CustomTextEditor
-                                    name="timerCountdownSection.title.en"
-                                    label="Timer Countdown Title English"
-                                    value={
-                                      (cData as IMonthlyConfig)
-                                        ?.timerCountdownSection?.title?.en || ''
-                                    }
-                                    onChange={(value: any) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'timerCountdownSection.title.en',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                  <CustomTextField
-                                    name="timerCountdownSection.shortDescription.en"
-                                    // control={form.control}
-                                    label="Timer Short Description English"
-                                    placeholder="Enter timer short description english"
-                                    value={
-                                      (cData as IMonthlyConfig)
-                                        ?.timerCountdownSection
-                                        ?.shortDescription?.en
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </div>
-                              </TabsContent>
-
-                              <TabsContent value="hindi">
-                                <div className="space-y-3">
-                                  <CustomTextEditor
-                                    name="timerCountdownSection.title.hi"
-                                    label="Timer Countdown Title Hindi"
-                                    value={
-                                      (cData as IMonthlyConfig)
-                                        ?.timerCountdownSection?.title?.hi || ''
-                                    }
-                                    onChange={(value) =>
-                                      handleInputChange({
-                                        target: {
-                                          name: 'timerCountdownSection.title.hi',
-                                          value: value,
-                                          type: 'text'
-                                        }
-                                      })
-                                    }
-                                  />
-                                  <CustomTextField
-                                    name="timerCountdownSection.shortDescription.hi"
-                                    label="Timer Short Description Hindi"
-                                    placeholder="Enter timer short description hindi"
-                                    value={
-                                      (cData as IMonthlyConfig)
-                                        ?.timerCountdownSection
-                                        ?.shortDescription?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                  {(cData as IMonthlyConfig)
-                                    ?.timerCountdownSection?.buttonActive && (
-                                    <CustomTextField
-                                      name="timerCountdownSection.button.buttonLabel.hi"
-                                      // control={form.control}
-                                      label="Button Label Title Hindi"
-                                      placeholder="Enter button label title hindi"
+                                <TabsContent value="english">
+                                  <div className="space-y-3">
+                                    <CustomTextEditor
+                                      name="design3.headerSection.title.en"
+                                      label="Header Section Title English"
                                       value={
-                                        (cData as IMonthlyConfig)
-                                          ?.timerCountdownSection?.button
-                                          ?.buttonLabel?.hi
+                                        (cData as IAnnuallyOverview)?.design3
+                                          ?.headerSection?.title?.en || ''
+                                      }
+                                      onChange={(value: any) =>
+                                        handleInputChange({
+                                          target: {
+                                            name: 'design3.headerSection.title.en',
+                                            value: value,
+                                            type: 'text'
+                                          }
+                                        })
+                                      }
+                                    />
+                                    <CustomTextField
+                                      name="design3.headerSection.shortDescription.en"
+                                      label="Header Short Description English"
+                                      placeholder="Enter header short description english"
+                                      value={
+                                        (cData as IAnnuallyOverview)?.design3
+                                          ?.headerSection?.shortDescription
+                                          ?.en || ''
                                       }
                                       onChange={handleInputChange}
                                     />
-                                  )}
-                                </div>
-                              </TabsContent>
-                            </Tabs>
-                          </form>
-                        </CardContent>
+                                  </div>
+                                </TabsContent>
+
+                                <TabsContent value="hindi">
+                                  <div className="space-y-3">
+                                    <CustomTextEditor
+                                      name="design3.headerSection.title.hi"
+                                      label="Header Section Title Hindi"
+                                      value={
+                                        (cData as IAnnuallyOverview)?.design3
+                                          ?.headerSection?.title?.hi || ''
+                                      }
+                                      onChange={(value: any) =>
+                                        handleInputChange({
+                                          target: {
+                                            name: 'design3.headerSection.title.hi',
+                                            value: value,
+                                            type: 'text'
+                                          }
+                                        })
+                                      }
+                                    />
+                                    <CustomTextField
+                                      name="design3.headerSection.shortDescription.hi"
+                                      label="Header Short Description Hindi"
+                                      placeholder="Enter header short description hindi"
+                                      value={
+                                        (cData as IAnnuallyOverview)?.design3
+                                          ?.headerSection?.shortDescription
+                                          ?.hi || ''
+                                      }
+                                      onChange={handleInputChange}
+                                    />
+                                  </div>
+                                </TabsContent>
+                              </Tabs>
+                            </form>
+                          </CardContent>
+                        )}
                       </Card>
 
                       {/* Background Section */}
                       <Card className="mx-auto mb-16 w-full">
                         <CardHeader className="flex flex-row items-center justify-center gap-10">
                           <CardTitle>BACKGROUND SECTION</CardTitle>
-                          {/* <Switch
-                          className="!m-0"
-                          checked={
-                            (cData as IMonthlyConfig)?.timerCountdownSection?.active
-                          }
-                          // onCheckedChange={handleToggle}
-                          onCheckedChange={(checked: any) =>
-                            handleInputChange({
-                              target: {
-                                type: 'checkbox',
-                                name: 'timerCountdownSection.active',
-                                checked
-                              }
-                            })
-                          }
-                          aria-label="Toggle Active Status"
-                        /> */}
                         </CardHeader>
                         <CardContent>
                           <form className="space-y-8">
-                            <CustomRadioSelector
-                              name="type"
-                              control={form.control}
-                              label="Background Type:"
-                              options={[
-                                { value: 'image', label: 'Image' },
-                                { value: 'color', label: 'Color' }
-                              ]}
-                              onChange={handleDropdownChange}
-                              value={(wData as IEventGallery)?.type || ''}
-                            />
-                            {(wData as IEventGallery)?.type === 'image' && (
+                            <RadioGroup
+                              className="flex space-x-4"
+                              value={
+                                (cData as IAnnuallyOverview)?.design3
+                                  ?.backgroundSection?.type || ''
+                              }
+                              onValueChange={(value: 'image' | 'color') =>
+                                handleInputChange({
+                                  target: {
+                                    name: 'design3.backgroundSection.type',
+                                    value: value
+                                  }
+                                })
+                              }
+                            >
+                              <label className="flex cursor-pointer items-center space-x-2">
+                                <RadioGroupItem value="image" />
+                                <span>Image</span>
+                              </label>
+                              <label className="flex cursor-pointer items-center space-x-2">
+                                <RadioGroupItem value="color" />
+                                <span>Color</span>
+                              </label>
+                            </RadioGroup>
+                            {(cData as IAnnuallyOverview)?.design3
+                              ?.backgroundSection?.type === 'image' && (
                               <FormItem className="space-y-3">
                                 <FormLabel>Background Image</FormLabel>
                                 <FileUploader
-                                  value={galleryImage ? [galleryImage] : []}
+                                  value={
+                                    design3BackgroundImage
+                                      ? [design3BackgroundImage]
+                                      : []
+                                  }
                                   onValueChange={(newFiles: any) => {
-                                    setGalleryImage(newFiles[0] || null);
+                                    setDesign3BackgroundImage(
+                                      newFiles[0] || null
+                                    );
                                     handleInputChange({
                                       target: {
-                                        name: 'value',
+                                        name: 'design3.backgroundSection.value',
                                         type: 'file',
                                         files: newFiles
                                       }
@@ -1998,68 +2052,42 @@ const Page = () => {
                                   accept={{ 'image/*': [] }}
                                   maxSize={1024 * 1024 * 2}
                                 />
-                                {typeof (wData as IEventGallery)?.value ===
-                                  'string' && (
+                                {typeof (cData as IAnnuallyOverview)?.design3
+                                  ?.backgroundSection?.value === 'string' && (
                                   <div className="max-h-48 space-y-4">
                                     <FileViewCard
                                       existingImageURL={
-                                        (wData as IEventGallery)?.value || ''
+                                        (cData as IAnnuallyOverview)?.design3
+                                          ?.backgroundSection?.value || ''
                                       }
                                     />
                                   </div>
                                 )}
                               </FormItem>
                             )}
-                            {(wData as IEventGallery)?.type === 'color' && (
+                            {(cData as IAnnuallyOverview)?.design3
+                              ?.backgroundSection?.type === 'color' && (
                               <CustomTextField
-                                name="value"
+                                name="design3.backgroundSection.value"
                                 label="Background Color"
                                 type="color"
-                                value={(wData as IEventGallery)?.value || ''}
+                                value={
+                                  (cData as IAnnuallyOverview)?.design3
+                                    ?.backgroundSection?.value || ''
+                                }
                                 onChange={handleInputChange}
                               />
                             )}
                             <CustomTextField
-                              name="scrollId"
+                              name="design3.backgroundSection.scrollCSSId"
                               label="Scroll CSS ID"
-                              value=""
+                              value={
+                                (cData as IAnnuallyOverview)?.design3
+                                  ?.backgroundSection?.scrollCSSId
+                              }
                               type="text"
                               onChange={handleInputChange}
                             />
-                            <div className="flex flex-row items-center gap-6">
-                              <FormLabel className="text-sm font-normal">
-                                Overlay Color
-                              </FormLabel>
-                              <Switch
-                                className="!m-0"
-                                checked={
-                                  (cData as IMonthlyConfig)
-                                    ?.timerCountdownSection?.buttonActive
-                                }
-                                // onCheckedChange={handleToggle}
-                                onCheckedChange={(checked: any) =>
-                                  handleInputChange({
-                                    target: {
-                                      type: 'checkbox',
-                                      name: 'timerCountdownSection.buttonActive',
-                                      checked
-                                    }
-                                  })
-                                }
-                                aria-label="Toggle Active Status"
-                              />
-                            </div>
-                            {1 == 1 && (
-                              <>
-                                <CustomTextField
-                                  name="value"
-                                  label="Background Color"
-                                  type="color"
-                                  value={(wData as IEventGallery)?.value || ''}
-                                  onChange={handleInputChange}
-                                />
-                              </>
-                            )}
                           </form>
                         </CardContent>
                       </Card>
@@ -2078,15 +2106,14 @@ const Page = () => {
                               <Switch
                                 className="!m-0"
                                 checked={
-                                  (cData as IMonthlyConfig)
-                                    ?.timerCountdownSection?.buttonActive
+                                  (cData as IAnnuallyOverview)?.design3
+                                    ?.overviewSection?.buttonActive
                                 }
-                                // onCheckedChange={handleToggle}
                                 onCheckedChange={(checked: any) =>
                                   handleInputChange({
                                     target: {
                                       type: 'checkbox',
-                                      name: 'timerCountdownSection.buttonActive',
+                                      name: 'design3.overviewSection.buttonActive',
                                       checked
                                     }
                                   })
@@ -2094,30 +2121,31 @@ const Page = () => {
                                 aria-label="Toggle Active Status"
                               />
                             </div>
-                            {1 == 1 && (
+                            {(cData as IAnnuallyOverview)?.design3
+                              ?.overviewSection?.buttonActive && (
                               <>
                                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                                  {/* Button Link */}
                                   <CustomTextField
-                                    name="aboutEventMultipleVideoSection.content.startDate.en"
+                                    name="design3.overviewSection.buttonLink"
                                     label="Button Link"
                                     value={
-                                      (cData as IMonthlyConfig)
-                                        ?.aboutEventMultipleVideoSection
-                                        ?.content?.startDate?.en || ''
+                                      (cData as IAnnuallyOverview)?.design3
+                                        ?.overviewSection?.buttonLink || ''
                                     }
                                     onChange={handleInputChange}
                                   />
-
-                                  {/* Button Alignment */}
                                   <CustomDropdown
                                     label="Button Alignment"
-                                    name="content_type"
+                                    name="design3.overviewSection.buttonAlignment"
                                     required={true}
                                     placeholder="Select Button Alignment Type"
-                                    value={(wData as IWisdom)?.content_type}
+                                    value={
+                                      (cData as IAnnuallyOverview)?.design3
+                                        ?.overviewSection?.buttonAlignment
+                                    }
                                     defaultValue={
-                                      (wData as IWisdom)?.content_type || ''
+                                      (cData as IAnnuallyOverview)?.design3
+                                        ?.overviewSection?.buttonAlignment || ''
                                     }
                                     data={[
                                       { _id: 'left', name: 'Left' },
@@ -2127,34 +2155,31 @@ const Page = () => {
                                     onChange={(value) =>
                                       handleInputChange({
                                         target: {
-                                          name: 'featuredImageSection.imageAlignment',
+                                          name: 'design3.overviewSection.buttonAlignment',
                                           value: value.value
                                         }
                                       })
                                     }
                                   />
-                                  {/* Button Label Color */}
                                   <CustomTextField
-                                    name="aboutEventMultipleVideoSection.content.endDate.en"
+                                    name="design3.overviewSection.buttonLabelColor"
                                     label="Button Label Color"
                                     type="color"
                                     value={
-                                      (cData as IMonthlyConfig)
-                                        ?.aboutEventMultipleVideoSection
-                                        ?.content?.endDate?.en || ''
+                                      (cData as IAnnuallyOverview)?.design3
+                                        ?.overviewSection?.buttonLabelColor ||
+                                      ''
                                     }
                                     onChange={handleInputChange}
                                   />
 
-                                  {/* Button Background Color */}
                                   <CustomTextField
-                                    name="aboutEventMultipleVideoSection.content.endDate.en"
+                                    name="design3.overviewSection.buttonBgColor"
                                     label="Button Background Color"
                                     type="color"
                                     value={
-                                      (cData as IMonthlyConfig)
-                                        ?.aboutEventMultipleVideoSection
-                                        ?.content?.endDate?.en || ''
+                                      (cData as IAnnuallyOverview)?.design3
+                                        ?.overviewSection?.buttonBgColor || ''
                                     }
                                     onChange={handleInputChange}
                                   />
@@ -2164,17 +2189,17 @@ const Page = () => {
                                   <FormLabel>Button Logo Image</FormLabel>
                                   <FileUploader
                                     value={
-                                      overviewBackgroundImage
-                                        ? [overviewBackgroundImage]
+                                      design3ButtonLogoImage
+                                        ? [design3ButtonLogoImage]
                                         : []
                                     }
                                     onValueChange={(newFiles: any) => {
-                                      setOverviewBackgroundImage(
+                                      setDesign3ButtonLogoImage(
                                         newFiles[0] || null
                                       );
                                       handleInputChange({
                                         target: {
-                                          name: 'overviewSection.backgroundImage',
+                                          name: 'design3.overviewSection.buttonLogoImage',
                                           type: 'file',
                                           files: newFiles
                                         }
@@ -2184,16 +2209,16 @@ const Page = () => {
                                     maxSize={1024 * 1024 * 2}
                                   />{' '}
                                   <>
-                                    {typeof (cData as IMonthlyConfig)
-                                      ?.overviewSection?.backgroundImage ===
-                                      'string' && (
+                                    {typeof (cData as IAnnuallyOverview)
+                                      ?.design3?.overviewSection
+                                      ?.buttonLogoImage === 'string' && (
                                       <>
                                         <div className="max-h-48 space-y-4">
                                           <FileViewCard
                                             existingImageURL={
-                                              (cData as IMonthlyConfig)
-                                                ?.overviewSection
-                                                ?.backgroundImage
+                                              (cData as IAnnuallyOverview)
+                                                ?.design3?.overviewSection
+                                                ?.buttonLogoImage
                                             }
                                           />
                                         </div>
@@ -2204,7 +2229,6 @@ const Page = () => {
                               </>
                             )}
                             <Tabs defaultValue="english" className="w-full">
-                              {/* Tabs Header */}
                               <TabsList className="mb-4 flex w-full space-x-2 p-0">
                                 <TabsTrigger
                                   value="english"
@@ -2220,85 +2244,79 @@ const Page = () => {
                                 </TabsTrigger>
                               </TabsList>
 
-                              {/* English Inputs */}
                               <TabsContent value="english">
                                 <CustomTextField
-                                  name="item.title.en"
+                                  name="design3.overviewSection.title.en"
                                   label="Overview Title (English)"
                                   placeholder="Enter title in English"
-                                  value={'item.title.en'}
+                                  value={
+                                    (cData as IAnnuallyOverview)?.design3
+                                      ?.overviewSection?.title?.en || ''
+                                  }
                                   onChange={handleInputChange}
                                 />
                                 <CustomTextEditor
                                   label="Overview Description (English)"
-                                  value={'item.description.en'}
+                                  value={
+                                    (cData as IAnnuallyOverview)?.design3
+                                      ?.overviewSection?.description?.en || ''
+                                  }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'description',
+                                        name: 'design3.overviewSection.description.en',
                                         type: 'text',
                                         value: value
                                       }
                                     })
                                   }
                                 />
-                                <CustomTextEditor
-                                  name="timerCountdownSection.title.en"
+                                <CustomTextField
+                                  name="design3.overviewSection.buttonLabel.en"
                                   label="Button Label English"
                                   value={
-                                    (cData as IMonthlyConfig)
-                                      ?.timerCountdownSection?.title?.en || ''
+                                    (cData as IAnnuallyOverview)?.design3
+                                      ?.overviewSection?.buttonLabel?.en || ''
                                   }
-                                  onChange={(value) =>
-                                    handleInputChange({
-                                      target: {
-                                        name: 'timerCountdownSection.title.en',
-                                        value: value,
-                                        type: 'text'
-                                      }
-                                    })
-                                  }
+                                  onChange={handleInputChange}
                                 />
                               </TabsContent>
 
-                              {/* Hindi Inputs */}
                               <TabsContent value="hindi">
                                 <CustomTextField
-                                  name="item.title.en"
-                                  label="Overview Title (English)"
-                                  placeholder="Enter title in English"
-                                  value={'item.title.en'}
+                                  name="design3.overviewSection.title.hi"
+                                  label="Overview Title (Hindi)"
+                                  placeholder="Enter title in Hindi"
+                                  value={
+                                    (cData as IAnnuallyOverview)?.design3
+                                      ?.overviewSection?.title?.hi || ''
+                                  }
                                   onChange={handleInputChange}
                                 />
                                 <CustomTextEditor
-                                  label="Overview Description (English)"
-                                  value={'item.description.en'}
+                                  label="Overview Description (Hindi)"
+                                  value={
+                                    (cData as IAnnuallyOverview)?.design3
+                                      ?.overviewSection?.description?.hi || ''
+                                  }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'description',
+                                        name: 'design3.overviewSection.description.hi',
                                         type: 'text',
                                         value: value
                                       }
                                     })
                                   }
                                 />
-                                <CustomTextEditor
-                                  name="timerCountdownSection.title.en"
-                                  label="Button Label English"
+                                <CustomTextField
+                                  name="design3.overviewSection.buttonLabel.hi"
+                                  label="Button Label Hindi"
                                   value={
-                                    (cData as IMonthlyConfig)
-                                      ?.timerCountdownSection?.title?.en || ''
+                                    (cData as IAnnuallyOverview)?.design3
+                                      ?.overviewSection?.buttonLabel?.hi || ''
                                   }
-                                  onChange={(value) =>
-                                    handleInputChange({
-                                      target: {
-                                        name: 'timerCountdownSection.title.en',
-                                        value: value,
-                                        type: 'text'
-                                      }
-                                    })
-                                  }
+                                  onChange={handleInputChange}
                                 />
                               </TabsContent>
                             </Tabs>
@@ -2309,83 +2327,34 @@ const Page = () => {
                       {/* Extra Detials List Section */}
                       <Card className="mx-auto mb-16 w-full">
                         <CardHeader className="flex flex-row items-center justify-center gap-10">
-                          <CardTitle>EXTRA DETAILS SECTION</CardTitle>
+                          <CardTitle>EXTRA CARD LIST DETAILS SECTION</CardTitle>
+                          <Switch
+                            className="!m-0"
+                            checked={
+                              (cData as IAnnuallyOverview)?.design3
+                                ?.extraDetailListSection?.active
+                            }
+                            // onCheckedChange={handleToggle}
+                            onCheckedChange={(checked: any) =>
+                              handleInputChange({
+                                target: {
+                                  type: 'checkbox',
+                                  name: 'timerCountdownSection.active',
+                                  checked
+                                }
+                              })
+                            }
+                            aria-label="Toggle Active Status"
+                          />
                         </CardHeader>
                         <CardContent>
                           <form className="space-y-8">
-                            <Tabs defaultValue="english" className="w-full">
-                              {/* Tabs Header */}
-                              <TabsList className="mb-4 flex w-full space-x-2 p-0">
-                                <TabsTrigger
-                                  value="english"
-                                  className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                                >
-                                  English
-                                </TabsTrigger>
-                                <TabsTrigger
-                                  value="hindi"
-                                  className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                                >
-                                  Hindi
-                                </TabsTrigger>
-                              </TabsList>
-
-                              {/* English Inputs */}
-                              <TabsContent value="english">
-                                <CustomTextField
-                                  name="item.title.en"
-                                  label="Overview Title (English)"
-                                  placeholder="Enter title in English"
-                                  value={'item.title.en'}
-                                  onChange={handleInputChange}
-                                />
-                                <CustomTextEditor
-                                  label="Overview Description (English)"
-                                  value={'item.description.en'}
-                                  onChange={(value) =>
-                                    handleInputChange({
-                                      target: {
-                                        name: 'description',
-                                        type: 'text',
-                                        value: value
-                                      }
-                                    })
-                                  }
-                                />
-                              </TabsContent>
-
-                              {/* Hindi Inputs */}
-                              <TabsContent value="hindi">
-                                <CustomTextField
-                                  name="item.title.en"
-                                  label="Overview Title (English)"
-                                  placeholder="Enter title in English"
-                                  value={'item.title.en'}
-                                  onChange={handleInputChange}
-                                />
-                                <CustomTextEditor
-                                  label="Overview Description (English)"
-                                  value={'item.description.en'}
-                                  onChange={(value) =>
-                                    handleInputChange({
-                                      target: {
-                                        name: 'description',
-                                        type: 'text',
-                                        value: value
-                                      }
-                                    })
-                                  }
-                                />
-                              </TabsContent>
-                            </Tabs>
-
                             {/* // here i want the multiple plus minus button to add the logoImage and in the Tab same english hindi title desciption */}
                             {items?.map((item, index) => (
                               <div
                                 key={index}
                                 className="relative gap-5 rounded-md border p-4 shadow-sm"
                               >
-                                {/* Remove Button */}
                                 {items.length > 1 && (
                                   <Button
                                     type="button"
@@ -2398,50 +2367,35 @@ const Page = () => {
                                   </Button>
                                 )}
 
-                                {/* File Upload */}
                                 <FormItem className="space-y-3">
                                   <FormLabel>Logo Image</FormLabel>
                                   <FileUploader
                                     value={
-                                      overviewBackgroundImage
-                                        ? [overviewBackgroundImage]
-                                        : []
+                                      item.logoImage ? [item.logoImage] : []
                                     }
-                                    onValueChange={(newFiles: any) => {
-                                      setOverviewBackgroundImage(
-                                        newFiles[0] || null
-                                      );
-                                      handleInputChange({
-                                        target: {
-                                          name: 'overviewSection.backgroundImage',
-                                          type: 'file',
-                                          files: newFiles
-                                        }
-                                      });
+                                    onValueChange={(value) => {
+                                      if (Array.isArray(value)) {
+                                        handleFileChange(
+                                          index,
+                                          value[0] || null
+                                        );
+                                      }
+                                      return value;
                                     }}
                                     accept={{ 'image/*': [] }}
                                     maxSize={1024 * 1024 * 2}
-                                  />{' '}
-                                  <>
-                                    {typeof (cData as IMonthlyConfig)
-                                      ?.overviewSection?.backgroundImage ===
-                                      'string' && (
-                                      <>
-                                        <div className="max-h-48 space-y-4">
-                                          <FileViewCard
-                                            existingImageURL={
-                                              (cData as IMonthlyConfig)
-                                                ?.overviewSection
-                                                ?.backgroundImage
-                                            }
-                                          />
-                                        </div>
-                                      </>
-                                    )}
-                                  </>
+                                  />
+
+                                  {/* Optional Preview if needed */}
+                                  {typeof item.logoImage === 'string' && (
+                                    <div className="max-h-48 space-y-4">
+                                      <FileViewCard
+                                        existingImageURL={item.logoImage}
+                                      />
+                                    </div>
+                                  )}
                                 </FormItem>
 
-                                {/* Tabs for Languages */}
                                 <Tabs
                                   defaultValue="english"
                                   className="my-4 w-full"
@@ -2461,7 +2415,6 @@ const Page = () => {
                                     </TabsTrigger>
                                   </TabsList>
 
-                                  {/* English Fields */}
                                   <TabsContent value="english">
                                     <CustomTextField
                                       name={`item.title.en.${index}`}
@@ -2491,7 +2444,6 @@ const Page = () => {
                                     />
                                   </TabsContent>
 
-                                  {/* Hindi Fields */}
                                   <TabsContent value="hindi">
                                     <CustomTextField
                                       name={`item.title.hi.${index}`}
@@ -2543,8 +2495,12 @@ const Page = () => {
                   )}
 
                   <CardFooter className="flex justify-center px-0 pb-4">
-                    <Button type="submit" disabled={loading || !selectedDesign}>
-                      {loading ? (
+                    <Button
+                      type="submit"
+                      onClick={() => handleSubmit()}
+                      disabled={addEditLoading || !selectedDesign}
+                    >
+                      {addEditLoading ? (
                         <>
                           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                           Submitting...
