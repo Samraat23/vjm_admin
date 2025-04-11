@@ -13,6 +13,7 @@ export type IAnnuallySection = BaseModel & {
     design2: boolean;
     design3: boolean;
     design4: boolean;
+    heading1: boolean;
   };
   design1?: {
     backgroundSection?: {
@@ -51,6 +52,7 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+
   design2?: {
     backgroundSection?: {
       sequence: number;
@@ -161,6 +163,125 @@ export type IAnnuallySection = BaseModel & {
       buttonLabel?: {
         en?: string;
         hi?: string;
+      };
+    };
+  };
+  design6?: {
+    sectiontype?: {
+      name?: 'full' | 'container';
+    };
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    featuredImageSection?: {
+      featuredImage?: File | string;
+      imageAlignment?: 'left' | 'right';
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design15?: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      backgroundImage: string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    featuredImageSection?: {
+      featuredImage?: File | string;
+      imageAlignment?: 'left' | 'right';
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      detailAlignment?: 'left' | 'right';
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  heading1?: {
+    backgroundSection?: {
+      name: string;
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headerSection: {
+      leftImage?: File | string;
+      rightImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  heading2?: {
+    backgroundSection?: {
+      name: string;
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headerSection: {
+      leftImage?: File | string;
+      rightImage?: File | string;
+      bottomImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  heading3?: {
+    backgroundSection?: {
+      name: string;
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headerSection: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
       };
     };
   };

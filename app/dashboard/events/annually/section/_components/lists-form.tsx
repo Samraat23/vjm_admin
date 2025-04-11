@@ -69,6 +69,20 @@ import Design4 from './others/Design4';
 import Design5 from './others/Design5';
 import Design6 from './others/Design6';
 import { useSearchParams } from 'next/navigation';
+import Design7 from './others/Design7';
+import Design9 from './others/Design9';
+import Design15 from './others/Design15';
+import Design16 from './others/Design16';
+import Design17 from './others/Design17';
+import Design18 from './others/Design18';
+import Design19 from './others/Design19';
+import Design20 from './others/Design20';
+import Design21 from './others/Design21';
+import Design22 from './others/Design22';
+// import Design22 from './others/Design22';
+import Heading1 from './others/Heading/Heading1';
+import Heading2 from './others/Heading/Heading2';
+import Heading3 from './others/Heading/Heading3';
 
 type DesignOption = {
   id: string;
@@ -295,7 +309,7 @@ const ListForm = () => {
               SECTION PAGE
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="mx-auto max-w-4xl ">
             <div className="w-full">
               <h3 className="mb-4 text-lg font-medium">
                 Select a Design Template:
