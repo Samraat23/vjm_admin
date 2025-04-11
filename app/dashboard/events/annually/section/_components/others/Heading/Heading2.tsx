@@ -182,104 +182,102 @@ export default function Heading2({
                 )}
               </>
             </FormItem>
-            <div className="mt-8 border-t pt-6">
-              <Tabs defaultValue="english" className="w-full">
-                <TabsList className="flex h-10 w-full rounded-md bg-gray-100 p-1">
-                  <TabsTrigger
-                    value="english"
-                    className="w-full rounded-sm data-[state=active]:bg-white data-[state=active]:shadow-sm"
-                  >
-                    English
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="hindi"
-                    className="w-full rounded-sm data-[state=active]:bg-white data-[state=active]:shadow-sm"
-                  >
-                    Hindi
-                  </TabsTrigger>
-                </TabsList>
+            <Tabs defaultValue="english" className="mt-4 w-full">
+              <TabsList className="flex w-full space-x-2 p-0">
+                <TabsTrigger
+                  value="english"
+                  className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                >
+                  English
+                </TabsTrigger>
+                <TabsTrigger
+                  value="hindi"
+                  className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                >
+                  Hindi
+                </TabsTrigger>
+              </TabsList>
 
-                <TabsContent value="english" className="mt-6">
-                  <div className="space-y-4">
-                    <CustomTextEditor
-                      name="heading2.headerSection.title.en"
-                      label="Title English"
-                      value={
-                        (cData as IAnnuallySection)?.heading2?.headerSection
-                          ?.title?.en || ''
-                      }
-                      onChange={(value: any) =>
-                        handleInputChange({
-                          target: {
-                            name: 'heading2.headerSection.title.en',
-                            value: value,
-                            type: 'text'
-                          }
-                        })
-                      }
-                    />
-                    <CustomTextEditor
-                      name="heading2.headerSection.shortDescription.en"
-                      label="Short Description English"
-                      placeholder="Enter short description english"
-                      value={
-                        (cData as IAnnuallySection)?.heading2?.headerSection
-                          ?.shortDescription?.en || ''
-                      }
-                      onChange={(value: any) =>
-                        handleInputChange({
-                          target: {
-                            name: 'heading2.headerSection.shortDescription.en',
-                            value: value,
-                            type: 'text'
-                          }
-                        })
-                      }
-                    />
-                  </div>
-                </TabsContent>
+              <TabsContent value="english">
+                <div className="space-y-3">
+                  <CustomTextEditor
+                    name="heading2.headerSection.title.en"
+                    label="Title English"
+                    value={
+                      (cData as IAnnuallySection)?.heading2?.headerSection
+                        ?.title?.en || ''
+                    }
+                    onChange={(value: any) =>
+                      handleInputChange({
+                        target: {
+                          name: 'heading2.headerSection.title.en',
+                          value: value,
+                          type: 'text'
+                        }
+                      })
+                    }
+                  />
+                  <CustomTextEditor
+                    name="heading2.headerSection.shortDescription.en"
+                    label="Short Description English"
+                    placeholder="Enter short description english"
+                    value={
+                      (cData as IAnnuallySection)?.heading2?.headerSection
+                        ?.shortDescription?.en || ''
+                    }
+                    onChange={(value: any) =>
+                      handleInputChange({
+                        target: {
+                          name: 'heading2.headerSection.shortDescription.en',
+                          value: value,
+                          type: 'text'
+                        }
+                      })
+                    }
+                  />
+                </div>
+              </TabsContent>
 
-                <TabsContent value="hindi" className="mt-6">
-                  <div className="space-y-4">
-                    <CustomTextEditor
-                      name="heading2.headerSection.title.hi"
-                      label="Title Hindi"
-                      value={
-                        (cData as IAnnuallySection)?.heading2?.headerSection
-                          ?.title?.hi || ''
-                      }
-                      onChange={(value) =>
-                        handleInputChange({
-                          target: {
-                            name: 'heading2.headerSection.title.hi',
-                            value: value,
-                            type: 'text'
-                          }
-                        })
-                      }
-                    />
-                    <CustomTextEditor
-                      name="heading2.headerSection.shortDescription.hi"
-                      label="Short Description Hindi"
-                      placeholder="Enter Short description hindi"
-                      value={
-                        (cData as IAnnuallySection)?.heading2?.headerSection
-                          ?.shortDescription?.hi || ''
-                      }
-                      onChange={(value: any) =>
-                        handleInputChange({
-                          target: {
-                            name: 'heading2.headerSection.shortDescription.hi',
-                            value: value,
-                            type: 'text'
-                          }
-                        })
-                      }
-                    />
-                  </div>
-                </TabsContent>
-              </Tabs>
-            </div>
+              <TabsContent value="hindi">
+                <div className="space-y-3">
+                  <CustomTextEditor
+                    name="heading2.headerSection.title.hi"
+                    label="Title Hindi"
+                    value={
+                      (cData as IAnnuallySection)?.heading2?.headerSection
+                        ?.title?.hi || ''
+                    }
+                    onChange={(value) =>
+                      handleInputChange({
+                        target: {
+                          name: 'heading2.headerSection.title.hi',
+                          value: value,
+                          type: 'text'
+                        }
+                      })
+                    }
+                  />
+                  <CustomTextEditor
+                    name="heading2.headerSection.shortDescription.hi"
+                    label="Short Description Hindi"
+                    placeholder="Enter Short description hindi"
+                    value={
+                      (cData as IAnnuallySection)?.heading2?.headerSection
+                        ?.shortDescription?.hi || ''
+                    }
+                    onChange={(value: any) =>
+                      handleInputChange({
+                        target: {
+                          name: 'heading2.headerSection.shortDescription.hi',
+                          value: value,
+                          type: 'text'
+                        }
+                      })
+                    }
+                  />
+                </div>
+              </TabsContent>
+            </Tabs>
           </form>
         </CardContent>
       </Card>

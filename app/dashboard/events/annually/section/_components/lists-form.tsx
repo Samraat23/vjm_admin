@@ -76,6 +76,7 @@ import Design22 from './others/Design22';
 import Heading1 from './others/Heading/Heading1';
 import Heading2 from './others/Heading/Heading2';
 import Heading3 from './others/Heading/Heading3';
+import Faq1 from './others/Faq/faq1';
 
 type DesignOption = {
   id: string;
@@ -914,6 +915,15 @@ const ListForm = () => {
                     <Heading3
                       cData={cData}
                       handleInputChange={handleInputChange}
+                    />
+                  )}
+
+                  {designState?.faq1 && (
+                    <Faq1
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                      items={items}
+                      setItems={setItems}
                     />
                   )}
 

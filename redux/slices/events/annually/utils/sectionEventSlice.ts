@@ -222,6 +222,25 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+  faq1?: {
+    backgroundSection?: {
+      name: string;
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    faqSection?: Array<{
+      faqQuestion: {
+        en: string;
+        hi: string;
+      };
+      faqAnswer: {
+        en: string;
+        hi: string;
+      };
+    }>;
+  };
 };
 
 interface AnnuallySectionState {
