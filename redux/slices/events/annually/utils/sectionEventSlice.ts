@@ -2,10 +2,7 @@ import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
-import {
-  processNestedAWSFields,
-  uploadAWSFile
-} from '@/utils/UploadNestedFiles';
+import { processNestedAWSFields } from '@/utils/UploadNestedFiles';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { cloneDeep } from 'lodash';
 
@@ -18,6 +15,12 @@ export type IAnnuallySection = BaseModel & {
     design4: boolean;
   };
   design1?: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
     headerSection?: {
       active?: boolean;
       leftImage?: File | string;
@@ -30,12 +33,6 @@ export type IAnnuallySection = BaseModel & {
         en: string;
         hi: string;
       };
-    };
-    backgroundSection?: {
-      type: 'color';
-      value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
     featuredImageSection?: {
       featuredImage?: File | string;
@@ -57,18 +54,6 @@ export type IAnnuallySection = BaseModel & {
     };
   };
   design2?: {
-    headerSection?: {
-      active?: boolean;
-      bottomImage?: File | string;
-      title: {
-        en: string;
-        hi: string;
-      };
-      shortDescription: {
-        en: string;
-        hi: string;
-      };
-    };
     backgroundSection?: {
       sequence: number;
       backgroundImage: string;
@@ -147,7 +132,12 @@ export type IAnnuallySection = BaseModel & {
   };
 };
 
-const initialState = {
+interface AnnuallySectionState {
+  annuallySectionList: PaginationState<IAnnuallySection[]>;
+  singleAnnuallySection: BaseState<IAnnuallySection | null>;
+}
+
+const initialState: AnnuallySectionState = {
   annuallySectionList: {
     data: [],
     loading: false,
@@ -157,15 +147,15 @@ const initialState = {
       pageSize: 10,
       totalCount: 0
     }
-  } as PaginationState<IAnnuallySection[]>,
+  },
   singleAnnuallySection: {
     data: null,
     loading: false,
     error: null
-  } as BaseState<IAnnuallySection | null>
+  }
 };
 
-//add or edit annually section slice
+// Add or edit annually section thunk
 export const addEditAnnuallySection = createAsyncThunk<
   any,
   string | null,
@@ -186,7 +176,7 @@ export const addEditAnnuallySection = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
-      const clonedData = cloneDeep(data);
+      const clonedData = cloneDeep(data) as IAnnuallySection;
 
       // Process all nested AWS file fields
       await processNestedAWSFields(clonedData);
@@ -227,6 +217,7 @@ export const addEditAnnuallySection = createAsyncThunk<
   }
 );
 
+// Fetch annually section list thunk
 export const fetchAnnuallySectionList = createAsyncThunk<
   any,
   {
@@ -260,7 +251,7 @@ export const fetchAnnuallySectionList = createAsyncThunk<
         if (!input?.exportData) {
           dispatch(
             fetchAnnuallySectionListSuccess({
-              data: response.sectionList,
+              data: response.sectionList as IAnnuallySection[],
               totalCount: response.totalSections
             })
           );
@@ -279,7 +270,7 @@ export const fetchAnnuallySectionList = createAsyncThunk<
   }
 );
 
-//single fetch annually section slice
+// Fetch single annually section thunk
 export const fetchSingleAnnuallySection = createAsyncThunk<
   any,
   string | null,
@@ -289,20 +280,30 @@ export const fetchSingleAnnuallySection = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue }) => {
     try {
       dispatch(fetchSingleAnnuallySectionStart());
+
+      if (!entityId) {
+        dispatch(fetchSingleAnnuallySectionFailure('Entity ID is required'));
+        return rejectWithValue('Entity ID is required');
+      }
+
       const response = await fetchApi(`/annually-sections/get/${entityId}`, {
         method: 'GET'
       });
 
       if (response?.success) {
-        dispatch(fetchSingleAnnuallySectionSuccess(response.sectionData));
+        dispatch(
+          fetchSingleAnnuallySectionSuccess(
+            response.sectionData as IAnnuallySection
+          )
+        );
         return response;
       } else {
-        let errorMsg = response?.data?.message || 'Something Went Wrong';
+        const errorMsg = response?.data?.message || 'Something Went Wrong';
         dispatch(fetchSingleAnnuallySectionFailure(errorMsg));
         return rejectWithValue(errorMsg);
       }
     } catch (error: any) {
-      let errorMsg = error?.message || 'Something Went Wrong';
+      const errorMsg = error?.message || 'Something Went Wrong';
       dispatch(fetchSingleAnnuallySectionFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
@@ -314,21 +315,21 @@ const annuallySectionSlice = createSlice({
   initialState,
   reducers: {
     setAnnuallySectionData(state, action) {
-      state.singleAnnuallySection.data = action.payload;
+      state.singleAnnuallySection.data = action.payload as IAnnuallySection;
     },
     updateAnnuallySectionData(state, action) {
       const oldData = state.singleAnnuallySection.data;
       const keyFirst = Object.keys(action.payload)[0];
 
       if (keyFirst.includes('.')) {
-        const newData = { ...oldData };
+        const newData = { ...oldData } as any;
         setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
-        state.singleAnnuallySection.data = newData;
+        state.singleAnnuallySection.data = newData as IAnnuallySection;
       } else {
         state.singleAnnuallySection.data = {
           ...oldData,
           ...action.payload
-        };
+        } as IAnnuallySection;
       }
     },
     addEditAnnuallySectionStart(state) {
@@ -343,8 +344,6 @@ const annuallySectionSlice = createSlice({
       state.singleAnnuallySection.loading = false;
       state.singleAnnuallySection.error = action.payload;
     },
-
-    //list events
     fetchAnnuallySectionListStart(state) {
       state.annuallySectionList.loading = true;
       state.annuallySectionList.error = null;
@@ -352,7 +351,7 @@ const annuallySectionSlice = createSlice({
     fetchAnnuallySectionListSuccess(state, action) {
       state.annuallySectionList.loading = false;
       const { data, totalCount } = action.payload;
-      state.annuallySectionList.data = data;
+      state.annuallySectionList.data = data as IAnnuallySection[];
       state.annuallySectionList.pagination.totalCount = totalCount;
       state.annuallySectionList.error = null;
     },
@@ -366,7 +365,7 @@ const annuallySectionSlice = createSlice({
     },
     fetchSingleAnnuallySectionSuccess(state, action) {
       state.singleAnnuallySection.loading = false;
-      state.singleAnnuallySection.data = action.payload;
+      state.singleAnnuallySection.data = action.payload as IAnnuallySection;
       state.singleAnnuallySection.error = null;
     },
     fetchSingleAnnuallySectionFailure(state, action) {
@@ -375,6 +374,13 @@ const annuallySectionSlice = createSlice({
     },
     fetchAnnuallySectionExportLoading(state, action) {
       state.annuallySectionList.loading = action.payload;
+    },
+    resetSingleAnnuallySection(state) {
+      state.singleAnnuallySection = {
+        data: null,
+        loading: false,
+        error: null
+      };
     }
   }
 });
@@ -391,7 +397,8 @@ export const {
   fetchAnnuallySectionExportLoading,
   fetchSingleAnnuallySectionStart,
   fetchSingleAnnuallySectionSuccess,
-  fetchSingleAnnuallySectionFailure
+  fetchSingleAnnuallySectionFailure,
+  resetSingleAnnuallySection
 } = annuallySectionSlice.actions;
 
 export default annuallySectionSlice.reducer;
