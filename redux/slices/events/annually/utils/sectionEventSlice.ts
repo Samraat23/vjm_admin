@@ -130,6 +130,35 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+  design6?: {
+    sectiontype?: {
+      name?: 'full' | 'container';
+    };
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    featuredImageSection?: {
+      featuredImage?: File | string;
+      imageAlignment?: 'left' | 'right';
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
 };
 
 interface AnnuallySectionState {

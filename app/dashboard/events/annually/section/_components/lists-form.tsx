@@ -64,6 +64,9 @@ import { IWisdom } from '@/redux/slices/wisdomSlice';
 import Design1 from './others/Design1';
 import Design2 from './others/Design2';
 import Design3 from './others/Design3';
+import Design6 from './others/Design6';
+import Design7 from './others/Design7';
+import Design9 from './others/Design9';
 
 type DesignOption = {
   id: string;
@@ -827,6 +830,33 @@ const ListForm = () => {
                         </CardContent>
                       </Card>
                     </>
+                  )}
+
+                  {designState?.design6 && (
+                    <Design6
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                      items={items}
+                      setItems={setItems}
+                    />
+                  )}
+
+                  {designState?.design7 && (
+                    <Design7
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                      items={items}
+                      setItems={setItems}
+                    />
+                  )}
+
+                  {designState?.design9 && (
+                    <Design9
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                      items={items}
+                      setItems={setItems}
+                    />
                   )}
 
                   <CardFooter className="flex justify-center px-0 pb-4">
