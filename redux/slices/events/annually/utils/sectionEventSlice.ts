@@ -13,6 +13,8 @@ export type IAnnuallySection = BaseModel & {
     design2: boolean;
     design3: boolean;
     design4: boolean;
+
+    design11: boolean;
   };
   design1?: {
     backgroundSection?: {
@@ -130,6 +132,47 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+  design11?: {
+    backgroundSection?: {
+      name: string;
+      color: string;
+      sequence: number;
+      scrollCSSId?: string;
+    };
+    quoteSection?: {
+      active: boolean;
+      quote: {
+        en: string;
+        hi: string;
+      };
+    };
+    headerSection?: {
+      active?: boolean;
+      leftImage?: File | string;
+      rightImage?: File | string;
+      bottomImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+    detailSection?: {
+      description: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+    multiVideoSection?: {
+      videoLink: string;
+    }[];
+  };
 };
 
 interface AnnuallySectionState {
@@ -150,6 +193,7 @@ const initialState: AnnuallySectionState = {
   },
   singleAnnuallySection: {
     data: null,
+    addEditLoading: false,
     loading: false,
     error: null
   }
@@ -225,6 +269,7 @@ export const fetchAnnuallySectionList = createAsyncThunk<
     pageSize?: number;
     keyword?: string;
     field?: string;
+    eventId?: string;
     active?: string;
     exportData?: boolean;
   } | void,
@@ -233,13 +278,13 @@ export const fetchAnnuallySectionList = createAsyncThunk<
   'annually-sections/fetchList',
   async (input, { dispatch, rejectWithValue }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, eventId } =
         input || {};
 
       dispatch(fetchAnnuallySectionListStart());
 
       const response = await fetchApi(
-        `/annually-sections/all?page=${page || 1}&limit=${
+        `/annually-sections/all/${eventId}?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''
@@ -334,14 +379,17 @@ const annuallySectionSlice = createSlice({
     },
     addEditAnnuallySectionStart(state) {
       state.singleAnnuallySection.loading = true;
+      state.singleAnnuallySection.addEditLoading = true;
       state.singleAnnuallySection.error = null;
     },
     addEditAnnuallySectionSuccess(state) {
       state.singleAnnuallySection.loading = false;
+      state.singleAnnuallySection.addEditLoading = false;
       state.singleAnnuallySection.error = null;
     },
     addEditAnnuallySectionFailure(state, action) {
       state.singleAnnuallySection.loading = false;
+      state.singleAnnuallySection.addEditLoading = false;
       state.singleAnnuallySection.error = action.payload;
     },
     fetchAnnuallySectionListStart(state) {

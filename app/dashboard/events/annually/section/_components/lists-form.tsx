@@ -47,7 +47,6 @@ import overview from '../utils/overview.png';
 
 import { toast } from 'sonner';
 import { Switch } from '@/components/ui/switch';
-import { IMonthlyConfig } from '@/redux/slices/events/monthly/monthlyConfigSlice';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import CustomTextField from '@/utils/CustomTextField';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -56,6 +55,7 @@ import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomRadioSelector from '@/utils/CustomRadioSelector';
 // import { IEventGallery } from '@/redux/slices/events/utils/gallerySlice';
 import {
+  addEditAnnuallySection,
   IAnnuallySection,
   updateAnnuallySectionData
 } from '@/redux/slices/events/annually/utils/sectionEventSlice';
@@ -63,6 +63,8 @@ import CustomDropdown from '@/utils/CustomDropdown';
 import { IWisdom } from '@/redux/slices/wisdomSlice';
 import Design1 from './others/Design1';
 import Design2 from './others/Design2';
+import Design11 from './others/Design11';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 type DesignOption = {
   id: string;
@@ -133,16 +135,19 @@ const defaultDesignState = {
 };
 
 const ListForm = () => {
+  const searchParams = useSearchParams();
+  const entityId = searchParams.get('id');
   const [designState, setDesignState] = useState<{ [key: string]: boolean }>(
     defaultDesignState
   );
   const dispatch = useAppDispatch();
+  const router = useRouter();
   const [showForm, setShowForm] = useState(true);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [galleryImage, setGalleryImage] = useState<File | null>(null);
   const {
-    singleAnnuallySection: { data: cData }
+    singleAnnuallySection: { data: cData, addEditLoading }
   } = useAppSelector((state) => state.annuallySections);
   const [overviewBackgroundImage, setOverviewBackgroundImage] =
     useState<File | null>(null);
@@ -187,14 +192,10 @@ const ListForm = () => {
     setDesignState(updatedState);
     setShowForm(true);
   };
+
   const selectedDesign = Object.keys(designState).find(
     (key) => designState[key]
   );
-
-  const handleDropdownChange = (e: any) => {
-    const { name, value } = e;
-    // dispatch(updateGalleryEventListData({ [name]: value }));
-  };
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
@@ -233,18 +234,16 @@ const ListForm = () => {
   const handleSubmit = () => {
     try {
       console.log('The Handle Submit Button is Called');
-      // dispatch(addEditMonthlyEvnetConfig(eventId)).then((response: any) => {
-      //   if (!response?.error) {
-      //     setOverviewBackgroundImage(null);
-      //     setFaqBottomImage(null);
-      //     setArticleNewsBlogLogoImage(null);
-      //     setSocialImpactLogoImage(null);
-      //     setGalleryLogoImage(null);
-      //     toast.success(response?.payload?.message);
-      //   } else {
-      //     toast.error(response.payload);
-      //   }
-      // });
+      dispatch(addEditAnnuallySection(entityId || null)).then(
+        (response: any) => {
+          if (!response?.error) {
+            router.push('/dashboard/events/annually/section/list');
+            toast.success(response?.payload?.message);
+          } else {
+            toast.error(response.payload);
+          }
+        }
+      );
     } catch (error: any) {
       toast.error('Something Went Wrong');
     }
@@ -1186,9 +1185,21 @@ const ListForm = () => {
                     </>
                   )}
 
+                  {/* Design 11 */}
+                  {designState?.design11 && (
+                    <Design11
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+
                   <CardFooter className="flex justify-center px-0 pb-4">
-                    <Button type="submit" disabled={loading || !selectedDesign}>
-                      {loading ? (
+                    <Button
+                      type="submit"
+                      onClick={() => handleSubmit}
+                      disabled={addEditAnnuallySection || !selectedDesign}
+                    >
+                      {addEditLoading ? (
                         <>
                           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                           Submitting...
