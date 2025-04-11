@@ -12,12 +12,10 @@ import CustomDropdown from '@/utils/CustomDropdown';
 
 export default function Design1({
   cData,
-  handleInputChange,
-  setDesign2DetailSectionBtImage
+  handleInputChange
 }: {
   cData: any;
   handleInputChange: any;
-  setDesign2DetailSectionBtImage: (image: any) => void;
 }) {
   const [design1LeftImage, setDesign1LeftImage] = useState<File | null>(null);
   const [design1RightImage, setDesign1RightImage] = useState<File | null>(null);
@@ -26,6 +24,7 @@ export default function Design1({
   );
   const [design1DetailSectionBtImage, setDesign1DetailSectionBtImage] =
     useState<File | null>(null);
+
   return (
     <>
       {/* Background Section */}
@@ -94,70 +93,6 @@ export default function Design1({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
-            <FormItem className="space-y-3">
-              <FormLabel>Left Heading Image</FormLabel>
-              <FileUploader
-                value={design1LeftImage ? [design1LeftImage] : []}
-                onValueChange={(newFiles: any) => {
-                  setDesign1LeftImage(newFiles[0] || null);
-                  handleInputChange({
-                    target: {
-                      name: 'design1.headerSection.leftImage',
-                      type: 'file',
-                      files: newFiles
-                    }
-                  });
-                }}
-                accept={{ 'image/*': [] }}
-                maxSize={1024 * 1024 * 2}
-              />
-              <>
-                {typeof (cData as IAnnuallySection)?.design1?.headerSection
-                  ?.leftImage === 'string' && (
-                  <>
-                    <div className="max-h-48 space-y-4">
-                      <FileViewCard
-                        existingImageURL={
-                          (cData as IAnnuallySection)?.design1?.headerSection
-                            ?.leftImage
-                        }
-                      />
-                    </div>
-                  </>
-                )}
-              </>
-              <FormLabel className="pt-4">Right Heading Image</FormLabel>
-              <FileUploader
-                value={design1RightImage ? [design1RightImage] : []}
-                onValueChange={(newFiles: any) => {
-                  setDesign1RightImage(newFiles[0] || null);
-                  handleInputChange({
-                    target: {
-                      name: 'design1.headerSection.rightImage',
-                      type: 'file',
-                      files: newFiles
-                    }
-                  });
-                }}
-                accept={{ 'image/*': [] }}
-                maxSize={1024 * 1024 * 2}
-              />
-              <>
-                {typeof (cData as IAnnuallySection)?.design1?.headerSection
-                  ?.rightImage === 'string' && (
-                  <>
-                    <div className="max-h-48 space-y-4">
-                      <FileViewCard
-                        existingImageURL={
-                          (cData as IAnnuallySection)?.design1?.headerSection
-                            ?.rightImage
-                        }
-                      />
-                    </div>
-                  </>
-                )}
-              </>
-            </FormItem>
             <Tabs defaultValue="english" className="mt-4 w-full">
               <TabsList className="flex w-full space-x-2 p-0">
                 <TabsTrigger
@@ -433,7 +368,7 @@ export default function Design1({
                       : []
                   }
                   onValueChange={(newFiles: any) => {
-                    setDesign2DetailSectionBtImage(newFiles[0] || null);
+                    setDesign1DetailSectionBtImage(newFiles[0] || null);
                     handleInputChange({
                       target: {
                         name: 'design1.detailSection.buttonLogoImage',

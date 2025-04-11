@@ -110,6 +110,19 @@ const Page = () => {
         </CardHeader>
         <CardContent>
           <Form {...form}>
+            <Card className="mx-auto mb-16 w-full p-8">
+              <CardHeader className="flex flex-row items-center justify-center gap-10">
+                <CardTitle>Main video Section</CardTitle>
+              </CardHeader>
+              <CustomTextField
+                name="mainVideoSection.videoLink"
+                // control={form.control}
+                label="Main Video Link"
+                placeholder="Enter Main  Video Link"
+                value={(cData as IAnnuallyConfig)?.mainVideoSection?.videoLink}
+                onChange={handleInputChange}
+              />
+            </Card>
             {/*  FAQ's Section*/}
             <Card className="mx-auto mb-16 w-full">
               <CardHeader className="flex flex-row items-center justify-center gap-10">
