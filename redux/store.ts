@@ -66,6 +66,7 @@ import specialWhyJoinReducer from './slices/events/special/utils/whyJoinSlice';
 import specialCompetitonReducer from './slices/events/special/utils/eventCompetitonSlice';
 import annuallySectionsEventReducer from './slices/events/annually/utils/sectionEventSlice';
 import annuallyGalleryReducer from './slices/events/annually/utils/gallerySlice';
+import meditationEventsTestimonialReducer from './slices/events/meditation/utils/eventTestimonial';
 
 export const makeStore = () => {
   return configureStore({
@@ -135,7 +136,7 @@ export const makeStore = () => {
 
       // Meditation
       meditationEvents: meditationEventsReducer,
-
+      meditationEventsTestimonial: meditationEventsTestimonialReducer,
       specialGalleryEvent: specialGalleryReducer,
       specialWhyJoin: specialWhyJoinReducer,
       specialCompetitionEvent: specialCompetitonReducer,
