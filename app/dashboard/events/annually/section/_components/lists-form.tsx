@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -19,6 +19,32 @@ import design1 from '../utils/design 1.png';
 import design2 from '../utils/design 2.png';
 import design3 from '../utils/design 3.png';
 import design4 from '../utils/design4.png';
+import design5 from '../utils/design5.jpg';
+import design6 from '../utils/design6.jpg';
+import design7 from '../utils/design7.jpg';
+import design8 from '../utils/design8.jpg';
+import design9 from '../utils/design9.jpg';
+import design10 from '../utils/design10.jpg';
+import design11 from '../utils/design11.jpg';
+import design12 from '../utils/design12.jpg';
+import design13 from '../utils/design13.jpg';
+import design14 from '../utils/design14.jpg';
+import design15 from '../utils/design15.jpg';
+import design16 from '../utils/design16.jpg';
+import design17 from '../utils/design17.jpg';
+import design18 from '../utils/design18.jpg';
+import design19 from '../utils/design19.jpg';
+import design20 from '../utils/design20.jpg';
+import design21 from '../utils/design21.jpg';
+import design22 from '../utils/design22.jpg';
+import heading1 from '../utils/heading1.jpg';
+import heading2 from '../utils/heading2.jpg';
+import heading3 from '../utils/heading3.jpg';
+import faq1 from '../utils/faq1.jpg';
+import faq2 from '../utils/faq2.jpg';
+import donation from '../utils/donation.jpg';
+import overview from '../utils/overview.png';
+
 import { toast } from 'sonner';
 import { Switch } from '@/components/ui/switch';
 import { IMonthlyConfig } from '@/redux/slices/events/monthly/monthlyConfigSlice';
@@ -47,14 +73,63 @@ const designOptions: DesignOption[] = [
   { id: 'design1', src: design1 },
   { id: 'design2', src: design2 },
   { id: 'design3', src: design3 },
-  { id: 'design4', src: design4 }
+  { id: 'design4', src: design4 },
+  { id: 'design5', src: design5 },
+  { id: 'design6', src: design6 },
+  { id: 'design7', src: design7 },
+  { id: 'design8', src: design8 },
+  { id: 'design9', src: design9 },
+  { id: 'design10', src: design10 },
+  { id: 'design11', src: design11 },
+  { id: 'design12', src: design12 },
+  { id: 'design13', src: design13 },
+  { id: 'design14', src: design14 },
+  { id: 'design15', src: design15 },
+  { id: 'design16', src: design16 },
+  { id: 'design17', src: design17 },
+  { id: 'design18', src: design18 },
+  { id: 'design19', src: design19 },
+  { id: 'design20', src: design20 },
+  { id: 'design21', src: design21 },
+  { id: 'design22', src: design22 },
+  { id: 'heading1', src: heading1 },
+  { id: 'heading2', src: heading2 },
+  { id: 'heading3', src: heading3 },
+  { id: 'faq1', src: faq1 },
+  { id: 'faq2', src: faq2 },
+  { id: 'donation', src: donation },
+  { id: 'overview', src: overview }
 ];
 
 const defaultDesignState = {
   design1: true,
   design2: false,
   design3: false,
-  design4: false
+  design4: false,
+  design5: false,
+  design6: false,
+  design7: false,
+  design9: false,
+  design10: false,
+  design11: false,
+  design12: false,
+  design13: false,
+  design14: false,
+  design15: false,
+  design16: false,
+  design17: false,
+  design18: false,
+  design19: false,
+  design20: false,
+  design21: false,
+  design22: false,
+  heading1: false,
+  heading2: false,
+  heading3: false,
+  faq1: false,
+  faq2: false,
+  donation: false,
+  overview: false
 };
 
 const ListForm = () => {
@@ -135,6 +210,23 @@ const ListForm = () => {
             : value
       })
     );
+  };
+
+  // const [selectedDesign, setSelectedDesign] = useState<string>('');
+  // const [previewImage, setPreviewImage] = useState<string>('');
+  // const [designState, setDesignState] = useState<any>({});
+  const containerRef = useRef<any>(null);
+
+  const scrollLeft = (): void => {
+    if (containerRef.current) {
+      containerRef.current.scrollLeft -= 300;
+    }
+  };
+
+  const scrollRight = (): void => {
+    if (containerRef.current) {
+      containerRef.current.scrollLeft += 300;
+    }
   };
 
   console.log('The cData value is:', cData);
@@ -236,44 +328,113 @@ const ListForm = () => {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div>
+            <div className="w-full">
               <h3 className="mb-4 text-lg font-medium">
                 Select a Design Template:
               </h3>
-              <RadioGroup
-                value={selectedDesign}
-                onValueChange={handleDesignSelect}
-                className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
-              >
-                {designOptions.map((design) => (
-                  <div key={design.id} className="flex flex-col items-center">
-                    <div
-                      className={`relative aspect-video w-full cursor-pointer overflow-hidden rounded-md border-2 ${
-                        designState[design.id]
-                          ? 'border-primary'
-                          : 'border-gray-200'
-                      }`}
-                      onClick={() => handleDesignSelect(design.id)}
-                    >
-                      <img
-                        src={design?.src?.src}
-                        alt={`Design ${design.id}`}
-                        className="h-full w-full object-cover"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setPreviewImage(design?.src?.src);
-                        }}
-                      />
-                    </div>
-                    <div className="my-5 flex items-center gap-2">
-                      <RadioGroupItem value={design.id} id={design.id} />
-                      <label htmlFor={design.id} className="cursor-pointer">
-                        Design {design.id.replace('design', '')}
-                      </label>
-                    </div>
-                  </div>
-                ))}
-              </RadioGroup>
+
+              <div className="relative">
+                {/* Left scroll button - centered vertically */}
+                <button
+                  className="absolute -left-4 top-1/3 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-100"
+                  onClick={scrollLeft}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+
+                {/* Scrollable container with hidden scrollbar */}
+                <div
+                  ref={containerRef}
+                  className="flex overflow-x-auto pb-4"
+                  style={{
+                    scrollBehavior: 'smooth',
+                    msOverflowStyle: 'none' /* IE and Edge */,
+                    scrollbarWidth: 'none' /* Firefox */
+                  }}
+                >
+                  {/* Hide scrollbar for Chrome, Safari and Opera */}
+                  <style jsx>{`
+                    div::-webkit-scrollbar {
+                      display: none;
+                    }
+                  `}</style>
+
+                  <RadioGroup
+                    value={selectedDesign}
+                    onValueChange={handleDesignSelect}
+                    className="flex gap-4 px-2"
+                  >
+                    {designOptions.map((design: any) => (
+                      <div
+                        key={design.id}
+                        className="flex w-64 shrink-0 flex-col items-center"
+                      >
+                        <div
+                          className={`relative aspect-video w-full cursor-pointer overflow-hidden rounded-md border-2 ${
+                            designState[design.id]
+                              ? 'border-primary'
+                              : 'border-gray-200'
+                          }`}
+                          onClick={() => handleDesignSelect(design.id)}
+                        >
+                          <img
+                            src={design?.src?.src}
+                            alt={`Design ${design.id}`}
+                            className="h-full w-full object-cover"
+                            onClick={(e: any) => {
+                              e.stopPropagation();
+                              setPreviewImage(design?.src?.src);
+                            }}
+                          />
+                        </div>
+                        <div className="my-5 flex items-center gap-2">
+                          <RadioGroupItem value={design.id} id={design.id} />
+                          <label htmlFor={design.id} className="cursor-pointer">
+                            {design.id.includes('design')
+                              ? `Design ${design.id.replace('design', '')}`
+                              : design.id.includes('heading')
+                              ? `Heading ${design.id.replace('heading', '')}`
+                              : design.id.charAt(0).toUpperCase() +
+                                design.id.slice(1)}
+                          </label>
+                        </div>
+                      </div>
+                    ))}
+                  </RadioGroup>
+                </div>
+
+                {/* Right scroll button - centered vertically */}
+                <button
+                  className="absolute -right-4 top-1/3 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-100"
+                  onClick={scrollRight}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
             </div>
 
             {showForm && (
