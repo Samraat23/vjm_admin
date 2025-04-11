@@ -185,7 +185,15 @@ const ListForm = () => {
     );
     setDesignState(updatedState);
     setShowForm(true);
+    dispatch(updateAnnuallySectionData({ ['designState']: updatedState }));
   };
+
+  React.useEffect(() => {
+    // If the Redux state is empty, initialize it with the local state
+    if (!(cData as IAnnuallySection)?.designState) {
+      dispatch(updateAnnuallySectionData({ designState: designState }));
+    }
+  }, [(cData as IAnnuallySection)?.designState, dispatch, designState]);
 
   const selectedDesign = Object.keys(designState).find(
     (key) => designState[key]
@@ -223,6 +231,16 @@ const ListForm = () => {
       containerRef.current.scrollLeft += 300;
     }
   };
+
+  React.useEffect(() => {
+    if (eventId) {
+      dispatch(
+        updateAnnuallySectionData({
+          eventId: eventId
+        })
+      );
+    }
+  }, [eventId]);
 
   const handleSubmit = () => {
     try {
@@ -547,6 +565,22 @@ const ListForm = () => {
               </Form>
             )}
           </CardContent>
+          <CardFooter className="flex justify-center px-0 pb-4">
+            <Button
+              type="submit"
+              onClick={() => handleSubmit()}
+              disabled={addEditLoading || !selectedDesign}
+            >
+              {addEditLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Submitting...
+                </>
+              ) : (
+                'Submit'
+              )}
+            </Button>
+          </CardFooter>
         </Card>
 
         <Dialog

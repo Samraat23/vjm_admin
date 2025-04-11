@@ -13,7 +13,6 @@ export type IAnnuallySection = BaseModel & {
     design2: boolean;
     design3: boolean;
     design4: boolean;
-
     design11: boolean;
     heading1: boolean;
   };
@@ -587,11 +586,11 @@ const initialState: AnnuallySectionState = {
 // Add or edit annually section thunk
 export const addEditAnnuallySection = createAsyncThunk<
   any,
-  { eventId: string | null; entityId?: string | null },
+  string | null,
   { state: RootState }
 >(
   'annually-section/addEdit',
-  async ({ eventId, entityId }, { dispatch, rejectWithValue, getState }) => {
+  async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
         annuallySections: {
@@ -603,28 +602,63 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (!data) {
         return rejectWithValue('Please Provide Details');
       }
-      const clonedData = cloneDeep(data) as IAnnuallySection;
-      clonedData.eventId = eventId ?? '';
 
-      // Process all nested AWS file fields
-      await processNestedAWSFields(clonedData);
+      // Create a deep clone of data to avoid mutating the original object
+      const clonedData = cloneDeep(data);
+
+      // Process AWS Fields for Image Uploads
+      if (clonedData.design1) {
+        clonedData.design1 = await processNestedAWSFields(clonedData.design1);
+      }
+      if (clonedData.design2) {
+        clonedData.design2 = await processNestedAWSFields(clonedData.design2);
+      }
+      if (clonedData.design2) {
+        clonedData.design2 = await processNestedAWSFields(clonedData.design2);
+      }
+      if (clonedData.design3) {
+        clonedData.design3 = await processNestedAWSFields(clonedData.design3);
+      }
+      if (clonedData.design11) {
+        clonedData.design11 = await processNestedAWSFields(clonedData.design11);
+      }
+
+      const formData = new FormData();
+      const reqData: any = {
+        eventId: clonedData.eventId,
+        designState: clonedData.designState
+          ? JSON.stringify(clonedData.designState)
+          : JSON.stringify({ design1: true, design2: false, design3: false }),
+        design1: clonedData.design1
+          ? JSON.stringify(clonedData.design1)
+          : JSON.stringify({}),
+        design2: clonedData.design2
+          ? JSON.stringify(clonedData.design2)
+          : JSON.stringify({}),
+        design3: clonedData.design3
+          ? JSON.stringify(clonedData.design3)
+          : JSON.stringify({}),
+        design11: clonedData.design11
+          ? JSON.stringify(clonedData.design11)
+          : JSON.stringify({})
+      };
+
+      Object.entries(reqData).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          formData.append(key, value as string | Blob);
+        }
+      });
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/annually-sections/create', {
+        response = await fetchApi('/annually-section/create', {
           method: 'POST',
-          body: JSON.stringify(clonedData),
-          headers: {
-            'Content-Type': 'application/json'
-          }
+          body: formData
         });
       } else {
-        response = await fetchApi(`/annually-sections/update/${entityId}`, {
+        response = await fetchApi(`/annually-section/update/${entityId}`, {
           method: 'PUT',
-          body: JSON.stringify(clonedData),
-          headers: {
-            'Content-Type': 'application/json'
-          }
+          body: formData
         });
       }
 
@@ -668,7 +702,7 @@ export const fetchAnnuallySectionList = createAsyncThunk<
       dispatch(fetchAnnuallySectionListStart());
 
       const response = await fetchApi(
-        `/annually-sections/all/${eventId}?page=${page || 1}&limit=${
+        `/annually-section/all/${eventId}?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''
@@ -715,7 +749,7 @@ export const fetchSingleAnnuallySection = createAsyncThunk<
         return rejectWithValue('Entity ID is required');
       }
 
-      const response = await fetchApi(`/annually-sections/get/${entityId}`, {
+      const response = await fetchApi(`/annually-section/get/${entityId}`, {
         method: 'GET'
       });
 
