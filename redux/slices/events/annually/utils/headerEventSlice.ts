@@ -71,6 +71,7 @@ export const addEditHeaderEventList = createAsyncThunk<
         parent: data.parent,
         sectionId: data.sectionId,
         parentId: data.parentId,
+        buttonTextColor: data.buttonTextColor,
         eventId: data.eventId,
         active: data.active,
         Link: data.Link,
