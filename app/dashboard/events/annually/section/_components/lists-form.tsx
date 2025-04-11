@@ -67,6 +67,18 @@ import Design3 from './others/Design3';
 import Design6 from './others/Design6';
 import Design7 from './others/Design7';
 import Design9 from './others/Design9';
+import Design15 from './others/Design15';
+import Design16 from './others/Design16';
+import Design17 from './others/Design17';
+import Design18 from './others/Design18';
+import Design19 from './others/Design19';
+import Design20 from './others/Design20';
+import Design21 from './others/Design21';
+import Design22 from './others/Design22';
+// import Design22 from './others/Design22';
+import Heading1 from './others/Heading/Heading1';
+import Heading2 from './others/Heading/Heading2';
+import Heading3 from './others/Heading/Heading3';
 
 type DesignOption = {
   id: string;
@@ -836,8 +848,6 @@ const ListForm = () => {
                     <Design6
                       cData={cData}
                       handleInputChange={handleInputChange}
-                      items={items}
-                      setItems={setItems}
                     />
                   )}
 
@@ -854,8 +864,82 @@ const ListForm = () => {
                     <Design9
                       cData={cData}
                       handleInputChange={handleInputChange}
+                    />
+                  )}
+
+                  {designState?.design15 && (
+                    <Design15
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+
+                  {designState?.design16 && (
+                    <Design16
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+
+                  {designState?.design17 && (
+                    <Design17
+                      cData={cData}
+                      handleInputChange={handleInputChange}
                       items={items}
                       setItems={setItems}
+                    />
+                  )}
+                  {designState?.design18 && (
+                    <Design18
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design19 && (
+                    <Design19
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                      items={items}
+                      setItems={setItems}
+                    />
+                  )}
+                  {designState?.design20 && (
+                    <Design20
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design21 && (
+                    <Design21
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design22 && (
+                    <Design22
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+
+                  {designState?.heading1 && (
+                    <Heading1
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+
+                  {designState?.heading2 && (
+                    <Heading2
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+
+                  {designState?.heading3 && (
+                    <Heading3
+                      cData={cData}
+                      handleInputChange={handleInputChange}
                     />
                   )}
 
