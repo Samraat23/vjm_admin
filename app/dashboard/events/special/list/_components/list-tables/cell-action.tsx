@@ -99,7 +99,13 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           >
             <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Why Join
           </DropdownMenuItem>
-
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(`/dashboard/events/special/faq?eventId=${data._id}`)
+            }
+          >
+            <FileQuestion className="mr-2 h-4 w-4" /> FAQ's
+          </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() =>
               router.push(

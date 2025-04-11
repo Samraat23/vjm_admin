@@ -51,7 +51,7 @@ export default function EventListPage({
   } = useAppSelector((state) => state.specialEvents);
 
   useEffect(() => {
-    dispatch(fetchAboutEventList({ page, pageSize }));
+    dispatch(fetchAboutEventList({ page, pageSize, eventId }));
     dispatch(setAboutEventListData(null));
     dispatch(fetchSingleSpecialEventList(eventId));
   }, [page, pageSize]);

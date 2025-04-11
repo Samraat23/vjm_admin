@@ -225,6 +225,14 @@ export default function ListForm() {
                               value={(cData as IHeaderEvent)?.sequence || ''}
                               onChange={handleInputChange}
                             />
+                            <CustomTextField
+                              name="sectionId"
+                              label="section Id"
+                              placeholder="Enter the CSS Id"
+                              value={(cData as IHeaderEvent)?.sectionId || ''}
+                              type="text"
+                              onChange={handleInputChange}
+                            />
                             <div className="space-y-1 ">
                               <Label htmlFor="parent" className="space-x-3">
                                 Parent Status

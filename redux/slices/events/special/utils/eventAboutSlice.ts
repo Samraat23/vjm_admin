@@ -107,7 +107,7 @@ export const addEditEventAboutList = createAsyncThunk<
       }
       if (response?.success) {
         dispatch(addEditAboutEventListSuccess());
-        dispatch(fetchAboutEventList());
+        dispatch(fetchAboutEventList({ eventId: data.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -129,6 +129,7 @@ export const fetchAboutEventList = createAsyncThunk<
     pageSize?: number;
     keyword?: string;
     field?: string;
+    eventId?: string;
     active?: string;
     exportData?: boolean;
   } | void,
@@ -137,17 +138,17 @@ export const fetchAboutEventList = createAsyncThunk<
   'special-event/fetchAboutEventList',
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
-      const { page, pageSize, keyword, field, active, exportData } =
+      const { page, pageSize, keyword, field, active, exportData, eventId } =
         input || {};
 
       dispatch(fetchAboutEventListStart());
 
       const response = await fetchApi(
-        `/about-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/about-events/all/${eventId}?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {

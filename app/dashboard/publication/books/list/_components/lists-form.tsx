@@ -270,6 +270,18 @@ export default function ListForm() {
     }
   }, [bData]);
 
+  const handleToggle = async (checked: boolean) => {
+    const updatedData = { our_status: checked };
+    try {
+      dispatch(updateBookListData(updatedData));
+      const result = await dispatch(addEditBookList()).unwrap();
+      toast.success('Status Updated Successfully!');
+    } catch (error: any) {
+      console.error('Error updating active status:', error);
+      toast.error('Failed to Update Status');
+    }
+  };
+
   return (
     <PageContainer scrollable>
       <Card className="mx-auto mb-16 w-full">
@@ -595,6 +607,24 @@ export default function ListForm() {
                                   }
                                   onChange={handleInputChange}
                                 />
+                                <div className="flex items-center gap-3">
+                                  <p>Our Status</p>
+                                  <Switch
+                                    // checked={}
+                                    name="our_status"
+                                    checked={(bData as IBook)?.our_status}
+                                    onCheckedChange={(checked: any) =>
+                                      handleInputChange({
+                                        target: {
+                                          type: 'checkbox',
+                                          name: 'our_status',
+                                          checked
+                                        }
+                                      })
+                                    }
+                                    aria-label="Toggle Active Status"
+                                  />
+                                </div>
                               </div>
                             </div>
                           )}

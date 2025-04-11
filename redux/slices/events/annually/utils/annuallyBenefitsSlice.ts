@@ -116,17 +116,19 @@ export const fetchBenefitsSliderList = createAsyncThunk<
     keyword?: string;
     field?: string;
     active?: boolean;
+    eventId?: string;
     exportData?: boolean;
   } | void,
   { state: RootState }
 >('benefits-slider/fetchList', async (input, { dispatch, rejectWithValue }) => {
   try {
-    const { page, pageSize, keyword, field, active, exportData } = input || {};
+    const { page, pageSize, keyword, field, active, exportData, eventId } =
+      input || {};
 
     dispatch(fetchBenefitsSliderListStart());
 
     const response = await fetchApi(
-      `/benefits-slider-annually/all?page=${page || 1}&limit=${
+      `/benefits-slider-annually/all/${eventId}?page=${page || 1}&limit=${
         pageSize || 5
       }&field=${field || ''}&text=${keyword || ''}&active=${
         active || ''
