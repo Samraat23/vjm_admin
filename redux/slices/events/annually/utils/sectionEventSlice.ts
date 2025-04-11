@@ -13,6 +13,7 @@ export type IAnnuallySection = BaseModel & {
     design2: boolean;
     design3: boolean;
     design4: boolean;
+    heading1: boolean;
   };
   design1?: {
     backgroundSection?: {
@@ -23,8 +24,6 @@ export type IAnnuallySection = BaseModel & {
     };
     headerSection?: {
       active?: boolean;
-      leftImage?: File | string;
-      rightImage?: File | string;
       title: {
         en: string;
         hi: string;
@@ -106,6 +105,71 @@ export type IAnnuallySection = BaseModel & {
     }>;
   };
   design4?: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    featuredImageSection?: {
+      featuredImage?: File | string;
+      imageAlignment?: 'left' | 'right';
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design5?: {
+    backgroundSection?: {
+      sequence: number;
+      scrollCSSId: string;
+      title?: string;
+    };
+    featuredVideoSection?: {
+      featuredVideo?: string;
+    };
+  };
+  design6?: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    featuredImageSection?: {
+      featuredImage?: File | string;
+      imageAlignment?: 'left' | 'right';
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design6?: {
+    sectiontype?: {
+      name?: 'full' | 'container';
+    };
     backgroundSection?: {
       type: 'color';
       value: File | string;
@@ -332,6 +396,68 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+  heading1?: {
+    backgroundSection?: {
+      name: string;
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headerSection: {
+      leftImage?: File | string;
+      rightImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  heading2?: {
+    backgroundSection?: {
+      name: string;
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headerSection: {
+      leftImage?: File | string;
+      rightImage?: File | string;
+      bottomImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  heading3?: {
+    backgroundSection?: {
+      name: string;
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headerSection: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
 };
 
 interface AnnuallySectionState {
@@ -360,25 +486,24 @@ const initialState: AnnuallySectionState = {
 // Add or edit annually section thunk
 export const addEditAnnuallySection = createAsyncThunk<
   any,
-  string | null,
+  { eventId: string | null; entityId?: string | null },
   { state: RootState }
 >(
   'annually-section/addEdit',
-  async (entityId, { dispatch, rejectWithValue, getState }) => {
+  async ({ eventId, entityId }, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
         annuallySections: {
           singleAnnuallySection: { data }
         }
       } = getState();
-
       dispatch(addEditAnnuallySectionStart());
 
       if (!data) {
         return rejectWithValue('Please Provide Details');
       }
-
       const clonedData = cloneDeep(data) as IAnnuallySection;
+      clonedData.eventId = eventId ?? '';
 
       // Process all nested AWS file fields
       await processNestedAWSFields(clonedData);
@@ -520,7 +645,6 @@ const annuallySectionSlice = createSlice({
       state.singleAnnuallySection.data = action.payload as IAnnuallySection;
     },
     updateAnnuallySectionData(state, action) {
-      console.log('action data is .............', action);
       const oldData = state.singleAnnuallySection.data;
       const keyFirst = Object.keys(action.payload)[0];
 

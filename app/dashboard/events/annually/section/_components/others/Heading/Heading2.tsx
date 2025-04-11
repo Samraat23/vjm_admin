@@ -1,0 +1,288 @@
+'use client';
+import React, { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import CustomTextField from '@/utils/CustomTextField';
+import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
+import { Switch } from '@/components/ui/switch';
+import { FormItem, FormLabel } from '@/components/ui/form';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import CustomTextEditor from '@/utils/CustomTextEditor';
+import { FileUploader, FileViewCard } from '@/components/file-uploader';
+import CustomDropdown from '@/utils/CustomDropdown';
+
+export default function Heading2({
+  cData,
+  handleInputChange
+}: {
+  cData: any;
+  handleInputChange: any;
+}) {
+  const [heading2LeftImage, setHeading2LeftImage] = useState<File | null>(null);
+  const [heading2RightImage, setHeading2RightImage] = useState<File | null>(
+    null
+  );
+  const [heading2BottomImage, setHeading2BottomImage] = useState<File | null>(
+    null
+  );
+
+  return (
+    <>
+      {/* Background Section */}
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>BACKGROUND SECTION</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            <CustomTextField
+              name="heading2.backgroundSection.name"
+              label="Name"
+              value={
+                (cData as IAnnuallySection)?.heading2?.backgroundSection?.name
+              }
+              type="text"
+              onChange={handleInputChange}
+            />
+
+            <CustomTextField
+              name="heading2.backgroundSection.value"
+              label="Background Color"
+              type="color"
+              value={
+                (cData as IAnnuallySection)?.heading2?.backgroundSection
+                  ?.value || ''
+              }
+              onChange={handleInputChange}
+            />
+
+            <CustomTextField
+              name="heading2.backgroundSection.sequence"
+              label="Sequence"
+              type="number"
+              value={
+                (cData as IAnnuallySection)?.heading2?.backgroundSection
+                  ?.sequence || ''
+              }
+              onChange={handleInputChange}
+            />
+
+            <CustomTextField
+              name="heading2.backgroundSection.scrollCSSId"
+              label="Scroll CSS ID"
+              value={
+                (cData as IAnnuallySection)?.heading2?.backgroundSection
+                  ?.scrollCSSId
+              }
+              type="text"
+              onChange={handleInputChange}
+            />
+          </form>
+        </CardContent>
+      </Card>
+
+      {/* Heading Section */}
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>HEADING SECTION 2</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            <FormItem className="space-y-3">
+              <FormLabel>Left Image</FormLabel>
+              <FileUploader
+                value={heading2LeftImage ? [heading2LeftImage] : []}
+                onValueChange={(newFiles: any) => {
+                  setHeading2LeftImage(newFiles[0] || null);
+                  handleInputChange({
+                    target: {
+                      name: 'heading2.headerSection.leftImage',
+                      type: 'file',
+                      files: newFiles
+                    }
+                  });
+                }}
+                accept={{ 'image/*': [] }}
+                maxSize={1024 * 1024 * 2}
+              />
+              <>
+                {typeof (cData as IAnnuallySection)?.heading2?.headerSection
+                  ?.leftImage === 'string' && (
+                  <>
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={
+                          (cData as IAnnuallySection)?.heading2?.headerSection
+                            ?.leftImage
+                        }
+                      />
+                    </div>
+                  </>
+                )}
+              </>
+              <FormLabel className="pt-4">Right Image</FormLabel>
+              <FileUploader
+                value={heading2RightImage ? [heading2RightImage] : []}
+                onValueChange={(newFiles: any) => {
+                  setHeading2RightImage(newFiles[0] || null);
+                  handleInputChange({
+                    target: {
+                      name: 'heading2.headerSection.rightImage',
+                      type: 'file',
+                      files: newFiles
+                    }
+                  });
+                }}
+                accept={{ 'image/*': [] }}
+                maxSize={1024 * 1024 * 2}
+              />
+              <>
+                {typeof (cData as IAnnuallySection)?.heading2?.headerSection
+                  ?.rightImage === 'string' && (
+                  <>
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={
+                          (cData as IAnnuallySection)?.heading2?.headerSection
+                            ?.rightImage
+                        }
+                      />
+                    </div>
+                  </>
+                )}
+              </>
+              <FormLabel className="pt-4">Bottom Image</FormLabel>
+              <FileUploader
+                value={heading2BottomImage ? [heading2BottomImage] : []}
+                onValueChange={(newFiles: any) => {
+                  setHeading2BottomImage(newFiles[0] || null);
+                  handleInputChange({
+                    target: {
+                      name: 'heading2.headerSection.bottomImage',
+                      type: 'file',
+                      files: newFiles
+                    }
+                  });
+                }}
+                accept={{ 'image/*': [] }}
+                maxSize={1024 * 1024 * 2}
+              />
+              <>
+                {typeof (cData as IAnnuallySection)?.heading2?.headerSection
+                  ?.bottomImage === 'string' && (
+                  <>
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={
+                          (cData as IAnnuallySection)?.heading2?.headerSection
+                            ?.bottomImage
+                        }
+                      />
+                    </div>
+                  </>
+                )}
+              </>
+            </FormItem>
+            <div className="mt-8 border-t pt-6">
+              <Tabs defaultValue="english" className="w-full">
+                <TabsList className="flex h-10 w-full rounded-md bg-gray-100 p-1">
+                  <TabsTrigger
+                    value="english"
+                    className="w-full rounded-sm data-[state=active]:bg-white data-[state=active]:shadow-sm"
+                  >
+                    English
+                  </TabsTrigger>
+                  <TabsTrigger
+                    value="hindi"
+                    className="w-full rounded-sm data-[state=active]:bg-white data-[state=active]:shadow-sm"
+                  >
+                    Hindi
+                  </TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="english" className="mt-6">
+                  <div className="space-y-4">
+                    <CustomTextEditor
+                      name="heading2.headerSection.title.en"
+                      label="Title English"
+                      value={
+                        (cData as IAnnuallySection)?.heading2?.headerSection
+                          ?.title?.en || ''
+                      }
+                      onChange={(value: any) =>
+                        handleInputChange({
+                          target: {
+                            name: 'heading2.headerSection.title.en',
+                            value: value,
+                            type: 'text'
+                          }
+                        })
+                      }
+                    />
+                    <CustomTextEditor
+                      name="heading2.headerSection.shortDescription.en"
+                      label="Short Description English"
+                      placeholder="Enter short description english"
+                      value={
+                        (cData as IAnnuallySection)?.heading2?.headerSection
+                          ?.shortDescription?.en || ''
+                      }
+                      onChange={(value: any) =>
+                        handleInputChange({
+                          target: {
+                            name: 'heading2.headerSection.shortDescription.en',
+                            value: value,
+                            type: 'text'
+                          }
+                        })
+                      }
+                    />
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="hindi" className="mt-6">
+                  <div className="space-y-4">
+                    <CustomTextEditor
+                      name="heading2.headerSection.title.hi"
+                      label="Title Hindi"
+                      value={
+                        (cData as IAnnuallySection)?.heading2?.headerSection
+                          ?.title?.hi || ''
+                      }
+                      onChange={(value) =>
+                        handleInputChange({
+                          target: {
+                            name: 'heading2.headerSection.title.hi',
+                            value: value,
+                            type: 'text'
+                          }
+                        })
+                      }
+                    />
+                    <CustomTextEditor
+                      name="heading2.headerSection.shortDescription.hi"
+                      label="Short Description Hindi"
+                      placeholder="Enter Short description hindi"
+                      value={
+                        (cData as IAnnuallySection)?.heading2?.headerSection
+                          ?.shortDescription?.hi || ''
+                      }
+                      onChange={(value: any) =>
+                        handleInputChange({
+                          target: {
+                            name: 'heading2.headerSection.shortDescription.hi',
+                            value: value,
+                            type: 'text'
+                          }
+                        })
+                      }
+                    />
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+    </>
+  );
+}
