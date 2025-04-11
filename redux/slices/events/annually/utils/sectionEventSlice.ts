@@ -13,6 +13,7 @@ export type IAnnuallySection = BaseModel & {
     design2: boolean;
     design3: boolean;
     design4: boolean;
+    heading1: boolean;
   };
   design1?: {
     backgroundSection?: {
@@ -127,6 +128,68 @@ export type IAnnuallySection = BaseModel & {
       buttonLabel?: {
         en?: string;
         hi?: string;
+      };
+    };
+  };
+  heading1?: {
+    backgroundSection?: {
+      name: string;
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headerSection: {
+      leftImage?: File | string;
+      rightImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  heading2?: {
+    backgroundSection?: {
+      name: string;
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headerSection: {
+      leftImage?: File | string;
+      rightImage?: File | string;
+      bottomImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  heading3?: {
+    backgroundSection?: {
+      name: string;
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headerSection: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
       };
     };
   };
