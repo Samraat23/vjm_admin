@@ -41,6 +41,10 @@ export type IAnnuallyConfig = BaseModel & {
       hi?: string;
     };
   };
+  mainVideoSection?: {
+    videoLink?: string;
+    active?: boolean;
+  };
 };
 
 const initialState = {
@@ -94,6 +98,12 @@ export const addEditAnnuallyEventConfig = createAsyncThunk<
         );
       }
 
+      if (clonedData.mainVideoSection) {
+        clonedData.mainVideoSection = {
+          ...clonedData.mainVideoSection,
+          active: true
+        };
+      }
       const formData = new FormData();
       const reqData: any = {
         faqSection: clonedData.faqSection
@@ -104,6 +114,9 @@ export const addEditAnnuallyEventConfig = createAsyncThunk<
           : JSON.stringify({ active: false }),
         benefitsSection: clonedData.benefitsSection
           ? JSON.stringify(clonedData.benefitsSection)
+          : JSON.stringify({ active: false }),
+        mainVideoSection: clonedData.mainVideoSection
+          ? JSON.stringify(clonedData.mainVideoSection)
           : JSON.stringify({ active: false })
       };
 

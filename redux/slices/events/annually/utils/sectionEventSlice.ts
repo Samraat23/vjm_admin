@@ -54,6 +54,7 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+
   design2?: {
     backgroundSection?: {
       sequence: number;
@@ -119,6 +120,34 @@ export type IAnnuallySection = BaseModel & {
     detailSection?: {
       title: { en?: string; hi?: string };
       description: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design15?: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      backgroundImage: string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    featuredImageSection?: {
+      featuredImage?: File | string;
+      imageAlignment?: 'left' | 'right';
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      detailAlignment?: 'left' | 'right';
       buttonActive: boolean;
       buttonLink: string;
       buttonAlignment?: 'left' | 'right' | 'center';

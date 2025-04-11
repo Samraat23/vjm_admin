@@ -95,6 +95,7 @@ export default function ListForm() {
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
+    console.log('lajcndkajn', name, value);
     dispatch(
       updateHeaderEventListData({
         [name]:
