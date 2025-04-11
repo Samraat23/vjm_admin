@@ -139,14 +139,187 @@ export type IAnnuallySection = BaseModel & {
       sequence: number;
       scrollCSSId: string;
     };
+    headerSection?: {
+      active?: boolean;
+      leftImage?: File | string;
+      rightImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+    detailSection?: {
+      type: 'color';
+      value: File | string;
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      detailAlignment?: 'left' | 'right';
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design16: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
     featuredImageSection?: {
       featuredImage?: File | string;
       imageAlignment?: 'left' | 'right';
     };
     detailSection?: {
       title: { en?: string; hi?: string };
+      backgrounImage: string;
       description: { en?: string; hi?: string };
       detailAlignment?: 'left' | 'right';
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design17: {
+    cardSection?: {
+      title: { en?: string; hi?: string };
+      backgrounImage: string;
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design18: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headingSection?: {
+      topImage?: File | string;
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+    };
+    featuredImageSection?: {
+      featuredImage?: File | string;
+      title: { en?: string; hi?: string };
+      imageAlignment?: 'left' | 'right';
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design19: {
+    cardSection?: {
+      backgrounImage: string;
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design20: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      name: { en?: string; hi?: string };
+      sequence: number;
+      scrollCSSId: string;
+    };
+    headingSection?: {
+      belowImage?: File | string;
+      title: { en?: string; hi?: string };
+    };
+    detailSection?: {
+      featuredImage?: File | string;
+      title: { en?: string; hi?: string };
+      imageAlignment?: 'left' | 'right';
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design21: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      name: { en?: string; hi?: string };
+      sequence: number;
+      scrollCSSId: string;
+    };
+    detailSection?: {
+      name: { en?: string; hi?: string };
+      email: { en?: string; hi?: string };
+      phoneNumber: { en?: string; hi?: string };
+      title: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design22: {
+    backgroundSection?: {
+      type: 'color';
+      value: File | string;
+      name: { en?: string; hi?: string };
+      sequence: number;
+      scrollCSSId: string;
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      galleryImage?: File | string;
       buttonActive: boolean;
       buttonLink: string;
       buttonAlignment?: 'left' | 'right' | 'center';
