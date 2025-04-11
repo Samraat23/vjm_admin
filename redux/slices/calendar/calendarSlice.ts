@@ -84,7 +84,7 @@ export const addEditEventCalendarList = createAsyncThunk<
           body: formData
         });
       } else {
-        response = await fetchApi(`/calender-events/update/${entityId}`, {
+        response = await fetchApi(`/calendar-events/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -127,7 +127,7 @@ export const fetchEventCalendarList = createAsyncThunk<
       dispatch(fetchEventCalendarListStart());
 
       const response = await fetchApi(
-        `/calender-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
+        `/calendar-events/all?page=${page || 1}&limit=${pageSize || 5}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -167,9 +167,10 @@ export const fetchSingleEventCalendarList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleEventCalendarListStart());
-      const response = await fetchApi(`/calender-events/get/${entityId}`, {
+      const response = await fetchApi(`/calendar-events/get/${entityId}`, {
         method: 'GET'
       });
+      console.log('api called', response);
       if (response?.success) {
         dispatch(fetchSingleEventCalendarListSuccess(response.calenderData));
         return response;
