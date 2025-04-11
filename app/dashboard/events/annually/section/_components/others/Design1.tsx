@@ -1,24 +1,31 @@
-import React from 'react';
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle
-} from '@/components/ui/card';
+'use client';
+import React, { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
 import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { Switch } from '@/components/ui/switch';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Dialog, DialogContent, DialogClose } from '@/components/ui/dialog';
-import { Form, FormField, FormItem, FormLabel } from '@/components/ui/form';
-import { Loader2, Plus, Trash2, X } from 'lucide-react';
-import { useForm } from 'react-hook-form';
+import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
-export default function Design1({ cData }) {
+
+export default function Design1({
+  cData,
+  handleInputChange,
+  setDesign2DetailSectionBtImage
+}: {
+  cData: any;
+  handleInputChange: any;
+  setDesign2DetailSectionBtImage: (image: any) => void;
+}) {
+  const [design1LeftImage, setDesign1LeftImage] = useState<File | null>(null);
+  const [design1RightImage, setDesign1RightImage] = useState<File | null>(null);
+  const [design1FeaturedImage, setDesign1FeaturedImage] = useState<File | null>(
+    null
+  );
+  const [design1DetailSectionBtImage, setDesign1DetailSectionBtImage] =
+    useState<File | null>(null);
   return (
     <>
       {/* Background Section */}
