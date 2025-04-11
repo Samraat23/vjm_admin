@@ -318,6 +318,7 @@ const annuallySectionSlice = createSlice({
       state.singleAnnuallySection.data = action.payload as IAnnuallySection;
     },
     updateAnnuallySectionData(state, action) {
+      console.log('action data is .............', action);
       const oldData = state.singleAnnuallySection.data;
       const keyFirst = Object.keys(action.payload)[0];
 
