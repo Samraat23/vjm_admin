@@ -327,7 +327,7 @@ const ListForm = () => {
               SECTION PAGE
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="mx-auto max-w-5xl">
             <div className="w-full">
               <h3 className="mb-4 text-lg font-medium">
                 Select a Design Template:
