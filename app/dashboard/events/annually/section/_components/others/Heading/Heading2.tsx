@@ -34,6 +34,33 @@ export default function Heading2({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
+            <CustomDropdown
+              label="Section Type"
+              name="heading2.backgroundSection.sectiontype.name"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.heading2?.backgroundSection
+                  ?.sectiontype?.name
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.heading2?.backgroundSection
+                  ?.sectiontype?.name || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'heading2.backgroundSection.sectiontype.name',
+                    value: value.value
+                  }
+                })
+              }
+            />
+
             <CustomTextField
               name="heading2.backgroundSection.name"
               label="Name"

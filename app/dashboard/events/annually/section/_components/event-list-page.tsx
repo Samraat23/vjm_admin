@@ -17,7 +17,15 @@ import {
   IEventFaq,
   setEventFaqListData
 } from '@/redux/slices/events/annually/utils/annuallyFaqSlice';
-import { fetchSingleAnnuallyEventList } from '@/redux/slices/events/annually/utils/annuallyEventSlice';
+import {
+  fetchSingleAnnuallyEventList,
+  IAnnuallyEvent
+} from '@/redux/slices/events/annually/utils/annuallyEventSlice';
+import {
+  fetchAnnuallySectionList,
+  IAnnuallySection,
+  setAnnuallySectionData
+} from '@/redux/slices/events/annually/utils/sectionEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -37,25 +45,25 @@ export default function EventListPage({
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
 
   const {
-    eventFaqList: {
-      loading: EventUpcomingLoading,
-      data: eventFaqData = [],
+    annuallySectionList: {
+      loading: sectionLoading,
+      data: sectionListData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.eventFaq);
+  } = useAppSelector((state) => state.annuallySections);
 
   const {
     singleAnnuallyEventState: { data }
   } = useAppSelector((state) => state.annuallyEvents);
 
   useEffect(() => {
-    dispatch(fetchEventFaqList({ page, pageSize }));
-    dispatch(setEventFaqListData(null));
+    dispatch(fetchAnnuallySectionList({ page, pageSize, eventId }));
+    dispatch(setAnnuallySectionData(null));
     dispatch(fetchSingleAnnuallyEventList(eventId));
-  }, [page, pageSize]);
+  }, [page, pageSize, eventId]);
 
   // You can safely assume `eData` is populated now
-  const eventFaqList: IEventFaq[] = eventFaqData;
+  const eventSectionList: IAnnuallySection[] = sectionListData;
 
   if (empPermissions?.permission?.view === false) {
     return (
@@ -73,7 +81,7 @@ export default function EventListPage({
         <div className="space-y-4">
           <div className="flex items-start justify-between">
             <Heading
-              title={`${data?.name} FAQ (${totalCount})`}
+              title={`${data?.name} Section List (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">
@@ -92,7 +100,7 @@ export default function EventListPage({
           <Separator />
           <EventListTable
             //assume data pass
-            data={eventFaqList}
+            data={eventSectionList}
             totalData={totalCount}
             eventId={eventId}
           />

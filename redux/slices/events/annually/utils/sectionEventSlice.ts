@@ -8,6 +8,9 @@ import { cloneDeep } from 'lodash';
 
 export type IAnnuallySection = BaseModel & {
   eventId?: string;
+  name?: string;
+  sequence?: string;
+  scrollCSSId?: string;
   designState?: {
     design1: boolean;
     design2: boolean;
@@ -478,6 +481,9 @@ export type IAnnuallySection = BaseModel & {
   };
   heading1?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       name: string;
       type: 'color';
       value: File | string;
@@ -499,6 +505,9 @@ export type IAnnuallySection = BaseModel & {
   };
   heading2?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       name: string;
       type: 'color';
       value: File | string;
@@ -521,6 +530,9 @@ export type IAnnuallySection = BaseModel & {
   };
   heading3?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       name: string;
       type: 'color';
       value: File | string;
@@ -540,6 +552,31 @@ export type IAnnuallySection = BaseModel & {
   };
   faq1?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
+      name: string;
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    faqSection?: Array<{
+      faqQuestion: {
+        en: string;
+        hi: string;
+      };
+      faqAnswer: {
+        en: string;
+        hi: string;
+      };
+    }>;
+  };
+  faq2?: {
+    backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       name: string;
       type: 'color';
       value: File | string;
@@ -629,6 +666,9 @@ export const addEditAnnuallySection = createAsyncThunk<
       const formData = new FormData();
       const reqData: any = {
         eventId: clonedData.eventId,
+        name: clonedData.name,
+        sequence: clonedData.sequence,
+        scrollCSSId: clonedData.scrollCSSId,
         designState: clonedData.designState
           ? JSON.stringify(clonedData.designState)
           : JSON.stringify({ design1: true, design2: false, design3: false }),
