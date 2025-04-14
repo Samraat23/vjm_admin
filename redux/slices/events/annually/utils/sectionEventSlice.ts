@@ -19,6 +19,10 @@ export type IAnnuallySection = BaseModel & {
     design4: boolean;
     design11: boolean;
     heading1: boolean;
+    heading2: boolean;
+    heading3: boolean;
+    faq1: boolean;
+    faq2: boolean;
   };
   design1?: {
     backgroundSection?: {
@@ -468,11 +472,8 @@ export type IAnnuallySection = BaseModel & {
       sectiontype?: {
         name?: 'full' | 'container';
       };
-      name: string;
       type: 'color';
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
     headerSection: {
       leftImage?: File | string;
@@ -492,11 +493,8 @@ export type IAnnuallySection = BaseModel & {
       sectiontype?: {
         name?: 'full' | 'container';
       };
-      name: string;
       type: 'color';
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
     headerSection: {
       leftImage?: File | string;
@@ -517,18 +515,11 @@ export type IAnnuallySection = BaseModel & {
       sectiontype?: {
         name?: 'full' | 'container';
       };
-      name: string;
       type: 'color';
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
     headerSection: {
       title: {
-        en: string;
-        hi: string;
-      };
-      shortDescription: {
         en: string;
         hi: string;
       };
@@ -539,44 +530,30 @@ export type IAnnuallySection = BaseModel & {
       sectiontype?: {
         name?: 'full' | 'container';
       };
-      name: string;
       type: 'color';
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
-    faqSection?: Array<{
-      faqQuestion: {
+    faqTitle: {
+      title: {
         en: string;
         hi: string;
       };
-      faqAnswer: {
-        en: string;
-        hi: string;
-      };
-    }>;
+    };
   };
   faq2?: {
     backgroundSection?: {
       sectiontype?: {
         name?: 'full' | 'container';
       };
-      name: string;
       type: 'color';
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
-    faqSection?: Array<{
-      faqQuestion: {
+    faqTitle: {
+      title: {
         en: string;
         hi: string;
       };
-      faqAnswer: {
-        en: string;
-        hi: string;
-      };
-    }>;
+    };
   };
 };
 
