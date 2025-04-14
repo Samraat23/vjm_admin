@@ -81,9 +81,10 @@ import Design22 from './others/Design22';
 import Heading1 from './others/Heading/Heading1';
 import Heading2 from './others/Heading/Heading2';
 import Heading3 from './others/Heading/Heading3';
-import Faq1 from './others/Faq/faq1';
+import Faq1 from './others/Faq/Faq1';
 import Design11 from './others/Design11';
 import Design12 from './others/Design12';
+import Faq2 from './others/Faq/Faq2';
 
 import { useRouter, useSearchParams } from 'next/navigation';
 
@@ -569,12 +570,11 @@ const ListForm = () => {
                     />
                   )}
                   {designState?.faq1 && (
-                    <Faq1
-                      cData={cData}
-                      handleInputChange={handleInputChange}
-                      items={items}
-                      setItems={setItems}
-                    />
+                    <Faq1 cData={cData} handleInputChange={handleInputChange} />
+                  )}
+
+                  {designState?.faq2 && (
+                    <Faq2 cData={cData} handleInputChange={handleInputChange} />
                   )}
                 </>
               </Form>
