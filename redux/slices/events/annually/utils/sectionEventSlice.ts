@@ -478,6 +478,9 @@ export type IAnnuallySection = BaseModel & {
   };
   heading1?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       name: string;
       type: 'color';
       value: File | string;
@@ -499,6 +502,9 @@ export type IAnnuallySection = BaseModel & {
   };
   heading2?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       name: string;
       type: 'color';
       value: File | string;
@@ -521,6 +527,9 @@ export type IAnnuallySection = BaseModel & {
   };
   heading3?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       name: string;
       type: 'color';
       value: File | string;
@@ -540,6 +549,31 @@ export type IAnnuallySection = BaseModel & {
   };
   faq1?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
+      name: string;
+      type: 'color';
+      value: File | string;
+      sequence: number;
+      scrollCSSId: string;
+    };
+    faqSection?: Array<{
+      faqQuestion: {
+        en: string;
+        hi: string;
+      };
+      faqAnswer: {
+        en: string;
+        hi: string;
+      };
+    }>;
+  };
+  faq2?: {
+    backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       name: string;
       type: 'color';
       value: File | string;
