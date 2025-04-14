@@ -27,6 +27,7 @@ export type IAnnuallySection = BaseModel & {
     design12: boolean;
     design13: boolean;
     design14: boolean;
+    design15: boolean;
     heading1: boolean;
     heading2: boolean;
     heading3: boolean;
@@ -225,6 +226,7 @@ export type IAnnuallySection = BaseModel & {
 
   design14?: {
     backgroundSection?: {
+      sectionType?: 'full' | 'container';
       type: 'color';
       color?: string;
     };
@@ -250,6 +252,37 @@ export type IAnnuallySection = BaseModel & {
       };
       cardImage: string;
     }>;
+  };
+
+  design15?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      type: 'color';
+      color?: string;
+      backgroundImage?: string;
+    };
+    headerSection?: {
+      title: { en?: string; hi?: string };
+    };
+    detailSection?: {
+      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      appleLink: string;
+      googleLink: string;
+      leftImage?: File | string;
+      rightImage?: File | string;
+    };
+    bottomSection?: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
   };
 
   design5?: {
@@ -351,41 +384,6 @@ export type IAnnuallySection = BaseModel & {
     };
   };
 
-  design15?: {
-    backgroundSection?: {
-      type: 'color';
-      value: File | string;
-      backgroundImage: string;
-      sequence: number;
-      scrollCSSId: string;
-    };
-    headerSection?: {
-      active?: boolean;
-      leftImage?: File | string;
-      rightImage?: File | string;
-      title: {
-        en: string;
-        hi: string;
-      };
-    };
-    detailSection?: {
-      type: 'color';
-      value: File | string;
-      title: { en?: string; hi?: string };
-      description: { en?: string; hi?: string };
-      detailAlignment?: 'left' | 'right';
-      buttonActive: boolean;
-      buttonLink: string;
-      buttonAlignment?: 'left' | 'right' | 'center';
-      buttonLabelColor?: string;
-      buttonBgColor?: string;
-      buttonLogoImage?: File | string;
-      buttonLabel?: {
-        en?: string;
-        hi?: string;
-      };
-    };
-  };
   design16: {
     backgroundSection?: {
       type: 'color';

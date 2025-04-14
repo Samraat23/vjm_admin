@@ -42,8 +42,33 @@ export default function Design14({
     updatedItems.splice(index, 1);
     setItems(updatedItems);
   };
-  items.title = { en: '...', hi: '...' };
-  items.description = { en: '...', hi: '...' };
+
+  // New function to handle input changes specifically for the items array
+  const handleItemChange = (index: number, field: string, value: string) => {
+    const updatedItems = [...items];
+
+    // Handle nested fields like 'title.en', 'description.hi', etc.
+    if (field.includes('.')) {
+      const [mainField, subField] = field.split('.');
+      updatedItems[index] = {
+        ...updatedItems[index],
+        [mainField]: {
+          ...updatedItems[index][mainField],
+          [subField]: value
+        }
+      };
+    } else {
+      updatedItems[index] = {
+        ...updatedItems[index],
+        [field]: value
+      };
+    }
+
+    setItems(updatedItems);
+  };
+
+  console.log('bhjhvsd', cData);
+
   return (
     <>
       {/* Basic Detai Section */}
@@ -85,6 +110,33 @@ export default function Design14({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
+            <CustomDropdown
+              label="Section Type"
+              name="design14.backgroundSection.sectionType"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.design14?.backgroundSection
+                  ?.sectionType
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.design14?.backgroundSection
+                  ?.sectionType || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'design14.backgroundSection.sectionType',
+                    value: value.value
+                  }
+                })
+              }
+            />
+
             <CustomTextField
               name="design14.backgroundSection.color"
               label="Background Color"
@@ -241,13 +293,13 @@ export default function Design14({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
-            {/* // Map through items for each logo entry */}
-            {items?.map((item: any, index: any) => (
+            {/* Map through items for each card entry */}
+            {items?.map((item: any, index: number) => (
               <div
                 key={index}
                 className="relative mb-6 gap-5 rounded-md border p-4 shadow-sm"
               >
-                {/* Remove Button - Now completely outside the tabs structure */}
+                {/* Remove Button */}
                 {items.length > 1 && (
                   <Button
                     type="button"
@@ -260,7 +312,6 @@ export default function Design14({
                   </Button>
                 )}
 
-                {/* Everything below is re-structured to ensure tabs don't affect the delete button */}
                 <div className="mt-8">
                   <Tabs defaultValue="english" className="w-full">
                     {/* Tabs Header */}
@@ -279,49 +330,61 @@ export default function Design14({
                       </TabsTrigger>
                     </TabsList>
 
-                    {/* English Inputs */}
+                    {/* English Inputs - FIXED */}
                     <TabsContent value="english">
                       <div className="pb-4">
                         <CustomTextField
-                          name={`items[${index}].title.en`}
+                          name={`title.en`}
                           label="Card Title (English)"
                           placeholder="Enter title in English"
                           value={item.title?.en || ''}
-                          onChange={handleInputChange}
-                        />
-                      </div>
-                      <div className="pb-4">
-                        <CustomTextField
-                          name={`items[${index}].description.en`}
-                          label="Card Description (English)"
-                          placeholder="Enter Description in English"
-                          value={item.description?.en || ''}
-                          onChange={handleInputChange}
-                        />
-                      </div>
-                    </TabsContent>
-
-                    {/* Hindi Inputs */}
-                    <TabsContent value="hindi">
-                      <div className="pb-4">
-                        <CustomTextField
-                          name={`items[${index}].title.hi`}
-                          label="Card Title (Hindi)"
-                          placeholder="Enter title in Hindi"
-                          value={item.title?.hi || ''}
                           onChange={(e) =>
-                            handleInputChange(index, 'title.hi', e.target.value)
+                            handleItemChange(index, 'title.en', e.target.value)
                           }
                         />
                       </div>
                       <div className="pb-4">
                         <CustomTextField
-                          name={`items[${index}].description.hi`}
-                          label="Card Description (Hindi)"
+                          name={`description.en`}
+                          label="Card Description (English)"
+                          placeholder="Enter Description in English"
+                          value={item.description?.en || ''}
+                          onChange={(e) =>
+                            handleItemChange(
+                              index,
+                              'description.en',
+                              e.target.value
+                            )
+                          }
+                        />
+                      </div>
+                    </TabsContent>
+
+                    {/* Hindi Inputs - FIXED */}
+                    <TabsContent value="hindi">
+                      <div className="pb-4">
+                        <CustomTextField
+                          name={`title.hi`}
+                          label="Card Title (Hindi)"
                           placeholder="Enter title in Hindi"
+                          value={item.title?.hi || ''}
+                          onChange={(e) =>
+                            handleItemChange(index, 'title.hi', e.target.value)
+                          }
+                        />
+                      </div>
+                      <div className="pb-4">
+                        <CustomTextField
+                          name={`description.hi`}
+                          label="Card Description (Hindi)"
+                          placeholder="Enter Description in Hindi"
                           value={item.description?.hi || ''}
                           onChange={(e) =>
-                            handleInputChange(index, 'title.hi', e.target.value)
+                            handleItemChange(
+                              index,
+                              'description.hi',
+                              e.target.value
+                            )
                           }
                         />
                       </div>
@@ -335,7 +398,6 @@ export default function Design14({
                   <FileUploader
                     value={item.logoImage ? [item.logoImage] : []}
                     onValueChange={(newFiles) => {
-                      console.log('newFiles:', newFiles);
                       try {
                         const updatedItems = [...items];
                         updatedItems[index] = {
@@ -363,7 +425,7 @@ export default function Design14({
             <div className="flex justify-center">
               <Button
                 type="button"
-                onClick={() => addItem()}
+                onClick={addItem}
                 variant="outline"
                 className="flex items-center gap-2"
               >

@@ -134,7 +134,7 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
             />
 
             <CustomTextField
-              name="design11.backgroundSection.color"
+              name="design12.backgroundSection.color"
               label="Background Color"
               type="color"
               value={
