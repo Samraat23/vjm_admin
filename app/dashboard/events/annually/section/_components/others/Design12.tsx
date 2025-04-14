@@ -15,6 +15,7 @@ import CustomDropdown from '@/utils/CustomDropdown';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAppDispatch } from '@/redux/hooks';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 type Design11PageProps = {
   cData: any;
@@ -22,13 +23,6 @@ type Design11PageProps = {
 };
 
 const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
-  const dispatch = useAppDispatch();
-  const [leftImage, setLeftImage] = useState<File | null>(null);
-  const [rightImage, setRightImage] = useState<File | null>(null);
-  const [design11BottomImage, setDesign11BottomImage] = useState<File | null>(
-    null
-  );
-
   const [design12BackgroundImage, setDesign12BackgroundImage] =
     useState<File | null>(null);
 
@@ -99,6 +93,7 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
           </form>
         </CardContent>
       </Card>
+
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -106,18 +101,15 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
+            {/* Section Type  */}
             <CustomDropdown
               label="Section Type"
-              name="heading1.backgroundSection.sectiontype.name"
+              name="design12.backgroundSection.sectionType"
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.heading1?.backgroundSection
-                  ?.sectiontype?.name
-              }
-              defaultValue={
-                (cData as IAnnuallySection)?.heading1?.backgroundSection
-                  ?.sectiontype?.name || ''
+                (cData as IAnnuallySection)?.design12?.backgroundSection
+                  ?.sectionType
               }
               data={[
                 { _id: 'full', name: 'Full' },
@@ -126,63 +118,84 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
               onChange={(value) =>
                 handleInputChange({
                   target: {
-                    name: 'heading1.backgroundSection.sectiontype.name',
+                    name: 'design12.backgroundSection.sectionType',
                     value: value.value
                   }
                 })
               }
             />
 
-            <CustomTextField
-              name="design12.backgroundSection.color"
-              label="Background Color"
-              type="color"
+            <RadioGroup
+              className="flex space-x-4"
               value={
                 (cData as IAnnuallySection)?.design12?.backgroundSection
-                  ?.color || ''
+                  ?.type || ''
               }
-              onChange={handleInputChange}
-            />
-          </form>
-        </CardContent>
-        <CardHeader className="flex flex-row items-center justify-center gap-10">
-          <CardTitle>BACKGROUND SECTION</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form className="space-y-8">
-            <FormItem className="space-y-3">
-              <FormLabel>Background Image</FormLabel>
-              <FileUploader
-                value={design12BackgroundImage ? [design12BackgroundImage] : []}
-                onValueChange={(newFiles: any) => {
-                  setDesign12BackgroundImage(newFiles[0] || null);
-                  handleInputChange({
-                    target: {
-                      name: 'design12?.backgroundSection?.backgroundImage',
-                      type: 'file',
-                      files: newFiles
-                    }
-                  });
-                }}
-                accept={{ 'image/*': [] }}
-                maxSize={1024 * 1024 * 2}
-              />{' '}
-              <>
+              onValueChange={(value: 'image' | 'color') =>
+                handleInputChange({
+                  target: {
+                    name: 'design12.backgroundSection.type',
+                    value: value
+                  }
+                })
+              }
+            >
+              <label className="flex cursor-pointer items-center space-x-2">
+                <RadioGroupItem value="image" />
+                <span>Image</span>
+              </label>
+              <label className="flex cursor-pointer items-center space-x-2">
+                <RadioGroupItem value="color" />
+                <span>Color</span>
+              </label>
+            </RadioGroup>
+            {(cData as IAnnuallySection)?.design12?.backgroundSection?.type ===
+              'image' && (
+              <FormItem className="space-y-3">
+                <FormLabel>Background Image</FormLabel>
+                <FileUploader
+                  value={
+                    design12BackgroundImage ? [design12BackgroundImage] : []
+                  }
+                  onValueChange={(newFiles: any) => {
+                    setDesign12BackgroundImage(newFiles[0] || null);
+                    handleInputChange({
+                      target: {
+                        name: 'design12.backgroundSection.value',
+                        type: 'file',
+                        files: newFiles
+                      }
+                    });
+                  }}
+                  accept={{ 'image/*': [] }}
+                  maxSize={1024 * 1024 * 2}
+                />
                 {typeof (cData as IAnnuallySection)?.design12?.backgroundSection
-                  ?.backgroundImage === 'string' && (
-                  <>
-                    <div className="max-h-48 space-y-4">
-                      <FileViewCard
-                        existingImageURL={
-                          (cData as IAnnuallySection)?.design12
-                            ?.backgroundSection?.backgroundImage
-                        }
-                      />
-                    </div>
-                  </>
+                  ?.value === 'string' && (
+                  <div className="max-h-48 space-y-4">
+                    <FileViewCard
+                      existingImageURL={
+                        (cData as IAnnuallySection)?.design12?.backgroundSection
+                          ?.value || ''
+                      }
+                    />
+                  </div>
                 )}
-              </>
-            </FormItem>
+              </FormItem>
+            )}
+            {(cData as IAnnuallySection)?.design12?.backgroundSection?.type ===
+              'color' && (
+              <CustomTextField
+                name="design12.backgroundSection.value"
+                label="Background Color"
+                type="color"
+                value={
+                  (cData as IAnnuallySection)?.design12?.backgroundSection
+                    ?.value || ''
+                }
+                onChange={handleInputChange}
+              />
+            )}
           </form>
         </CardContent>
       </Card>

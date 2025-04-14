@@ -42,6 +42,7 @@ export default function Design3({
     updatedItems.splice(index, 1);
     setItems(updatedItems);
   };
+
   return (
     <>
       <Card className="mx-auto mb-16 w-full">
