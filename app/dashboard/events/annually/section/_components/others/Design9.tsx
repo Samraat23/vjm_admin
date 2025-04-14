@@ -30,13 +30,11 @@ export default function Design9({
         <CardContent>
           <CustomDropdown
             label="Section Type"
-            name="design9.sectiontype.name"
+            name="design9.sectionType"
             required={true}
             placeholder="Select Section Type"
-            value={(cData as IAnnuallySection)?.design9?.sectiontype?.name}
-            defaultValue={
-              (cData as IAnnuallySection)?.design9?.sectiontype?.name || ''
-            }
+            value={(cData as IAnnuallySection)?.design9?.sectionType}
+            defaultValue={(cData as IAnnuallySection)?.design9?.sectionType}
             data={[
               { _id: 'full', name: 'Full' },
               { _id: 'container', name: 'Container' }
@@ -44,7 +42,7 @@ export default function Design9({
             onChange={(value) =>
               handleInputChange({
                 target: {
-                  name: 'design9.sectiontype.name',
+                  name: 'design9.sectionType',
                   value: value.value
                 }
               })

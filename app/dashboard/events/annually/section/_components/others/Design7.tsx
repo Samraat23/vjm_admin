@@ -54,13 +54,11 @@ export default function Design7({
         </CardHeader>
         <CustomDropdown
           label="Section Type"
-          name="design7.sectiontype.name"
+          name="design7.sectionType"
           required={true}
           placeholder="Select Section Type"
-          value={(cData as IAnnuallySection)?.design7?.sectiontype?.name}
-          defaultValue={
-            (cData as IAnnuallySection)?.design7?.sectiontype?.name || ''
-          }
+          value={(cData as IAnnuallySection)?.design7?.sectionType}
+          defaultValue={(cData as IAnnuallySection)?.design7?.sectionType}
           data={[
             { _id: 'full', name: 'Full' },
             { _id: 'container', name: 'Container' }
@@ -68,7 +66,7 @@ export default function Design7({
           onChange={(value) =>
             handleInputChange({
               target: {
-                name: 'design7.sectiontype.name',
+                name: 'design7.sectionType',
                 value: value.value
               }
             })
@@ -317,7 +315,7 @@ export default function Design7({
                       const updatedItems = [...items];
                       updatedItems[index] = {
                         ...updatedItems[index],
-                        cardImage: newFiles[0] || null
+                        cardImage: (newFiles as File[])[0] || null
                       };
                       setItems(updatedItems);
                     }}

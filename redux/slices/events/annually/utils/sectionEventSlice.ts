@@ -174,9 +174,7 @@ export type IAnnuallySection = BaseModel & {
     };
   };
   design6?: {
-    sectiontype?: {
-      name?: 'full' | 'container';
-    };
+    sectionType?: 'full' | 'container';
     backgroundSection?: {
       type: 'color';
       value: File | string;
@@ -203,9 +201,7 @@ export type IAnnuallySection = BaseModel & {
     };
   };
   design7?: {
-    sectiontype?: {
-      name?: 'full' | 'container';
-    };
+    sectionType?: 'full' | 'container';
     backgroundSection?: {
       name: string;
       value: File | string;
@@ -246,9 +242,7 @@ export type IAnnuallySection = BaseModel & {
     }>;
   };
   design9?: {
-    sectiontype?: {
-      name?: 'full' | 'container';
-    };
+    sectionType?: 'full' | 'container';
     backgroundSection?: {
       name: string;
       value: File | string;
@@ -360,9 +354,7 @@ export type IAnnuallySection = BaseModel & {
       type: 'color';
       value: File | string;
       backgrounImage: string;
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
     };
     headingSection?: {
       topImage?: File | string;
@@ -398,9 +390,7 @@ export type IAnnuallySection = BaseModel & {
       type: 'color';
       value: File | string;
       backgrounImage: string;
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
     };
     cardSection?: Array<{
       cardImage: string;
@@ -415,9 +405,7 @@ export type IAnnuallySection = BaseModel & {
     backgroundSection?: {
       type: 'color';
       value: File | string;
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
     };
     headingSection?: {
       belowImage?: File | string;
@@ -467,9 +455,7 @@ export type IAnnuallySection = BaseModel & {
     backgroundSection?: {
       type: 'color';
       value: File | string;
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
     };
     detailSection?: {
       name: { en?: string; hi?: string };
@@ -497,9 +483,7 @@ export type IAnnuallySection = BaseModel & {
     backgroundSection?: {
       type: 'color';
       value: File | string;
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
     };
     detailSection?: {
       title: { en?: string; hi?: string };
