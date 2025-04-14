@@ -70,16 +70,16 @@ export default function Heading2({
           <form className="space-y-8">
             <CustomDropdown
               label="Section Type"
-              name="heading2.backgroundSection.sectiontype.name"
+              name="heading2.backgroundSection.sectionType"
               required={true}
               placeholder="Select Section Type"
               value={
                 (cData as IAnnuallySection)?.heading2?.backgroundSection
-                  ?.sectiontype?.name
+                  ?.sectionType
               }
               defaultValue={
                 (cData as IAnnuallySection)?.heading2?.backgroundSection
-                  ?.sectiontype?.name || ''
+                  ?.sectionType || ''
               }
               data={[
                 { _id: 'full', name: 'Full' },
@@ -88,7 +88,7 @@ export default function Heading2({
               onChange={(value) =>
                 handleInputChange({
                   target: {
-                    name: 'heading2.backgroundSection.sectiontype.name',
+                    name: 'heading2.backgroundSection.sectionType',
                     value: value.value
                   }
                 })

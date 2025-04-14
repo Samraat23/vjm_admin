@@ -180,7 +180,7 @@ export default function Design14({
                     onChange={(value: any) =>
                       handleInputChange({
                         target: {
-                          name: 'design.detailSection.shortDescription.en',
+                          name: 'design14.detailSection.shortDescription.en',
                           value: value,
                           type: 'text'
                         }
@@ -368,7 +368,7 @@ export default function Design14({
                 className="flex items-center gap-2"
               >
                 <Plus className="h-4 w-4" />
-                Add Logo Item
+                Add Card Image
               </Button>
             </div>
           </form>
