@@ -11,6 +11,7 @@ export type IAnnuallySection = BaseModel & {
   name?: string;
   sequence?: string;
   scrollCSSId?: string;
+  active?: boolean;
   designState?: {
     design1: boolean;
     design2: boolean;
@@ -18,24 +19,14 @@ export type IAnnuallySection = BaseModel & {
     design4: boolean;
     design11: boolean;
     heading1: boolean;
+    heading2: boolean;
+    heading3: boolean;
+    faq1: boolean;
+    faq2: boolean;
   };
   design1?: {
     backgroundSection?: {
-      type: 'color';
-      value: File | string;
-      sequence: number;
-      scrollCSSId: string;
-    };
-    headerSection?: {
-      active?: boolean;
-      title: {
-        en: string;
-        hi: string;
-      };
-      shortDescription: {
-        en: string;
-        hi: string;
-      };
+      color: string;
     };
     featuredImageSection?: {
       featuredImage?: File | string;
@@ -59,7 +50,6 @@ export type IAnnuallySection = BaseModel & {
 
   design2?: {
     backgroundSection?: {
-      sequence: number;
       backgroundImage: string;
     };
     detailSection?: {
@@ -68,7 +58,7 @@ export type IAnnuallySection = BaseModel & {
         en: string;
         hi: string;
       };
-      shortDescription: {
+      description: {
         en: string;
         hi: string;
       };
@@ -95,7 +85,7 @@ export type IAnnuallySection = BaseModel & {
         en: string;
         hi: string;
       };
-      shortDescription: {
+      description: {
         en: string;
         hi: string;
       };
@@ -110,10 +100,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design4?: {
     backgroundSection?: {
-      type: 'color';
-      value: File | string;
-      sequence: number;
-      scrollCSSId: string;
+      color: string;
     };
     featuredImageSection?: {
       featuredImage?: File | string;
@@ -134,6 +121,7 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+
   design11?: {
     backgroundSection?: {
       name: string;
@@ -549,11 +537,8 @@ export type IAnnuallySection = BaseModel & {
       sectiontype?: {
         name?: 'full' | 'container';
       };
-      name: string;
       type: 'color';
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
     headerSection: {
       leftImage?: File | string;
@@ -573,11 +558,8 @@ export type IAnnuallySection = BaseModel & {
       sectiontype?: {
         name?: 'full' | 'container';
       };
-      name: string;
       type: 'color';
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
     headerSection: {
       leftImage?: File | string;
@@ -598,18 +580,11 @@ export type IAnnuallySection = BaseModel & {
       sectiontype?: {
         name?: 'full' | 'container';
       };
-      name: string;
       type: 'color';
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
     headerSection: {
       title: {
-        en: string;
-        hi: string;
-      };
-      shortDescription: {
         en: string;
         hi: string;
       };
@@ -620,44 +595,30 @@ export type IAnnuallySection = BaseModel & {
       sectiontype?: {
         name?: 'full' | 'container';
       };
-      name: string;
       type: 'color';
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
-    faqSection?: Array<{
-      faqQuestion: {
+    faqTitle: {
+      title: {
         en: string;
         hi: string;
       };
-      faqAnswer: {
-        en: string;
-        hi: string;
-      };
-    }>;
+    };
   };
   faq2?: {
     backgroundSection?: {
       sectiontype?: {
         name?: 'full' | 'container';
       };
-      name: string;
       type: 'color';
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
-    faqSection?: Array<{
-      faqQuestion: {
+    faqTitle: {
+      title: {
         en: string;
         hi: string;
       };
-      faqAnswer: {
-        en: string;
-        hi: string;
-      };
-    }>;
+    };
   };
 };
 
@@ -731,6 +692,7 @@ export const addEditAnnuallySection = createAsyncThunk<
         name: clonedData.name,
         sequence: clonedData.sequence,
         scrollCSSId: clonedData.scrollCSSId,
+        active: clonedData.active,
         designState: clonedData.designState
           ? JSON.stringify(clonedData.designState)
           : JSON.stringify({ design1: true, design2: false, design3: false }),
@@ -769,7 +731,7 @@ export const addEditAnnuallySection = createAsyncThunk<
 
       if (response?.success) {
         dispatch(addEditAnnuallySectionSuccess());
-        dispatch(fetchAnnuallySectionList());
+        dispatch(fetchAnnuallySectionList({ eventId: clonedData?.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -860,9 +822,7 @@ export const fetchSingleAnnuallySection = createAsyncThunk<
 
       if (response?.success) {
         dispatch(
-          fetchSingleAnnuallySectionSuccess(
-            response.sectionData as IAnnuallySection
-          )
+          fetchSingleAnnuallySectionSuccess(response.data as IAnnuallySection)
         );
         return response;
       } else {
