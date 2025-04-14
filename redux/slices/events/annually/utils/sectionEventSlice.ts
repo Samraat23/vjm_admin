@@ -32,9 +32,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design1?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectiontype?: 'full' | 'container';
       color: string;
     };
     featuredImageSection?: {
@@ -194,14 +192,12 @@ export type IAnnuallySection = BaseModel & {
     };
   };
   design6?: {
-    sectiontype?: {
-      name?: 'full' | 'container';
-    };
     backgroundSection?: {
-      type: 'color';
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
+      color: string;
     };
     featuredImageSection?: {
       featuredImage?: File | string;
@@ -681,11 +677,17 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design2) {
         clonedData.design2 = await processNestedAWSFields(clonedData.design2);
       }
-      if (clonedData.design2) {
-        clonedData.design2 = await processNestedAWSFields(clonedData.design2);
-      }
       if (clonedData.design3) {
-        clonedData.design3 = await processNestedAWSFields(clonedData.design3);
+        clonedData.design2 = await processNestedAWSFields(clonedData.design3);
+      }
+      if (clonedData.design4) {
+        clonedData.design4 = await processNestedAWSFields(clonedData.design4);
+      }
+      if (clonedData.design5) {
+        clonedData.design5 = await processNestedAWSFields(clonedData.design5);
+      }
+      if (clonedData.design6) {
+        clonedData.design6 = await processNestedAWSFields(clonedData.design6);
       }
       if (clonedData.design11) {
         clonedData.design11 = await processNestedAWSFields(clonedData.design11);
@@ -700,7 +702,14 @@ export const addEditAnnuallySection = createAsyncThunk<
         active: clonedData.active,
         designState: clonedData.designState
           ? JSON.stringify(clonedData.designState)
-          : JSON.stringify({ design1: true, design2: false, design3: false }),
+          : JSON.stringify({
+              design1: true,
+              design2: false,
+              design3: false,
+              design4: false,
+              design5: false,
+              design6: false
+            }),
         design1: clonedData.design1
           ? JSON.stringify(clonedData.design1)
           : JSON.stringify({}),
@@ -709,6 +718,15 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         design3: clonedData.design3
           ? JSON.stringify(clonedData.design3)
+          : JSON.stringify({}),
+        design4: clonedData.design4
+          ? JSON.stringify(clonedData.design4)
+          : JSON.stringify({}),
+        design5: clonedData.design5
+          ? JSON.stringify(clonedData.design5)
+          : JSON.stringify({}),
+        design6: clonedData.design6
+          ? JSON.stringify(clonedData.design6)
           : JSON.stringify({}),
         design11: clonedData.design11
           ? JSON.stringify(clonedData.design11)
