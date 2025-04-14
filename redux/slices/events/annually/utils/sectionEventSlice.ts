@@ -11,6 +11,7 @@ export type IAnnuallySection = BaseModel & {
   name?: string;
   sequence?: string;
   scrollCSSId?: string;
+  active?: boolean;
   designState?: {
     design1: boolean;
     design2: boolean;
@@ -26,21 +27,8 @@ export type IAnnuallySection = BaseModel & {
   design1?: {
     backgroundSection?: {
       type: 'color';
-      value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
-    headerSection?: {
-      active?: boolean;
-      title: {
-        en: string;
-        hi: string;
-      };
-      shortDescription: {
-        en: string;
-        hi: string;
-      };
-    };
+
     featuredImageSection?: {
       featuredImage?: File | string;
       imageAlignment?: 'left' | 'right';
@@ -72,7 +60,7 @@ export type IAnnuallySection = BaseModel & {
         en: string;
         hi: string;
       };
-      shortDescription: {
+      description: {
         en: string;
         hi: string;
       };
@@ -99,7 +87,7 @@ export type IAnnuallySection = BaseModel & {
         en: string;
         hi: string;
       };
-      shortDescription: {
+      description: {
         en: string;
         hi: string;
       };
@@ -643,6 +631,7 @@ export const addEditAnnuallySection = createAsyncThunk<
         name: clonedData.name,
         sequence: clonedData.sequence,
         scrollCSSId: clonedData.scrollCSSId,
+        active: clonedData.active,
         designState: clonedData.designState
           ? JSON.stringify(clonedData.designState)
           : JSON.stringify({ design1: true, design2: false, design3: false }),
@@ -681,7 +670,7 @@ export const addEditAnnuallySection = createAsyncThunk<
 
       if (response?.success) {
         dispatch(addEditAnnuallySectionSuccess());
-        dispatch(fetchAnnuallySectionList());
+        dispatch(fetchAnnuallySectionList({ eventId: clonedData?.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -772,9 +761,7 @@ export const fetchSingleAnnuallySection = createAsyncThunk<
 
       if (response?.success) {
         dispatch(
-          fetchSingleAnnuallySectionSuccess(
-            response.sectionData as IAnnuallySection
-          )
+          fetchSingleAnnuallySectionSuccess(response.data as IAnnuallySection)
         );
         return response;
       } else {

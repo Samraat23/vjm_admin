@@ -19,7 +19,11 @@ import {
   IEventFaq,
   updateEventFaqListData
 } from '@/redux/slices/events/annually/utils/annuallyFaqSlice';
-import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
+import {
+  addEditAnnuallySection,
+  IAnnuallySection,
+  updateAnnuallySectionData
+} from '@/redux/slices/events/annually/utils/sectionEventSlice';
 
 export default function EventListTable({
   data,
@@ -51,7 +55,7 @@ export default function EventListTable({
       maxSize: 700
     },
     {
-      accessorKey: 'seqence',
+      accessorKey: 'sequence',
       header: 'Sequence',
       size: 300
     },
@@ -62,9 +66,9 @@ export default function EventListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateEventFaqListData(updatedData));
+            dispatch(updateAnnuallySectionData(updatedData));
             const result = await dispatch(
-              addEditEventFaqList(row.original._id || null)
+              addEditAnnuallySection(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {

@@ -23,6 +23,37 @@ export default function Design2({
     useState<File | null>(null);
   return (
     <>
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>BASIC DETIAL SECTION</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            <CustomTextField
+              name="name"
+              label="Design Name"
+              type="text"
+              value={(cData as IAnnuallySection)?.name || ''}
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="sequence"
+              label="Sequence"
+              type="number"
+              value={(cData as IAnnuallySection)?.sequence || ''}
+              onChange={handleInputChange}
+            />
+
+            <CustomTextField
+              name="scrollCSSId"
+              label="Scroll CSS ID"
+              value={(cData as IAnnuallySection)?.scrollCSSId}
+              type="text"
+              onChange={handleInputChange}
+            />
+          </form>
+        </CardContent>
+      </Card>
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -31,17 +62,6 @@ export default function Design2({
         <CardContent>
           <form className="space-y-8">
             <FormItem className="space-y-3">
-              <CustomTextField
-                className="pb-3"
-                name="design2.backgroundSection.sequence"
-                label="Sequence"
-                type="number"
-                value={
-                  (cData as IAnnuallySection)?.design2?.backgroundSection
-                    ?.sequence || ''
-                }
-                onChange={handleInputChange}
-              />
               <FormLabel>Background Image</FormLabel>
               <FileUploader
                 value={design2BackgroundImage ? [design2BackgroundImage] : []}
@@ -278,18 +298,18 @@ export default function Design2({
                   }
                 />
                 <CustomTextEditor
-                  name="design2.detailSection.shortDescription.en"
+                  name="design2.detailSection.description.en"
                   // control={form.control}
-                  label="Short Description English"
-                  placeholder="Enter short description english"
+                  label="Description English"
+                  placeholder="Enter description english"
                   value={
                     (cData as IAnnuallySection)?.design2?.detailSection
-                      ?.shortDescription?.en
+                      ?.description?.en
                   }
                   onChange={(value: any) =>
                     handleInputChange({
                       target: {
-                        name: 'design2.detailSection.shortDescription.en',
+                        name: 'design2.detailSection.description.en',
                         value: value,
                         type: 'text'
                       }
@@ -331,17 +351,17 @@ export default function Design2({
                   }
                 />
                 <CustomTextEditor
-                  name="design2.detailSection.shortDescription.hi"
-                  label="Short Description Hindi"
-                  placeholder="Enter short description hindi"
+                  name="design2.detailSection.description.hi"
+                  label="Description Hindi"
+                  placeholder="Enter description hindi"
                   value={
                     (cData as IAnnuallySection)?.design2?.detailSection
-                      ?.shortDescription?.hi || ''
+                      ?.description?.hi || ''
                   }
                   onChange={(value) =>
                     handleInputChange({
                       target: {
-                        name: 'design2.detailSection.shortDescription.hi',
+                        name: 'design2.detailSection.description.hi',
                         value: value,
                         type: 'text'
                       }
