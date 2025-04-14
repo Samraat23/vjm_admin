@@ -17,6 +17,12 @@ export type IAnnuallySection = BaseModel & {
     design2: boolean;
     design3: boolean;
     design4: boolean;
+    design5: boolean;
+    design6: boolean;
+    design7: boolean;
+    design8: boolean;
+    design9: boolean;
+
     design11: boolean;
     heading1: boolean;
     heading2: boolean;
@@ -26,6 +32,9 @@ export type IAnnuallySection = BaseModel & {
   };
   design1?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       color: string;
     };
     featuredImageSection?: {
@@ -50,6 +59,9 @@ export type IAnnuallySection = BaseModel & {
 
   design2?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       backgroundImage: string;
     };
     detailSection?: {
@@ -76,8 +88,10 @@ export type IAnnuallySection = BaseModel & {
   };
   design3?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       backgroundImage: string;
-      sequence: number;
     };
     detailSection?: {
       titleAlignment?: 'left' | 'right';
@@ -100,6 +114,10 @@ export type IAnnuallySection = BaseModel & {
   };
   design4?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
+      value: File | string;
       color: string;
     };
     featuredImageSection?: {
@@ -124,10 +142,11 @@ export type IAnnuallySection = BaseModel & {
 
   design11?: {
     backgroundSection?: {
-      name: string;
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       color: string;
-      sequence: number;
-      scrollCSSId?: string;
+      value: File | string;
     };
     quoteSection?: {
       active: boolean;
@@ -165,9 +184,10 @@ export type IAnnuallySection = BaseModel & {
   };
   design5?: {
     backgroundSection?: {
-      sequence: number;
-      scrollCSSId: string;
-      title?: string;
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
+      value: File | string;
     };
     featuredVideoSection?: {
       featuredVideo?: string;
@@ -209,8 +229,6 @@ export type IAnnuallySection = BaseModel & {
     backgroundSection?: {
       name: string;
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
     detailSection?: {
       titleAlignment?: 'left' | 'right';
@@ -250,10 +268,7 @@ export type IAnnuallySection = BaseModel & {
       name?: 'full' | 'container';
     };
     backgroundSection?: {
-      name: string;
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
     detailSection?: {
       detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
