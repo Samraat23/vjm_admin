@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { Button } from '@/components/ui/button';
 import { Plus, Trash2 } from 'lucide-react';
+import CustomDropdown from '@/utils/CustomDropdown';
 
 export default function Faq1({
   cData,
@@ -52,7 +53,45 @@ export default function Faq1({
         </CardContent>
       </Card>
 
-      {/* Heading Section */}
+      {/* Background Section */}
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>BACKGROUND SECTION</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            {/* section type  */}
+            <CustomDropdown
+              label="Section Type"
+              name="faq1.backgroundSection.sectionType"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.faq1?.backgroundSection
+                  ?.sectionType
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.faq1?.backgroundSection
+                  ?.sectionType || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'faq1.backgroundSection.sectionType',
+                    value: value.value
+                  }
+                })
+              }
+            />
+          </form>
+        </CardContent>
+      </Card>
+
+      {/* FAQ Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
           <CardTitle>FAQ TITLE</CardTitle>

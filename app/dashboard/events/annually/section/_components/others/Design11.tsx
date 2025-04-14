@@ -109,6 +109,33 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
+            {/* Section Type  */}
+            <CustomDropdown
+              label="Section Type"
+              name="design11.backgroundSection.sectionType"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.design11?.backgroundSection
+                  ?.sectionType
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.design11?.backgroundSection
+                  ?.sectionType || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'design11.backgroundSection.sectionType',
+                    value: value.value
+                  }
+                })
+              }
+            />
             <CustomTextField
               name="design11.backgroundSection.color"
               label="Background Color"
