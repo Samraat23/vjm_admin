@@ -47,6 +47,7 @@ export default function Design5({
           </form>
         </CardContent>
       </Card>
+
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">

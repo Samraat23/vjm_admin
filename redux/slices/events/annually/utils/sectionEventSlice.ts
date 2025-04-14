@@ -32,9 +32,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design1?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       color: string;
     };
     featuredImageSection?: {
@@ -142,9 +140,7 @@ export type IAnnuallySection = BaseModel & {
 
   design11?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       color: string;
       value: File | string;
     };
@@ -194,14 +190,12 @@ export type IAnnuallySection = BaseModel & {
     };
   };
   design6?: {
-    sectiontype?: {
-      name?: 'full' | 'container';
-    };
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       type: 'color';
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
     featuredImageSection?: {
       featuredImage?: File | string;
@@ -223,11 +217,8 @@ export type IAnnuallySection = BaseModel & {
     };
   };
   design7?: {
-    sectiontype?: {
-      name?: 'full' | 'container';
-    };
     backgroundSection?: {
-      name: string;
+      sectionType?: 'full' | 'container';
       value: File | string;
     };
     detailSection?: {
@@ -241,7 +232,7 @@ export type IAnnuallySection = BaseModel & {
         hi: string;
       };
     };
-    catdSection?: Array<{
+    cardSection?: Array<{
       cardImage: string;
       buttonActive: boolean;
       buttonLink: string;
@@ -264,9 +255,7 @@ export type IAnnuallySection = BaseModel & {
     }>;
   };
   design9?: {
-    sectiontype?: {
-      name?: 'full' | 'container';
-    };
+    sectionType?: 'full' | 'container';
     backgroundSection?: {
       value: File | string;
     };
@@ -539,9 +528,7 @@ export type IAnnuallySection = BaseModel & {
   };
   heading1?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       type: 'color';
       value: File | string;
     };
@@ -560,9 +547,7 @@ export type IAnnuallySection = BaseModel & {
   };
   heading2?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       type: 'color';
       value: File | string;
     };
@@ -582,9 +567,7 @@ export type IAnnuallySection = BaseModel & {
   };
   heading3?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       type: 'color';
       value: File | string;
     };
@@ -597,11 +580,7 @@ export type IAnnuallySection = BaseModel & {
   };
   faq1?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
-      type: 'color';
-      value: File | string;
+      sectionType?: 'full' | 'container';
     };
     faqTitle: {
       title: {
@@ -612,11 +591,7 @@ export type IAnnuallySection = BaseModel & {
   };
   faq2?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
-      type: 'color';
-      value: File | string;
+      sectionType?: 'full' | 'container';
     };
     faqTitle: {
       title: {

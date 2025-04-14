@@ -48,32 +48,37 @@ export default function Design7({
 
   return (
     <>
-      <Card>
+      {/* Basic Details  */}
+      <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
-          <CardTitle>Section</CardTitle>
+          <CardTitle>BASIC DETIAL SECTION</CardTitle>
         </CardHeader>
-        <CustomDropdown
-          label="Section Type"
-          name="design7.sectiontype.name"
-          required={true}
-          placeholder="Select Section Type"
-          value={(cData as IAnnuallySection)?.design7?.sectiontype?.name}
-          defaultValue={
-            (cData as IAnnuallySection)?.design7?.sectiontype?.name || ''
-          }
-          data={[
-            { _id: 'full', name: 'Full' },
-            { _id: 'container', name: 'Container' }
-          ]}
-          onChange={(value) =>
-            handleInputChange({
-              target: {
-                name: 'design7.sectiontype.name',
-                value: value.value
-              }
-            })
-          }
-        />
+        <CardContent>
+          <form className="space-y-8">
+            <CustomTextField
+              name="name"
+              label="Design Name"
+              type="text"
+              value={(cData as IAnnuallySection)?.name || ''}
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="sequence"
+              label="Sequence"
+              type="number"
+              value={(cData as IAnnuallySection)?.sequence || ''}
+              onChange={handleInputChange}
+            />
+
+            <CustomTextField
+              name="scrollCSSId"
+              label="Scroll CSS ID"
+              value={(cData as IAnnuallySection)?.scrollCSSId}
+              type="text"
+              onChange={handleInputChange}
+            />
+          </form>
+        </CardContent>
       </Card>
 
       {/* Background Section */}
@@ -83,28 +88,34 @@ export default function Design7({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
+            {/* Section Type  */}
+            <CustomDropdown
+              label="Section Type"
+              name="design7.backgroundSection.sectionType"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.design7?.backgroundSection
+                  ?.sectionType
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.design7?.backgroundSection
+                  ?.sectionType || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'design7.backgroundSection.sectionType',
+                    value: value.value
+                  }
+                })
+              }
+            />
             <FormItem className="space-y-3">
-              <CustomTextField
-                className="pb-3"
-                name="design7.backgroundSection.name"
-                label="Name"
-                value={
-                  (cData as IAnnuallySection)?.design7?.backgroundSection
-                    ?.name || ''
-                }
-                onChange={handleInputChange}
-              />
-              <CustomTextField
-                className="pb-3"
-                name="design7.backgroundSection.sequence"
-                label="Sequence"
-                type="number"
-                value={
-                  (cData as IAnnuallySection)?.design7?.backgroundSection
-                    ?.sequence || ''
-                }
-                onChange={handleInputChange}
-              />
               <FormLabel>Background Image</FormLabel>
               <FileUploader
                 value={design7BackgroundImage ? [design7BackgroundImage] : []}
@@ -132,16 +143,6 @@ export default function Design7({
                   />
                 </div>
               )}
-              <CustomTextField
-                name="design7.backgroundSection.scrollCSSId"
-                label="Scroll CSS ID"
-                value={
-                  (cData as IAnnuallySection)?.design7?.backgroundSection
-                    ?.scrollCSSId || ''
-                }
-                type="text"
-                onChange={handleInputChange}
-              />
             </FormItem>
           </form>
         </CardContent>
