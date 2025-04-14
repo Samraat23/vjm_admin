@@ -22,6 +22,40 @@ export default function Heading1({
 
   return (
     <>
+      {/* Detail Section */}
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>BASIC DETIAL SECTION</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            <CustomTextField
+              name="name"
+              label="Design Name"
+              type="text"
+              value={(cData as IAnnuallySection)?.name || ''}
+              onChange={handleInputChange}
+            />
+
+            <CustomTextField
+              name="sequence"
+              label="Sequence"
+              type="number"
+              value={(cData as IAnnuallySection)?.sequence || ''}
+              onChange={handleInputChange}
+            />
+
+            <CustomTextField
+              name="scrollCSSId"
+              label="Scroll CSS ID"
+              value={(cData as IAnnuallySection)?.scrollCSSId}
+              type="text"
+              onChange={handleInputChange}
+            />
+          </form>
+        </CardContent>
+      </Card>
+
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -29,14 +63,32 @@ export default function Heading1({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
-            <CustomTextField
-              name="heading1.backgroundSection.name"
-              label="Name"
+            {/* section type  */}
+            <CustomDropdown
+              label="Section Type"
+              name="heading1.backgroundSection.sectiontype.name"
+              required={true}
+              placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.heading1?.backgroundSection?.name
+                (cData as IAnnuallySection)?.heading1?.backgroundSection
+                  ?.sectiontype?.name
               }
-              type="text"
-              onChange={handleInputChange}
+              defaultValue={
+                (cData as IAnnuallySection)?.heading1?.backgroundSection
+                  ?.sectiontype?.name || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'heading1.backgroundSection.sectiontype.name',
+                    value: value.value
+                  }
+                })
+              }
             />
 
             <CustomTextField
@@ -47,28 +99,6 @@ export default function Heading1({
                 (cData as IAnnuallySection)?.heading1?.backgroundSection
                   ?.value || ''
               }
-              onChange={handleInputChange}
-            />
-
-            <CustomTextField
-              name="heading1.backgroundSection.sequence"
-              label="Sequence"
-              type="number"
-              value={
-                (cData as IAnnuallySection)?.heading1?.backgroundSection
-                  ?.sequence || ''
-              }
-              onChange={handleInputChange}
-            />
-
-            <CustomTextField
-              name="heading1.backgroundSection.scrollCSSId"
-              label="Scroll CSS ID"
-              value={
-                (cData as IAnnuallySection)?.heading1?.backgroundSection
-                  ?.scrollCSSId
-              }
-              type="text"
               onChange={handleInputChange}
             />
           </form>

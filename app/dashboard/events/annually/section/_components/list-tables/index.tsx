@@ -19,13 +19,18 @@ import {
   IEventFaq,
   updateEventFaqListData
 } from '@/redux/slices/events/annually/utils/annuallyFaqSlice';
+import {
+  addEditAnnuallySection,
+  IAnnuallySection,
+  updateAnnuallySectionData
+} from '@/redux/slices/events/annually/utils/sectionEventSlice';
 
 export default function EventListTable({
   data,
   totalData,
   eventId
 }: {
-  data: IEventFaq[];
+  data: IAnnuallySection[];
   totalData: number;
   eventId: any;
 }) {
@@ -42,7 +47,7 @@ export default function EventListTable({
     setSearchQuery
   } = useListTableFilters();
 
-  const columns: ColumnDef<IEventFaq>[] = [
+  const columns: ColumnDef<IAnnuallySection>[] = [
     {
       accessorKey: 'name',
       header: 'Name',
@@ -54,15 +59,6 @@ export default function EventListTable({
       header: 'Sequence',
       size: 300
     },
-    // {
-    //   accessorKey: 'date',
-    //   header: 'Date',
-    //   size: 300
-    // },
-    // {
-    //   accessorKey: 'place',
-    //   header: 'Place'
-    // },
     {
       accessorKey: 'active',
       header: 'ACTIVE',
@@ -70,9 +66,9 @@ export default function EventListTable({
         const handleToggle = async (checked: boolean) => {
           const updatedData = { ...row.original, active: checked };
           try {
-            dispatch(updateEventFaqListData(updatedData));
+            dispatch(updateAnnuallySectionData(updatedData));
             const result = await dispatch(
-              addEditEventFaqList(row.original._id || null)
+              addEditAnnuallySection(row.original._id || null)
             ).unwrap();
             toast.success('Status Updated Successfully!');
           } catch (error: any) {
