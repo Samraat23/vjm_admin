@@ -31,7 +31,7 @@ export default function Design19({
     setItems([
       ...items,
       {
-        itemImage: null,
+        cardImage: null,
         title: { en: '', hi: '' },
         description: { en: '', hi: '' }
       }
@@ -187,21 +187,21 @@ export default function Design19({
                 <FormItem className="mt-4 space-y-3">
                   <FormLabel>Card Image</FormLabel>
                   <FileUploader
-                    value={item.itemImage ? [item.itemImage] : []}
+                    value={item.cardImage ? [item.cardImage] : []}
                     onValueChange={(newFiles) => {
                       const updatedItems = [...items];
                       updatedItems[index] = {
                         ...updatedItems[index],
-                        itemImage: (newFiles as File[])[0] || null
+                        cardImage: (newFiles as File[])[0] || null
                       };
                       setItems(updatedItems);
                     }}
                     accept={{ 'image/*': [] }}
                     maxSize={1024 * 1024 * 2}
                   />
-                  {typeof item.itemImage === 'string' && (
+                  {typeof item.cardImage === 'string' && (
                     <div className="max-h-48 space-y-4">
-                      <FileViewCard existingImageURL={item.itemImage} />
+                      <FileViewCard existingImageURL={item.cardImage} />
                     </div>
                   )}
                 </FormItem>

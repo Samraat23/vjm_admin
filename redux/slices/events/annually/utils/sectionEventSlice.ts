@@ -402,19 +402,9 @@ export type IAnnuallySection = BaseModel & {
         name?: 'full' | 'container';
       };
     };
-    cardSection?: {
-      itemImage: string;
-      buttonActive: boolean;
-      buttonLink: string;
-      buttonAlignment?: 'left' | 'right' | 'center';
-      buttonLabelColor?: string;
-      buttonBgColor?: string;
-      buttonLogoImage?: File | string;
-      buttonLabel?: {
-        en?: string;
-        hi?: string;
-      };
-    };
+    cardSection?: Array<{
+      cardImage: string;
+    }>;
   };
   design20: {
     basicDetailSection?: {
