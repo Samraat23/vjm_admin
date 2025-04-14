@@ -82,7 +82,7 @@ import Design22 from './others/Design22';
 import Heading1 from './others/Heading/Heading1';
 import Heading2 from './others/Heading/Heading2';
 import Heading3 from './others/Heading/Heading3';
-import Faq1 from './others/Faq/Faq1';
+import Faq1 from './others/Faq/faq1';
 import Design11 from './others/Design11';
 import Design12 from './others/Design12';
 import Design13 from './others/Design13';
