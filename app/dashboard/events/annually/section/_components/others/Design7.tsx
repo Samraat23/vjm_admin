@@ -53,32 +53,26 @@ export default function Design7({
         <CardHeader className="flex flex-row items-center justify-center gap-10">
           <CardTitle>BASIC DETIAL SECTION</CardTitle>
         </CardHeader>
-        <CardContent>
-          <form className="space-y-8">
-            <CustomTextField
-              name="name"
-              label="Design Name"
-              type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
-              onChange={handleInputChange}
-            />
-            <CustomTextField
-              name="sequence"
-              label="Sequence"
-              type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
-              onChange={handleInputChange}
-            />
-
-            <CustomTextField
-              name="scrollCSSId"
-              label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
-              type="text"
-              onChange={handleInputChange}
-            />
-          </form>
-        </CardContent>
+        <CustomDropdown
+          label="Section Type"
+          name="design7.sectionType"
+          required={true}
+          placeholder="Select Section Type"
+          value={(cData as IAnnuallySection)?.design7?.sectionType}
+          defaultValue={(cData as IAnnuallySection)?.design7?.sectionType}
+          data={[
+            { _id: 'full', name: 'Full' },
+            { _id: 'container', name: 'Container' }
+          ]}
+          onChange={(value) =>
+            handleInputChange({
+              target: {
+                name: 'design7.sectionType',
+                value: value.value
+              }
+            })
+          }
+        />
       </Card>
 
       {/* Background Section */}
@@ -318,7 +312,7 @@ export default function Design7({
                       const updatedItems = [...items];
                       updatedItems[index] = {
                         ...updatedItems[index],
-                        cardImage: newFiles[0] || null
+                        cardImage: (newFiles as File[])[0] || null
                       };
                       setItems(updatedItems);
                     }}

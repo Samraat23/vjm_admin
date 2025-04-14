@@ -29,6 +29,9 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
     null
   );
 
+  const [design12BackgroundImage, setDesign12BackgroundImage] =
+    useState<File | null>(null);
+
   const [buttonLogoImage, setButtonLogoImage] = useState<File | null>(null);
 
   const [videoLinkList, setVideoLinkList] = useState([{ videoLink: '' }]);
@@ -103,550 +106,107 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
+            <CustomDropdown
+              label="Section Type"
+              name="heading1.backgroundSection.sectiontype.name"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.heading1?.backgroundSection
+                  ?.sectiontype?.name
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.heading1?.backgroundSection
+                  ?.sectiontype?.name || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'heading1.backgroundSection.sectiontype.name',
+                    value: value.value
+                  }
+                })
+              }
+            />
+
             <CustomTextField
               name="design11.backgroundSection.color"
               label="Background Color"
               type="color"
               value={
-                (cData as IAnnuallySection)?.design11?.backgroundSection
+                (cData as IAnnuallySection)?.design12?.backgroundSection
                   ?.color || ''
               }
               onChange={handleInputChange}
             />
           </form>
         </CardContent>
-      </Card>
-
-      {/* Quotes Section */}
-      <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
-          <CardTitle>QUOTES SECTION</CardTitle>
-          <Switch
-            className="!m-0"
-            checked={
-              (cData as IAnnuallySection)?.design11?.quoteSection?.active
-            }
-            onCheckedChange={(checked: any) =>
-              handleInputChange({
-                target: {
-                  type: 'checkbox',
-                  name: 'design11.quoteSection.active',
-                  checked
-                }
-              })
-            }
-            aria-label="Toggle Active Status"
-          />
+          <CardTitle>BACKGROUND SECTION</CardTitle>
         </CardHeader>
-        {(cData as IAnnuallySection)?.design11?.quoteSection?.active && (
-          <CardContent>
-            <form className="space-y-8">
-              <Tabs defaultValue="english" className="mt-4 w-full">
-                <TabsList className="flex w-full space-x-2 p-0">
-                  <TabsTrigger
-                    value="english"
-                    className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                  >
-                    English
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="hindi"
-                    className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                  >
-                    Hindi
-                  </TabsTrigger>
-                </TabsList>
-
-                <TabsContent value="english">
-                  <div className="space-y-3">
-                    <CustomTextEditor
-                      name="design11.quoteSection.quote.en"
-                      label="Quotes English"
-                      value={
-                        (cData as IAnnuallySection)?.design11?.quoteSection
-                          ?.quote?.en || ''
-                      }
-                      onChange={(value: any) =>
-                        handleInputChange({
-                          target: {
-                            name: 'design11.quoteSection.quote.en',
-                            value: value,
-                            type: 'text'
-                          }
-                        })
-                      }
-                    />
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="hindi">
-                  <div className="space-y-3">
-                    <CustomTextEditor
-                      name="design11.quoteSection.quote.hi"
-                      label="Quotes Hindi"
-                      value={
-                        (cData as IAnnuallySection)?.design11?.quoteSection
-                          ?.quote?.hi || ''
-                      }
-                      onChange={(value) =>
-                        handleInputChange({
-                          target: {
-                            name: 'design11.quoteSection.quote.hi',
-                            value: value,
-                            type: 'text'
-                          }
-                        })
-                      }
-                    />
-                  </div>
-                </TabsContent>
-              </Tabs>
-            </form>
-          </CardContent>
-        )}
-      </Card>
-
-      {/* Heading Section */}
-      <Card className="mx-auto mb-16 w-full">
-        <CardHeader className="flex flex-row items-center justify-center gap-10">
-          <CardTitle>HEADING SECTION</CardTitle>
-          <Switch
-            className="!m-0"
-            checked={
-              (cData as IAnnuallySection)?.design11?.headerSection?.active
-            }
-            onCheckedChange={(checked: any) =>
-              handleInputChange({
-                target: {
-                  type: 'checkbox',
-                  name: 'design11.headerSection.active',
-                  checked
-                }
-              })
-            }
-            aria-label="Toggle Active Status"
-          />
-        </CardHeader>
-        {(cData as IAnnuallySection)?.design11?.headerSection?.active && (
-          <CardContent>
-            <form className="space-y-8">
-              <FormItem className="space-y-3">
-                <FormLabel>Left Heading Image</FormLabel>
-                <FileUploader
-                  value={leftImage ? [leftImage] : []}
-                  onValueChange={(newFiles: any) => {
-                    setLeftImage(newFiles[0] || null);
-                    handleInputChange({
-                      target: {
-                        name: 'design11.headerSection.leftImage',
-                        type: 'file',
-                        files: newFiles
-                      }
-                    });
-                  }}
-                  accept={{ 'image/*': [] }}
-                  maxSize={1024 * 1024 * 2}
-                />
-                <>
-                  {typeof (cData as IAnnuallySection)?.design11?.headerSection
-                    ?.leftImage === 'string' && (
-                    <>
-                      <div className="max-h-48 space-y-4">
-                        <FileViewCard
-                          existingImageURL={
-                            (cData as IAnnuallySection)?.design11?.headerSection
-                              ?.leftImage
-                          }
-                        />
-                      </div>
-                    </>
-                  )}
-                </>
-                <FormLabel className="pt-4">Right Heading Image</FormLabel>
-                <FileUploader
-                  value={rightImage ? [rightImage] : []}
-                  onValueChange={(newFiles: any) => {
-                    setRightImage(newFiles[0] || null);
-                    handleInputChange({
-                      target: {
-                        name: 'design11.headerSection.rightImage',
-                        type: 'file',
-                        files: newFiles
-                      }
-                    });
-                  }}
-                  accept={{ 'image/*': [] }}
-                  maxSize={1024 * 1024 * 2}
-                />
-                <>
-                  {typeof (cData as IAnnuallySection)?.design11?.headerSection
-                    ?.rightImage === 'string' && (
-                    <>
-                      <div className="max-h-48 space-y-4">
-                        <FileViewCard
-                          existingImageURL={
-                            (cData as IAnnuallySection)?.design11?.headerSection
-                              ?.rightImage
-                          }
-                        />
-                      </div>
-                    </>
-                  )}
-                </>
-                <FormLabel className="pt-4">Bottom Heading Image</FormLabel>
-                <FileUploader
-                  value={design11BottomImage ? [design11BottomImage] : []}
-                  onValueChange={(newFiles: any) => {
-                    setDesign11BottomImage(newFiles[0] || null);
-                    handleInputChange({
-                      target: {
-                        name: 'design11.headerSection.bottomImage',
-                        type: 'file',
-                        files: newFiles
-                      }
-                    });
-                  }}
-                  accept={{ 'image/*': [] }}
-                  maxSize={1024 * 1024 * 2}
-                />
-                <>
-                  {typeof (cData as IAnnuallySection)?.design11?.headerSection
-                    ?.bottomImage === 'string' && (
-                    <>
-                      <div className="max-h-48 space-y-4">
-                        <FileViewCard
-                          existingImageURL={
-                            (cData as IAnnuallySection)?.design11?.headerSection
-                              ?.bottomImage
-                          }
-                        />
-                      </div>
-                    </>
-                  )}
-                </>
-              </FormItem>
-              <Tabs defaultValue="english" className="mt-4 w-full">
-                <TabsList className="flex w-full space-x-2 p-0">
-                  <TabsTrigger
-                    value="english"
-                    className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                  >
-                    English
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value="hindi"
-                    className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                  >
-                    Hindi
-                  </TabsTrigger>
-                </TabsList>
-
-                <TabsContent value="english">
-                  <div className="space-y-3">
-                    <CustomTextEditor
-                      name="design11.headerSection.title.en"
-                      label="Title English"
-                      value={
-                        (cData as IAnnuallySection)?.design11?.headerSection
-                          ?.title?.en || ''
-                      }
-                      onChange={(value: any) =>
-                        handleInputChange({
-                          target: {
-                            name: 'design11.headerSection.title.en',
-                            value: value,
-                            type: 'text'
-                          }
-                        })
-                      }
-                    />
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="hindi">
-                  <div className="space-y-3">
-                    <CustomTextEditor
-                      name="design11.headerSection.title.hi"
-                      label="Title Hindi"
-                      value={
-                        (cData as IAnnuallySection)?.design11?.headerSection
-                          ?.title?.hi || ''
-                      }
-                      onChange={(value) =>
-                        handleInputChange({
-                          target: {
-                            name: 'design11.headerSection.title.hi',
-                            value: value,
-                            type: 'text'
-                          }
-                        })
-                      }
-                    />
-                  </div>
-                </TabsContent>
-              </Tabs>
-            </form>
-          </CardContent>
-        )}
-      </Card>
-
-      {/* Detail 11  Section */}
-      <Card className="mx-auto mb-16 w-full">
-        <CardHeader className="flex flex-row items-center justify-center gap-10">
-          <CardTitle>DETAIL SECTION</CardTitle>
-        </CardHeader>
-
         <CardContent>
-          <div className="itmes-center mt-5 flex gap-10">
-            <FormLabel className="mb-5 text-sm font-normal">
-              Display Button
-            </FormLabel>
-            <Switch
-              className="!m-0"
-              checked={
-                (cData as IAnnuallySection)?.design11?.detailSection
-                  ?.buttonActive
-              }
-              // onCheckedChange={handleToggle}
-              onCheckedChange={(checked: any) =>
-                handleInputChange({
-                  target: {
-                    type: 'checkbox',
-                    name: 'design11.detailSection.buttonActive',
-                    checked
-                  }
-                })
-              }
-              aria-label="Toggle Active Status"
-            />
-          </div>
-          {(cData as IAnnuallySection)?.design11?.detailSection
-            ?.buttonActive && (
-            <>
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                {/* Button Link */}
-                <CustomTextField
-                  name="design11.detailSection.buttonLink"
-                  label="Button Link"
-                  value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
-                      ?.buttonLink || ''
-                  }
-                  onChange={handleInputChange}
-                />
-
-                {/* Button Alignment */}
-                <CustomDropdown
-                  label="Button Alignment"
-                  name="design11.detailSection.buttonAlignment"
-                  required={true}
-                  placeholder="Select Button Alignment Type"
-                  value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
-                      ?.buttonAlignment
-                  }
-                  defaultValue={''}
-                  data={[
-                    { _id: 'left', name: 'Left' },
-                    { _id: 'right', name: 'Right' },
-                    { _id: 'center', name: 'Center' }
-                  ]}
-                  onChange={(value) =>
-                    handleInputChange({
-                      target: {
-                        name: 'design11.detailSection.buttonAlignment',
-                        value: value.value
-                      }
-                    })
-                  }
-                />
-                {/* Button Label Color */}
-                <CustomTextField
-                  name="design11.detailSection.buttonLabelColor"
-                  label="Button Label Color"
-                  type="color"
-                  value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
-                      ?.buttonLabelColor || ''
-                  }
-                  onChange={handleInputChange}
-                />
-
-                {/* Button Background Color */}
-                <CustomTextField
-                  name="design11.detailSection.buttonBgColor"
-                  label="Button Background Color"
-                  type="color"
-                  value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
-                      ?.buttonBgColor || ''
-                  }
-                  onChange={handleInputChange}
-                />
-              </div>
-
-              <FormItem className="space-y-3">
-                <FormLabel>Button Logo Image</FormLabel>
-                <FileUploader
-                  value={buttonLogoImage ? [buttonLogoImage] : []}
-                  onValueChange={(newFiles: any) => {
-                    setButtonLogoImage(newFiles[0] || null);
-                    handleInputChange({
-                      target: {
-                        name: 'design11.detailSection.buttonLogoImage',
-                        type: 'file',
-                        files: newFiles
-                      }
-                    });
-                  }}
-                  accept={{ 'image/*': [] }}
-                  maxSize={1024 * 1024 * 2}
-                />{' '}
-                <>
-                  {typeof (cData as IAnnuallySection)?.design11?.detailSection
-                    ?.buttonLogoImage === 'string' && (
-                    <>
-                      <div className="max-h-48 space-y-4">
-                        <FileViewCard
-                          existingImageURL={
-                            (cData as IAnnuallySection)?.design11?.detailSection
-                              ?.buttonLogoImage
-                          }
-                        />
-                      </div>
-                    </>
-                  )}
-                </>
-              </FormItem>
-            </>
-          )}
-
-          <Tabs defaultValue="english" className="mt-4 w-full">
-            <TabsList className="flex w-full space-x-2 p-0">
-              <TabsTrigger
-                value="english"
-                className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-              >
-                English
-              </TabsTrigger>
-              <TabsTrigger
-                value="hindi"
-                className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-              >
-                Hindi
-              </TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="english">
-              <div className="space-y-3">
-                <CustomTextEditor
-                  name="design11.detailSection.description.en"
-                  // control={form.control}
-                  label="Description English"
-                  placeholder="Enter description english"
-                  value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
-                      ?.description?.en
-                  }
-                  onChange={(value: any) =>
-                    handleInputChange({
-                      target: {
-                        name: 'design11.detailSection.description.en',
-                        value: value,
-                        type: 'text'
-                      }
-                    })
-                  }
-                />
-              </div>
-
-              {/* button label English*/}
-              {(cData as IAnnuallySection)?.design11?.detailSection
-                ?.buttonActive && (
-                <CustomTextField
-                  name="design11.detailSection.buttonLabel.en"
-                  label="Button Label English"
-                  value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
-                      ?.buttonLabel?.en || ''
-                  }
-                  onChange={handleInputChange}
-                />
-              )}
-            </TabsContent>
-
-            <TabsContent value="hindi">
-              <div className="space-y-3">
-                <CustomTextEditor
-                  name="design11.detailSection.description.hi"
-                  label="Description Hindi"
-                  placeholder="Enter description hindi"
-                  value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
-                      ?.description?.hi || ''
-                  }
-                  onChange={(value: any) =>
-                    handleInputChange({
-                      target: {
-                        name: 'design11.detailSection.description.hi',
-                        value: value,
-                        type: 'text'
-                      }
-                    })
-                  }
-                />
-                {(cData as IAnnuallySection)?.design11?.detailSection
-                  ?.buttonActive && (
-                  <CustomTextField
-                    name="design11.detailSection.buttonLabel.hi"
-                    label="Button Label Hindi"
-                    value={
-                      (cData as IAnnuallySection)?.design11?.detailSection
-                        ?.buttonLabel?.hi || ''
+          <form className="space-y-8">
+            <FormItem className="space-y-3">
+              <FormLabel>Background Image</FormLabel>
+              <FileUploader
+                value={design12BackgroundImage ? [design12BackgroundImage] : []}
+                onValueChange={(newFiles: any) => {
+                  setDesign12BackgroundImage(newFiles[0] || null);
+                  handleInputChange({
+                    target: {
+                      name: 'design12?.backgroundSection?.backgroundImage',
+                      type: 'file',
+                      files: newFiles
                     }
-                    onChange={handleInputChange}
-                  />
+                  });
+                }}
+                accept={{ 'image/*': [] }}
+                maxSize={1024 * 1024 * 2}
+              />{' '}
+              <>
+                {typeof (cData as IAnnuallySection)?.design12?.backgroundSection
+                  ?.backgroundImage === 'string' && (
+                  <>
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={
+                          (cData as IAnnuallySection)?.design12
+                            ?.backgroundSection?.backgroundImage
+                        }
+                      />
+                    </div>
+                  </>
                 )}
-              </div>
-            </TabsContent>
-          </Tabs>
+              </>
+            </FormItem>
+          </form>
         </CardContent>
       </Card>
 
-      {/*  Mutliple Video Section Link */}
+      {/*Video Section Link */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
-          <CardTitle>MULTIPLE VIDEO SECTION</CardTitle>
+          <CardTitle>VIDEO SECTION</CardTitle>
         </CardHeader>
         <CardContent>
-          <label className="font-medium">Video Links</label>
-          {videoLinkList.map((item, index) => (
-            <div key={index} className="flex items-center gap-2 ">
-              <Input
+          <form className="space-y-8">
+            <FormItem className="space-y-3">
+              <CustomTextField
+                name="design12.videoSection.videoLink"
+                label=" Video Url"
                 type="text"
-                placeholder="Enter video link"
-                value={item.videoLink}
-                onChange={(e) => handleVideoLinkChange(index, e.target.value)}
-                className="my-2 flex-1"
+                value={
+                  (cData as IAnnuallySection)?.design12?.videoSection
+                    ?.videoLink || ''
+                }
+                onChange={handleInputChange}
               />
-              <Button
-                type="button"
-                onClick={handleAddVideoLink}
-                className="bg-green-600 px-3 text-white hover:bg-green-700"
-              >
-                +
-              </Button>
-              {videoLinkList.length > 1 && (
-                <Button
-                  type="button"
-                  onClick={() => handleRemoveVideoLink(index)}
-                  className="bg-red-500 px-3 text-white hover:bg-red-600"
-                >
-                  -
-                </Button>
-              )}
-            </div>
-          ))}
+            </FormItem>
+          </form>
         </CardContent>
       </Card>
     </>
