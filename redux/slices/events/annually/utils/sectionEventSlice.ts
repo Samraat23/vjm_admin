@@ -11,6 +11,7 @@ export type IAnnuallySection = BaseModel & {
   name?: string;
   sequence?: string;
   scrollCSSId?: string;
+  active?: boolean;
   designState?: {
     design1: boolean;
     design2: boolean;
@@ -653,6 +654,7 @@ export const addEditAnnuallySection = createAsyncThunk<
         name: clonedData.name,
         sequence: clonedData.sequence,
         scrollCSSId: clonedData.scrollCSSId,
+        active: clonedData.active,
         designState: clonedData.designState
           ? JSON.stringify(clonedData.designState)
           : JSON.stringify({ design1: true, design2: false, design3: false }),
@@ -691,7 +693,7 @@ export const addEditAnnuallySection = createAsyncThunk<
 
       if (response?.success) {
         dispatch(addEditAnnuallySectionSuccess());
-        dispatch(fetchAnnuallySectionList());
+        dispatch(fetchAnnuallySectionList({ eventId: clonedData?.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -782,9 +784,7 @@ export const fetchSingleAnnuallySection = createAsyncThunk<
 
       if (response?.success) {
         dispatch(
-          fetchSingleAnnuallySectionSuccess(
-            response.sectionData as IAnnuallySection
-          )
+          fetchSingleAnnuallySectionSuccess(response.data as IAnnuallySection)
         );
         return response;
       } else {
