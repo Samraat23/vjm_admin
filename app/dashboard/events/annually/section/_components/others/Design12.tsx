@@ -26,7 +26,40 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
   const [design12BackgroundImage, setDesign12BackgroundImage] =
     useState<File | null>(null);
 
-  console.log('The cData value is in Design 12:', cData);
+  const [buttonLogoImage, setButtonLogoImage] = useState<File | null>(null);
+
+  const [videoLinkList, setVideoLinkList] = useState([{ videoLink: '' }]);
+
+  // Add a new video link input
+  const handleAddVideoLink = () => {
+    const updatedList = [...videoLinkList, { videoLink: '' }];
+    setVideoLinkList(updatedList);
+    dispatch(
+      updateAnnuallySectionData({ 'design11.multiVideoSection': updatedList })
+    );
+  };
+
+  // Remove a video link input at a given index
+  const handleRemoveVideoLink = (index: number) => {
+    const updatedList = videoLinkList.filter((_, i) => i !== index);
+    setVideoLinkList(updatedList);
+    dispatch(
+      updateAnnuallySectionData({ 'design11.multiVideoSection': updatedList })
+    );
+  };
+
+  // Update a specific videoLink value safely
+  const handleVideoLinkChange = (index: number, value: string) => {
+    const updatedList = videoLinkList.map((item, i) =>
+      i === index ? { ...item, videoLink: value } : item
+    );
+    setVideoLinkList(updatedList);
+    dispatch(
+      updateAnnuallySectionData({ 'design11.multiVideoSection': updatedList })
+    );
+  };
+
+  console.log('The cData value is in Design 11:', cData);
   return (
     <>
       <Card className="mx-auto mb-16 w-full">
