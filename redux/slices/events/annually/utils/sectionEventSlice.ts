@@ -597,6 +597,7 @@ export const addEditAnnuallySection = createAsyncThunk<
           singleAnnuallySection: { data }
         }
       } = getState();
+
       dispatch(addEditAnnuallySectionStart());
 
       if (!data) {
@@ -605,6 +606,8 @@ export const addEditAnnuallySection = createAsyncThunk<
 
       // Create a deep clone of data to avoid mutating the original object
       const clonedData = cloneDeep(data);
+
+      console.log('data.......', data);
 
       // Process AWS Fields for Image Uploads
       if (clonedData.design1) {
