@@ -19,13 +19,14 @@ import {
   IEventFaq,
   updateEventFaqListData
 } from '@/redux/slices/events/annually/utils/annuallyFaqSlice';
+import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
 
 export default function EventListTable({
   data,
   totalData,
   eventId
 }: {
-  data: IEventFaq[];
+  data: IAnnuallySection[];
   totalData: number;
   eventId: any;
 }) {
@@ -42,7 +43,7 @@ export default function EventListTable({
     setSearchQuery
   } = useListTableFilters();
 
-  const columns: ColumnDef<IEventFaq>[] = [
+  const columns: ColumnDef<IAnnuallySection>[] = [
     {
       accessorKey: 'name',
       header: 'Name',
@@ -50,19 +51,10 @@ export default function EventListTable({
       maxSize: 700
     },
     {
-      accessorKey: 'sequence',
+      accessorKey: 'seqence',
       header: 'Sequence',
       size: 300
     },
-    // {
-    //   accessorKey: 'date',
-    //   header: 'Date',
-    //   size: 300
-    // },
-    // {
-    //   accessorKey: 'place',
-    //   header: 'Place'
-    // },
     {
       accessorKey: 'active',
       header: 'ACTIVE',

@@ -8,6 +8,9 @@ import { cloneDeep } from 'lodash';
 
 export type IAnnuallySection = BaseModel & {
   eventId?: string;
+  name?: string;
+  sequence?: string;
+  scrollCSSId?: string;
   designState?: {
     design1: boolean;
     design2: boolean;
@@ -660,6 +663,9 @@ export const addEditAnnuallySection = createAsyncThunk<
       const formData = new FormData();
       const reqData: any = {
         eventId: clonedData.eventId,
+        name: clonedData.name,
+        sequence: clonedData.sequence,
+        scrollCSSId: clonedData.scrollCSSId,
         designState: clonedData.designState
           ? JSON.stringify(clonedData.designState)
           : JSON.stringify({ design1: true, design2: false, design3: false }),

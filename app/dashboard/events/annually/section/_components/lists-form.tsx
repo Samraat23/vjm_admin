@@ -83,6 +83,8 @@ import Heading2 from './others/Heading/Heading2';
 import Heading3 from './others/Heading/Heading3';
 import Faq1 from './others/Faq/faq1';
 import Design11 from './others/Design11';
+import Design12 from './others/Design12';
+
 import { useRouter, useSearchParams } from 'next/navigation';
 
 type DesignOption = {
@@ -185,7 +187,14 @@ const ListForm = () => {
     );
     setDesignState(updatedState);
     setShowForm(true);
-    dispatch(updateAnnuallySectionData({ ['designState']: updatedState }));
+    dispatch(
+      updateAnnuallySectionData({
+        ['designState']: updatedState,
+        name: '',
+        sequence: '',
+        scrollCSSId: ''
+      })
+    );
   };
 
   React.useEffect(() => {
@@ -483,6 +492,12 @@ const ListForm = () => {
                   )}
                   {designState?.design11 && (
                     <Design11
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design12 && (
+                    <Design12
                       cData={cData}
                       handleInputChange={handleInputChange}
                     />
