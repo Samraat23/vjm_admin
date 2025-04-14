@@ -33,6 +33,12 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
 
   const [videoLinkList, setVideoLinkList] = useState([{ videoLink: '' }]);
 
+  React.useEffect(() => {
+    if (cData?.design11 && cData?.design11?.multiVideoSection) {
+      setVideoLinkList(cData?.design11?.multiVideoSection);
+    }
+  }, [(cData as IAnnuallySection)?.design11]);
+
   // Add a new video link input
   const handleAddVideoLink = () => {
     const updatedList = [...videoLinkList, { videoLink: '' }];

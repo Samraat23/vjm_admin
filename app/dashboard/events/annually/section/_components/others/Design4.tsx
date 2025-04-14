@@ -25,6 +25,39 @@ export default function Design4({
 
   return (
     <>
+      {/* Basic Details  */}
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>BASIC DETIAL SECTION</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            <CustomTextField
+              name="name"
+              label="Design Name"
+              type="text"
+              value={(cData as IAnnuallySection)?.name || ''}
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="sequence"
+              label="Sequence"
+              type="number"
+              value={(cData as IAnnuallySection)?.sequence || ''}
+              onChange={handleInputChange}
+            />
+
+            <CustomTextField
+              name="scrollCSSId"
+              label="Scroll CSS ID"
+              value={(cData as IAnnuallySection)?.scrollCSSId}
+              type="text"
+              onChange={handleInputChange}
+            />
+          </form>
+        </CardContent>
+      </Card>
+
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -32,6 +65,33 @@ export default function Design4({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
+            {/* Section Type  */}
+            <CustomDropdown
+              label="Section Type"
+              name="design4.backgroundSection.sectiontype.name"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.design4?.backgroundSection
+                  ?.sectiontype?.name
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.design4?.backgroundSection
+                  ?.sectiontype?.name || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'design4.backgroundSection.sectiontype.name',
+                    value: value.value
+                  }
+                })
+              }
+            />
             <CustomTextField
               name="design4.backgroundSection.value"
               label="Background Color"
@@ -40,28 +100,6 @@ export default function Design4({
                 (cData as IAnnuallySection)?.design4?.backgroundSection
                   ?.value || ''
               }
-              onChange={handleInputChange}
-            />
-
-            <CustomTextField
-              name="design4.backgroundSection.sequence"
-              label="Sequence"
-              type="number"
-              value={
-                (cData as IAnnuallySection)?.design4?.backgroundSection
-                  ?.sequence || ''
-              }
-              onChange={handleInputChange}
-            />
-
-            <CustomTextField
-              name="design4.backgroundSection.scrollCSSId"
-              label="Scroll CSS ID"
-              value={
-                (cData as IAnnuallySection)?.design4?.backgroundSection
-                  ?.scrollCSSId
-              }
-              type="text"
               onChange={handleInputChange}
             />
           </form>

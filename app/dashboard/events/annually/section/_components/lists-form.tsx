@@ -56,6 +56,7 @@ import CustomRadioSelector from '@/utils/CustomRadioSelector';
 // import { IEventGallery } from '@/redux/slices/events/utils/gallerySlice';
 import {
   addEditAnnuallySection,
+  fetchSingleAnnuallySection,
   IAnnuallySection,
   updateAnnuallySectionData
 } from '@/redux/slices/events/annually/utils/sectionEventSlice';
@@ -86,6 +87,7 @@ import Design11 from './others/Design11';
 import Design12 from './others/Design12';
 import Design13 from './others/Design13';
 import Design14 from './others/Design14';
+import Faq2 from './others/Faq/Faq2';
 
 import { useRouter, useSearchParams } from 'next/navigation';
 
@@ -168,8 +170,7 @@ const ListForm = () => {
   const router = useRouter();
   const [showForm, setShowForm] = useState(true);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
-  const [loading, setLoading] = useState<boolean>(false);
-  const [galleryImage, setGalleryImage] = useState<File | null>(null);
+
   const {
     singleAnnuallySection: { data: cData, addEditLoading }
   } = useAppSelector((state) => state.annuallySections);
@@ -206,6 +207,12 @@ const ListForm = () => {
     }
   }, [(cData as IAnnuallySection)?.designState, dispatch, designState]);
 
+  React.useEffect(() => {
+    if (entityId) {
+      dispatch(fetchSingleAnnuallySection(entityId));
+    }
+  }, [entityId]);
+
   const selectedDesign = Object.keys(designState).find(
     (key) => designState[key]
   );
@@ -229,7 +236,8 @@ const ListForm = () => {
   // const [selectedDesign, setSelectedDesign] = useState<string>('');
   // const [previewImage, setPreviewImage] = useState<string>('');
   // const [designState, setDesignState] = useState<any>({});
-  const containerRef = useRef<any>(null);
+
+  const containerRef = React.useRef<HTMLDivElement>(null);
 
   const scrollLeft = (): void => {
     if (containerRef.current) {
@@ -253,13 +261,35 @@ const ListForm = () => {
     }
   }, [eventId]);
 
+  React.useEffect(() => {
+    if (cData?.designState) {
+      setDesignState(cData.designState);
+    }
+  }, [cData?.designState]);
+
+  React.useEffect(() => {
+    const selectedKey = Object.keys(designState).find(
+      (key) => designState[key]
+    );
+    if (selectedKey && containerRef.current) {
+      const designElement = containerRef.current.querySelector(
+        `[data-design-id="${selectedKey}"]`
+      ) as HTMLElement;
+      if (designElement) {
+        designElement.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+      }
+    }
+  }, [designState]);
+
   const handleSubmit = () => {
     try {
       console.log('The Handle Submit Button is Called');
       dispatch(addEditAnnuallySection(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push('/dashboard/events/annually/section/list');
+            router.push(
+              `/dashboard/events/annually/section?eventId=${eventId}`
+            );
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -381,6 +411,7 @@ const ListForm = () => {
                     {designOptions.map((design: any) => (
                       <div
                         key={design.id}
+                        data-design-id={design.id}
                         className="flex w-64 shrink-0 flex-col items-center"
                       >
                         <div
@@ -588,12 +619,11 @@ const ListForm = () => {
                     />
                   )}
                   {designState?.faq1 && (
-                    <Faq1
-                      cData={cData}
-                      handleInputChange={handleInputChange}
-                      items={items}
-                      setItems={setItems}
-                    />
+                    <Faq1 cData={cData} handleInputChange={handleInputChange} />
+                  )}
+
+                  {designState?.faq2 && (
+                    <Faq2 cData={cData} handleInputChange={handleInputChange} />
                   )}
                 </>
               </Form>

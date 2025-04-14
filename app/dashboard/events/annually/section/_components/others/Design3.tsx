@@ -44,6 +44,37 @@ export default function Design3({
   };
   return (
     <>
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>BASIC DETIAL SECTION</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            <CustomTextField
+              name="name"
+              label="Design Name"
+              type="text"
+              value={(cData as IAnnuallySection)?.name || ''}
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="sequence"
+              label="Sequence"
+              type="number"
+              value={(cData as IAnnuallySection)?.sequence || ''}
+              onChange={handleInputChange}
+            />
+
+            <CustomTextField
+              name="scrollCSSId"
+              label="Scroll CSS ID"
+              value={(cData as IAnnuallySection)?.scrollCSSId}
+              type="text"
+              onChange={handleInputChange}
+            />
+          </form>
+        </CardContent>
+      </Card>
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -51,18 +82,34 @@ export default function Design3({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
+            {/* Section Type  */}
+            <CustomDropdown
+              label="Section Type"
+              name="design3.backgroundSection.sectiontype.name"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.design3?.backgroundSection
+                  ?.sectiontype?.name
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.design3?.backgroundSection
+                  ?.sectiontype?.name || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'design3.backgroundSection.sectiontype.name',
+                    value: value.value
+                  }
+                })
+              }
+            />
             <FormItem className="space-y-3">
-              <CustomTextField
-                className="pb-3"
-                name="design3.backgroundSection.sequence"
-                label="Sequence"
-                type="number"
-                value={
-                  (cData as IAnnuallySection)?.design3?.backgroundSection
-                    ?.sequence || ''
-                }
-                onChange={handleInputChange}
-              />
               <FormLabel>Background Image</FormLabel>
               <FileUploader
                 value={design3BackgroundImage ? [design3BackgroundImage] : []}
@@ -170,17 +217,17 @@ export default function Design3({
                     }
                   />
                   <CustomTextEditor
-                    name="design3.detailSection.shortDescription.en"
-                    label="Short Description English"
-                    placeholder="Enter short description english"
+                    name="design3.detailSection.description.en"
+                    label="Description English"
+                    placeholder="Enter description english"
                     value={
                       (cData as IAnnuallySection)?.design3?.detailSection
-                        ?.shortDescription?.en || ''
+                        ?.description?.en || ''
                     }
                     onChange={(value: any) =>
                       handleInputChange({
                         target: {
-                          name: 'design3.detailSection.shortDescription.en',
+                          name: 'design3.detailSection.description.en',
                           value: value,
                           type: 'text'
                         }
@@ -210,17 +257,17 @@ export default function Design3({
                     }
                   />
                   <CustomTextEditor
-                    name="design3.detailSection.shortDescription.hi"
-                    label="Short Description Hindi"
-                    placeholder="Enter short description hindi"
+                    name="design3.detailSection.description.hi"
+                    label="Description Hindi"
+                    placeholder="Enter description hindi"
                     value={
                       (cData as IAnnuallySection)?.design3?.detailSection
-                        ?.shortDescription?.hi || ''
+                        ?.description?.hi || ''
                     }
                     onChange={(value) =>
                       handleInputChange({
                         target: {
-                          name: 'design3.detailSection.shortDescription.hi',
+                          name: 'design3.detailSection.description.hi',
                           value: value,
                           type: 'text'
                         }

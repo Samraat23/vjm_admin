@@ -10,23 +10,58 @@ import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
 
-export default function Design1({
+export default function Design20({
   cData,
   handleInputChange
 }: {
   cData: any;
   handleInputChange: any;
 }) {
-  const [design1LeftImage, setDesign1LeftImage] = useState<File | null>(null);
-  const [design1RightImage, setDesign1RightImage] = useState<File | null>(null);
-  const [design1FeaturedImage, setDesign1FeaturedImage] = useState<File | null>(
-    null
-  );
-  const [design1DetailSectionBtImage, setDesign1DetailSectionBtImage] =
+  const [design20HeadingBelowImage, setDesign20HeadingBelowImage] =
+    useState<File | null>(null);
+  const [design20LeftPartImage, setDesign20LeftPartImage] =
+    useState<File | null>(null);
+  const [design20LeftPartButtonLogo, setDesign20LeftPartButtonLogo] =
+    useState<File | null>(null);
+  const [design20RightPartImage, setDesign20RightPartImage] =
+    useState<File | null>(null);
+  const [design20RightPartButtonLogo, setDesign20RightPartButtonLogo] =
     useState<File | null>(null);
 
   return (
     <>
+      {/* Basic Detail Section */}
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>BASIC DETAIL SECTION</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            <CustomTextField
+              name="design20.basicDetailSection.name"
+              label="Design Name"
+              type="text"
+              value={cData?.design20?.basicDetailSection?.name || ''}
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="design20.basicDetailSection.sequence"
+              label="Sequence"
+              type="number"
+              value={cData?.design20?.basicDetailSection?.sequence || ''}
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="design20.basicDetailSection.scrollCSSId"
+              label="Scroll CSS ID"
+              value={cData?.design20?.basicDetailSection?.scrollCSSId || ''}
+              type="text"
+              onChange={handleInputChange}
+            />
+          </form>
+        </CardContent>
+      </Card>
+
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -35,46 +70,40 @@ export default function Design1({
         <CardContent>
           <form className="space-y-8">
             <CustomTextField
-              name="design1.backgroundSection.sequence"
-              label="Name"
-              type="text"
-              value={
-                (cData as IAnnuallySection)?.design1?.backgroundSection
-                  ?.sequence || ''
-              }
-              onChange={handleInputChange}
-            />
-            <CustomTextField
-              name="design1.backgroundSection.value"
+              name="design20.backgroundSection.value"
               label="Background Color"
               type="color"
               value={
-                (cData as IAnnuallySection)?.design1?.backgroundSection
+                (cData as IAnnuallySection)?.design20?.backgroundSection
                   ?.value || ''
               }
               onChange={handleInputChange}
             />
-
-            <CustomTextField
-              name="design1.backgroundSection.sequence"
-              label="Sequence"
-              type="number"
+            <CustomDropdown
+              label="Section Type"
+              name="design20.backgroundSection.sectiontype.name"
+              required={true}
+              placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design1?.backgroundSection
-                  ?.sequence || ''
+                (cData as IAnnuallySection)?.design20?.backgroundSection
+                  ?.sectiontype?.name
               }
-              onChange={handleInputChange}
-            />
-
-            <CustomTextField
-              name="design1.backgroundSection.scrollCSSId"
-              label="Scroll CSS ID"
-              value={
-                (cData as IAnnuallySection)?.design1?.backgroundSection
-                  ?.scrollCSSId
+              defaultValue={
+                (cData as IAnnuallySection)?.design20?.backgroundSection
+                  ?.sectiontype?.name || ''
               }
-              type="text"
-              onChange={handleInputChange}
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'design20.backgroundSection.sectiontype.name',
+                    value: value.value
+                  }
+                })
+              }
             />
           </form>
         </CardContent>
@@ -84,22 +113,6 @@ export default function Design1({
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
           <CardTitle>HEADING SECTION</CardTitle>
-          <Switch
-            className="!m-0"
-            checked={
-              (cData as IAnnuallySection)?.design1?.headerSection?.active
-            }
-            onCheckedChange={(checked: any) =>
-              handleInputChange({
-                target: {
-                  type: 'checkbox',
-                  name: 'design1.headerSection.active',
-                  checked
-                }
-              })
-            }
-            aria-label="Toggle Active Status"
-          />
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
@@ -122,16 +135,16 @@ export default function Design1({
               <TabsContent value="english">
                 <div className="space-y-3">
                   <CustomTextEditor
-                    name="design1.headerSection.title.en"
+                    name="design20.headingSection.title.en"
                     label="Title English"
                     value={
-                      (cData as IAnnuallySection)?.design1?.headerSection?.title
-                        ?.en || ''
+                      (cData as IAnnuallySection)?.design20?.headingSection
+                        ?.title?.en || ''
                     }
                     onChange={(value: any) =>
                       handleInputChange({
                         target: {
-                          name: 'design1.headerSection.title.en',
+                          name: 'design20.headingSection.title.en',
                           value: value,
                           type: 'text'
                         }
@@ -144,16 +157,16 @@ export default function Design1({
               <TabsContent value="hindi">
                 <div className="space-y-3">
                   <CustomTextEditor
-                    name="design1.headerSection.title.hi"
+                    name="design20.headingSection.title.hi"
                     label="Title Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design1?.headerSection?.title
-                        ?.hi || ''
+                      (cData as IAnnuallySection)?.design20?.headingSection
+                        ?.title?.hi || ''
                     }
                     onChange={(value) =>
                       handleInputChange({
                         target: {
-                          name: 'design1.headerSection.title.hi',
+                          name: 'design20.headingSection.title.hi',
                           value: value,
                           type: 'text'
                         }
@@ -166,12 +179,14 @@ export default function Design1({
             <FormItem className="space-y-3">
               <FormLabel>Below Image</FormLabel>
               <FileUploader
-                value={design1LeftImage ? [design1LeftImage] : []}
+                value={
+                  design20HeadingBelowImage ? [design20HeadingBelowImage] : []
+                }
                 onValueChange={(newFiles: any) => {
-                  setDesign1LeftImage(newFiles[0] || null);
+                  setDesign20HeadingBelowImage(newFiles[0] || null);
                   handleInputChange({
                     target: {
-                      name: 'design1.headerSection.leftImage',
+                      name: 'design20.headingSection.belowImage',
                       type: 'file',
                       files: newFiles
                     }
@@ -181,18 +196,16 @@ export default function Design1({
                 maxSize={1024 * 1024 * 2}
               />
               <>
-                {typeof (cData as IAnnuallySection)?.design1?.headerSection
-                  ?.leftImage === 'string' && (
-                  <>
-                    <div className="max-h-48 space-y-4">
-                      <FileViewCard
-                        existingImageURL={
-                          (cData as IAnnuallySection)?.design1?.headerSection
-                            ?.leftImage
-                        }
-                      />
-                    </div>
-                  </>
+                {typeof (cData as IAnnuallySection)?.design20?.headingSection
+                  ?.belowImage === 'string' && (
+                  <div className="max-h-48 space-y-4">
+                    <FileViewCard
+                      existingImageURL={
+                        (cData as IAnnuallySection)?.design20?.headingSection
+                          ?.belowImage
+                      }
+                    />
+                  </div>
                 )}
               </>
             </FormItem>
@@ -200,25 +213,26 @@ export default function Design1({
         </CardContent>
       </Card>
 
-      {/* Detail 1 Section */}
+      {/* Detail Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
           <CardTitle>DETAIL SECTION</CardTitle>
         </CardHeader>
 
         <CardContent>
-          <CardHeader className="flex flex-row ">
+          {/* Left Part */}
+          <CardHeader className="flex flex-row">
             <CardTitle>LEFT PART</CardTitle>
           </CardHeader>
           <FormItem className="space-y-3">
             <FormLabel>Image</FormLabel>
             <FileUploader
-              value={design1FeaturedImage ? [design1FeaturedImage] : []}
+              value={design20LeftPartImage ? [design20LeftPartImage] : []}
               onValueChange={(newFiles: any) => {
-                setDesign1FeaturedImage(newFiles[0] || null);
+                setDesign20LeftPartImage(newFiles[0] || null);
                 handleInputChange({
                   target: {
-                    name: 'design1.featuredImageSection.featuredImage',
+                    name: 'design20.detailSection.leftPart.leftImage',
                     type: 'file',
                     files: newFiles
                   }
@@ -226,34 +240,32 @@ export default function Design1({
               }}
               accept={{ 'image/*': [] }}
               maxSize={1024 * 1024 * 2}
-            />{' '}
+            />
             <>
-              {typeof (cData as IAnnuallySection)?.design1?.featuredImageSection
-                ?.featuredImage === 'string' && (
-                <>
-                  <div className="max-h-48 space-y-4">
-                    <FileViewCard
-                      existingImageURL={
-                        (cData as IAnnuallySection)?.design1
-                          ?.featuredImageSection?.featuredImage
-                      }
-                    />
-                  </div>
-                </>
+              {typeof (cData as IAnnuallySection)?.design20?.detailSection
+                ?.leftPart?.leftImage === 'string' && (
+                <div className="max-h-48 space-y-4">
+                  <FileViewCard
+                    existingImageURL={
+                      (cData as IAnnuallySection)?.design20?.detailSection
+                        ?.leftPart?.leftImage
+                    }
+                  />
+                </div>
               )}
             </>
           </FormItem>
           <CustomDropdown
             label="Image Alignment"
-            name="design1.featuredImageSection.imageAlignment"
+            name="design20.detailSection.leftPart.imageAlignment"
             required={true}
-            placeholder="Select Content Type"
+            placeholder="Select Image Alignment"
             value={
-              (cData as IAnnuallySection)?.design1?.featuredImageSection
+              (cData as IAnnuallySection)?.design20?.detailSection?.leftPart
                 ?.imageAlignment
             }
             defaultValue={
-              (cData as IAnnuallySection)?.design1?.featuredImageSection
+              (cData as IAnnuallySection)?.design20?.detailSection?.leftPart
                 ?.imageAlignment || ''
             }
             data={[
@@ -263,28 +275,27 @@ export default function Design1({
             onChange={(value) =>
               handleInputChange({
                 target: {
-                  name: 'design1.featuredImageSection.imageAlignment',
+                  name: 'design20.detailSection.leftPart.imageAlignment',
                   value: value.value
                 }
               })
             }
           />
-          <div className="itmes-center mt-5 flex gap-10">
+          <div className="mt-5 flex items-center gap-10">
             <FormLabel className="mb-5 text-sm font-normal">
               Display Button
             </FormLabel>
             <Switch
               className="!m-0"
               checked={
-                (cData as IAnnuallySection)?.design1?.detailSection
+                (cData as IAnnuallySection)?.design20?.detailSection?.leftPart
                   ?.buttonActive
               }
-              // onCheckedChange={handleToggle}
               onCheckedChange={(checked: any) =>
                 handleInputChange({
                   target: {
                     type: 'checkbox',
-                    name: 'design1.detailSection.buttonActive',
+                    name: 'design20.detailSection.leftPart.buttonActive',
                     checked
                   }
                 })
@@ -292,17 +303,17 @@ export default function Design1({
               aria-label="Toggle Active Status"
             />
           </div>
-          {(cData as IAnnuallySection)?.design1?.detailSection
+          {(cData as IAnnuallySection)?.design20?.detailSection?.leftPart
             ?.buttonActive && (
             <>
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 {/* Button Link */}
                 <CustomTextField
-                  name="design1.detailSection.buttonLink"
+                  name="design20.detailSection.leftPart.buttonLink"
                   label="Button Link"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.buttonLink || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.buttonLink || ''
                   }
                   onChange={handleInputChange}
                 />
@@ -310,12 +321,12 @@ export default function Design1({
                 {/* Button Alignment */}
                 <CustomDropdown
                   label="Button Alignment"
-                  name="design1.detailSection.buttonAlignment"
+                  name="design20.detailSection.leftPart.buttonAlignment"
                   required={true}
                   placeholder="Select Button Alignment Type"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.buttonAlignment
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.buttonAlignment
                   }
                   defaultValue={''}
                   data={[
@@ -326,7 +337,7 @@ export default function Design1({
                   onChange={(value) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.buttonAlignment',
+                        name: 'design20.detailSection.leftPart.buttonAlignment',
                         value: value.value
                       }
                     })
@@ -334,24 +345,24 @@ export default function Design1({
                 />
                 {/* Button Label Color */}
                 <CustomTextField
-                  name="design1.detailSection.buttonLabelColor"
+                  name="design20.detailSection.leftPart.buttonLabelColor"
                   label="Button Label Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.buttonLabelColor || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.buttonLabelColor || ''
                   }
                   onChange={handleInputChange}
                 />
 
                 {/* Button Background Color */}
                 <CustomTextField
-                  name="design1.detailSection.buttonLabelColor"
+                  name="design20.detailSection.leftPart.buttonBgColor"
                   label="Button Background Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.buttonLabelColor || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.buttonBgColor || ''
                   }
                   onChange={handleInputChange}
                 />
@@ -361,15 +372,15 @@ export default function Design1({
                 <FormLabel>Button Logo Image</FormLabel>
                 <FileUploader
                   value={
-                    design1DetailSectionBtImage
-                      ? [design1DetailSectionBtImage]
+                    design20LeftPartButtonLogo
+                      ? [design20LeftPartButtonLogo]
                       : []
                   }
                   onValueChange={(newFiles: any) => {
-                    setDesign1DetailSectionBtImage(newFiles[0] || null);
+                    setDesign20LeftPartButtonLogo(newFiles[0] || null);
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.buttonLogoImage',
+                        name: 'design20.detailSection.leftPart.buttonLogoImage',
                         type: 'file',
                         files: newFiles
                       }
@@ -377,20 +388,18 @@ export default function Design1({
                   }}
                   accept={{ 'image/*': [] }}
                   maxSize={1024 * 1024 * 2}
-                />{' '}
+                />
                 <>
-                  {typeof (cData as IAnnuallySection)?.design1?.detailSection
-                    ?.buttonLogoImage === 'string' && (
-                    <>
-                      <div className="max-h-48 space-y-4">
-                        <FileViewCard
-                          existingImageURL={
-                            (cData as IAnnuallySection)?.design1?.detailSection
-                              ?.buttonLogoImage
-                          }
-                        />
-                      </div>
-                    </>
+                  {typeof (cData as IAnnuallySection)?.design20?.detailSection
+                    ?.leftPart?.buttonLogoImage === 'string' && (
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={
+                          (cData as IAnnuallySection)?.design20?.detailSection
+                            ?.leftPart?.buttonLogoImage
+                        }
+                      />
+                    </div>
                   )}
                 </>
               </FormItem>
@@ -416,16 +425,16 @@ export default function Design1({
             <TabsContent value="english">
               <div className="space-y-3">
                 <CustomTextEditor
-                  name="design1.detailSection.title.en"
+                  name="design20.detailSection.leftPart.title.en"
                   label="Title English"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection?.title
-                      ?.en || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.title?.en || ''
                   }
                   onChange={(value: any) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.title.en',
+                        name: 'design20.detailSection.leftPart.title.en',
                         value: value,
                         type: 'text'
                       }
@@ -433,18 +442,17 @@ export default function Design1({
                   }
                 />
                 <CustomTextEditor
-                  name="design1.detailSection.description.en"
-                  // control={form.control}
+                  name="design20.detailSection.leftPart.description.en"
                   label="Description English"
                   placeholder="Enter description english"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.description?.en
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.description?.en
                   }
                   onChange={(value: any) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.description.en',
+                        name: 'design20.detailSection.leftPart.description.en',
                         value: value,
                         type: 'text'
                       }
@@ -454,14 +462,14 @@ export default function Design1({
               </div>
 
               {/* button label English*/}
-              {(cData as IAnnuallySection)?.design1?.detailSection
+              {(cData as IAnnuallySection)?.design20?.detailSection?.leftPart
                 ?.buttonActive && (
                 <CustomTextField
-                  name="design1.detailSection.buttonLabel.en"
+                  name="design20.detailSection.leftPart.buttonLabel.en"
                   label="Button Label English"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.buttonLabel?.en || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.buttonLabel?.en || ''
                   }
                   onChange={handleInputChange}
                 />
@@ -471,16 +479,16 @@ export default function Design1({
             <TabsContent value="hindi">
               <div className="space-y-3">
                 <CustomTextEditor
-                  name="design1.detailSection.title.hi"
+                  name="design20.detailSection.leftPart.title.hi"
                   label="Title Hindi"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection?.title
-                      ?.hi || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.title?.hi || ''
                   }
                   onChange={(value) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.title.hi',
+                        name: 'design20.detailSection.leftPart.title.hi',
                         value: value,
                         type: 'text'
                       }
@@ -488,31 +496,31 @@ export default function Design1({
                   }
                 />
                 <CustomTextEditor
-                  name="design1.detailSection.description.hi"
+                  name="design20.detailSection.leftPart.description.hi"
                   label="Description Hindi"
                   placeholder="Enter description hindi"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.description?.hi || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.description?.hi || ''
                   }
                   onChange={(value: any) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.description.hi',
+                        name: 'design20.detailSection.leftPart.description.hi',
                         value: value,
                         type: 'text'
                       }
                     })
                   }
                 />
-                {(cData as IAnnuallySection)?.design1?.detailSection
+                {(cData as IAnnuallySection)?.design20?.detailSection?.leftPart
                   ?.buttonActive && (
                   <CustomTextField
-                    name="design1.detailSection.buttonLabel.hi"
+                    name="design20.detailSection.leftPart.buttonLabel.hi"
                     label="Button Label Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design1?.detailSection
-                        ?.buttonLabel?.hi || ''
+                      (cData as IAnnuallySection)?.design20?.detailSection
+                        ?.leftPart?.buttonLabel?.hi || ''
                     }
                     onChange={handleInputChange}
                   />
@@ -521,18 +529,19 @@ export default function Design1({
             </TabsContent>
           </Tabs>
 
-          <CardHeader className="flex flex-row ">
+          {/* Right Part */}
+          <CardHeader className="mt-8 flex flex-row">
             <CardTitle>RIGHT PART</CardTitle>
           </CardHeader>
           <FormItem className="space-y-3">
             <FormLabel>Image</FormLabel>
             <FileUploader
-              value={design1FeaturedImage ? [design1FeaturedImage] : []}
+              value={design20RightPartImage ? [design20RightPartImage] : []}
               onValueChange={(newFiles: any) => {
-                setDesign1FeaturedImage(newFiles[0] || null);
+                setDesign20RightPartImage(newFiles[0] || null);
                 handleInputChange({
                   target: {
-                    name: 'design1.featuredImageSection.featuredImage',
+                    name: 'design20.detailSection.leftPart.rightPart.rightImage',
                     type: 'file',
                     files: newFiles
                   }
@@ -540,35 +549,33 @@ export default function Design1({
               }}
               accept={{ 'image/*': [] }}
               maxSize={1024 * 1024 * 2}
-            />{' '}
+            />
             <>
-              {typeof (cData as IAnnuallySection)?.design1?.featuredImageSection
-                ?.featuredImage === 'string' && (
-                <>
-                  <div className="max-h-48 space-y-4">
-                    <FileViewCard
-                      existingImageURL={
-                        (cData as IAnnuallySection)?.design1
-                          ?.featuredImageSection?.featuredImage
-                      }
-                    />
-                  </div>
-                </>
+              {typeof (cData as IAnnuallySection)?.design20?.detailSection
+                ?.leftPart?.rightPart?.rightImage === 'string' && (
+                <div className="max-h-48 space-y-4">
+                  <FileViewCard
+                    existingImageURL={
+                      (cData as IAnnuallySection)?.design20?.detailSection
+                        ?.leftPart?.rightPart?.rightImage
+                    }
+                  />
+                </div>
               )}
             </>
           </FormItem>
           <CustomDropdown
             label="Image Alignment"
-            name="design1.featuredImageSection.imageAlignment"
+            name="design20.detailSection.leftPart.rightPart.imageAlignment"
             required={true}
-            placeholder="Select Content Type"
+            placeholder="Select Image Alignment"
             value={
-              (cData as IAnnuallySection)?.design1?.featuredImageSection
-                ?.imageAlignment
+              (cData as IAnnuallySection)?.design20?.detailSection?.leftPart
+                ?.rightPart?.imageAlignment
             }
             defaultValue={
-              (cData as IAnnuallySection)?.design1?.featuredImageSection
-                ?.imageAlignment || ''
+              (cData as IAnnuallySection)?.design20?.detailSection?.leftPart
+                ?.rightPart?.imageAlignment || ''
             }
             data={[
               { _id: 'left', name: 'Left' },
@@ -577,28 +584,27 @@ export default function Design1({
             onChange={(value) =>
               handleInputChange({
                 target: {
-                  name: 'design1.featuredImageSection.imageAlignment',
+                  name: 'design20.detailSection.leftPart.rightPart.imageAlignment',
                   value: value.value
                 }
               })
             }
           />
-          <div className="itmes-center mt-5 flex gap-10">
+          <div className="mt-5 flex items-center gap-10">
             <FormLabel className="mb-5 text-sm font-normal">
               Display Button
             </FormLabel>
             <Switch
               className="!m-0"
               checked={
-                (cData as IAnnuallySection)?.design1?.detailSection
-                  ?.buttonActive
+                (cData as IAnnuallySection)?.design20?.detailSection?.leftPart
+                  ?.rightPart?.buttonActive
               }
-              // onCheckedChange={handleToggle}
               onCheckedChange={(checked: any) =>
                 handleInputChange({
                   target: {
                     type: 'checkbox',
-                    name: 'design1.detailSection.buttonActive',
+                    name: 'design20.detailSection.leftPart.rightPart.buttonActive',
                     checked
                   }
                 })
@@ -606,17 +612,17 @@ export default function Design1({
               aria-label="Toggle Active Status"
             />
           </div>
-          {(cData as IAnnuallySection)?.design1?.detailSection
-            ?.buttonActive && (
+          {(cData as IAnnuallySection)?.design20?.detailSection?.leftPart
+            ?.rightPart?.buttonActive && (
             <>
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 {/* Button Link */}
                 <CustomTextField
-                  name="design1.detailSection.buttonLink"
+                  name="design20.detailSection.leftPart.rightPart.buttonLink"
                   label="Button Link"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.buttonLink || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.rightPart?.buttonLink || ''
                   }
                   onChange={handleInputChange}
                 />
@@ -624,12 +630,12 @@ export default function Design1({
                 {/* Button Alignment */}
                 <CustomDropdown
                   label="Button Alignment"
-                  name="design1.detailSection.buttonAlignment"
+                  name="design20.detailSection.leftPart.rightPart.buttonAlignment"
                   required={true}
                   placeholder="Select Button Alignment Type"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.buttonAlignment
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.rightPart?.buttonAlignment
                   }
                   defaultValue={''}
                   data={[
@@ -640,7 +646,7 @@ export default function Design1({
                   onChange={(value) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.buttonAlignment',
+                        name: 'design20.detailSection.leftPart.rightPart.buttonAlignment',
                         value: value.value
                       }
                     })
@@ -648,24 +654,24 @@ export default function Design1({
                 />
                 {/* Button Label Color */}
                 <CustomTextField
-                  name="design1.detailSection.buttonLabelColor"
+                  name="design20.detailSection.leftPart.rightPart.buttonLabelColor"
                   label="Button Label Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.buttonLabelColor || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.rightPart?.buttonLabelColor || ''
                   }
                   onChange={handleInputChange}
                 />
 
                 {/* Button Background Color */}
                 <CustomTextField
-                  name="design1.detailSection.buttonLabelColor"
+                  name="design20.detailSection.leftPart.rightPart.buttonBgColor"
                   label="Button Background Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.buttonLabelColor || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.rightPart?.buttonBgColor || ''
                   }
                   onChange={handleInputChange}
                 />
@@ -675,15 +681,15 @@ export default function Design1({
                 <FormLabel>Button Logo Image</FormLabel>
                 <FileUploader
                   value={
-                    design1DetailSectionBtImage
-                      ? [design1DetailSectionBtImage]
+                    design20RightPartButtonLogo
+                      ? [design20RightPartButtonLogo]
                       : []
                   }
                   onValueChange={(newFiles: any) => {
-                    setDesign1DetailSectionBtImage(newFiles[0] || null);
+                    setDesign20RightPartButtonLogo(newFiles[0] || null);
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.buttonLogoImage',
+                        name: 'design20.detailSection.leftPart.rightPart.buttonLogoImage',
                         type: 'file',
                         files: newFiles
                       }
@@ -691,20 +697,18 @@ export default function Design1({
                   }}
                   accept={{ 'image/*': [] }}
                   maxSize={1024 * 1024 * 2}
-                />{' '}
+                />
                 <>
-                  {typeof (cData as IAnnuallySection)?.design1?.detailSection
-                    ?.buttonLogoImage === 'string' && (
-                    <>
-                      <div className="max-h-48 space-y-4">
-                        <FileViewCard
-                          existingImageURL={
-                            (cData as IAnnuallySection)?.design1?.detailSection
-                              ?.buttonLogoImage
-                          }
-                        />
-                      </div>
-                    </>
+                  {typeof (cData as IAnnuallySection)?.design20?.detailSection
+                    ?.leftPart?.rightPart?.buttonLogoImage === 'string' && (
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={
+                          (cData as IAnnuallySection)?.design20?.detailSection
+                            ?.leftPart?.rightPart?.buttonLogoImage
+                        }
+                      />
+                    </div>
                   )}
                 </>
               </FormItem>
@@ -730,16 +734,16 @@ export default function Design1({
             <TabsContent value="english">
               <div className="space-y-3">
                 <CustomTextEditor
-                  name="design1.detailSection.title.en"
+                  name="design20.detailSection.leftPart.rightPart.title.en"
                   label="Title English"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection?.title
-                      ?.en || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.rightPart?.title?.en || ''
                   }
                   onChange={(value: any) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.title.en',
+                        name: 'design20.detailSection.leftPart.rightPart.title.en',
                         value: value,
                         type: 'text'
                       }
@@ -747,18 +751,17 @@ export default function Design1({
                   }
                 />
                 <CustomTextEditor
-                  name="design1.detailSection.description.en"
-                  // control={form.control}
+                  name="design20.detailSection.leftPart.rightPart.description.en"
                   label="Description English"
                   placeholder="Enter description english"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.description?.en
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.rightPart?.description?.en
                   }
                   onChange={(value: any) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.description.en',
+                        name: 'design20.detailSection.leftPart.rightPart.description.en',
                         value: value,
                         type: 'text'
                       }
@@ -768,14 +771,14 @@ export default function Design1({
               </div>
 
               {/* button label English*/}
-              {(cData as IAnnuallySection)?.design1?.detailSection
-                ?.buttonActive && (
+              {(cData as IAnnuallySection)?.design20?.detailSection?.leftPart
+                ?.rightPart?.buttonActive && (
                 <CustomTextField
-                  name="design1.detailSection.buttonLabel.en"
+                  name="design20.detailSection.leftPart.rightPart.buttonLabel.en"
                   label="Button Label English"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.buttonLabel?.en || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.rightPart?.buttonLabel?.en || ''
                   }
                   onChange={handleInputChange}
                 />
@@ -785,16 +788,16 @@ export default function Design1({
             <TabsContent value="hindi">
               <div className="space-y-3">
                 <CustomTextEditor
-                  name="design1.detailSection.title.hi"
+                  name="design20.detailSection.leftPart.rightPart.title.hi"
                   label="Title Hindi"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection?.title
-                      ?.hi || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.rightPart?.title?.hi || ''
                   }
                   onChange={(value) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.title.hi',
+                        name: 'design20.detailSection.leftPart.rightPart.title.hi',
                         value: value,
                         type: 'text'
                       }
@@ -802,31 +805,31 @@ export default function Design1({
                   }
                 />
                 <CustomTextEditor
-                  name="design1.detailSection.description.hi"
+                  name="design20.detailSection.leftPart.rightPart.description.hi"
                   label="Description Hindi"
                   placeholder="Enter description hindi"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.description?.hi || ''
+                    (cData as IAnnuallySection)?.design20?.detailSection
+                      ?.leftPart?.rightPart?.description?.hi || ''
                   }
                   onChange={(value: any) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.description.hi',
+                        name: 'design20.detailSection.leftPart.rightPart.description.hi',
                         value: value,
                         type: 'text'
                       }
                     })
                   }
                 />
-                {(cData as IAnnuallySection)?.design1?.detailSection
-                  ?.buttonActive && (
+                {(cData as IAnnuallySection)?.design20?.detailSection?.leftPart
+                  ?.rightPart?.buttonActive && (
                   <CustomTextField
-                    name="design1.detailSection.buttonLabel.hi"
+                    name="design20.detailSection.leftPart.rightPart.buttonLabel.hi"
                     label="Button Label Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design1?.detailSection
-                        ?.buttonLabel?.hi || ''
+                      (cData as IAnnuallySection)?.design20?.detailSection
+                        ?.leftPart?.rightPart?.buttonLabel?.hi || ''
                     }
                     onChange={handleInputChange}
                   />
