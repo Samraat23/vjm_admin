@@ -17,6 +17,9 @@ export type IAnnuallySection = BaseModel & {
     design3: boolean;
     design4: boolean;
     design11: boolean;
+    design12: boolean;
+    design13: boolean;
+    design14: boolean;
     heading1: boolean;
   };
   design1?: {
@@ -175,6 +178,71 @@ export type IAnnuallySection = BaseModel & {
       videoLink: string;
     }[];
   };
+  design12?: {
+    backgroundSection?: {
+      backgroundImage?: string;
+      type: 'color';
+      color?: string;
+    };
+    videoSection?: {
+      videoLink: string;
+    };
+  };
+
+  design13?: {
+    backgroundSection?: {
+      backgroundImage?: string;
+    };
+    detailSection?: {
+      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      appleLink: string;
+      googleLink: string;
+      leftImage?: File | string;
+      rightImage?: File | string;
+    };
+    bottomSection?: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+
+  design14?: {
+    backgroundSection?: {
+      type: 'color';
+      color?: string;
+    };
+    detailSection?: {
+      titleAlignment?: 'left' | 'right';
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    cardSection?: Array<{
+      cardTitle: {
+        en: string;
+        hi: string;
+      };
+      cardDescription: {
+        en: string;
+        hi: string;
+      };
+      cardImage: string;
+    }>;
+  };
+
   design5?: {
     backgroundSection?: {
       sequence: number;
