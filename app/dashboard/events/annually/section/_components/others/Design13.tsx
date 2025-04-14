@@ -105,47 +105,74 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
         </CardContent>
       </Card>
       {/* background Image */}
-      <CardHeader className="flex flex-row items-center justify-center gap-10">
-        <CardTitle>BACKGROUND SECTION</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <form className="space-y-8">
-          <FormItem className="space-y-3">
-            <FormLabel>Background Image</FormLabel>
-            <FileUploader
-              value={design13BackgroundImage ? [design13BackgroundImage] : []}
-              onValueChange={(newFiles: any) => {
-                setDesign13BackgroundImage(newFiles[0] || null);
+      <Card className="mb-16">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>BACKGROUND SECTION</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            <CustomDropdown
+              label="Section Type"
+              name="heading1.backgroundSection.sectionType.name"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.heading1?.backgroundSection
+                  ?.sectionType
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.heading1?.backgroundSection
+                  ?.sectiontype?.name || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
                 handleInputChange({
                   target: {
-                    name: 'design12?.backgroundSection?.backgroundImage',
-                    type: 'file',
-                    files: newFiles
+                    name: 'heading1.backgroundSection.sectionType.name',
+                    value: value.value
                   }
-                });
-              }}
-              accept={{ 'image/*': [] }}
-              maxSize={1024 * 1024 * 2}
-            />{' '}
-            <>
-              {typeof (cData as IAnnuallySection)?.design12?.backgroundSection
-                ?.backgroundImage === 'string' && (
-                <>
-                  <div className="max-h-48 space-y-4">
-                    <FileViewCard
-                      existingImageURL={
-                        (cData as IAnnuallySection)?.design12?.backgroundSection
-                          ?.backgroundImage
-                      }
-                    />
-                  </div>
-                </>
-              )}
-            </>
-          </FormItem>
-        </form>
-      </CardContent>
-
+                })
+              }
+            />
+            <FormItem className="space-y-3">
+              <FormLabel>Background Image</FormLabel>
+              <FileUploader
+                value={design13BackgroundImage ? [design13BackgroundImage] : []}
+                onValueChange={(newFiles: any) => {
+                  setDesign13BackgroundImage(newFiles[0] || null);
+                  handleInputChange({
+                    target: {
+                      name: 'design12?.backgroundSection?.backgroundImage',
+                      type: 'file',
+                      files: newFiles
+                    }
+                  });
+                }}
+                accept={{ 'image/*': [] }}
+                maxSize={1024 * 1024 * 2}
+              />{' '}
+              <>
+                {typeof (cData as IAnnuallySection)?.design12?.backgroundSection
+                  ?.backgroundImage === 'string' && (
+                  <>
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={
+                          (cData as IAnnuallySection)?.design12
+                            ?.backgroundSection?.backgroundImage
+                        }
+                      />
+                    </div>
+                  </>
+                )}
+              </>
+            </FormItem>
+          </form>
+        </CardContent>
+      </Card>
       {/* detail section        */}
 
       <Card className="mx-auto mb-16 w-full">
@@ -366,105 +393,107 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
         </CardContent>
       </Card>
 
-      <CardHeader className="flex flex-row items-center justify-center gap-10">
-        <CardTitle>BOTTOM SECTION</CardTitle>
-      </CardHeader>
-      <Tabs defaultValue="english" className="mt-4 w-full">
-        <TabsList className="flex w-full space-x-2 p-0">
-          <TabsTrigger
-            value="english"
-            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-          >
-            English
-          </TabsTrigger>
-          <TabsTrigger
-            value="hindi"
-            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-          >
-            Hindi
-          </TabsTrigger>
-        </TabsList>
+      <Card className="mb-4">
+        <CardHeader className="flex flex-row items-center justify-center  gap-10">
+          <CardTitle>BOTTOM SECTION</CardTitle>
+        </CardHeader>
+        <Tabs defaultValue="english" className="mx-8 my-8">
+          <TabsList className="flex w-full space-x-2 p-0">
+            <TabsTrigger
+              value="english"
+              className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+            >
+              English
+            </TabsTrigger>
+            <TabsTrigger
+              value="hindi"
+              className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+            >
+              Hindi
+            </TabsTrigger>
+          </TabsList>
 
-        <TabsContent value="english">
-          <div className="space-y-3">
-            <CustomTextEditor
-              name="design13.bottomSection.title.en"
-              label="Title English"
-              value={
-                (cData as IAnnuallySection)?.design13?.bottomSection?.title
-                  ?.en || ''
-              }
-              onChange={(value: any) =>
-                handleInputChange({
-                  target: {
-                    name: 'design13.bottomSection.title.en',
-                    value: value,
-                    type: 'text'
-                  }
-                })
-              }
-            />
-            <CustomTextEditor
-              name="design13.bottomSection.shortDescription.en"
-              label="Short Description English"
-              placeholder="Enter short description english"
-              value={
-                (cData as IAnnuallySection)?.design13?.bottomSection
-                  ?.shortDescription?.en || ''
-              }
-              onChange={(value: any) =>
-                handleInputChange({
-                  target: {
-                    name: 'design13.bottomSection.shortDescription.en',
-                    value: value,
-                    type: 'text'
-                  }
-                })
-              }
-            />
-          </div>
-        </TabsContent>
+          <TabsContent value="english">
+            <div className="space-y-3">
+              <CustomTextEditor
+                name="design13.bottomSection.title.en"
+                label="Title English"
+                value={
+                  (cData as IAnnuallySection)?.design13?.bottomSection?.title
+                    ?.en || ''
+                }
+                onChange={(value: any) =>
+                  handleInputChange({
+                    target: {
+                      name: 'design13.bottomSection.title.en',
+                      value: value,
+                      type: 'text'
+                    }
+                  })
+                }
+              />
+              <CustomTextEditor
+                name="design13.bottomSection.shortDescription.en"
+                label="Short Description English"
+                placeholder="Enter short description english"
+                value={
+                  (cData as IAnnuallySection)?.design13?.bottomSection
+                    ?.shortDescription?.en || ''
+                }
+                onChange={(value: any) =>
+                  handleInputChange({
+                    target: {
+                      name: 'design13.bottomSection.shortDescription.en',
+                      value: value,
+                      type: 'text'
+                    }
+                  })
+                }
+              />
+            </div>
+          </TabsContent>
 
-        <TabsContent value="hindi">
-          <div className="space-y-3">
-            <CustomTextEditor
-              name="design13.bottomSection.title.hi"
-              label="Title Hindi"
-              value={
-                (cData as IAnnuallySection)?.design13?.bottomSection?.title
-                  ?.hi || ''
-              }
-              onChange={(value) =>
-                handleInputChange({
-                  target: {
-                    name: 'design13.bottomSection.title.hi',
-                    value: value,
-                    type: 'text'
-                  }
-                })
-              }
-            />
-            <CustomTextEditor
-              name="design13.bottomSection.shortDescription.hi"
-              label="Short Description Hindi"
-              placeholder="Enter Short description hindi"
-              value={
-                (cData as IAnnuallySection)?.design13?.bottomSection
-                  ?.shortDescription?.hi || ''
-              }
-              onChange={(value: any) =>
-                handleInputChange({
-                  target: {
-                    name: 'design13.bottomSection.shortDescription.hi',
-                    value: value,
-                    type: 'text'
-                  }
-                })
-              }
-            />
-          </div>
-        </TabsContent>
-      </Tabs>
+          <TabsContent value="hindi">
+            <div className="space-y-3">
+              <CustomTextEditor
+                name="design13.bottomSection.title.hi"
+                label="Title Hindi"
+                value={
+                  (cData as IAnnuallySection)?.design13?.bottomSection?.title
+                    ?.hi || ''
+                }
+                onChange={(value) =>
+                  handleInputChange({
+                    target: {
+                      name: 'design13.bottomSection.title.hi',
+                      value: value,
+                      type: 'text'
+                    }
+                  })
+                }
+              />
+              <CustomTextEditor
+                name="design13.bottomSection.shortDescription.hi"
+                label="Short Description Hindi"
+                placeholder="Enter Short description hindi"
+                value={
+                  (cData as IAnnuallySection)?.design13?.bottomSection
+                    ?.shortDescription?.hi || ''
+                }
+                onChange={(value: any) =>
+                  handleInputChange({
+                    target: {
+                      name: 'design13.bottomSection.shortDescription.hi',
+                      value: value,
+                      type: 'text'
+                    }
+                  })
+                }
+              />
+            </div>
+          </TabsContent>
+        </Tabs>
+      </Card>
     </>
   );
 };
