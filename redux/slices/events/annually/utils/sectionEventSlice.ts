@@ -22,21 +22,8 @@ export type IAnnuallySection = BaseModel & {
   design1?: {
     backgroundSection?: {
       type: 'color';
-      value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
-    headerSection?: {
-      active?: boolean;
-      title: {
-        en: string;
-        hi: string;
-      };
-      shortDescription: {
-        en: string;
-        hi: string;
-      };
-    };
+
     featuredImageSection?: {
       featuredImage?: File | string;
       imageAlignment?: 'left' | 'right';
@@ -68,7 +55,7 @@ export type IAnnuallySection = BaseModel & {
         en: string;
         hi: string;
       };
-      shortDescription: {
+      description: {
         en: string;
         hi: string;
       };
@@ -95,7 +82,7 @@ export type IAnnuallySection = BaseModel & {
         en: string;
         hi: string;
       };
-      shortDescription: {
+      description: {
         en: string;
         hi: string;
       };
@@ -634,7 +621,6 @@ export const addEditAnnuallySection = createAsyncThunk<
           singleAnnuallySection: { data }
         }
       } = getState();
-
       dispatch(addEditAnnuallySectionStart());
 
       if (!data) {
@@ -643,8 +629,6 @@ export const addEditAnnuallySection = createAsyncThunk<
 
       // Create a deep clone of data to avoid mutating the original object
       const clonedData = cloneDeep(data);
-
-      console.log('data.......', data);
 
       // Process AWS Fields for Image Uploads
       if (clonedData.design1) {

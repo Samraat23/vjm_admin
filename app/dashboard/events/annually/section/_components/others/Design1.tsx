@@ -25,6 +25,37 @@ export default function Design1({
 
   return (
     <>
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>BASIC DETIAL SECTION</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            <CustomTextField
+              name="name"
+              label="Design Name"
+              type="text"
+              value={(cData as IAnnuallySection)?.name || ''}
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="sequence"
+              label="Sequence"
+              type="number"
+              value={(cData as IAnnuallySection)?.sequence || ''}
+              onChange={handleInputChange}
+            />
+
+            <CustomTextField
+              name="scrollCSSId"
+              label="Scroll CSS ID"
+              value={(cData as IAnnuallySection)?.scrollCSSId}
+              type="text"
+              onChange={handleInputChange}
+            />
+          </form>
+        </CardContent>
+      </Card>
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -42,34 +73,12 @@ export default function Design1({
               }
               onChange={handleInputChange}
             />
-
-            <CustomTextField
-              name="design1.backgroundSection.sequence"
-              label="Sequence"
-              type="number"
-              value={
-                (cData as IAnnuallySection)?.design1?.backgroundSection
-                  ?.sequence || ''
-              }
-              onChange={handleInputChange}
-            />
-
-            <CustomTextField
-              name="design1.backgroundSection.scrollCSSId"
-              label="Scroll CSS ID"
-              value={
-                (cData as IAnnuallySection)?.design1?.backgroundSection
-                  ?.scrollCSSId
-              }
-              type="text"
-              onChange={handleInputChange}
-            />
           </form>
         </CardContent>
       </Card>
 
       {/* Heading Section */}
-      <Card className="mx-auto mb-16 w-full">
+      {/* <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
           <CardTitle>HEADING SECTION</CardTitle>
           <Switch
@@ -190,7 +199,7 @@ export default function Design1({
             </Tabs>
           </form>
         </CardContent>
-      </Card>
+      </Card> */}
 
       {/* Featured Image Section */}
       <Card className="mx-auto mb-16 w-full">
