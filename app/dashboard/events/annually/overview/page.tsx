@@ -116,6 +116,8 @@ const Page = () => {
     }
   ]);
 
+  const containerRef = React.useRef<HTMLDivElement>(null);
+
   console.log('The cData value is:', cData);
   console.log('The Design State Value is:', designState);
 
@@ -167,6 +169,26 @@ const Page = () => {
       setOverviewList(normalizedList);
     }
   }, [(cData as IAnnuallyOverview)?.design1?.overviewListSection]);
+
+  React.useEffect(() => {
+    if (cData?.designState) {
+      setDesignState(cData.designState);
+    }
+  }, [cData?.designState]);
+
+  React.useEffect(() => {
+    const selectedKey = Object.keys(designState).find(
+      (key) => designState[key]
+    );
+    if (selectedKey && containerRef.current) {
+      const designElement = containerRef.current.querySelector(
+        `[data-design-id="${selectedKey}"]`
+      ) as HTMLElement;
+      if (designElement) {
+        designElement.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+      }
+    }
+  }, [designState]);
 
   console.log(
     'The selectedDesign and designState value is:',
