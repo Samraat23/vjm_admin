@@ -184,9 +184,8 @@ export type IAnnuallySection = BaseModel & {
   design12?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      backgroundImage?: string;
-      type: 'color';
-      color?: string;
+      type?: 'image' | 'color';
+      value?: File | string;
     };
     videoSection?: {
       videoLink: string;
@@ -733,6 +732,9 @@ export const addEditAnnuallySection = createAsyncThunk<
         clonedData.design11 = await processNestedAWSFields(clonedData.design11);
       }
 
+      if (clonedData.design12) {
+        clonedData.design12 = await processNestedAWSFields(clonedData.design12);
+      }
       const formData = new FormData();
       const reqData: any = {
         eventId: clonedData.eventId,
@@ -770,6 +772,9 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         design11: clonedData.design11
           ? JSON.stringify(clonedData.design11)
+          : JSON.stringify({}),
+        design12: clonedData.design12
+          ? JSON.stringify(clonedData.design12)
           : JSON.stringify({})
       };
 

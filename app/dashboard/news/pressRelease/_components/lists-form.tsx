@@ -54,16 +54,18 @@ export default function ListForm() {
   }, [entityId]);
 
   useEffect(() => {
-    const title = (jData as IPressRelease)?.title;
-    if (title) {
-      const generatedSlug = slugify(title, {
-        lower: true,
-        strict: true,
-        trim: true
-      });
-      dispatch(updatePressReleaseListData({ ['slug']: generatedSlug }));
+    if (!entityId) {
+      const title = (jData as IPressRelease)?.title;
+      if (title) {
+        const generatedSlug = slugify(title, {
+          lower: true,
+          strict: true,
+          trim: true
+        });
+        dispatch(updatePressReleaseListData({ ['slug']: generatedSlug }));
+      }
     }
-  }, [(jData as IPressRelease)?.title]);
+  }, [(jData as IPressRelease)?.title, entityId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
