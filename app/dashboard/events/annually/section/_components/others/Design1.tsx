@@ -17,8 +17,6 @@ export default function Design1({
   cData: any;
   handleInputChange: any;
 }) {
-  const [design1LeftImage, setDesign1LeftImage] = useState<File | null>(null);
-  const [design1RightImage, setDesign1RightImage] = useState<File | null>(null);
   const [design1FeaturedImage, setDesign1FeaturedImage] = useState<File | null>(
     null
   );
