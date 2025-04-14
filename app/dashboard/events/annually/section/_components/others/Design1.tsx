@@ -64,12 +64,12 @@ export default function Design1({
         <CardContent>
           <form className="space-y-8">
             <CustomTextField
-              name="design1.backgroundSection.value"
+              name="design1.backgroundSection.color"
               label="Background Color"
               type="color"
               value={
                 (cData as IAnnuallySection)?.design1?.backgroundSection
-                  ?.value || ''
+                  ?.color || ''
               }
               onChange={handleInputChange}
             />
@@ -252,7 +252,7 @@ export default function Design1({
               }
               defaultValue={
                 (cData as IAnnuallySection)?.design1?.featuredImageSection
-                  ?.imageAlignment || ''
+                  ?.imageAlignment || 'left'
               }
               data={[
                 { _id: 'left', name: 'Left' },

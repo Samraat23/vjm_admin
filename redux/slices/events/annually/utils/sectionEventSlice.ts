@@ -22,9 +22,8 @@ export type IAnnuallySection = BaseModel & {
   };
   design1?: {
     backgroundSection?: {
-      type: 'color';
+      color: string;
     };
-
     featuredImageSection?: {
       featuredImage?: File | string;
       imageAlignment?: 'left' | 'right';
@@ -47,7 +46,6 @@ export type IAnnuallySection = BaseModel & {
 
   design2?: {
     backgroundSection?: {
-      sequence: number;
       backgroundImage: string;
     };
     detailSection?: {
@@ -98,10 +96,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design4?: {
     backgroundSection?: {
-      type: 'color';
-      value: File | string;
-      sequence: number;
-      scrollCSSId: string;
+      color: string;
     };
     featuredImageSection?: {
       featuredImage?: File | string;
@@ -122,6 +117,7 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+
   design11?: {
     backgroundSection?: {
       name: string;
