@@ -814,7 +814,7 @@ const Page = () => {
                                       );
                                       handleInputChange({
                                         target: {
-                                          name: 'design1.featuredImageSection.design1ButtonLogoImage',
+                                          name: 'design1.featuredImageSection.buttonLogoImage',
                                           type: 'file',
                                           files: newFiles
                                         }
@@ -826,14 +826,14 @@ const Page = () => {
                                   <>
                                     {typeof (cData as IAnnuallyOverview)
                                       ?.design1?.featuredImageSection
-                                      ?.featuredImage === 'string' && (
+                                      ?.buttonLogoImage === 'string' && (
                                       <>
                                         <div className="max-h-48 space-y-4">
                                           <FileViewCard
                                             existingImageURL={
                                               (cData as IAnnuallyOverview)
                                                 ?.design1?.featuredImageSection
-                                                ?.featuredImage
+                                                ?.buttonLogoImage
                                             }
                                           />
                                         </div>
@@ -2361,7 +2361,7 @@ const Page = () => {
                               handleInputChange({
                                 target: {
                                   type: 'checkbox',
-                                  name: 'timerCountdownSection.active',
+                                  name: 'design3.extraDetailListSection.active',
                                   checked
                                 }
                               })
