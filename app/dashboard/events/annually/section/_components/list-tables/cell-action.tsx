@@ -9,13 +9,14 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
 import { IEventFaq } from '@/redux/slices/events/annually/utils/annuallyFaqSlice';
+import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
 import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: IEventFaq;
+  data: IAnnuallySection;
   eventId: any;
 }
 
