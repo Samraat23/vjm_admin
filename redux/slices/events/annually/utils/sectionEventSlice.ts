@@ -17,7 +17,16 @@ export type IAnnuallySection = BaseModel & {
     design2: boolean;
     design3: boolean;
     design4: boolean;
+    design5: boolean;
+    design6: boolean;
+    design7: boolean;
+    design8: boolean;
+    design9: boolean;
+
     design11: boolean;
+    design12: boolean;
+    design13: boolean;
+    design14: boolean;
     heading1: boolean;
     heading2: boolean;
     heading3: boolean;
@@ -26,6 +35,9 @@ export type IAnnuallySection = BaseModel & {
   };
   design1?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       color: string;
     };
     featuredImageSection?: {
@@ -50,6 +62,9 @@ export type IAnnuallySection = BaseModel & {
 
   design2?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       backgroundImage: string;
     };
     detailSection?: {
@@ -76,8 +91,10 @@ export type IAnnuallySection = BaseModel & {
   };
   design3?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       backgroundImage: string;
-      sequence: number;
     };
     detailSection?: {
       titleAlignment?: 'left' | 'right';
@@ -100,6 +117,10 @@ export type IAnnuallySection = BaseModel & {
   };
   design4?: {
     backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
+      value: File | string;
       color: string;
     };
     featuredImageSection?: {
@@ -124,10 +145,11 @@ export type IAnnuallySection = BaseModel & {
 
   design11?: {
     backgroundSection?: {
-      name: string;
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
       color: string;
-      sequence: number;
-      scrollCSSId?: string;
+      value: File | string;
     };
     quoteSection?: {
       active: boolean;
@@ -163,11 +185,79 @@ export type IAnnuallySection = BaseModel & {
       videoLink: string;
     }[];
   };
+  design12?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundImage?: string;
+      type: 'color';
+      color?: string;
+    };
+    videoSection?: {
+      videoLink: string;
+    };
+  };
+
+  design13?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundImage?: string;
+    };
+    detailSection?: {
+      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      appleLink: string;
+      googleLink: string;
+      leftImage?: File | string;
+      rightImage?: File | string;
+    };
+    bottomSection?: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+
+  design14?: {
+    backgroundSection?: {
+      type: 'color';
+      color?: string;
+    };
+    detailSection?: {
+      titleAlignment?: 'left' | 'right';
+      title: {
+        en: string;
+        hi: string;
+      };
+      shortDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    cardSection?: Array<{
+      cardTitle: {
+        en: string;
+        hi: string;
+      };
+      cardDescription: {
+        en: string;
+        hi: string;
+      };
+      cardImage: string;
+    }>;
+  };
+
   design5?: {
     backgroundSection?: {
-      sequence: number;
-      scrollCSSId: string;
-      title?: string;
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
+      value: File | string;
     };
     featuredVideoSection?: {
       featuredVideo?: string;
@@ -205,8 +295,6 @@ export type IAnnuallySection = BaseModel & {
     backgroundSection?: {
       name: string;
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
     detailSection?: {
       titleAlignment?: 'left' | 'right';
@@ -244,10 +332,7 @@ export type IAnnuallySection = BaseModel & {
   design9?: {
     sectionType?: 'full' | 'container';
     backgroundSection?: {
-      name: string;
       value: File | string;
-      sequence: number;
-      scrollCSSId: string;
     };
     detailSection?: {
       detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
