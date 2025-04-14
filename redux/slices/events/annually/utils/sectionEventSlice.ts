@@ -717,7 +717,7 @@ export const addEditAnnuallySection = createAsyncThunk<
         clonedData.design2 = await processNestedAWSFields(clonedData.design2);
       }
       if (clonedData.design3) {
-        clonedData.design2 = await processNestedAWSFields(clonedData.design3);
+        clonedData.design3 = await processNestedAWSFields(clonedData.design3);
       }
       if (clonedData.design4) {
         clonedData.design4 = await processNestedAWSFields(clonedData.design4);
