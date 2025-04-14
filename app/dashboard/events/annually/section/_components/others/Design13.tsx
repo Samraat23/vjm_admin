@@ -55,7 +55,7 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
     const updatedList = videoLinkList.filter((_, i) => i !== index);
     setVideoLinkList(updatedList);
     dispatch(
-      updateAnnuallySectionData({ 'design11.multiVideoSection': updatedList })
+      updateAnnuallySectionData({ 'design13.multiVideoSection': updatedList })
     );
   };
 

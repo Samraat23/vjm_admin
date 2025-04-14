@@ -10,23 +10,54 @@ import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
 
-export default function Design15({
+export default function Design1({
   cData,
   handleInputChange
 }: {
   cData: any;
   handleInputChange: any;
 }) {
-  const [design1LeftImage, setDesign1LeftImage] = useState<File | null>(null);
-  const [design1RightImage, setDesign1RightImage] = useState<File | null>(null);
   const [design1FeaturedImage, setDesign1FeaturedImage] = useState<File | null>(
     null
   );
+  const [design15BackgroundImage, setDesign15BackgroundImage] =
+    useState<File | null>(null);
   const [design1DetailSectionBtImage, setDesign1DetailSectionBtImage] =
     useState<File | null>(null);
 
   return (
     <>
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>BASIC DETIAL SECTION</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            <CustomTextField
+              name="name"
+              label="Design Name"
+              type="text"
+              value={(cData as IAnnuallySection)?.name || ''}
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="sequence"
+              label="Sequence"
+              type="number"
+              value={(cData as IAnnuallySection)?.sequence || ''}
+              onChange={handleInputChange}
+            />
+
+            <CustomTextField
+              name="scrollCSSId"
+              label="Scroll CSS ID"
+              value={(cData as IAnnuallySection)?.scrollCSSId}
+              type="text"
+              onChange={handleInputChange}
+            />
+          </form>
+        </CardContent>
+      </Card>
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -34,25 +65,53 @@ export default function Design15({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
+            {/* Section Type  */}
+            <CustomDropdown
+              label="Section Type"
+              name="design15.backgroundSection.sectionType"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.design15?.backgroundSection
+                  ?.sectionType
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.design15?.backgroundSection
+                  ?.sectionType || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'design15.backgroundSection.sectiontype',
+                    value: value.value
+                  }
+                })
+              }
+            />
+
             <CustomTextField
-              name="design1.backgroundSection.value"
+              name="design15.backgroundSection.color"
               label="Background Color"
               type="color"
               value={
-                (cData as IAnnuallySection)?.design1?.backgroundSection
-                  ?.value || ''
+                (cData as IAnnuallySection)?.design15?.backgroundSection
+                  ?.color || ''
               }
               onChange={handleInputChange}
             />
             <FormItem className="space-y-3">
-              <FormLabel className="pt-4">Background Image</FormLabel>
+              <FormLabel>Background Image</FormLabel>
               <FileUploader
-                value={design1RightImage ? [design1RightImage] : []}
+                value={design15BackgroundImage ? [design15BackgroundImage] : []}
                 onValueChange={(newFiles: any) => {
-                  setDesign1RightImage(newFiles[0] || null);
+                  setDesign15BackgroundImage(newFiles[0] || null);
                   handleInputChange({
                     target: {
-                      name: 'design1.headerSection.rightImage',
+                      name: 'design12?.backgroundSection?.backgroundImage',
                       type: 'file',
                       files: newFiles
                     }
@@ -60,16 +119,16 @@ export default function Design15({
                 }}
                 accept={{ 'image/*': [] }}
                 maxSize={1024 * 1024 * 2}
-              />
+              />{' '}
               <>
-                {typeof (cData as IAnnuallySection)?.design1?.headerSection
-                  ?.rightImage === 'string' && (
+                {typeof (cData as IAnnuallySection)?.design12?.backgroundSection
+                  ?.backgroundImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design1?.headerSection
-                            ?.rightImage
+                          (cData as IAnnuallySection)?.design15
+                            ?.backgroundSection?.backgroundImage
                         }
                       />
                     </div>
@@ -77,28 +136,6 @@ export default function Design15({
                 )}
               </>
             </FormItem>
-
-            <CustomTextField
-              name="design1.backgroundSection.sequence"
-              label="Sequence"
-              type="number"
-              value={
-                (cData as IAnnuallySection)?.design1?.backgroundSection
-                  ?.sequence || ''
-              }
-              onChange={handleInputChange}
-            />
-
-            <CustomTextField
-              name="design1.backgroundSection.scrollCSSId"
-              label="Scroll CSS ID"
-              value={
-                (cData as IAnnuallySection)?.design1?.backgroundSection
-                  ?.scrollCSSId
-              }
-              type="text"
-              onChange={handleInputChange}
-            />
           </form>
         </CardContent>
       </Card>
@@ -107,22 +144,6 @@ export default function Design15({
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
           <CardTitle>HEADING SECTION</CardTitle>
-          <Switch
-            className="!m-0"
-            checked={
-              (cData as IAnnuallySection)?.design1?.headerSection?.active
-            }
-            onCheckedChange={(checked: any) =>
-              handleInputChange({
-                target: {
-                  type: 'checkbox',
-                  name: 'design1.headerSection.active',
-                  checked
-                }
-              })
-            }
-            aria-label="Toggle Active Status"
-          />
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
@@ -145,16 +166,16 @@ export default function Design15({
               <TabsContent value="english">
                 <div className="space-y-3">
                   <CustomTextEditor
-                    name="design1.headerSection.title.en"
+                    name="design15.headerSection.title.en"
                     label="Title English"
                     value={
-                      (cData as IAnnuallySection)?.design1?.headerSection?.title
-                        ?.en || ''
+                      (cData as IAnnuallySection)?.design15?.headerSection
+                        ?.title?.en || ''
                     }
                     onChange={(value: any) =>
                       handleInputChange({
                         target: {
-                          name: 'design1.headerSection.title.en',
+                          name: 'design15.headerSection.title.en',
                           value: value,
                           type: 'text'
                         }
@@ -167,16 +188,16 @@ export default function Design15({
               <TabsContent value="hindi">
                 <div className="space-y-3">
                   <CustomTextEditor
-                    name="design1.headerSection.title.hi"
+                    name="design15.headerSection.title.hi"
                     label="Title Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design1?.headerSection?.title
-                        ?.hi || ''
+                      (cData as IAnnuallySection)?.design15?.headerSection
+                        ?.title?.hi || ''
                     }
                     onChange={(value) =>
                       handleInputChange({
                         target: {
-                          name: 'design1.headerSection.title.hi',
+                          name: 'design15.headerSection.title.hi',
                           value: value,
                           type: 'text'
                         }
@@ -186,6 +207,76 @@ export default function Design15({
                 </div>
               </TabsContent>
             </Tabs>
+          </form>
+        </CardContent>
+      </Card>
+
+      {/* Featured Image Section */}
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>FEATURED IMAGE SECTION</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            <FormItem className="space-y-3">
+              <FormLabel>Featured Image</FormLabel>
+              <FileUploader
+                value={design1FeaturedImage ? [design1FeaturedImage] : []}
+                onValueChange={(newFiles: any) => {
+                  setDesign1FeaturedImage(newFiles[0] || null);
+                  handleInputChange({
+                    target: {
+                      name: 'design1.featuredImageSection.featuredImage',
+                      type: 'file',
+                      files: newFiles
+                    }
+                  });
+                }}
+                accept={{ 'image/*': [] }}
+                maxSize={1024 * 1024 * 2}
+              />{' '}
+              <>
+                {typeof (cData as IAnnuallySection)?.design1
+                  ?.featuredImageSection?.featuredImage === 'string' && (
+                  <>
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={
+                          (cData as IAnnuallySection)?.design1
+                            ?.featuredImageSection?.featuredImage
+                        }
+                      />
+                    </div>
+                  </>
+                )}
+              </>
+            </FormItem>
+            <CustomDropdown
+              label="Image Alignment"
+              name="design1.featuredImageSection.imageAlignment"
+              required={true}
+              placeholder="Select Content Type"
+              value={
+                (cData as IAnnuallySection)?.design1?.featuredImageSection
+                  ?.imageAlignment
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.design1?.featuredImageSection
+                  ?.imageAlignment || 'left'
+              }
+              data={[
+                { _id: 'left', name: 'Left' },
+                { _id: 'right', name: 'Right' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'design1.featuredImageSection.imageAlignment',
+                    value: value.value
+                  }
+                })
+              }
+            />
           </form>
         </CardContent>
       </Card>
@@ -220,45 +311,6 @@ export default function Design15({
               aria-label="Toggle Active Status"
             />
           </div>
-          <div className="mb-5">
-            <CustomTextField
-              name="design1.backgroundSection.value"
-              label="Background Color"
-              type="color"
-              value={
-                (cData as IAnnuallySection)?.design1?.backgroundSection
-                  ?.value || ''
-              }
-              onChange={handleInputChange}
-            />
-          </div>
-
-          <CustomDropdown
-            label="Detail Alignment"
-            name="design1.featuredImageSection.imageAlignment"
-            required={true}
-            placeholder="Select Content Type"
-            value={
-              (cData as IAnnuallySection)?.design1?.featuredImageSection
-                ?.imageAlignment
-            }
-            defaultValue={
-              (cData as IAnnuallySection)?.design1?.featuredImageSection
-                ?.imageAlignment || ''
-            }
-            data={[
-              { _id: 'left', name: 'Left' },
-              { _id: 'right', name: 'Right' }
-            ]}
-            onChange={(value) =>
-              handleInputChange({
-                target: {
-                  name: 'design1.featuredImageSection.imageAlignment',
-                  value: value.value
-                }
-              })
-            }
-          />
           {(cData as IAnnuallySection)?.design1?.detailSection
             ?.buttonActive && (
             <>
