@@ -347,11 +347,11 @@ export default function Design2({
               {(cData as IAnnuallySection)?.design2?.detailSection
                 ?.buttonActive && (
                 <CustomTextField
-                  name="design2.detailSection.buttonLabel.hi"
-                  label="Button Label Hindi"
+                  name="design2.detailSection.buttonLabel.en"
+                  label="Button Label English"
                   value={
                     (cData as IAnnuallySection)?.design2?.detailSection
-                      ?.buttonLabel?.hi || ''
+                      ?.buttonLabel?.en || ''
                   }
                   onChange={handleInputChange}
                 />
