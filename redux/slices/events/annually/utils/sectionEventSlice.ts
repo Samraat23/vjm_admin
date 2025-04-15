@@ -245,11 +245,9 @@ export type IAnnuallySection = BaseModel & {
       cardImage: File | string;
     }[];
   };
-
   design15?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      type: 'color';
       color?: string;
       backgroundImage?: string;
     };
@@ -257,11 +255,10 @@ export type IAnnuallySection = BaseModel & {
       title: { en?: string; hi?: string };
     };
     detailSection?: {
-      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
-      title: { en?: string; hi?: string };
-      description: { en?: string; hi?: string };
-      appleLink: string;
-      googleLink: string;
+      backgroundColor?: string;
+      detailAlignment?: 'left' | 'right';
+      title?: { en?: string; hi?: string };
+      description?: { en?: string; hi?: string };
       buttonActive: boolean;
       buttonLink: string;
       buttonAlignment?: 'left' | 'right' | 'center';
@@ -271,18 +268,6 @@ export type IAnnuallySection = BaseModel & {
       buttonLabel?: {
         en?: string;
         hi?: string;
-      };
-      leftImage?: File | string;
-      rightImage?: File | string;
-    };
-    bottomSection?: {
-      title: {
-        en: string;
-        hi: string;
-      };
-      shortDescription: {
-        en: string;
-        hi: string;
       };
     };
   };
@@ -750,6 +735,9 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design14) {
         clonedData.design14 = await processNestedAWSFields(clonedData.design14);
       }
+      if (clonedData.design15) {
+        clonedData.design15 = await processNestedAWSFields(clonedData.design15);
+      }
 
       const formData = new FormData();
       const reqData: any = {
@@ -808,6 +796,9 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         design14: clonedData.design14
           ? JSON.stringify(clonedData.design14)
+          : JSON.stringify({}),
+        design15: clonedData.design15
+          ? JSON.stringify(clonedData.design15)
           : JSON.stringify({})
       };
 
