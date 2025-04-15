@@ -16,117 +16,93 @@ export default function Design9({
   cData: any;
   handleInputChange: any;
 }) {
-  const [design9BackgroundImage, setDesign9BackgroundImage] =
-    useState<File | null>(null);
-  const [design9LeftImage, setDesign9LeftImage] = useState<File | null>(null);
-  const [design9RightImage, setDesign9RightImage] = useState<File | null>(null);
-
+  const [detailAlignImage, setDetailAlignImage] = useState<File | null>(null);
+  const [mainFeaturedImage, setMainFeaturedImage] = useState<File | null>(null);
   return (
     <>
-      <Card>
+      {/* Basic Details  */}
+      <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
-          <CardTitle>Section</CardTitle>
+          <CardTitle>BASIC DETIAL SECTION</CardTitle>
         </CardHeader>
         <CardContent>
-          <CustomDropdown
-            label="Section Type"
-            name="design9.sectiontype.name"
-            required={true}
-            placeholder="Select Section Type"
-            value={(cData as IAnnuallySection)?.design9?.sectiontype?.name}
-            defaultValue={
-              (cData as IAnnuallySection)?.design9?.sectiontype?.name || ''
-            }
-            data={[
-              { _id: 'full', name: 'Full' },
-              { _id: 'container', name: 'Container' }
-            ]}
-            onChange={(value) =>
-              handleInputChange({
-                target: {
-                  name: 'design9.sectiontype.name',
-                  value: value.value
-                }
-              })
-            }
-          />
+          <form className="space-y-8">
+            <CustomTextField
+              name="name"
+              label="Design Name"
+              type="text"
+              value={(cData as IAnnuallySection)?.name || ''}
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="sequence"
+              label="Sequence"
+              type="number"
+              value={(cData as IAnnuallySection)?.sequence || ''}
+              onChange={handleInputChange}
+            />
+
+            <CustomTextField
+              name="scrollCSSId"
+              label="Scroll CSS ID"
+              value={(cData as IAnnuallySection)?.scrollCSSId}
+              type="text"
+              onChange={handleInputChange}
+            />
+          </form>
         </CardContent>
       </Card>
 
-      {/* Background Section */}
-      <Card className="mx-auto mb-16 w-full">
+      {/* background Image */}
+      <Card className="mb-16">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
           <CardTitle>BACKGROUND SECTION</CardTitle>
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
+            <CustomDropdown
+              label="Section Type"
+              name="design9.backgroundSection.sectionType"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.design9?.backgroundSection
+                  ?.sectionType
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.design9?.backgroundSection
+                  ?.sectionType || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'design9.backgroundSection.sectionType',
+                    value: value.value
+                  }
+                })
+              }
+            />
             <FormItem className="space-y-3">
               <CustomTextField
-                className="pb-3"
-                name="design9.backgroundSection.sequence"
-                label="Sequence"
-                type="number"
-                value={
-                  (cData as IAnnuallySection)?.design9?.backgroundSection
-                    ?.sequence || ''
-                }
-                onChange={handleInputChange}
-              />
-              <FormLabel>Background Image</FormLabel>
-              <FileUploader
-                value={design9BackgroundImage ? [design9BackgroundImage] : []}
-                onValueChange={(newFiles: any) => {
-                  setDesign9BackgroundImage(newFiles[0] || null);
-                  handleInputChange({
-                    target: {
-                      name: 'design9.backgroundSection.value',
-                      type: 'file',
-                      files: newFiles
-                    }
-                  });
-                }}
-                accept={{ 'image/*': [] }}
-                maxSize={1024 * 1024 * 2}
-              />
-              <>
-                {typeof (cData as IAnnuallySection)?.design9?.backgroundSection
-                  ?.value === 'string' && (
-                  <div className="max-h-48 space-y-4">
-                    <FileViewCard
-                      existingImageURL={
-                        (cData as IAnnuallySection)?.design9?.backgroundSection
-                          ?.value
-                      }
-                    />
-                  </div>
-                )}
-              </>
-              <CustomTextField
-                name="design9.backgroundSection.scrollCSSId"
-                label="Scroll CSS ID"
-                value={
-                  (cData as IAnnuallySection)?.design9?.backgroundSection
-                    ?.scrollCSSId || ''
-                }
+                name="design9.backgroundSection.backgroundBgColor"
+                label="Background Color"
                 type="text"
-                onChange={handleInputChange}
-              />
-              <CustomTextField
-                name="design9.backgroundSection.name"
-                label="Name"
                 value={
                   (cData as IAnnuallySection)?.design9?.backgroundSection
-                    ?.name || ''
+                    ?.backgroundBgColor || ''
                 }
-                type="text"
                 onChange={handleInputChange}
               />
             </FormItem>
           </form>
         </CardContent>
       </Card>
+      {/* detail section        */}
 
-      {/* Detail Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
           <CardTitle>DETAIL SECTION</CardTitle>
@@ -147,9 +123,7 @@ export default function Design9({
             }
             data={[
               { _id: 'left', name: 'Left' },
-              { _id: 'right', name: 'Right' },
-              { _id: 'bottom', name: 'Bottom' },
-              { _id: 'top', name: 'Top' }
+              { _id: 'right', name: 'Right' }
             ]}
             onChange={(value) =>
               handleInputChange({
@@ -160,6 +134,91 @@ export default function Design9({
               })
             }
           />
+
+          <div className="mt-3 space-y-3">
+            <CustomTextField
+              name="design9.detailSection.appleLink"
+              label="Apple Link"
+              value={
+                (cData as IAnnuallySection)?.design9?.detailSection
+                  ?.appleLink || ''
+              }
+              type="text"
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="design9.detailSection.googleLink"
+              label="Google Link"
+              value={
+                (cData as IAnnuallySection)?.design9?.detailSection
+                  ?.googleLink || ''
+              }
+              type="text"
+              onChange={handleInputChange}
+            />
+          </div>
+
+          <div className="mt-3 space-y-3">
+            <FormLabel>Detail Align Image</FormLabel>
+            <FileUploader
+              value={detailAlignImage ? [detailAlignImage] : []}
+              onValueChange={(newFiles: any) => {
+                setDetailAlignImage(newFiles[0] || null);
+                handleInputChange({
+                  target: {
+                    name: 'design9.detailSection.detailAlignImage',
+                    type: 'file',
+                    files: newFiles
+                  }
+                });
+              }}
+              accept={{ 'image/*': [] }}
+              maxSize={1024 * 1024 * 2}
+            />
+            <>
+              {typeof (cData as IAnnuallySection)?.design9?.detailSection
+                ?.detailAlignImage === 'string' && (
+                <div className="max-h-48 space-y-4">
+                  <FileViewCard
+                    existingImageURL={
+                      (cData as IAnnuallySection)?.design9?.detailSection
+                        ?.detailAlignImage
+                    }
+                  />
+                </div>
+              )}
+            </>
+
+            <FormLabel>Main Featured Image</FormLabel>
+            <FileUploader
+              value={mainFeaturedImage ? [mainFeaturedImage] : []}
+              onValueChange={(newFiles: any) => {
+                setMainFeaturedImage(newFiles[0] || null);
+                handleInputChange({
+                  target: {
+                    name: 'design9.detailSection.mainFeaturedImage',
+                    type: 'file',
+                    files: newFiles
+                  }
+                });
+              }}
+              accept={{ 'image/*': [] }}
+              maxSize={1024 * 1024 * 2}
+            />
+            <>
+              {typeof (cData as IAnnuallySection)?.design9?.detailSection
+                ?.mainFeaturedImage === 'string' && (
+                <div className="max-h-48 space-y-4">
+                  <FileViewCard
+                    existingImageURL={
+                      (cData as IAnnuallySection)?.design9?.detailSection
+                        ?.mainFeaturedImage
+                    }
+                  />
+                </div>
+              )}
+            </>
+          </div>
 
           <Tabs defaultValue="english" className="mt-4 w-full">
             <TabsList className="flex w-full space-x-2 p-0">
@@ -257,91 +316,6 @@ export default function Design9({
               </div>
             </TabsContent>
           </Tabs>
-
-          <div className="mt-3 space-y-3">
-            <CustomTextField
-              name="design9.detailSection.appleLink"
-              label="Apple Link"
-              value={
-                (cData as IAnnuallySection)?.design9?.detailSection
-                  ?.appleLink || ''
-              }
-              type="text"
-              onChange={handleInputChange}
-            />
-            <CustomTextField
-              name="design9.detailSection.googleLink"
-              label="Google Link"
-              value={
-                (cData as IAnnuallySection)?.design9?.detailSection
-                  ?.googleLink || ''
-              }
-              type="text"
-              onChange={handleInputChange}
-            />
-          </div>
-
-          <div className="mt-3 space-y-3">
-            <FormLabel>Left Image</FormLabel>
-            <FileUploader
-              value={design9LeftImage ? [design9LeftImage] : []}
-              onValueChange={(newFiles: any) => {
-                setDesign9LeftImage(newFiles[0] || null);
-                handleInputChange({
-                  target: {
-                    name: 'design9.detailSection.leftImage',
-                    type: 'file',
-                    files: newFiles
-                  }
-                });
-              }}
-              accept={{ 'image/*': [] }}
-              maxSize={1024 * 1024 * 2}
-            />
-            <>
-              {typeof (cData as IAnnuallySection)?.design9?.detailSection
-                ?.leftImage === 'string' && (
-                <div className="max-h-48 space-y-4">
-                  <FileViewCard
-                    existingImageURL={
-                      (cData as IAnnuallySection)?.design9?.detailSection
-                        ?.leftImage
-                    }
-                  />
-                </div>
-              )}
-            </>
-
-            <FormLabel>Right Image</FormLabel>
-            <FileUploader
-              value={design9RightImage ? [design9RightImage] : []}
-              onValueChange={(newFiles: any) => {
-                setDesign9RightImage(newFiles[0] || null);
-                handleInputChange({
-                  target: {
-                    name: 'design9.detailSection.rightImage',
-                    type: 'file',
-                    files: newFiles
-                  }
-                });
-              }}
-              accept={{ 'image/*': [] }}
-              maxSize={1024 * 1024 * 2}
-            />
-            <>
-              {typeof (cData as IAnnuallySection)?.design9?.detailSection
-                ?.rightImage === 'string' && (
-                <div className="max-h-48 space-y-4">
-                  <FileViewCard
-                    existingImageURL={
-                      (cData as IAnnuallySection)?.design9?.detailSection
-                        ?.rightImage
-                    }
-                  />
-                </div>
-              )}
-            </>
-          </div>
         </CardContent>
       </Card>
     </>

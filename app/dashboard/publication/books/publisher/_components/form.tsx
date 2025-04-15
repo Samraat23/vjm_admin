@@ -77,16 +77,18 @@ export default function PublisherForm() {
   };
 
   React.useEffect(() => {
-    const name = (bData as IPublisher)?.name;
-    if (name) {
-      const generatedSlug = slugify(name, {
-        lower: true,
-        strict: true,
-        trim: true
-      });
-      dispatch(updatePublisherData({ ['slug']: generatedSlug }));
+    if (!entityId) {
+      const name = (bData as IPublisher)?.name;
+      if (name) {
+        const generatedSlug = slugify(name, {
+          lower: true,
+          strict: true,
+          trim: true
+        });
+        dispatch(updatePublisherData({ ['slug']: generatedSlug }));
+      }
     }
-  }, [(bData as IPublisher)?.name]);
+  }, [(bData as IPublisher)?.name, entityId]);
 
   function onSubmit() {
     dispatch(addEditPublisher(entityId || null))

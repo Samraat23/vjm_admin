@@ -61,6 +61,33 @@ export default function Design2({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
+            {/* Section Type  */}
+            <CustomDropdown
+              label="Section Type"
+              name="design2.backgroundSection.sectiontype.name"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.design2?.backgroundSection
+                  ?.sectiontype?.name
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.design2?.backgroundSection
+                  ?.sectiontype?.name || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'design2.backgroundSection.sectiontype.name',
+                    value: value.value
+                  }
+                })
+              }
+            />
             <FormItem className="space-y-3">
               <FormLabel>Background Image</FormLabel>
               <FileUploader
@@ -211,12 +238,12 @@ export default function Design2({
 
                 {/* Button Background Color */}
                 <CustomTextField
-                  name="design2.detailSection.buttonLabelColor"
+                  name="design2.detailSection.buttonBgColor"
                   label="Button Background Color"
                   type="color"
                   value={
                     (cData as IAnnuallySection)?.design2?.detailSection
-                      ?.buttonLabelColor || ''
+                      ?.buttonBgColor || ''
                   }
                   onChange={handleInputChange}
                 />
@@ -320,11 +347,11 @@ export default function Design2({
               {(cData as IAnnuallySection)?.design2?.detailSection
                 ?.buttonActive && (
                 <CustomTextField
-                  name="design2.detailSection.buttonLabel.hi"
-                  label="Button Label Hindi"
+                  name="design2.detailSection.buttonLabel.en"
+                  label="Button Label English"
                   value={
                     (cData as IAnnuallySection)?.design2?.detailSection
-                      ?.buttonLabel?.hi || ''
+                      ?.buttonLabel?.en || ''
                   }
                   onChange={handleInputChange}
                 />

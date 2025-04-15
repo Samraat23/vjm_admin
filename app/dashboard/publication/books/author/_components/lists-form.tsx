@@ -79,16 +79,18 @@ export default function ListForm() {
   };
 
   React.useEffect(() => {
-    const name = (cData as IAuthor)?.name;
-    if (name) {
-      const generatedSlug = slugify(name, {
-        lower: true,
-        strict: true,
-        trim: true
-      });
-      dispatch(updateAuthorData({ ['slug']: generatedSlug }));
+    if (!entityId) {
+      const name = (cData as IAuthor)?.name;
+      if (name) {
+        const generatedSlug = slugify(name, {
+          lower: true,
+          strict: true,
+          trim: true
+        });
+        dispatch(updateAuthorData({ ['slug']: generatedSlug }));
+      }
     }
-  }, [(cData as IAuthor)?.name]);
+  }, [(cData as IAuthor)?.name, entityId]);
 
   const handleSubmit = () => {
     const requiredFields: (keyof IAuthor)[] = ['name', 'slug'];

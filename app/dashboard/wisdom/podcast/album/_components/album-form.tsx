@@ -109,16 +109,18 @@ export default function PodcastAlbumForm() {
   const form = useForm();
 
   useEffect(() => {
-    const title = (cData as IWisdomPodcastAlbum)?.title;
-    if (title) {
-      const generatedSlug = slugify(title, {
-        lower: true,
-        strict: true,
-        trim: true
-      });
-      dispatch(updateWisdomPodcastAlbumData({ ['slug']: generatedSlug }));
+    if (!entityId) {
+      const title = (cData as IWisdomPodcastAlbum)?.title;
+      if (title) {
+        const generatedSlug = slugify(title, {
+          lower: true,
+          strict: true,
+          trim: true
+        });
+        dispatch(updateWisdomPodcastAlbumData({ ['slug']: generatedSlug }));
+      }
     }
-  }, [(cData as IWisdomPodcastAlbum)?.title]);
+  }, [(cData as IWisdomPodcastAlbum)?.title, entityId]);
 
   useEffect(() => {
     if (entityId) {

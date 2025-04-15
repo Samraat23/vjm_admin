@@ -75,16 +75,18 @@ export default function ListForm() {
   }, [jData]);
 
   useEffect(() => {
-    const title = (jData as IFeaturedStories)?.title;
-    if (title) {
-      const generatedSlug = slugify(title, {
-        lower: true,
-        strict: true,
-        trim: true
-      });
-      dispatch(updateFeaturedStoriesListData({ ['slug']: generatedSlug }));
+    if (!entityId) {
+      const title = (jData as IFeaturedStories)?.title;
+      if (title) {
+        const generatedSlug = slugify(title, {
+          lower: true,
+          strict: true,
+          trim: true
+        });
+        dispatch(updateFeaturedStoriesListData({ ['slug']: generatedSlug }));
+      }
     }
-  }, [(jData as IFeaturedStories)?.title]);
+  }, [(jData as IFeaturedStories)?.title, entityId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;

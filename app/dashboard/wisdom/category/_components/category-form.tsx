@@ -85,16 +85,18 @@ export default function CategoryForm() {
   });
 
   useEffect(() => {
-    const name = (cData as IWisdomCategory)?.name;
-    if (name) {
-      const generatedSlug = slugify(name, {
-        lower: true,
-        strict: true,
-        trim: true
-      });
-      dispatch(updateWisdomCategoryData({ ['slug']: generatedSlug }));
+    if (!entityId) {
+      const name = (cData as IWisdomCategory)?.name;
+      if (name) {
+        const generatedSlug = slugify(name, {
+          lower: true,
+          strict: true,
+          trim: true
+        });
+        dispatch(updateWisdomCategoryData({ ['slug']: generatedSlug }));
+      }
     }
-  }, [(cData as IWisdomCategory)?.name]);
+  }, [(cData as IWisdomCategory)?.name, entityId]);
 
   useEffect(() => {
     if (entityId) {
