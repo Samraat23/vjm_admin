@@ -2,8 +2,10 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
-import { Switch } from '@/components/ui/switch';
+import {
+  IAnnuallySection,
+  updateAnnuallySectionData
+} from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
@@ -11,26 +13,29 @@ import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { Button } from '@/components/ui/button';
 import { Loader2, Plus, Trash2, X } from 'lucide-react';
+import { useAppDispatch } from '@/redux/hooks';
 
 export default function Design14({
   cData,
-  handleInputChange,
-  items,
-  setItems
+  handleInputChange
 }: {
   cData: any;
   handleInputChange: any;
-  items: any;
-  setItems: any;
 }) {
-  const [design14BackgroundImage, setDesign14BackgroundImage] =
-    useState<File | null>(null);
+  const dispatch = useAppDispatch();
+  const [items, setItems] = useState([
+    {
+      cardImage: null,
+      title: { en: '', hi: '' },
+      description: { en: '', hi: '' }
+    }
+  ]);
 
   const addItem = () => {
     setItems([
       ...items,
       {
-        logoImage: null,
+        cardImage: null,
         title: { en: '', hi: '' },
         description: { en: '', hi: '' }
       }
@@ -63,11 +68,14 @@ export default function Design14({
         [field]: value
       };
     }
-
     setItems(updatedItems);
+    dispatch(
+      updateAnnuallySectionData({ 'design14.cardSection': updatedItems })
+    );
   };
 
-  console.log('bhjhvsd', cData);
+  console.log('The items value is:', items);
+  console.log('The cData value of Design 14 is:', cData);
 
   return (
     <>
@@ -396,25 +404,25 @@ export default function Design14({
                 <FormItem className="mt-4 space-y-3">
                   <FormLabel>Card Image</FormLabel>
                   <FileUploader
-                    value={item.logoImage ? [item.logoImage] : []}
+                    value={item.cardImage ? [item.cardImage] : []}
                     onValueChange={(newFiles) => {
                       try {
                         const updatedItems = [...items];
                         updatedItems[index] = {
                           ...updatedItems[index],
-                          logoImage: newFiles[0] || null
+                          cardImage: newFiles[0] || null
                         };
                         setItems(updatedItems);
                       } catch (err) {
-                        console.error('Error updating logoImage:', err);
+                        console.error('Error updating cardImage:', err);
                       }
                     }}
                     accept={{ 'image/*': [] }}
                     maxSize={1024 * 1024 * 2}
                   />
-                  {typeof item.logoImage === 'string' && (
+                  {typeof item.cardImage === 'string' && (
                     <div className="max-h-48 space-y-4">
-                      <FileViewCard existingImageURL={item.logoImage} />
+                      <FileViewCard existingImageURL={item.cardImage} />
                     </div>
                   )}
                 </FormItem>

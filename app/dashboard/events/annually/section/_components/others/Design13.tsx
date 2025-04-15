@@ -68,7 +68,7 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
     );
   };
 
-  console.log('The cData value is in Design 11:', cData);
+  console.log('The cData value is in Design 13:', cData);
   return (
     <>
       <Card className="mx-auto mb-16 w-full">
@@ -205,6 +205,91 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
             }
           />
 
+          <div className="mt-3 space-y-3">
+            <CustomTextField
+              name="design13.detailSection.appleLink"
+              label="Apple Link"
+              value={
+                (cData as IAnnuallySection)?.design13?.detailSection
+                  ?.appleLink || ''
+              }
+              type="text"
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="design13.detailSection.googleLink"
+              label="Google Link"
+              value={
+                (cData as IAnnuallySection)?.design13?.detailSection
+                  ?.googleLink || ''
+              }
+              type="text"
+              onChange={handleInputChange}
+            />
+          </div>
+
+          <div className="mt-3 space-y-3">
+            <FormLabel>Detail Align Image</FormLabel>
+            <FileUploader
+              value={detailAlignImage ? [detailAlignImage] : []}
+              onValueChange={(newFiles: any) => {
+                setDetailAlignImage(newFiles[0] || null);
+                handleInputChange({
+                  target: {
+                    name: 'design13.detailSection.detailAlignImage',
+                    type: 'file',
+                    files: newFiles
+                  }
+                });
+              }}
+              accept={{ 'image/*': [] }}
+              maxSize={1024 * 1024 * 2}
+            />
+            <>
+              {typeof (cData as IAnnuallySection)?.design13?.detailSection
+                ?.detailAlignImage === 'string' && (
+                <div className="max-h-48 space-y-4">
+                  <FileViewCard
+                    existingImageURL={
+                      (cData as IAnnuallySection)?.design13?.detailSection
+                        ?.detailAlignImage
+                    }
+                  />
+                </div>
+              )}
+            </>
+
+            <FormLabel>Main Featured Image</FormLabel>
+            <FileUploader
+              value={mainFeaturedImage ? [mainFeaturedImage] : []}
+              onValueChange={(newFiles: any) => {
+                setMainFeaturedImage(newFiles[0] || null);
+                handleInputChange({
+                  target: {
+                    name: 'design13.detailSection.mainFeaturedImage',
+                    type: 'file',
+                    files: newFiles
+                  }
+                });
+              }}
+              accept={{ 'image/*': [] }}
+              maxSize={1024 * 1024 * 2}
+            />
+            <>
+              {typeof (cData as IAnnuallySection)?.design13?.detailSection
+                ?.mainFeaturedImage === 'string' && (
+                <div className="max-h-48 space-y-4">
+                  <FileViewCard
+                    existingImageURL={
+                      (cData as IAnnuallySection)?.design13?.detailSection
+                        ?.mainFeaturedImage
+                    }
+                  />
+                </div>
+              )}
+            </>
+          </div>
+
           <Tabs defaultValue="english" className="mt-4 w-full">
             <TabsList className="flex w-full space-x-2 p-0">
               <TabsTrigger
@@ -301,91 +386,6 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
               </div>
             </TabsContent>
           </Tabs>
-
-          <div className="mt-3 space-y-3">
-            <CustomTextField
-              name="design13.detailSection.appleLink"
-              label="Apple Link"
-              value={
-                (cData as IAnnuallySection)?.design13?.detailSection
-                  ?.appleLink || ''
-              }
-              type="text"
-              onChange={handleInputChange}
-            />
-            <CustomTextField
-              name="design13.detailSection.googleLink"
-              label="Google Link"
-              value={
-                (cData as IAnnuallySection)?.design13?.detailSection
-                  ?.googleLink || ''
-              }
-              type="text"
-              onChange={handleInputChange}
-            />
-          </div>
-
-          <div className="mt-3 space-y-3">
-            <FormLabel>Detail Align Image</FormLabel>
-            <FileUploader
-              value={detailAlignImage ? [detailAlignImage] : []}
-              onValueChange={(newFiles: any) => {
-                setDetailAlignImage(newFiles[0] || null);
-                handleInputChange({
-                  target: {
-                    name: 'design13.detailSection.detailAlignImage',
-                    type: 'file',
-                    files: newFiles
-                  }
-                });
-              }}
-              accept={{ 'image/*': [] }}
-              maxSize={1024 * 1024 * 2}
-            />
-            <>
-              {typeof (cData as IAnnuallySection)?.design13?.detailSection
-                ?.detialAlignImage === 'string' && (
-                <div className="max-h-48 space-y-4">
-                  <FileViewCard
-                    existingImageURL={
-                      (cData as IAnnuallySection)?.design13?.detailSection
-                        ?.detialAlignImage
-                    }
-                  />
-                </div>
-              )}
-            </>
-
-            <FormLabel>Main Featured Image</FormLabel>
-            <FileUploader
-              value={mainFeaturedImage ? [mainFeaturedImage] : []}
-              onValueChange={(newFiles: any) => {
-                setMainFeaturedImage(newFiles[0] || null);
-                handleInputChange({
-                  target: {
-                    name: 'design13.detailSection.mainFeaturedImage',
-                    type: 'file',
-                    files: newFiles
-                  }
-                });
-              }}
-              accept={{ 'image/*': [] }}
-              maxSize={1024 * 1024 * 2}
-            />
-            <>
-              {typeof (cData as IAnnuallySection)?.design13?.detailSection
-                ?.mainFeaturedImage === 'string' && (
-                <div className="max-h-48 space-y-4">
-                  <FileViewCard
-                    existingImageURL={
-                      (cData as IAnnuallySection)?.design13?.detailSection
-                        ?.mainFeaturedImage
-                    }
-                  />
-                </div>
-              )}
-            </>
-          </div>
         </CardContent>
       </Card>
 

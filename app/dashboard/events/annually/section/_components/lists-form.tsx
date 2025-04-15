@@ -519,8 +519,6 @@ const ListForm = () => {
                     <Design3
                       cData={cData}
                       handleInputChange={handleInputChange}
-                      items={items}
-                      setItems={setItems}
                     />
                   )}
                   {designState?.design4 && (
