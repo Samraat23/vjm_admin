@@ -238,12 +238,12 @@ export default function Design2({
 
                 {/* Button Background Color */}
                 <CustomTextField
-                  name="design2.detailSection.buttonLabelColor"
+                  name="design2.detailSection.buttonBgColor"
                   label="Button Background Color"
                   type="color"
                   value={
                     (cData as IAnnuallySection)?.design2?.detailSection
-                      ?.buttonLabelColor || ''
+                      ?.buttonBgColor || ''
                   }
                   onChange={handleInputChange}
                 />
