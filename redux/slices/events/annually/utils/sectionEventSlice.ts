@@ -106,13 +106,13 @@ export type IAnnuallySection = BaseModel & {
         hi: string;
       };
     };
-    logoSection?: {
+    logoSection?: Array<{
       logoTitle: {
         en: string;
         hi: string;
       };
       logoImage: string;
-    }[];
+    }>;
   };
   design4?: {
     backgroundSection?: {
@@ -192,7 +192,6 @@ export type IAnnuallySection = BaseModel & {
       videoLink: string;
     };
   };
-
   design13?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
@@ -204,7 +203,7 @@ export type IAnnuallySection = BaseModel & {
       description: { en?: string; hi?: string };
       appleLink: string;
       googleLink: string;
-      detialAlignImage?: File | string;
+      detailAlignImage?: File | string;
       mainFeaturedImage?: File | string;
     };
     bottomSection?: {
@@ -218,11 +217,9 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
-
   design14?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      type: 'color';
       color?: string;
     };
     detailSection?: {
@@ -236,17 +233,17 @@ export type IAnnuallySection = BaseModel & {
         hi: string;
       };
     };
-    cardSection?: Array<{
-      cardTitle: {
+    cardSection?: {
+      title: {
         en: string;
         hi: string;
       };
-      cardDescription: {
+      description: {
         en: string;
         hi: string;
       };
-      cardImage: string;
-    }>;
+      cardImage: File | string;
+    }[];
   };
 
   design15?: {
@@ -332,15 +329,12 @@ export type IAnnuallySection = BaseModel & {
     sectionType?: 'full' | 'container';
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      value: File | string;
+      backgroundImage?: string;
+      backgroundBgColor?: string;
     };
     detailSection?: {
-      titleAlignment?: 'left' | 'right';
+      titleAlignment?: 'left' | 'right' | 'center';
       title: {
-        en: string;
-        hi: string;
-      };
-      shortDescription: {
         en: string;
         hi: string;
       };
@@ -361,7 +355,7 @@ export type IAnnuallySection = BaseModel & {
         en: string;
         hi: string;
       };
-      shortDescription: {
+      description: {
         en: string;
         hi: string;
       };
@@ -736,6 +730,14 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design6) {
         clonedData.design6 = await processNestedAWSFields(clonedData.design6);
       }
+      if (clonedData.design7) {
+        clonedData.design7 = await processNestedAWSFields(clonedData.design7);
+      }
+
+      if (clonedData.design9) {
+        clonedData.design9 = await processNestedAWSFields(clonedData.design9);
+      }
+
       if (clonedData.design11) {
         clonedData.design11 = await processNestedAWSFields(clonedData.design11);
       }
@@ -744,6 +746,9 @@ export const addEditAnnuallySection = createAsyncThunk<
       }
       if (clonedData.design13) {
         clonedData.design13 = await processNestedAWSFields(clonedData.design13);
+      }
+      if (clonedData.design14) {
+        clonedData.design14 = await processNestedAWSFields(clonedData.design14);
       }
 
       const formData = new FormData();
@@ -761,7 +766,10 @@ export const addEditAnnuallySection = createAsyncThunk<
               design3: false,
               design4: false,
               design5: false,
-              design6: false
+              design6: false,
+              design7: false,
+              design8: false,
+              design9: false
             }),
         design1: clonedData.design1
           ? JSON.stringify(clonedData.design1)
@@ -781,6 +789,14 @@ export const addEditAnnuallySection = createAsyncThunk<
         design6: clonedData.design6
           ? JSON.stringify(clonedData.design6)
           : JSON.stringify({}),
+        design7: clonedData.design7
+          ? JSON.stringify(clonedData.design7)
+          : JSON.stringify({}),
+
+        design9: clonedData.design9
+          ? JSON.stringify(clonedData.design9)
+          : JSON.stringify({}),
+
         design11: clonedData.design11
           ? JSON.stringify(clonedData.design11)
           : JSON.stringify({}),
@@ -789,6 +805,9 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         design13: clonedData.design13
           ? JSON.stringify(clonedData.design13)
+          : JSON.stringify({}),
+        design14: clonedData.design14
+          ? JSON.stringify(clonedData.design14)
           : JSON.stringify({})
       };
 

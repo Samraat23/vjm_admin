@@ -51,28 +51,65 @@ export default function Design3({
     dispatch(updateAnnuallySectionData({ 'design3.logoSection': updatedList }));
   };
 
-  const handleLogoSectionChange = (
-    index: number,
-    field: string,
-    value: any
-  ) => {
-    const updatedList = logoSectionList.map((item, i) => {
-      if (i !== index) return item;
+  // const handleLogoSectionChange = (
+  //   index: number,
+  //   field: string,
+  //   value: any
+  // ) => {
+  //   const updatedList = logoSectionList.map((item, i) => {
+  //     if (i !== index) return item;
+  //     const updatedItem = {
+  //       ...item,
+  //       logoTitle: { ...item.logoTitle } // clone to avoid mutating original
+  //     };
 
-      // Deep clone to avoid modifying frozen state
-      const newItem = JSON.parse(JSON.stringify(item));
+  //     if (field === 'logoTitle.en') {
+  //       updatedItem.logoTitle.en = value as string;
+  //     } else if (field === 'logoTitle.hi') {
+  //       updatedItem.logoTitle.hi = value as string;
+  //     } else if (field === 'logoImage') {
+  //       updatedItem.logoImage = value as string;
+  //     }
 
-      if (field === 'logoImage') {
-        newItem.logoImage = value;
-      } else if (field === 'logoTitle.en') {
-        newItem.logoTitle.en = value;
-      } else if (field === 'logoTitle.hi') {
-        newItem.logoTitle.hi = value;
-      }
+  //     return updatedItem;
+  //     // Deep clone to avoid modifying frozen state
+  //     // const newItem = JSON.parse(JSON.stringify(item));
 
-      return newItem;
-    });
-    console.log('upadted list data is...', updatedList);
+  //     // if (field === 'logoImage') {
+  //     //   newItem.logoImage = value;
+  //     // } else if (field === 'logoTitle.en') {
+  //     //   newItem.logoTitle.en = value;
+  //     // } else if (field === 'logoTitle.hi') {
+  //     //   newItem.logoTitle.hi = value;
+  //     // }
+
+  //     // return newItem;
+  //   });
+  //   console.log('upadted list data is...', updatedList);
+  //   setLogoSectionList(updatedList);
+  //   dispatch(updateAnnuallySectionData({ 'design3.logoSection': updatedList }));
+  // };
+
+  const handleLogoSectionChange = (index: number, path: string, value: any) => {
+    const updatedList = [...logoSectionList];
+    const keys = path.split('.');
+
+    // Deeply set nested value (e.g., logoTitle.en)
+    if (keys.length === 2) {
+      updatedList[index] = {
+        ...updatedList[index],
+        [keys[0]]: {
+          ...updatedList[index][keys[0]],
+          [keys[1]]: value
+        }
+      };
+    } else {
+      updatedList[index] = {
+        ...updatedList[index],
+        [path]: value
+      };
+    }
+
     setLogoSectionList(updatedList);
     dispatch(updateAnnuallySectionData({ 'design3.logoSection': updatedList }));
   };
