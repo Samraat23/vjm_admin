@@ -17,19 +17,48 @@ import { useAppDispatch } from '@/redux/hooks';
 
 export default function Design14({
   cData,
+  items,
+  setItems,
   handleInputChange
 }: {
   cData: any;
+  items: any;
+  setItems: any;
   handleInputChange: any;
 }) {
   const dispatch = useAppDispatch();
-  const [items, setItems] = useState([
-    {
-      cardImage: null,
-      title: { en: '', hi: '' },
-      description: { en: '', hi: '' }
+
+  type ItemType = {
+    cardImage: File | string | null;
+    title: { en: string; hi: string };
+    description: { en: string; hi: string };
+  };
+
+  // const [items, setItems] = useState<ItemType[]>([
+  //   {
+  //     cardImage: null,
+  //     title: { en: '', hi: '' },
+  //     description: { en: '', hi: '' }
+  //   }
+  // ]);
+
+  React.useEffect(() => {
+    if (cData?.design14 && Array.isArray(cData.design14.cardSection)) {
+      const normalizedItems = cData.design14.cardSection.map((item: any) => ({
+        cardImage: item.cardImage ?? null, // this can be a string
+        title: {
+          en: item.title?.en ?? '',
+          hi: item.title?.hi ?? ''
+        },
+        description: {
+          en: item.description?.en ?? '',
+          hi: item.description?.hi ?? ''
+        }
+      }));
+
+      setItems(normalizedItems);
     }
-  ]);
+  }, [(cData as IAnnuallySection)?.design14?.cardSection]);
 
   const addItem = () => {
     setItems([
@@ -58,7 +87,7 @@ export default function Design14({
       updatedItems[index] = {
         ...updatedItems[index],
         [mainField]: {
-          ...updatedItems[index][mainField],
+          ...(updatedItems[index][mainField as keyof ItemType] as any),
           [subField]: value
         }
       };
@@ -71,6 +100,28 @@ export default function Design14({
     setItems(updatedItems);
     dispatch(
       updateAnnuallySectionData({ 'design14.cardSection': updatedItems })
+    );
+  };
+
+  const handleFileChange = (index: number, file: File | null) => {
+    // Deep clone the array
+    const updatedItems = [...items];
+
+    // Clone the specific item at index
+    const updatedItem = { ...updatedItems[index] };
+
+    // Update the logoImage field (handling the mutable file object)
+    updatedItem.cardImage = file;
+
+    // Replace the modified item with the updated item
+    updatedItems[index] = updatedItem;
+
+    // Update the state and dispatch the update
+    setItems(updatedItems);
+    dispatch(
+      updateAnnuallySectionData({
+        [`design14.cardSection`]: updatedItems
+      })
     );
   };
 
@@ -167,17 +218,17 @@ export default function Design14({
 
         <CardContent>
           <CustomDropdown
-            label="Title Alignment"
+            label="Detail Alignment"
             name="design14.detailSection.titleAlignment"
             required={true}
             placeholder="Select Title Alignment"
             value={
               (cData as IAnnuallySection)?.design14?.detailSection
-                ?.titleAlignment
+                ?.detailAlignment
             }
             defaultValue={
               (cData as IAnnuallySection)?.design14?.detailSection
-                ?.titleAlignment || ''
+                ?.detailAlignment || ''
             }
             data={[
               { _id: 'left', name: 'Left' },
@@ -186,7 +237,7 @@ export default function Design14({
             onChange={(value) =>
               handleInputChange({
                 target: {
-                  name: 'design14.detailSection.titleAlignment',
+                  name: 'design14.detailSection.detailAlignment',
                   value: value.value
                 }
               })
@@ -342,7 +393,7 @@ export default function Design14({
                     <TabsContent value="english">
                       <div className="pb-4">
                         <CustomTextField
-                          name={`title.en`}
+                          name={`item.title.en.${index}`}
                           label="Card Title (English)"
                           placeholder="Enter title in English"
                           value={item.title?.en || ''}
@@ -401,25 +452,23 @@ export default function Design14({
                 </div>
 
                 {/* File Upload for Logo Image */}
-                <FormItem className="mt-4 space-y-3">
+                <FormItem className="space-y-3">
                   <FormLabel>Card Image</FormLabel>
-                  <FileUploader
-                    value={item.cardImage ? [item.cardImage] : []}
-                    onValueChange={(newFiles) => {
-                      try {
-                        const updatedItems = [...items];
-                        updatedItems[index] = {
-                          ...updatedItems[index],
-                          cardImage: newFiles[0] || null
-                        };
-                        setItems(updatedItems);
-                      } catch (err) {
-                        console.error('Error updating cardImage:', err);
-                      }
-                    }}
-                    accept={{ 'image/*': [] }}
-                    maxSize={1024 * 1024 * 2}
-                  />
+                  {typeof item.cardImage !== 'string' && (
+                    <FileUploader
+                      value={item.cardImage ? [item.cardImage] : []}
+                      onValueChange={(value) => {
+                        if (Array.isArray(value)) {
+                          handleFileChange(index, value[0] || null);
+                        }
+                        return value;
+                      }}
+                      accept={{ 'image/*': [] }}
+                      maxSize={1024 * 1024 * 2}
+                    />
+                  )}
+
+                  {/* Optional Preview if needed */}
                   {typeof item.cardImage === 'string' && (
                     <div className="max-h-48 space-y-4">
                       <FileViewCard existingImageURL={item.cardImage} />

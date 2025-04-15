@@ -84,7 +84,7 @@ export const addEditEventSliderList = createAsyncThunk<
       }
       if (response?.success) {
         dispatch(addEditSliderEventListSuccess());
-        dispatch(fetchSliderEventList());
+        dispatch(fetchSliderEventList({ eventId: data.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';

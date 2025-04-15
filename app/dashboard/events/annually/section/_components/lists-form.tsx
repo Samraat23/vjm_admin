@@ -60,7 +60,9 @@ import Design4 from './others/Design4';
 import Design5 from './others/Design5';
 import Design6 from './others/Design6';
 import Design7 from './others/Design7';
+import Design8 from './others/Design8';
 import Design9 from './others/Design9';
+import Design10 from './others/Design10';
 import Design11 from './others/Design11';
 import Design12 from './others/Design12';
 import Design13 from './others/Design13';
@@ -126,6 +128,7 @@ const defaultDesignState = {
   design5: false,
   design6: false,
   design7: false,
+  design8: false,
   design9: false,
   design10: false,
   design11: false,
@@ -355,7 +358,13 @@ const ListForm = () => {
     setOverviewList(updated);
   };
 
-  const [items, setItems] = useState([
+  const [items, setItems] = useState<
+    {
+      logoImage: File | null;
+      title: { en: string; hi: string };
+      description: { en: string; hi: string };
+    }[]
+  >([
     {
       logoImage: null,
       title: { en: '', hi: '' },
@@ -365,12 +374,12 @@ const ListForm = () => {
 
   const handleItemsInputChange = (
     index: number,
-    lang: string,
+    lang: 'en' | 'hi',
     field: 'title' | 'description',
     value: string
   ) => {
     const updatedItems = [...items];
-    updatedItems[index][field][lang] = value;
+    updatedItems[index][field][lang as 'en' | 'hi'] = value;
     setItems(updatedItems);
   };
 
@@ -545,8 +554,20 @@ const ListForm = () => {
                       handleInputChange={handleInputChange}
                     />
                   )}
+                  {designState?.design8 && (
+                    <Design8
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
                   {designState?.design9 && (
                     <Design9
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design10 && (
+                    <Design10
                       cData={cData}
                       handleInputChange={handleInputChange}
                     />
@@ -604,6 +625,8 @@ const ListForm = () => {
                   {designState?.design19 && (
                     <Design19
                       cData={cData}
+                      items={items}
+                      setItems={setItems}
                       handleInputChange={handleInputChange}
                     />
                   )}
@@ -622,6 +645,8 @@ const ListForm = () => {
                   {designState?.design22 && (
                     <Design22
                       cData={cData}
+                      items={items}
+                      setItems={setItems}
                       handleInputChange={handleInputChange}
                     />
                   )}

@@ -385,18 +385,20 @@ export default function Design3({
 
               <FormItem className="mt-4 space-y-3">
                 <FormLabel>Logo Image</FormLabel>
-                <FileUploader
-                  value={item.logoImage ? [item.logoImage] : []}
-                  onValueChange={(newFiles) =>
-                    handleLogoSectionChange(
-                      index,
-                      'logoImage',
-                      newFiles[0] || null
-                    )
-                  }
-                  accept={{ 'image/*': [] }}
-                  maxSize={1024 * 1024 * 2}
-                />
+                {typeof item.logoImage !== 'string' && (
+                  <FileUploader
+                    value={item.logoImage ? [item.logoImage] : []}
+                    onValueChange={(newFiles) =>
+                      handleLogoSectionChange(
+                        index,
+                        'logoImage',
+                        newFiles[0] || null
+                      )
+                    }
+                    accept={{ 'image/*': [] }}
+                    maxSize={1024 * 1024 * 2}
+                  />
+                )}
                 {typeof item.logoImage === 'string' && (
                   <FileViewCard existingImageURL={item.logoImage} />
                 )}

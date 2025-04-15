@@ -22,6 +22,7 @@ export type IAnnuallySection = BaseModel & {
     design7: boolean;
     design8: boolean;
     design9: boolean;
+    design10: boolean;
 
     design11: boolean;
     design12: boolean;
@@ -141,7 +142,34 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
-
+  design10?: {
+    backgroundSection?: {
+      sectiontype?: {
+        name?: 'full' | 'container';
+      };
+      backgroundImage: string;
+    };
+    detailSection?: {
+      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLabel: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
   design11?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
@@ -223,7 +251,7 @@ export type IAnnuallySection = BaseModel & {
       color?: string;
     };
     detailSection?: {
-      titleAlignment?: 'left' | 'right';
+      detailAlignment?: 'left' | 'right';
       title: {
         en: string;
         hi: string;
@@ -245,11 +273,9 @@ export type IAnnuallySection = BaseModel & {
       cardImage: File | string;
     }[];
   };
-
   design15?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      type: 'color';
       color?: string;
       backgroundImage?: string;
     };
@@ -257,22 +283,19 @@ export type IAnnuallySection = BaseModel & {
       title: { en?: string; hi?: string };
     };
     detailSection?: {
-      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
-      title: { en?: string; hi?: string };
-      description: { en?: string; hi?: string };
-      appleLink: string;
-      googleLink: string;
-      leftImage?: File | string;
-      rightImage?: File | string;
-    };
-    bottomSection?: {
-      title: {
-        en: string;
-        hi: string;
-      };
-      shortDescription: {
-        en: string;
-        hi: string;
+      backgroundColor?: string;
+      detailAlignment?: 'left' | 'right';
+      title?: { en?: string; hi?: string };
+      description?: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
       };
     };
   };
@@ -351,19 +374,41 @@ export type IAnnuallySection = BaseModel & {
       };
     }>;
   };
-  design9?: {
+  design8?: {
     sectionType?: 'full' | 'container';
     backgroundSection?: {
-      value: File | string;
+      sectionType?: 'full' | 'container';
+      backgroundImage?: string;
     };
     detailSection?: {
-      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
+      detailAlignment?: 'left' | 'right' | 'center';
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+    };
+    multipleImageVideoSection?: {
+      contentItems?: { type: 'video' | 'image'; value: string }[];
+      active?: boolean;
+    };
+  };
+  design9?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundBgColor?: string;
+    };
+    detailSection?: {
+      detailAlignment?: 'left' | 'right';
       title: { en?: string; hi?: string };
       description: { en?: string; hi?: string };
       appleLink: string;
       googleLink: string;
-      leftImage?: File | string;
-      rightImage?: File | string;
+      detailAlignImage?: File | string;
+      mainFeaturedImage?: File | string;
     };
   };
 
@@ -723,6 +768,12 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design7) {
         clonedData.design7 = await processNestedAWSFields(clonedData.design7);
       }
+      if (clonedData.design8) {
+        clonedData.design8 = await processNestedAWSFields(clonedData.design8);
+      }
+      if (clonedData.design10) {
+        clonedData.design10 = await processNestedAWSFields(clonedData.design10);
+      }
 
       if (clonedData.design9) {
         clonedData.design9 = await processNestedAWSFields(clonedData.design9);
@@ -739,6 +790,9 @@ export const addEditAnnuallySection = createAsyncThunk<
       }
       if (clonedData.design14) {
         clonedData.design14 = await processNestedAWSFields(clonedData.design14);
+      }
+      if (clonedData.design15) {
+        clonedData.design15 = await processNestedAWSFields(clonedData.design15);
       }
 
       const formData = new FormData();
@@ -759,7 +813,8 @@ export const addEditAnnuallySection = createAsyncThunk<
               design6: false,
               design7: false,
               design8: false,
-              design9: false
+              design9: false,
+              design10: false
             }),
         design1: clonedData.design1
           ? JSON.stringify(clonedData.design1)
@@ -782,9 +837,15 @@ export const addEditAnnuallySection = createAsyncThunk<
         design7: clonedData.design7
           ? JSON.stringify(clonedData.design7)
           : JSON.stringify({}),
+        design8: clonedData.design8
+          ? JSON.stringify(clonedData.design8)
+          : JSON.stringify({}),
 
         design9: clonedData.design9
           ? JSON.stringify(clonedData.design9)
+          : JSON.stringify({}),
+        design10: clonedData.design10
+          ? JSON.stringify(clonedData.design10)
           : JSON.stringify({}),
 
         design11: clonedData.design11
@@ -798,6 +859,9 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         design14: clonedData.design14
           ? JSON.stringify(clonedData.design14)
+          : JSON.stringify({}),
+        design15: clonedData.design15
+          ? JSON.stringify(clonedData.design15)
           : JSON.stringify({})
       };
 
