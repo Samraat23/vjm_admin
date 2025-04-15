@@ -32,7 +32,6 @@ import {
   updateActivitySlidersListData
 } from '@/redux/slices/yugrishi_pooja_center/sliderSlice';
 import { Checkbox } from '@/components/ui/checkbox';
-import slugify from 'slugify';
 
 export default function ActivityListForm() {
   const params = useSearchParams();
