@@ -223,7 +223,7 @@ export type IAnnuallySection = BaseModel & {
       color?: string;
     };
     detailSection?: {
-      titleAlignment?: 'left' | 'right';
+      detailAlignment?: 'left' | 'right';
       title: {
         en: string;
         hi: string;
