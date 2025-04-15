@@ -357,7 +357,13 @@ const ListForm = () => {
     setOverviewList(updated);
   };
 
-  const [items, setItems] = useState([
+  const [items, setItems] = useState<
+    {
+      logoImage: File | null;
+      title: { en: string; hi: string };
+      description: { en: string; hi: string };
+    }[]
+  >([
     {
       logoImage: null,
       title: { en: '', hi: '' },
@@ -367,12 +373,12 @@ const ListForm = () => {
 
   const handleItemsInputChange = (
     index: number,
-    lang: string,
+    lang: 'en' | 'hi',
     field: 'title' | 'description',
     value: string
   ) => {
     const updatedItems = [...items];
-    updatedItems[index][field][lang] = value;
+    updatedItems[index][field][lang as 'en' | 'hi'] = value;
     setItems(updatedItems);
   };
 
@@ -612,6 +618,8 @@ const ListForm = () => {
                   {designState?.design19 && (
                     <Design19
                       cData={cData}
+                      items={items}
+                      setItems={setItems}
                       handleInputChange={handleInputChange}
                     />
                   )}
@@ -630,6 +638,8 @@ const ListForm = () => {
                   {designState?.design22 && (
                     <Design22
                       cData={cData}
+                      items={items}
+                      setItems={setItems}
                       handleInputChange={handleInputChange}
                     />
                   )}
