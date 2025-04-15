@@ -39,6 +39,15 @@ export default function Design8({
     { type: 'video', value: '' }
   ]);
 
+  useEffect(() => {
+    if (
+      cData?.design8?.multipleImageVideoSection?.contentItems &&
+      Array.isArray(cData.design8.multipleImageVideoSection.contentItems)
+    ) {
+      setContentItems(cData.design8.multipleImageVideoSection.contentItems);
+    }
+  }, [cData]);
+
   const handleContentTypeChange = (index: number, type: string) => {
     const updatedItems = [...contentItems];
     updatedItems[index] = { type, value: '' };
@@ -54,18 +63,28 @@ export default function Design8({
     setContentItems(updatedItems);
     dispatch(
       updateAnnuallySectionData({
-        'multipleImageVideoSection.contentItems': updatedItems
+        'design8.multipleImageVideoSection.contentItems': updatedItems
       })
     );
   };
   const handleAddContent = () => {
-    setContentItems([...contentItems, { type: 'video', value: '' }]);
+    const updatedItems = [...contentItems, { type: 'video', value: '' }];
+    setContentItems(updatedItems);
+    dispatch(
+      updateAnnuallySectionData({
+        'design8.multipleImageVideoSection.contentItems': updatedItems
+      })
+    );
   };
 
   const handleRemoveContent = (index: number) => {
-    if (contentItems.length > 1) {
-      setContentItems(contentItems.filter((_, i) => i !== index));
-    }
+    const updatedItems = contentItems.filter((_, i) => i !== index);
+    setContentItems(updatedItems);
+    dispatch(
+      updateAnnuallySectionData({
+        'design8.multipleImageVideoSection.contentItems': updatedItems
+      })
+    );
   };
 
   return (
