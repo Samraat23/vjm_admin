@@ -196,16 +196,16 @@ export type IAnnuallySection = BaseModel & {
   design13?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      backgroundImage?: string;
+      backgroundImage?: File | string;
     };
     detailSection?: {
-      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
+      detailAlignment?: 'left' | 'right';
       title: { en?: string; hi?: string };
       description: { en?: string; hi?: string };
       appleLink: string;
       googleLink: string;
-      leftImage?: File | string;
-      rightImage?: File | string;
+      detialAlignImage?: File | string;
+      mainFeaturedImage?: File | string;
     };
     bottomSection?: {
       title: {
@@ -715,7 +715,7 @@ export const addEditAnnuallySection = createAsyncThunk<
         clonedData.design2 = await processNestedAWSFields(clonedData.design2);
       }
       if (clonedData.design3) {
-        clonedData.design2 = await processNestedAWSFields(clonedData.design3);
+        clonedData.design3 = await processNestedAWSFields(clonedData.design3);
       }
       if (clonedData.design4) {
         clonedData.design4 = await processNestedAWSFields(clonedData.design4);
@@ -729,10 +729,13 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design11) {
         clonedData.design11 = await processNestedAWSFields(clonedData.design11);
       }
-
       if (clonedData.design12) {
         clonedData.design12 = await processNestedAWSFields(clonedData.design12);
       }
+      if (clonedData.design13) {
+        clonedData.design13 = await processNestedAWSFields(clonedData.design13);
+      }
+
       const formData = new FormData();
       const reqData: any = {
         eventId: clonedData.eventId,
@@ -773,6 +776,9 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         design12: clonedData.design12
           ? JSON.stringify(clonedData.design12)
+          : JSON.stringify({}),
+        design13: clonedData.design13
+          ? JSON.stringify(clonedData.design13)
           : JSON.stringify({})
       };
 

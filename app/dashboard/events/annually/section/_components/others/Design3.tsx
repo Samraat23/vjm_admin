@@ -72,7 +72,7 @@ export default function Design3({
 
       return newItem;
     });
-
+    console.log('upadted list data is...', updatedList);
     setLogoSectionList(updatedList);
     dispatch(updateAnnuallySectionData({ 'design3.logoSection': updatedList }));
   };
@@ -117,51 +117,68 @@ export default function Design3({
           <CardTitle>BACKGROUND SECTION</CardTitle>
         </CardHeader>
         <CardContent>
-          <CustomDropdown
-            label="Section Type"
-            name="design3.backgroundSection.sectiontype.name"
-            required
-            placeholder="Select Section Type"
-            value={cData?.design3?.backgroundSection?.sectiontype?.name}
-            data={[
-              { _id: 'full', name: 'Full' },
-              { _id: 'container', name: 'Container' }
-            ]}
-            onChange={(value) =>
-              handleInputChange({
-                target: {
-                  name: 'design3.backgroundSection.sectiontype.name',
-                  value: value.value
-                }
-              })
-            }
-          />
-          <FormItem className="space-y-3">
-            <FormLabel>Background Image</FormLabel>
-            <FileUploader
-              value={design3BackgroundImage ? [design3BackgroundImage] : []}
-              onValueChange={(newFiles: any) => {
-                setDesign3BackgroundImage(newFiles[0] || null);
+          <form className="space-y-8">
+            {/* Section Type  */}
+            <CustomDropdown
+              label="Section Type"
+              name="design3.backgroundSection.sectiontype.name"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.design3?.backgroundSection
+                  ?.sectiontype?.name
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.design3?.backgroundSection
+                  ?.sectiontype?.name || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
                 handleInputChange({
                   target: {
-                    name: 'design3.backgroundSection.backgroundImage',
-                    type: 'file',
-                    files: newFiles
+                    name: 'design3.backgroundSection.sectiontype.name',
+                    value: value.value
                   }
-                });
-              }}
-              accept={{ 'image/*': [] }}
-              maxSize={1024 * 1024 * 2}
+                })
+              }
             />
-            {typeof cData?.design3?.backgroundSection?.backgroundImage ===
-              'string' && (
-              <FileViewCard
-                existingImageURL={
-                  cData.design3.backgroundSection.backgroundImage
-                }
-              />
-            )}
-          </FormItem>
+            <FormItem className="space-y-3">
+              <FormLabel>Background Image</FormLabel>
+              <FileUploader
+                value={design3BackgroundImage ? [design3BackgroundImage] : []}
+                onValueChange={(newFiles: any) => {
+                  setDesign3BackgroundImage(newFiles[0] || null);
+                  handleInputChange({
+                    target: {
+                      name: 'design3.backgroundSection.backgroundImage',
+                      type: 'file',
+                      files: newFiles
+                    }
+                  });
+                }}
+                accept={{ 'image/*': [] }}
+                maxSize={1024 * 1024 * 2}
+              />{' '}
+              <>
+                {typeof (cData as IAnnuallySection)?.design3?.backgroundSection
+                  ?.backgroundImage === 'string' && (
+                  <>
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={
+                          (cData as IAnnuallySection)?.design3
+                            ?.backgroundSection?.backgroundImage
+                        }
+                      />
+                    </div>
+                  </>
+                )}
+              </>
+            </FormItem>
+          </form>
         </CardContent>
       </Card>
 

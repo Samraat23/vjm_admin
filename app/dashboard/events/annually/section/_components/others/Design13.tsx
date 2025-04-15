@@ -32,10 +32,8 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
   const [design13BackgroundImage, setDesign13BackgroundImage] =
     useState<File | null>(null);
 
-  const [design13LeftImage, setDesign13LeftImage] = useState<File | null>(null);
-  const [design13RightImage, setDesign13RightImage] = useState<File | null>(
-    null
-  );
+  const [detailAlignImage, setDetailAlignImage] = useState<File | null>(null);
+  const [mainFeaturedImage, setMainFeaturedImage] = useState<File | null>(null);
 
   const [buttonLogoImage, setButtonLogoImage] = useState<File | null>(null);
 
@@ -113,16 +111,16 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
           <form className="space-y-8">
             <CustomDropdown
               label="Section Type"
-              name="heading1.backgroundSection.sectionType.name"
+              name="design13.backgroundSection.sectionType"
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.heading1?.backgroundSection
+                (cData as IAnnuallySection)?.design13?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.heading1?.backgroundSection
-                  ?.sectiontype?.name || ''
+                (cData as IAnnuallySection)?.design13?.backgroundSection
+                  ?.sectionType || ''
               }
               data={[
                 { _id: 'full', name: 'Full' },
@@ -131,7 +129,7 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
               onChange={(value) =>
                 handleInputChange({
                   target: {
-                    name: 'heading1.backgroundSection.sectionType.name',
+                    name: 'design13.backgroundSection.sectionType',
                     value: value.value
                   }
                 })
@@ -145,7 +143,7 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
                   setDesign13BackgroundImage(newFiles[0] || null);
                   handleInputChange({
                     target: {
-                      name: 'design12?.backgroundSection?.backgroundImage',
+                      name: 'design13.backgroundSection.backgroundImage',
                       type: 'file',
                       files: newFiles
                     }
@@ -155,13 +153,13 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
                 maxSize={1024 * 1024 * 2}
               />{' '}
               <>
-                {typeof (cData as IAnnuallySection)?.design12?.backgroundSection
+                {typeof (cData as IAnnuallySection)?.design13?.backgroundSection
                   ?.backgroundImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design12
+                          (cData as IAnnuallySection)?.design13
                             ?.backgroundSection?.backgroundImage
                         }
                       />
@@ -195,9 +193,7 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
             }
             data={[
               { _id: 'left', name: 'Left' },
-              { _id: 'right', name: 'Right' },
-              { _id: 'bottom', name: 'Bottom' },
-              { _id: 'top', name: 'Top' }
+              { _id: 'right', name: 'Right' }
             ]}
             onChange={(value) =>
               handleInputChange({
@@ -295,7 +291,7 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
                   onChange={(value) =>
                     handleInputChange({
                       target: {
-                        name: 'design9.detailSection.description.hi',
+                        name: 'design13.detailSection.description.hi',
                         value: value,
                         type: 'text'
                       }
@@ -330,44 +326,14 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
           </div>
 
           <div className="mt-3 space-y-3">
-            <FormLabel>Left Image</FormLabel>
+            <FormLabel>Detail Align Image</FormLabel>
             <FileUploader
-              value={design13LeftImage ? [design13LeftImage] : []}
+              value={detailAlignImage ? [detailAlignImage] : []}
               onValueChange={(newFiles: any) => {
-                setDesign13LeftImage(newFiles[0] || null);
+                setDetailAlignImage(newFiles[0] || null);
                 handleInputChange({
                   target: {
-                    name: 'design13.detailSection.leftImage',
-                    type: 'file',
-                    files: newFiles
-                  }
-                });
-              }}
-              accept={{ 'image/*': [] }}
-              maxSize={1024 * 1024 * 2}
-            />
-            <>
-              {typeof (cData as IAnnuallySection)?.design9?.detailSection
-                ?.leftImage === 'string' && (
-                <div className="max-h-48 space-y-4">
-                  <FileViewCard
-                    existingImageURL={
-                      (cData as IAnnuallySection)?.design13?.detailSection
-                        ?.leftImage
-                    }
-                  />
-                </div>
-              )}
-            </>
-
-            <FormLabel>Right Image</FormLabel>
-            <FileUploader
-              value={design13RightImage ? [design13RightImage] : []}
-              onValueChange={(newFiles: any) => {
-                setDesign13RightImage(newFiles[0] || null);
-                handleInputChange({
-                  target: {
-                    name: 'design13.detailSection.rightImage',
+                    name: 'design13.detailSection.detailAlignImage',
                     type: 'file',
                     files: newFiles
                   }
@@ -378,12 +344,42 @@ const Design13 = ({ cData, handleInputChange }: Design11PageProps) => {
             />
             <>
               {typeof (cData as IAnnuallySection)?.design13?.detailSection
-                ?.rightImage === 'string' && (
+                ?.detialAlignImage === 'string' && (
                 <div className="max-h-48 space-y-4">
                   <FileViewCard
                     existingImageURL={
                       (cData as IAnnuallySection)?.design13?.detailSection
-                        ?.rightImage
+                        ?.detialAlignImage
+                    }
+                  />
+                </div>
+              )}
+            </>
+
+            <FormLabel>Main Featured Image</FormLabel>
+            <FileUploader
+              value={mainFeaturedImage ? [mainFeaturedImage] : []}
+              onValueChange={(newFiles: any) => {
+                setMainFeaturedImage(newFiles[0] || null);
+                handleInputChange({
+                  target: {
+                    name: 'design13.detailSection.mainFeaturedImage',
+                    type: 'file',
+                    files: newFiles
+                  }
+                });
+              }}
+              accept={{ 'image/*': [] }}
+              maxSize={1024 * 1024 * 2}
+            />
+            <>
+              {typeof (cData as IAnnuallySection)?.design13?.detailSection
+                ?.mainFeaturedImage === 'string' && (
+                <div className="max-h-48 space-y-4">
+                  <FileViewCard
+                    existingImageURL={
+                      (cData as IAnnuallySection)?.design13?.detailSection
+                        ?.mainFeaturedImage
                     }
                   />
                 </div>
