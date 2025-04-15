@@ -60,6 +60,7 @@ import Design4 from './others/Design4';
 import Design5 from './others/Design5';
 import Design6 from './others/Design6';
 import Design7 from './others/Design7';
+import Design8 from './others/Design8';
 import Design9 from './others/Design9';
 import Design11 from './others/Design11';
 import Design12 from './others/Design12';
@@ -126,6 +127,7 @@ const defaultDesignState = {
   design5: false,
   design6: false,
   design7: false,
+  design8: false,
   design9: false,
   design10: false,
   design11: false,
@@ -547,6 +549,12 @@ const ListForm = () => {
                   )}
                   {designState?.design7 && (
                     <Design7
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design8 && (
+                    <Design8
                       cData={cData}
                       handleInputChange={handleInputChange}
                     />
