@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -10,10 +10,9 @@ import {
   CardTitle
 } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Dialog, DialogContent, DialogClose } from '@/components/ui/dialog';
-import { Form, FormField, FormItem, FormLabel } from '@/components/ui/form';
-import { Loader2, Plus, Trash2, X } from 'lucide-react';
-import { useForm } from 'react-hook-form';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Form } from '@/components/ui/form';
+import { Loader2 } from 'lucide-react';
 import PageContainer from '@/components/layout/page-container';
 import design1 from '../utils/design 1.png';
 import design2 from '../utils/design 2.png';
@@ -46,22 +45,14 @@ import donation from '../utils/donation.jpg';
 import overview from '../utils/overview.png';
 
 import { toast } from 'sonner';
-import { Switch } from '@/components/ui/switch';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import CustomTextField from '@/utils/CustomTextField';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import CustomTextEditor from '@/utils/CustomTextEditor';
-import { FileUploader, FileViewCard } from '@/components/file-uploader';
-import CustomRadioSelector from '@/utils/CustomRadioSelector';
-// import { IEventGallery } from '@/redux/slices/events/utils/gallerySlice';
+import { useForm } from 'react-hook-form';
 import {
   addEditAnnuallySection,
   fetchSingleAnnuallySection,
   IAnnuallySection,
   updateAnnuallySectionData
 } from '@/redux/slices/events/annually/utils/sectionEventSlice';
-import CustomDropdown from '@/utils/CustomDropdown';
-import { IWisdom } from '@/redux/slices/wisdomSlice';
 import Design1 from './others/Design1';
 import Design2 from './others/Design2';
 import Design3 from './others/Design3';
@@ -70,6 +61,10 @@ import Design5 from './others/Design5';
 import Design6 from './others/Design6';
 import Design7 from './others/Design7';
 import Design9 from './others/Design9';
+import Design11 from './others/Design11';
+import Design12 from './others/Design12';
+import Design13 from './others/Design13';
+import Design14 from './others/Design14';
 import Design15 from './others/Design15';
 import Design16 from './others/Design16';
 import Design17 from './others/Design17';
@@ -78,15 +73,10 @@ import Design19 from './others/Design19';
 import Design20 from './others/Design20';
 import Design21 from './others/Design21';
 import Design22 from './others/Design22';
-// import Design22 from './others/Design22';
 import Heading1 from './others/Heading/Heading1';
 import Heading2 from './others/Heading/Heading2';
 import Heading3 from './others/Heading/Heading3';
 import Faq1 from './others/Faq/FaqDesign1';
-import Design11 from './others/Design11';
-import Design12 from './others/Design12';
-import Design13 from './others/Design13';
-import Design14 from './others/Design14';
 import Faq2 from './others/Faq/Faq2';
 
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -171,6 +161,11 @@ const ListForm = () => {
   const [showForm, setShowForm] = useState(true);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
 
+  // Scroll state and ID for the scrollable container
+  const [scrollPosition, setScrollPosition] = useState(0);
+  const scrollAmount = 300; // Amount to scroll each time
+  const scrollContainerId = 'design-options-container';
+
   const {
     singleAnnuallySection: { data: cData, addEditLoading }
   } = useAppSelector((state) => state.annuallySections);
@@ -183,6 +178,26 @@ const ListForm = () => {
   ]);
 
   const form = useForm([]);
+
+  // Scroll functions
+  const scrollLeft = (): void => {
+    const container = document.getElementById(scrollContainerId);
+    if (container) {
+      const newPosition = Math.max(0, scrollPosition - scrollAmount);
+      container.scrollTo({ left: newPosition, behavior: 'smooth' });
+      setScrollPosition(newPosition);
+    }
+  };
+
+  const scrollRight = (): void => {
+    const container = document.getElementById(scrollContainerId);
+    if (container) {
+      const maxScroll = container.scrollWidth - container.clientWidth;
+      const newPosition = Math.min(maxScroll, scrollPosition + scrollAmount);
+      container.scrollTo({ left: newPosition, behavior: 'smooth' });
+      setScrollPosition(newPosition);
+    }
+  };
 
   const handleDesignSelect = (id: string) => {
     const updatedState = Object.fromEntries(
@@ -233,23 +248,18 @@ const ListForm = () => {
     );
   };
 
-  // const [selectedDesign, setSelectedDesign] = useState<string>('');
-  // const [previewImage, setPreviewImage] = useState<string>('');
-  // const [designState, setDesignState] = useState<any>({});
+  // Add scroll event listener to keep track of scroll position
+  React.useEffect(() => {
+    const container = document.getElementById(scrollContainerId);
+    if (container) {
+      const handleScroll = () => {
+        setScrollPosition(container.scrollLeft);
+      };
 
-  const containerRef = React.useRef<HTMLDivElement>(null);
-
-  const scrollLeft = (): void => {
-    if (containerRef.current) {
-      containerRef.current.scrollLeft -= 300;
+      container.addEventListener('scroll', handleScroll);
+      return () => container.removeEventListener('scroll', handleScroll);
     }
-  };
-
-  const scrollRight = (): void => {
-    if (containerRef.current) {
-      containerRef.current.scrollLeft += 300;
-    }
-  };
+  }, []);
 
   React.useEffect(() => {
     if (eventId) {
@@ -267,16 +277,36 @@ const ListForm = () => {
     }
   }, [cData?.designState]);
 
+  // Updated effect for scrolling to selected design
   React.useEffect(() => {
     const selectedKey = Object.keys(designState).find(
       (key) => designState[key]
     );
-    if (selectedKey && containerRef.current) {
-      const designElement = containerRef.current.querySelector(
+    if (selectedKey) {
+      const container = document.getElementById(scrollContainerId);
+      const designElement = document.querySelector(
         `[data-design-id="${selectedKey}"]`
-      ) as HTMLElement;
-      if (designElement) {
-        designElement.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+      );
+
+      if (container && designElement) {
+        // Wait a moment for layout to stabilize
+        setTimeout(() => {
+          // Calculate the position to center the element
+          const containerRect = container.getBoundingClientRect();
+          const elementRect = (
+            designElement as Element
+          ).getBoundingClientRect();
+
+          const centerPosition =
+            elementRect.left +
+            elementRect.width / 2 -
+            (containerRect.left + containerRect.width / 2);
+
+          // Scroll to center the element
+          const newScrollPosition = container.scrollLeft + centerPosition;
+          container.scrollTo({ left: newScrollPosition, behavior: 'smooth' });
+          setScrollPosition(newScrollPosition);
+        }, 100);
       }
     }
   }, [designState]);
@@ -351,9 +381,9 @@ const ListForm = () => {
   };
 
   return (
-    <PageContainer>
-      <div className="container mx-auto px-4 py-8">
-        <Card className="mx-auto mb-16 w-full">
+    <PageContainer scrollable>
+      <div className="mx-auto mb-16 w-full">
+        <Card className="">
           <CardHeader>
             <CardTitle className="text-left text-2xl font-bold">
               SECTION PAGE
@@ -388,7 +418,7 @@ const ListForm = () => {
 
                 {/* Scrollable container with hidden scrollbar */}
                 <div
-                  ref={containerRef}
+                  id={scrollContainerId}
                   className="flex overflow-x-auto pb-4"
                   style={{
                     scrollBehavior: 'smooth',
@@ -535,14 +565,12 @@ const ListForm = () => {
                       handleInputChange={handleInputChange}
                     />
                   )}
-
                   {designState?.design13 && (
                     <Design13
                       cData={cData}
                       handleInputChange={handleInputChange}
                     />
                   )}
-
                   {designState?.design14 && (
                     <Design14
                       cData={cData}
@@ -551,7 +579,6 @@ const ListForm = () => {
                       setItems={setItems}
                     />
                   )}
-
                   {designState?.design15 && (
                     <Design15
                       cData={cData}
@@ -621,7 +648,6 @@ const ListForm = () => {
                   {designState?.faq1 && (
                     <Faq1 cData={cData} handleInputChange={handleInputChange} />
                   )}
-
                   {designState?.faq2 && (
                     <Faq2 cData={cData} handleInputChange={handleInputChange} />
                   )}
