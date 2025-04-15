@@ -17,9 +17,13 @@ import { useAppDispatch } from '@/redux/hooks';
 
 export default function Design14({
   cData,
+  items,
+  setItems,
   handleInputChange
 }: {
   cData: any;
+  items: any;
+  setItems: any;
   handleInputChange: any;
 }) {
   const dispatch = useAppDispatch();
@@ -30,13 +34,13 @@ export default function Design14({
     description: { en: string; hi: string };
   };
 
-  const [items, setItems] = useState<ItemType[]>([
-    {
-      cardImage: null,
-      title: { en: '', hi: '' },
-      description: { en: '', hi: '' }
-    }
-  ]);
+  // const [items, setItems] = useState<ItemType[]>([
+  //   {
+  //     cardImage: null,
+  //     title: { en: '', hi: '' },
+  //     description: { en: '', hi: '' }
+  //   }
+  // ]);
 
   React.useEffect(() => {
     if (cData?.design14 && Array.isArray(cData.design14.cardSection)) {
