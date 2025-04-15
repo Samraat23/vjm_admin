@@ -106,13 +106,13 @@ export type IAnnuallySection = BaseModel & {
         hi: string;
       };
     };
-    logoSection?: {
+    logoSection?: Array<{
       logoTitle: {
         en: string;
         hi: string;
       };
       logoImage: string;
-    }[];
+    }>;
   };
   design4?: {
     backgroundSection?: {
