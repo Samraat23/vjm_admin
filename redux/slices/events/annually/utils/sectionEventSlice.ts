@@ -223,7 +223,7 @@ export type IAnnuallySection = BaseModel & {
       color?: string;
     };
     detailSection?: {
-      titleAlignment?: 'left' | 'right';
+      detailAlignment?: 'left' | 'right';
       title: {
         en: string;
         hi: string;
@@ -262,6 +262,16 @@ export type IAnnuallySection = BaseModel & {
       description: { en?: string; hi?: string };
       appleLink: string;
       googleLink: string;
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
       leftImage?: File | string;
       rightImage?: File | string;
     };
@@ -319,15 +329,12 @@ export type IAnnuallySection = BaseModel & {
     sectionType?: 'full' | 'container';
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      value: File | string;
+      backgroundImage?: string;
+      backgroundBgColor?: string;
     };
     detailSection?: {
-      titleAlignment?: 'left' | 'right';
+      titleAlignment?: 'left' | 'right' | 'center';
       title: {
-        en: string;
-        hi: string;
-      };
-      shortDescription: {
         en: string;
         hi: string;
       };
@@ -348,7 +355,7 @@ export type IAnnuallySection = BaseModel & {
         en: string;
         hi: string;
       };
-      shortDescription: {
+      description: {
         en: string;
         hi: string;
       };
@@ -723,6 +730,14 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design6) {
         clonedData.design6 = await processNestedAWSFields(clonedData.design6);
       }
+      if (clonedData.design7) {
+        clonedData.design7 = await processNestedAWSFields(clonedData.design7);
+      }
+
+      if (clonedData.design9) {
+        clonedData.design9 = await processNestedAWSFields(clonedData.design9);
+      }
+
       if (clonedData.design11) {
         clonedData.design11 = await processNestedAWSFields(clonedData.design11);
       }
@@ -751,7 +766,10 @@ export const addEditAnnuallySection = createAsyncThunk<
               design3: false,
               design4: false,
               design5: false,
-              design6: false
+              design6: false,
+              design7: false,
+              design8: false,
+              design9: false
             }),
         design1: clonedData.design1
           ? JSON.stringify(clonedData.design1)
@@ -771,6 +789,14 @@ export const addEditAnnuallySection = createAsyncThunk<
         design6: clonedData.design6
           ? JSON.stringify(clonedData.design6)
           : JSON.stringify({}),
+        design7: clonedData.design7
+          ? JSON.stringify(clonedData.design7)
+          : JSON.stringify({}),
+
+        design9: clonedData.design9
+          ? JSON.stringify(clonedData.design9)
+          : JSON.stringify({}),
+
         design11: clonedData.design11
           ? JSON.stringify(clonedData.design11)
           : JSON.stringify({}),
