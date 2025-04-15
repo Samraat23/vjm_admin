@@ -265,6 +265,16 @@ export type IAnnuallySection = BaseModel & {
       description: { en?: string; hi?: string };
       appleLink: string;
       googleLink: string;
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLogoImage?: File | string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
       leftImage?: File | string;
       rightImage?: File | string;
     };

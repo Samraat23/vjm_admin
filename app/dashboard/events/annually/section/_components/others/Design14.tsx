@@ -66,9 +66,6 @@ export default function Design14({
 
     setItems(updatedItems);
   };
-
-  console.log('bhjhvsd', cData);
-
   return (
     <>
       {/* Basic Detai Section */}
@@ -334,7 +331,7 @@ export default function Design14({
                     <TabsContent value="english">
                       <div className="pb-4">
                         <CustomTextField
-                          name={`title.en`}
+                          name={`item.title.en.${index}`}
                           label="Card Title (English)"
                           placeholder="Enter title in English"
                           value={item.title?.en || ''}
