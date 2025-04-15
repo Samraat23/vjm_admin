@@ -156,7 +156,7 @@ const Page = () => {
     setContentItems(updatedItems);
     dispatch(
       updateMonthlyConfigData({
-        'aboutEventMultipleVideoSection.contentItems': updatedItems
+        '.contentItems': updatedItems
       })
     );
   };

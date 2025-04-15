@@ -82,12 +82,15 @@ import Design22 from './others/Design22';
 import Heading1 from './others/Heading/Heading1';
 import Heading2 from './others/Heading/Heading2';
 import Heading3 from './others/Heading/Heading3';
-import Faq1 from './others/Faq/Faq1';
+import Faq1 from './others/Faq/faq1';
 import Design11 from './others/Design11';
 import Design12 from './others/Design12';
 import Faq2 from './others/Faq/Faq2';
 
 import { useRouter, useSearchParams } from 'next/navigation';
+import Design10 from './others/Design10';
+import Donation1 from './others/Donation/donation1';
+import Donation from './others/Donation/donation1';
 
 type DesignOption = {
   id: string;
@@ -521,6 +524,12 @@ const ListForm = () => {
                       handleInputChange={handleInputChange}
                     />
                   )}
+                  {designState?.design10 && (
+                    <Design10
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
                   {designState?.design11 && (
                     <Design11
                       cData={cData}
@@ -605,6 +614,12 @@ const ListForm = () => {
 
                   {designState?.faq2 && (
                     <Faq2 cData={cData} handleInputChange={handleInputChange} />
+                  )}
+                  {designState?.donation && (
+                    <Donation
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
                   )}
                 </>
               </Form>

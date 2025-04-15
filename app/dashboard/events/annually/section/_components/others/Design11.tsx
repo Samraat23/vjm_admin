@@ -102,6 +102,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
           </form>
         </CardContent>
       </Card>
+
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -109,13 +110,41 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
+            {/* section type  */}
+            <CustomDropdown
+              label="Section Type"
+              name="design11.backgroundSection.sectiontype.name"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.design11?.backgroundSection
+                  ?.sectiontype?.name
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.design11?.backgroundSection
+                  ?.sectiontype?.name || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'design11.backgroundSection.sectiontype.name',
+                    value: value.value
+                  }
+                })
+              }
+            />
+
             <CustomTextField
-              name="design11.backgroundSection.color"
+              name="design11.backgroundSection.value"
               label="Background Color"
               type="color"
               value={
                 (cData as IAnnuallySection)?.design11?.backgroundSection
-                  ?.color || ''
+                  ?.value || ''
               }
               onChange={handleInputChange}
             />

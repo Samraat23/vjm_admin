@@ -33,6 +33,13 @@ import {
 } from '@/redux/slices/news/featuredStoriesSlice';
 import { Checkbox } from '@/components/ui/checkbox';
 import slugify from 'slugify';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -47,11 +54,26 @@ export default function ListForm() {
 
   const form = useForm({});
 
+  const [contentItems, setContentItems] = React.useState([
+    { type: 'video', value: '' }
+  ]);
+
+  console.log('The content items value is:', contentItems);
+
   useEffect(() => {
     if (entityId) {
       dispatch(fetchSingleFeaturedStoriesList(entityId));
     }
   }, [entityId]);
+
+  useEffect(() => {
+    if (jData as IFeaturedStories) {
+      if (!Array.isArray(jData)) {
+        setContentItems(jData?.contentItems || []);
+      }
+    }
+  }, [jData]);
+
   useEffect(() => {
     const title = (jData as IFeaturedStories)?.title;
     if (title) {
@@ -79,6 +101,7 @@ export default function ListForm() {
       })
     );
   };
+
   const handleSubmit = (e: any) => {
     e.preventDefault();
     const requiredFields: (keyof IFeaturedStories)[] = [
@@ -123,6 +146,39 @@ export default function ListForm() {
     }
   };
 
+  console.log('The jData value is:', jData);
+
+  const handleAddContent = () => {
+    setContentItems([...contentItems, { type: 'video', value: '' }]);
+  };
+
+  const handleRemoveContent = (index: number) => {
+    if (contentItems.length > 1) {
+      setContentItems(contentItems.filter((_, i) => i !== index));
+    }
+  };
+
+  const handleContentTypeChange = (index: number, type: string) => {
+    const updatedItems = [...contentItems];
+    updatedItems[index] = { type, value: '' };
+    setContentItems(updatedItems);
+    dispatch(updateFeaturedStoriesListData({ contentItems: updatedItems }));
+  };
+
+  const handleContentValueChange = (index: number, value: string | File) => {
+    const updatedItems = [...contentItems];
+    updatedItems[index] = {
+      ...updatedItems[index],
+      value
+    };
+    setContentItems(updatedItems);
+    dispatch(
+      updateFeaturedStoriesListData({
+        contentItems: updatedItems
+      })
+    );
+  };
+
   return (
     <PageContainer scrollable>
       <Card className="mx-auto mb-16 w-full">
@@ -163,6 +219,85 @@ export default function ListForm() {
                         GENERAL
                       </CardTitle>
                     </CardHeader>
+
+                    {/*  About the Event and Muliple Video Section */}
+                    <CardContent>
+                      <form className="space-y-8">
+                        <div className="space-y-3">
+                          <label className="font-medium">Content Items</label>
+                          {contentItems?.map((item: any, index: number) => (
+                            <div
+                              key={index}
+                              className="flex items-center gap-2"
+                            >
+                              {/* Select Type: Video or Image */}
+                              <Select
+                                value={item.type}
+                                onValueChange={(value) =>
+                                  handleContentTypeChange(index, value)
+                                }
+                              >
+                                <SelectTrigger className="w-32">
+                                  <SelectValue placeholder="Select Type" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="video">Video</SelectItem>
+                                  <SelectItem value="image">Image</SelectItem>
+                                </SelectContent>
+                              </Select>
+
+                              {/* Conditional Rendering based on Content Type */}
+                              {item.type === 'video' ? (
+                                <Input
+                                  type="text"
+                                  placeholder="Enter video link"
+                                  value={
+                                    typeof item.value === 'string'
+                                      ? item.value
+                                      : ''
+                                  }
+                                  onChange={(e) =>
+                                    handleContentValueChange(
+                                      index,
+                                      e.target.value
+                                    )
+                                  }
+                                />
+                              ) : (
+                                <Input
+                                  type="file"
+                                  accept="image/*"
+                                  onChange={(e) =>
+                                    handleContentValueChange(
+                                      index,
+                                      e.target.files?.[0] || ''
+                                    )
+                                  }
+                                />
+                              )}
+
+                              {/* Add & Remove Buttons */}
+                              <Button
+                                type="button"
+                                onClick={handleAddContent}
+                                className="px-3 text-white hover:bg-green-500"
+                              >
+                                +
+                              </Button>
+                              {contentItems.length > 1 && (
+                                <Button
+                                  type="button"
+                                  onClick={() => handleRemoveContent(index)}
+                                  className="bg-gray-400 px-3 text-white hover:bg-red-500"
+                                >
+                                  -
+                                </Button>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </form>
+                    </CardContent>
                     <CardContent>
                       <Form {...form}>
                         <form
@@ -342,16 +477,23 @@ export default function ListForm() {
                               />
                             </div>
                             <div className="space-y-1">
-                              <Label htmlFor="name">Short Description</Label>
-                              <Input
+                              <CustomTextEditor
                                 name="web.shortDescription.en"
-                                placeholder="Enter your Short Description"
-                                // aria-controls={form.control}
+                                label="Short Description"
                                 value={
                                   (jData as IFeaturedStories)?.web
                                     ?.shortDescription?.en || ''
                                 }
-                                onChange={handleInputChange}
+                                required={false}
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'web.shortDescription.en',
+                                      value: value,
+                                      type: 'text'
+                                    }
+                                  })
+                                }
                               />
                             </div>
                             <div className="space-y-1">
@@ -394,16 +536,23 @@ export default function ListForm() {
                               />
                             </div>
                             <div className="space-y-1">
-                              <Label htmlFor="name">Short Description</Label>
-                              <Input
+                              <CustomTextEditor
                                 name="web.shortDescription.hi"
-                                placeholder="Enter your Short Description"
-                                // aria-controls={form.control}
+                                label="Short Description"
                                 value={
                                   (jData as IFeaturedStories)?.web
                                     ?.shortDescription?.hi || ''
                                 }
-                                onChange={handleInputChange}
+                                required={false}
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'web.shortDescription.hi',
+                                      value: value,
+                                      type: 'text'
+                                    }
+                                  })
+                                }
                               />
                             </div>
                             <div className="space-y-1">
@@ -486,16 +635,23 @@ export default function ListForm() {
                               />
                             </div>
                             <div className="space-y-1">
-                              <Label htmlFor="name">Short Description</Label>
-                              <Input
+                              <CustomTextEditor
                                 name="app.shortDescription.en"
-                                placeholder="Enter your Short Description"
-                                // aria-controls={form.control}
+                                label="Short Description"
                                 value={
                                   (jData as IFeaturedStories)?.app
-                                    ?.shortDescription?.en
+                                    ?.shortDescription?.en || ''
                                 }
-                                onChange={handleInputChange}
+                                required={false}
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'app.shortDescription.en',
+                                      value: value,
+                                      type: 'text'
+                                    }
+                                  })
+                                }
                               />
                             </div>
                             <div className="space-y-1">
@@ -538,16 +694,23 @@ export default function ListForm() {
                               />
                             </div>
                             <div className="space-y-1">
-                              <Label htmlFor="name">Short Description</Label>
-                              <Input
+                              <CustomTextEditor
                                 name="app.shortDescription.hi"
-                                placeholder="Enter your Short Description"
-                                // aria-controls={form.control}
+                                label="Short Description"
                                 value={
                                   (jData as IFeaturedStories)?.app
                                     ?.shortDescription?.hi || ''
                                 }
-                                onChange={handleInputChange}
+                                required={false}
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'app.shortDescription.hi',
+                                      value: value,
+                                      type: 'text'
+                                    }
+                                  })
+                                }
                               />
                             </div>
                             <div className="space-y-1">
