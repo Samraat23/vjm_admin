@@ -199,9 +199,6 @@ export const addEditAnnualOverviewConfig = createAsyncThunk<
       if (clonedData.design2) {
         clonedData.design2 = await processNestedAWSFields(clonedData.design2);
       }
-      if (clonedData.design2) {
-        clonedData.design2 = await processNestedAWSFields(clonedData.design2);
-      }
       if (clonedData.design3) {
         clonedData.design3 = await processNestedAWSFields(clonedData.design3);
       }

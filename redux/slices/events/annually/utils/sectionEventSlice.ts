@@ -192,7 +192,6 @@ export type IAnnuallySection = BaseModel & {
       videoLink: string;
     };
   };
-
   design13?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
@@ -204,7 +203,7 @@ export type IAnnuallySection = BaseModel & {
       description: { en?: string; hi?: string };
       appleLink: string;
       googleLink: string;
-      detialAlignImage?: File | string;
+      detailAlignImage?: File | string;
       mainFeaturedImage?: File | string;
     };
     bottomSection?: {
@@ -218,11 +217,9 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
-
   design14?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      type: 'color';
       color?: string;
     };
     detailSection?: {
@@ -236,17 +233,17 @@ export type IAnnuallySection = BaseModel & {
         hi: string;
       };
     };
-    cardSection?: Array<{
-      cardTitle: {
+    cardSection?: {
+      title: {
         en: string;
         hi: string;
       };
-      cardDescription: {
+      description: {
         en: string;
         hi: string;
       };
-      cardImage: string;
-    }>;
+      cardImage: File | string;
+    }[];
   };
 
   design15?: {
@@ -735,6 +732,9 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design13) {
         clonedData.design13 = await processNestedAWSFields(clonedData.design13);
       }
+      if (clonedData.design14) {
+        clonedData.design14 = await processNestedAWSFields(clonedData.design14);
+      }
 
       const formData = new FormData();
       const reqData: any = {
@@ -779,6 +779,9 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         design13: clonedData.design13
           ? JSON.stringify(clonedData.design13)
+          : JSON.stringify({}),
+        design14: clonedData.design14
+          ? JSON.stringify(clonedData.design14)
           : JSON.stringify({})
       };
 
