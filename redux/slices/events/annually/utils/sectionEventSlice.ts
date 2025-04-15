@@ -351,6 +351,28 @@ export type IAnnuallySection = BaseModel & {
       };
     }>;
   };
+  design8?: {
+    sectionType?: 'full' | 'container';
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundImage?: string;
+    };
+    detailSection?: {
+      detailAlignment?: 'left' | 'right' | 'center';
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+    };
+    multipleImageVideoSection?: {
+      contentItems?: { type: 'video' | 'image'; value: string }[];
+      active?: boolean;
+    };
+  };
   design9?: {
     sectionType?: 'full' | 'container';
     backgroundSection?: {
@@ -723,6 +745,9 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design7) {
         clonedData.design7 = await processNestedAWSFields(clonedData.design7);
       }
+      if (clonedData.design8) {
+        clonedData.design8 = await processNestedAWSFields(clonedData.design8);
+      }
 
       if (clonedData.design9) {
         clonedData.design9 = await processNestedAWSFields(clonedData.design9);
@@ -781,6 +806,9 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         design7: clonedData.design7
           ? JSON.stringify(clonedData.design7)
+          : JSON.stringify({}),
+        design8: clonedData.design8
+          ? JSON.stringify(clonedData.design8)
           : JSON.stringify({}),
 
         design9: clonedData.design9
