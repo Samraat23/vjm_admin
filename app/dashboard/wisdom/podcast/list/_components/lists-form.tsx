@@ -65,6 +65,8 @@ export default function ListForm() {
   const [bannerImage, setBannerImage] = React.useState<File | null>(null);
   const [logoImage, setLogoImage] = React.useState<File | null>(null);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
+  const [seoImage, setSeoImage] = React.useState<File | null>(null);
+  const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [audioFile, setAudioFile] = React.useState<File | null>(null);
 
   const contentSubType = ['audio', 'video'];
@@ -568,9 +570,62 @@ export default function ListForm() {
                               }
                               onChange={handleInputChange}
                             />
+                            <div className="space-y-1">
+                              <CustomTextEditor
+                                name="customCode_Header"
+                                label="Custom Code (Header)"
+                                value={
+                                  (wData as IWisdomPodcastEpisode)
+                                    ?.customCode_Header || ''
+                                }
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'customCode_Header',
+                                      value: value,
+                                      type: 'text'
+                                    }
+                                  })
+                                }
+                              />
+                            </div>
 
                             <FormItem className="space-y-3">
-                              <FormLabel>Banner Image</FormLabel>
+                              <FormLabel>SEO Image</FormLabel>
+                              <FileUploader
+                                value={seoImage ? [seoImage] : []}
+                                onValueChange={(newFiles: any) => {
+                                  setSeoImage(newFiles[0] || null);
+                                  handleInputChange({
+                                    target: {
+                                      name: 'seo_image',
+                                      type: 'file',
+                                      files: newFiles
+                                    }
+                                  });
+                                }}
+                                accept={{ 'image/*': [] }}
+                                maxSize={1024 * 1024 * 2}
+                              />{' '}
+                              <>
+                                {typeof (wData as IWisdomPodcastEpisode)
+                                  ?.seo_image === 'string' && (
+                                  <>
+                                    <div className="max-h-48 space-y-4">
+                                      <FileViewCard
+                                        existingImageURL={
+                                          (wData as IWisdomPodcastEpisode)
+                                            ?.seo_image
+                                        }
+                                      />
+                                    </div>
+                                  </>
+                                )}
+                              </>
+                            </FormItem>
+
+                            <FormItem className="space-y-3">
+                              <FormLabel>Desktop Banner Image</FormLabel>
                               <FileUploader
                                 value={bannerImage ? [bannerImage] : []}
                                 onValueChange={(newFiles: any) => {
@@ -602,6 +657,43 @@ export default function ListForm() {
                                 )}
                               </>
                             </FormItem>
+
+                            <FormItem className="space-y-3">
+                              <FormLabel>
+                                Mobile Banner Image (Website)
+                              </FormLabel>
+                              <FileUploader
+                                value={mobBannerImage ? [mobBannerImage] : []}
+                                onValueChange={(newFiles: any) => {
+                                  setMobBannerImage(newFiles[0] || null);
+                                  handleInputChange({
+                                    target: {
+                                      name: 'mob_banner_image',
+                                      type: 'file',
+                                      files: newFiles
+                                    }
+                                  });
+                                }}
+                                accept={{ 'image/*': [] }}
+                                maxSize={1024 * 1024 * 2}
+                              />{' '}
+                              <>
+                                {typeof (wData as IWisdomPodcastEpisode)
+                                  ?.mob_banner_image === 'string' && (
+                                  <>
+                                    <div className="max-h-48 space-y-4">
+                                      <FileViewCard
+                                        existingImageURL={
+                                          (wData as IWisdomPodcastEpisode)
+                                            ?.mob_banner_image
+                                        }
+                                      />
+                                    </div>
+                                  </>
+                                )}
+                              </>
+                            </FormItem>
+
                             <FormItem className="space-y-3">
                               <FormLabel>Episode Logo Image</FormLabel>
                               <FileUploader

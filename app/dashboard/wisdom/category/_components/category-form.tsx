@@ -47,6 +47,8 @@ export default function CategoryForm() {
   } = useAppSelector((state) => state.wisdom);
   const [files, setFiles] = React.useState<File[]>([]);
   const [bannerImage, setBannerImage] = React.useState<File | null>(null);
+  const [seoImage, setSeoImage] = React.useState<File | null>(null);
+  const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [logoImage, setLogoImage] = React.useState<File | null>(null);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
   const [tagQuery, setTagQuery] = React.useState<string>('');
@@ -288,9 +290,61 @@ export default function CategoryForm() {
                               }
                               onChange={handleInputChange}
                             />
+                            <div className="space-y-1">
+                              <CustomTextEditor
+                                name="customCode_Header"
+                                label="Custom Code (Header)"
+                                value={
+                                  (cData as IWisdomCategory)
+                                    ?.customCode_Header || ''
+                                }
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'customCode_Header',
+                                      value: value,
+                                      type: 'text'
+                                    }
+                                  })
+                                }
+                              />
+                            </div>
 
                             <FormItem className="space-y-3">
-                              <FormLabel>Banner Image</FormLabel>
+                              <FormLabel>SEO Image</FormLabel>
+                              <FileUploader
+                                value={seoImage ? [seoImage] : []}
+                                onValueChange={(newFiles: any) => {
+                                  setSeoImage(newFiles[0] || null);
+                                  handleInputChange({
+                                    target: {
+                                      name: 'seo_image',
+                                      type: 'file',
+                                      files: newFiles
+                                    }
+                                  });
+                                }}
+                                accept={{ 'image/*': [] }}
+                                maxSize={1024 * 1024 * 2}
+                              />{' '}
+                              <>
+                                {typeof (cData as IWisdomCategory)
+                                  ?.seo_image === 'string' && (
+                                  <>
+                                    <div className="max-h-48 space-y-4">
+                                      <FileViewCard
+                                        existingImageURL={
+                                          (cData as IWisdomCategory)?.seo_image
+                                        }
+                                      />
+                                    </div>
+                                  </>
+                                )}
+                              </>
+                            </FormItem>
+
+                            <FormItem className="space-y-3">
+                              <FormLabel>Desktop Banner Image</FormLabel>
                               <FileUploader
                                 value={bannerImage ? [bannerImage] : []}
                                 onValueChange={(newFiles: any) => {
@@ -322,6 +376,43 @@ export default function CategoryForm() {
                                 )}
                               </>
                             </FormItem>
+
+                            <FormItem className="space-y-3">
+                              <FormLabel>
+                                Mobile Banner Image (Website)
+                              </FormLabel>
+                              <FileUploader
+                                value={mobBannerImage ? [mobBannerImage] : []}
+                                onValueChange={(newFiles: any) => {
+                                  setMobBannerImage(newFiles[0] || null);
+                                  handleInputChange({
+                                    target: {
+                                      name: 'mob_banner_image',
+                                      type: 'file',
+                                      files: newFiles
+                                    }
+                                  });
+                                }}
+                                accept={{ 'image/*': [] }}
+                                maxSize={1024 * 1024 * 2}
+                              />{' '}
+                              <>
+                                {typeof (cData as IWisdomCategory)
+                                  ?.mob_banner_image === 'string' && (
+                                  <>
+                                    <div className="max-h-48 space-y-4">
+                                      <FileViewCard
+                                        existingImageURL={
+                                          (cData as IWisdomCategory)
+                                            ?.mob_banner_image
+                                        }
+                                      />
+                                    </div>
+                                  </>
+                                )}
+                              </>
+                            </FormItem>
+
                             <FormItem className="space-y-3">
                               <FormLabel>Logo Image</FormLabel>
                               <FileUploader
