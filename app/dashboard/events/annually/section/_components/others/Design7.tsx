@@ -191,20 +191,12 @@ export default function Design7({
             <CustomTextField
               name="design7.backgroundSection.backgroundBgColor"
               label="Background Color"
-              type="text"
+              type="color"
               value={
                 (cData as IAnnuallySection)?.design7?.backgroundSection
                   ?.backgroundBgColor || ''
               }
-              onChange={(value) =>
-                handleInputChange({
-                  target: {
-                    name: 'design7.backgroundSection.backgroundBgColor',
-                    value: value,
-                    type: 'text'
-                  }
-                })
-              }
+              onChange={handleInputChange}
             />
           </form>
         </CardContent>
