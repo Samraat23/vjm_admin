@@ -64,16 +64,16 @@ export default function Design2({
             {/* Section Type  */}
             <CustomDropdown
               label="Section Type"
-              name="design2.backgroundSection.sectiontype.name"
+              name="design2.backgroundSection.sectionType"
               required={true}
               placeholder="Select Section Type"
               value={
                 (cData as IAnnuallySection)?.design2?.backgroundSection
-                  ?.sectiontype?.name
+                  ?.sectionType
               }
               defaultValue={
                 (cData as IAnnuallySection)?.design2?.backgroundSection
-                  ?.sectiontype?.name || ''
+                  ?.sectionType || ''
               }
               data={[
                 { _id: 'full', name: 'Full' },
@@ -82,7 +82,7 @@ export default function Design2({
               onChange={(value) =>
                 handleInputChange({
                   target: {
-                    name: 'design2.backgroundSection.sectiontype.name',
+                    name: 'design2.backgroundSection.sectionType',
                     value: value.value
                   }
                 })

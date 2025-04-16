@@ -90,7 +90,7 @@ export const addEditEventFaqList = createAsyncThunk<
       }
       if (response?.success) {
         dispatch(addEditEventFaqListSuccess());
-        dispatch(fetchEventFaqList());
+        dispatch(fetchEventFaqList({ eventId: data?.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';

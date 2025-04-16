@@ -96,12 +96,12 @@ export default function Heading2({
             />
 
             <CustomTextField
-              name="heading2.backgroundSection.value"
+              name="heading2.backgroundSection.color"
               label="Background Color"
               type="color"
               value={
                 (cData as IAnnuallySection)?.heading2?.backgroundSection
-                  ?.value || ''
+                  ?.color || ''
               }
               onChange={handleInputChange}
             />
@@ -112,7 +112,7 @@ export default function Heading2({
       {/* Heading Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
-          <CardTitle>HEADING SECTION 2</CardTitle>
+          <CardTitle>HEADING SECTION</CardTitle>
         </CardHeader>
         <CardContent>
           <form className="space-y-8">

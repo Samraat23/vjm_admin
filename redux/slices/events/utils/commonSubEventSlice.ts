@@ -91,7 +91,7 @@ export const addEditCommonSubEventList = createAsyncThunk<
       }
       if (response?.success) {
         dispatch(addEditCommonSubEventListSuccess());
-        dispatch(fetchCommonSubEventList());
+        dispatch(fetchCommonSubEventList({ eventId: data?.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';

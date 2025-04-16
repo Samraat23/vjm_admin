@@ -191,20 +191,12 @@ export default function Design7({
             <CustomTextField
               name="design7.backgroundSection.backgroundBgColor"
               label="Background Color"
-              type="text"
+              type="color"
               value={
                 (cData as IAnnuallySection)?.design7?.backgroundSection
                   ?.backgroundBgColor || ''
               }
-              onChange={(value) =>
-                handleInputChange({
-                  target: {
-                    name: 'design7.backgroundSection.backgroundBgColor',
-                    value: value,
-                    type: 'text'
-                  }
-                })
-              }
+              onChange={handleInputChange}
             />
           </form>
         </CardContent>
@@ -228,11 +220,12 @@ export default function Design7({
             }
             defaultValue={
               (cData as IAnnuallySection)?.design7?.detailSection
-                ?.titleAlignment || ''
+                ?.titleAlignment || 'center'
             }
             data={[
               { _id: 'left', name: 'Left' },
-              { _id: 'right', name: 'Right' }
+              { _id: 'right', name: 'Right' },
+              { _id: 'center', name: 'Center' }
             ]}
             onChange={(value) =>
               handleInputChange({
@@ -390,7 +383,7 @@ export default function Design7({
                           required={true}
                           placeholder="Select Button Alignment"
                           value={item.buttonAlignment}
-                          defaultValue={item.buttonAlignment || ''}
+                          defaultValue={item.buttonAlignment || 'center'}
                           data={[
                             { _id: 'left', name: 'Left' },
                             { _id: 'right', name: 'Right' },
