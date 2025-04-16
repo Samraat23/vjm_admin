@@ -12,43 +12,47 @@ import {
 export type IWisdomCategory = BaseModel & {
   name?: string;
   slug?: string;
+  active?: boolean;
+  tags?: ITag[];
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
+  customCode_Header?: string;
+  seo_image?: string;
   sequence?: number;
-  tags?: ITag[];
-  banner_image?: File[];
-  logo_image?: File[];
-  thumbnail_image?: File[];
+  banner_image?: string;
+  mob_banner_image?: string;
+  logo_image?: string;
+  thumbnail_image?: string;
   web?: {
     title: {
-      en: string;
-      hi: string;
-    };
-    description: {
       en?: string;
       hi?: string;
     };
-    shortDescription: {
+    description?: {
       en?: string;
       hi?: string;
     };
-    active: boolean;
+    shortDescription?: {
+      en?: string;
+      hi?: string;
+    };
+    active?: boolean;
   };
   app?: {
     title: {
-      en: string;
-      hi: string;
-    };
-    description: {
       en?: string;
       hi?: string;
     };
-    shortDescription: {
+    description?: {
       en?: string;
       hi?: string;
     };
-    active: boolean;
+    shortDescription?: {
+      en?: string;
+      hi?: string;
+    };
+    active?: boolean;
   };
 };
 
@@ -93,6 +97,9 @@ export type IWisdom = BaseModel & {
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
+  customCode_Header?: string;
+  seo_image?: string;
+  mob_banner_image?: string;
   sequence?: number;
   banner_image?: string;
   logo_image?: string;
@@ -196,6 +203,8 @@ export type IWisdomPodcastAlbum = BaseModel & {
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
+  customCode_Header?: string;
+  seo_image?: string;
   sequence?: number;
   desk_banner_image?: File[];
   mob_banner_image?: File[];
@@ -275,6 +284,9 @@ export type IWisdomPodcastEpisode = BaseModel & {
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
+  customCode_Header?: string;
+  seo_image?: string;
+  mob_banner_image?: string;
   sequence?: number;
   banner_image?: string;
   episodeLogo_image?: string;
@@ -647,10 +659,13 @@ export const addEditWisdomCategory = createAsyncThunk<
       tags: data.tags ? data.tags?.map((tag) => tag?._id).join(',') : [],
       metaKeywords: data.metaKeywords,
       metaDescription: data.metaDescription,
+      customCode_Header: data.customCode_Header,
+      seo_image: data.seo_image,
       web: data.web ? JSON.stringify(data.web) : undefined,
       app: data.app ? JSON.stringify(data.app) : undefined,
       logo_image: data.logo_image,
       banner_image: data.banner_image,
+      mob_banner_image: data.mob_banner_image,
       active: data.active,
       thumbnail_image: data.thumbnail_image
     };
@@ -769,17 +784,16 @@ export const addEditWisdomList = createAsyncThunk<
         shortDescription: data.shortDescription,
         slug: data.slug,
         tags: data.tags ? data.tags?.map((tag) => tag?._id).join(',') : [],
-        categories: data.tags
+        categories: data.categories
           ? data.categories?.map((cat) => cat?._id).join(',')
           : [],
         prefered_language: data.prefered_language,
-        createdAt: data.createdAt,
         content_type: data.content_type,
+        prefered_content_type: data.prefered_content_type,
+        google_speech: data.google_speech,
         general_prayer_content_type: data.general_prayer_content_type
           ? JSON.stringify(data.general_prayer_content_type)
           : undefined,
-        prefered_content_type: data.prefered_content_type,
-        google_speech: data.google_speech,
         general_prayer_content: updatedGeneralPrayerContent
           ? JSON.stringify(updatedGeneralPrayerContent)
           : undefined,
@@ -790,13 +804,16 @@ export const addEditWisdomList = createAsyncThunk<
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         metaKeywords: data.metaKeywords,
-        web: data.web ? JSON.stringify(updatedWebContent) : undefined,
-        app: data.app ? JSON.stringify(updatedAppContent) : undefined,
-        // logo_image: data.logo_image,
+        customCode_Header: data.customCode_Header,
+        seo_image: data.seo_image,
+        mob_banner_image: data.mob_banner_image,
         sequence: data.sequence,
         banner_image: data.banner_image,
+        thumbnail_image: data.thumbnail_image,
+        web: data.web ? JSON.stringify(updatedWebContent) : undefined,
+        app: data.app ? JSON.stringify(updatedAppContent) : undefined,
         active: data.active,
-        thumbnail_image: data.thumbnail_image
+        createdAt: data.createdAt
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -1006,6 +1023,8 @@ export const addEditWisdomPodcastAlbumList = createAsyncThunk<
         sequence: data.sequence,
         metaKeywords: data.metaKeywords,
         metaDescription: data.metaDescription,
+        customCode_Header: data.customCode_Header,
+        seo_image: data.seo_image,
         trailer: data.trailer ? JSON.stringify(data.trailer) : undefined,
         web: data.web ? JSON.stringify(data.web) : undefined,
         app: data.app ? JSON.stringify(data.app) : undefined,
@@ -1132,6 +1151,9 @@ export const addEditWisdomPodcastEpisodeList = createAsyncThunk<
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         metaKeywords: data.metaKeywords,
+        customCode_Header: data.customCode_Header,
+        seo_image: data.seo_image,
+        mob_banner_image: data.mob_banner_image,
         duration: data.duration ? JSON.stringify(data.duration) : undefined,
         web: data.web ? JSON.stringify(data.web) : undefined,
         app: data.app ? JSON.stringify(data.app) : undefined,

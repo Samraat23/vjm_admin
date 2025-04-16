@@ -46,6 +46,7 @@ const Page = () => {
   );
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
+  const [seoImage, setSeoImage] = React.useState<File | null>(null);
   const [advertisementImage, setAdvertisementImage] =
     React.useState<File | null>(null);
 
@@ -195,7 +196,59 @@ const Page = () => {
                             value={(cData as ICategoryConfigPage)?.metaKeyword}
                             onChange={handleInputChange}
                           />
-                          {/* </div> */}
+                          <div className="space-y-1">
+                            <CustomTextEditor
+                              name="customCode_Header"
+                              label="Custom Code (Header)"
+                              value={
+                                (cData as ICategoryConfigPage)
+                                  ?.customCode_Header || ''
+                              }
+                              onChange={(value) =>
+                                handleInputChange({
+                                  target: {
+                                    name: 'customCode_Header',
+                                    value: value,
+                                    type: 'text'
+                                  }
+                                })
+                              }
+                            />
+                          </div>
+
+                          <FormItem className="space-y-3">
+                            <FormLabel>SEO Image</FormLabel>
+                            <FileUploader
+                              value={seoImage ? [seoImage] : []}
+                              onValueChange={(newFiles: any) => {
+                                setSeoImage(newFiles[0] || null);
+                                handleInputChange({
+                                  target: {
+                                    name: 'seo_image',
+                                    type: 'file',
+                                    files: newFiles
+                                  }
+                                });
+                              }}
+                              accept={{ 'image/*': [] }}
+                              maxSize={1024 * 1024 * 2}
+                            />{' '}
+                            <>
+                              {typeof (cData as ICategoryConfigPage)
+                                ?.seo_image === 'string' && (
+                                <>
+                                  <div className="max-h-48 space-y-4">
+                                    <FileViewCard
+                                      existingImageURL={
+                                        (cData as ICategoryConfigPage)
+                                          ?.seo_image
+                                      }
+                                    />
+                                  </div>
+                                </>
+                              )}
+                            </>
+                          </FormItem>
                         </form>
                       </CardContent>
                     </Card>

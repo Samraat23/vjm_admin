@@ -39,7 +39,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design1?: {
     backgroundSection?: {
-      sectiontype?: 'full' | 'container';
+      sectionType?: 'full' | 'container';
       color: string;
     };
     featuredImageSection?: {
@@ -64,9 +64,7 @@ export type IAnnuallySection = BaseModel & {
 
   design2?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       backgroundImage: string;
     };
     detailSection?: {
@@ -93,9 +91,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design3?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       backgroundImage: string;
     };
     detailSection?: {
@@ -119,9 +115,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design4?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       value: File | string;
       color: string;
     };
@@ -146,9 +140,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design10?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       backgroundImage: string;
     };
     detailSection?: {
@@ -304,9 +296,7 @@ export type IAnnuallySection = BaseModel & {
 
   design5?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       value: File | string;
     };
     featuredVideoSection?: {
@@ -315,9 +305,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design6?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       value: File | string;
       color: string;
     };

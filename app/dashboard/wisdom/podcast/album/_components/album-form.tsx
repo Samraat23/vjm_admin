@@ -64,6 +64,7 @@ export default function PodcastAlbumForm() {
     null
   );
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
+  const [seoImage, setSeoImage] = React.useState<File | null>(null);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
   const [trailerThumbnailImage, setTrailerThumbnailImage] =
     React.useState<File | null>(null);
@@ -525,6 +526,60 @@ export default function PodcastAlbumForm() {
                               }
                               onChange={handleInputChange}
                             />
+
+                            <div className="space-y-1">
+                              <CustomTextEditor
+                                name="customCode_Header"
+                                label="Custom Code (Header)"
+                                value={
+                                  (cData as IWisdomPodcastAlbum)
+                                    ?.customCode_Header || ''
+                                }
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'customCode_Header',
+                                      value: value,
+                                      type: 'text'
+                                    }
+                                  })
+                                }
+                              />
+                            </div>
+
+                            <FormItem className="space-y-3">
+                              <FormLabel>SEO Image</FormLabel>
+                              <FileUploader
+                                value={seoImage ? [seoImage] : []}
+                                onValueChange={(newFiles: any) => {
+                                  setSeoImage(newFiles[0] || null);
+                                  handleInputChange({
+                                    target: {
+                                      name: 'seo_image',
+                                      type: 'file',
+                                      files: newFiles
+                                    }
+                                  });
+                                }}
+                                accept={{ 'image/*': [] }}
+                                maxSize={1024 * 1024 * 2}
+                              />{' '}
+                              <>
+                                {typeof (cData as IWisdomPodcastAlbum)
+                                  ?.seo_image === 'string' && (
+                                  <>
+                                    <div className="max-h-48 space-y-4">
+                                      <FileViewCard
+                                        existingImageURL={
+                                          (cData as IWisdomPodcastAlbum)
+                                            ?.seo_image
+                                        }
+                                      />
+                                    </div>
+                                  </>
+                                )}
+                              </>
+                            </FormItem>
 
                             <FormItem className="space-y-3">
                               <FormLabel>Trailer Thumbnail Image</FormLabel>

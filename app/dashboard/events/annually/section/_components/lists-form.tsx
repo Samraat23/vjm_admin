@@ -62,7 +62,6 @@ import Design6 from './others/Design6';
 import Design7 from './others/Design7';
 import Design8 from './others/Design8';
 import Design9 from './others/Design9';
-import Design10 from './others/Design10';
 import Design11 from './others/Design11';
 import Design12 from './others/Design12';
 import Design13 from './others/Design13';
@@ -83,6 +82,9 @@ import Faq2 from './others/Faq/Faq2';
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import Overview from './others/Overview/Overview';
+import Donation1 from './others/Donation/donation1';
+import Donation from './others/Donation/donation1';
+import Design10 from './others/Design10';
 
 type DesignOption = {
   id: string;
@@ -674,6 +676,12 @@ const ListForm = () => {
                   )}
                   {designState?.faq2 && (
                     <Faq2 cData={cData} handleInputChange={handleInputChange} />
+                  )}
+                  {designState?.donation && (
+                    <Donation
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
                   )}
 
                   {designState?.overview && (
