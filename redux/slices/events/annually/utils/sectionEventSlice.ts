@@ -384,27 +384,21 @@ export type IAnnuallySection = BaseModel & {
       cardImage: string;
     }>;
   };
-  design20: {
-    basicDetailSection?: {
-      name: string;
-      sequence: number;
-      scrollCSSId?: string;
-    };
+  design20?: {
     backgroundSection?: {
-      type: 'color';
-      value: File | string;
+      value?: string;
       sectionType?: 'full' | 'container';
     };
     headingSection?: {
-      belowImage?: File | string;
-      title: { en?: string; hi?: string };
+      title: {
+        en: string;
+        hi: string;
+      };
+      belowImage?: string;
     };
     detailSection?: {
-      leftPart: {
-        leftImage?: File | string;
-        title: { en?: string; hi?: string };
-        description: { en?: string; hi?: string };
-        imageAlignment?: 'left' | 'right';
+      cardSectionList?: Array<{
+        cardImage: string;
         buttonActive: boolean;
         buttonLink: string;
         buttonAlignment?: 'left' | 'right' | 'center';
@@ -415,23 +409,15 @@ export type IAnnuallySection = BaseModel & {
           en?: string;
           hi?: string;
         };
-        rightPart: {
-          rightImage?: File | string;
-          title: { en?: string; hi?: string };
-          description: { en?: string; hi?: string };
-          imageAlignment?: 'left' | 'right';
-          buttonActive: boolean;
-          buttonLink: string;
-          buttonAlignment?: 'left' | 'right' | 'center';
-          buttonLabelColor?: string;
-          buttonBgColor?: string;
-          buttonLogoImage?: File | string;
-          buttonLabel?: {
-            en?: string;
-            hi?: string;
-          };
+        title: {
+          en: string;
+          hi: string;
         };
-      };
+        description: {
+          en: string;
+          hi: string;
+        };
+      }>;
     };
   };
   design21: {
