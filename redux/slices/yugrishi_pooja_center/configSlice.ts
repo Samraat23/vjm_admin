@@ -11,6 +11,8 @@ export type IMainConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
+  customCode?: string;
+  seoImage?: string;
   web?: {
     web_images?: {
       video_banner_image?: string;
@@ -56,6 +58,8 @@ export type IListConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
+  customCode?: string;
+  seoImage?: string;
 
   web?: {
     web_images: {
@@ -157,6 +161,8 @@ export const addEditMainConfigPage = createAsyncThunk<
       metaTitle: clonedData.metaTitle,
       metaDescription: clonedData.metaDescription,
       metaKeyword: clonedData.metaKeyword,
+      customCode: clonedData.customCode,
+      seoImage: clonedData.seoImage,
       web: clonedData.web ? JSON.stringify(clonedData.web) : undefined
     };
 
@@ -231,6 +237,8 @@ export const addEditListConfigPage = createAsyncThunk<
       metaTitle: clonedData.metaTitle,
       metaDescription: clonedData.metaDescription,
       metaKeyword: clonedData.metaKeyword,
+      customCode: clonedData.customCode,
+      seoImage: clonedData.seoImage,
       web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
       app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
     };

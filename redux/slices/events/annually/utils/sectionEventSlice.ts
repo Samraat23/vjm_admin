@@ -1,3 +1,5 @@
+import Faq2 from '@/app/dashboard/events/annually/section/_components/others/Faq/Faq2';
+import Faq1 from '@/app/dashboard/events/annually/section/_components/others/Faq/FaqDesign1';
 import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
@@ -29,6 +31,13 @@ export type IAnnuallySection = BaseModel & {
     design13: boolean;
     design14: boolean;
     design15: boolean;
+    design16: boolean;
+    design17: boolean;
+    design18: boolean;
+    design19: boolean;
+    design20: boolean;
+    design21: boolean;
+    design22: boolean;
     heading1: boolean;
     heading2: boolean;
     heading3: boolean;
@@ -37,7 +46,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design1?: {
     backgroundSection?: {
-      sectiontype?: 'full' | 'container';
+      sectionType?: 'full' | 'container';
       color: string;
     };
     featuredImageSection?: {
@@ -62,9 +71,7 @@ export type IAnnuallySection = BaseModel & {
 
   design2?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       backgroundImage: string;
     };
     detailSection?: {
@@ -91,9 +98,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design3?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       backgroundImage: string;
     };
     detailSection?: {
@@ -117,9 +122,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design4?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       value: File | string;
       color: string;
     };
@@ -144,9 +147,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design10?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       backgroundImage: string;
     };
     detailSection?: {
@@ -299,6 +300,147 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+  design16: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      color: string;
+    };
+    featuredImageSection?: {
+      imageAlignment?: 'left' | 'right';
+      featuredImage?: File | string;
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      titleBackgroundImage: File | string;
+      description: { en?: string; hi?: string };
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+    };
+  };
+  design17: {
+    backgroundSection?: {
+      sectionType?: {
+        name?: 'full' | 'container';
+      };
+      color?: string;
+    };
+    cardSection?: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      cardImage: string;
+    }[];
+  };
+  design18: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundImage: string;
+    };
+    headingSection?: {
+      active?: boolean;
+      topImage?: File | string;
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+    };
+    featuredImageSection?: {
+      imageAlignment?: 'left' | 'right';
+      featuredImage?: File | string;
+      title: { en?: string; hi?: string };
+    };
+    detailSection?: {
+      buttonActive: boolean;
+      eventDescription: { en?: string; hi?: string };
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+  design19: {
+    basicDetailSection?: {
+      name: string;
+      sequence: number;
+      scrollCSSId?: string;
+    };
+    backgroundSection?: {
+      backgroundImage: string;
+      sectionType?: 'full' | 'container';
+    };
+    cardSection?: Array<{
+      cardImage: string;
+    }>;
+  };
+  design20?: {
+    backgroundSection?: {
+      color?: string;
+      sectionType?: 'full' | 'container';
+    };
+    headingSection?: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      belowImage?: string;
+    };
+    detailSection?: {
+      cardSectionList?: Array<{
+        cardImage: string;
+        buttonActive: boolean;
+        buttonLink: string;
+        buttonAlignment?: 'left' | 'right' | 'center';
+        buttonLabelColor?: string;
+        buttonBgColor?: string;
+        buttonLabel?: {
+          en?: string;
+          hi?: string;
+        };
+        title: {
+          en: string;
+          hi: string;
+        };
+        description: {
+          en: string;
+          hi: string;
+        };
+      }>;
+    };
+  };
+  design21: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+    };
+  };
+  design22: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      deskBackgroundImage?: File | string;
+      mobBackgroundImage?: File | string;
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
 
   design5?: {
     backgroundSection?: {
@@ -412,222 +554,10 @@ export type IAnnuallySection = BaseModel & {
     };
   };
 
-  design16: {
-    backgroundSection?: {
-      type: 'color';
-      value: File | string;
-      sequence: number;
-      scrollCSSId: string;
-    };
-    featuredImageSection?: {
-      featuredImage?: File | string;
-      imageAlignment?: 'left' | 'right';
-    };
-    detailSection?: {
-      title: { en?: string; hi?: string };
-      backgrounImage: string;
-      description: { en?: string; hi?: string };
-      detailAlignment?: 'left' | 'right';
-      buttonActive: boolean;
-      buttonLink: string;
-      buttonAlignment?: 'left' | 'right' | 'center';
-      buttonLabelColor?: string;
-      buttonBgColor?: string;
-      buttonLogoImage?: File | string;
-      buttonLabel?: {
-        en?: string;
-        hi?: string;
-      };
-    };
-  };
-  design17: {
-    basicDetailSection?: {
-      name: string;
-      sequence: number;
-      scrollCSSId?: string;
-    };
-    backgroundSection?: {
-      type: 'color';
-      value: File | string;
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
-    };
-    cardSection?: Array<{
-      cardTitle: {
-        en: string;
-        hi: string;
-      };
-      cardImage: string;
-    }>;
-  };
-  design18: {
-    basicDetailSection?: {
-      name: string;
-      sequence: number;
-      scrollCSSId?: string;
-    };
-    backgroundSection?: {
-      type: 'color';
-      value: File | string;
-      backgrounImage: string;
-      sectionType?: 'full' | 'container';
-    };
-    headingSection?: {
-      topImage?: File | string;
-      title: { en?: string; hi?: string };
-      description: { en?: string; hi?: string };
-    };
-    featuredImageSection?: {
-      featuredImage?: File | string;
-      title: { en?: string; hi?: string };
-      imageAlignment?: 'left' | 'right';
-    };
-    detailSection?: {
-      event: { en?: string; hi?: string };
-      buttonActive: boolean;
-      buttonLink: string;
-      buttonAlignment?: 'left' | 'right' | 'center';
-      buttonLabelColor?: string;
-      buttonBgColor?: string;
-      buttonLogoImage?: File | string;
-      buttonLabel?: {
-        en?: string;
-        hi?: string;
-      };
-    };
-  };
-  design19: {
-    basicDetailSection?: {
-      name: string;
-      sequence: number;
-      scrollCSSId?: string;
-    };
-    backgroundSection?: {
-      type: 'color';
-      value: File | string;
-      backgrounImage: string;
-      sectionType?: 'full' | 'container';
-    };
-    cardSection?: Array<{
-      cardImage: string;
-    }>;
-  };
-  design20: {
-    basicDetailSection?: {
-      name: string;
-      sequence: number;
-      scrollCSSId?: string;
-    };
-    backgroundSection?: {
-      type: 'color';
-      value: File | string;
-      sectionType?: 'full' | 'container';
-    };
-    headingSection?: {
-      belowImage?: File | string;
-      title: { en?: string; hi?: string };
-    };
-    detailSection?: {
-      leftPart: {
-        leftImage?: File | string;
-        title: { en?: string; hi?: string };
-        description: { en?: string; hi?: string };
-        imageAlignment?: 'left' | 'right';
-        buttonActive: boolean;
-        buttonLink: string;
-        buttonAlignment?: 'left' | 'right' | 'center';
-        buttonLabelColor?: string;
-        buttonBgColor?: string;
-        buttonLogoImage?: File | string;
-        buttonLabel?: {
-          en?: string;
-          hi?: string;
-        };
-        rightPart: {
-          rightImage?: File | string;
-          title: { en?: string; hi?: string };
-          description: { en?: string; hi?: string };
-          imageAlignment?: 'left' | 'right';
-          buttonActive: boolean;
-          buttonLink: string;
-          buttonAlignment?: 'left' | 'right' | 'center';
-          buttonLabelColor?: string;
-          buttonBgColor?: string;
-          buttonLogoImage?: File | string;
-          buttonLabel?: {
-            en?: string;
-            hi?: string;
-          };
-        };
-      };
-    };
-  };
-  design21: {
-    basicDetailSection?: {
-      name: string;
-      sequence: number;
-      scrollCSSId?: string;
-    };
-    backgroundSection?: {
-      type: 'color';
-      value: File | string;
-      sectionType?: 'full' | 'container';
-    };
-    detailSection?: {
-      name: { en?: string; hi?: string };
-      email: { en?: string; hi?: string };
-      phoneNumber: string;
-      title: { en?: string; hi?: string };
-      buttonActive: boolean;
-      buttonLink: string;
-      buttonAlignment?: 'left' | 'right' | 'center';
-      buttonLabelColor?: string;
-      buttonBgColor?: string;
-      buttonLogoImage?: File | string;
-      buttonLabel?: {
-        en?: string;
-        hi?: string;
-      };
-    };
-  };
-  design22: {
-    basicDetailSection?: {
-      name: string;
-      sequence: number;
-      scrollCSSId?: string;
-    };
-    backgroundSection?: {
-      type: 'color';
-      value: File | string;
-      sectionType?: 'full' | 'container';
-    };
-    detailSection?: {
-      title: { en?: string; hi?: string };
-      buttonActive: boolean;
-      buttonLink: string;
-      buttonAlignment?: 'left' | 'right' | 'center';
-      buttonLabelColor?: string;
-      buttonBgColor?: string;
-      buttonLogoImage?: File | string;
-      buttonLabel?: {
-        en?: string;
-        hi?: string;
-      };
-    };
-    driveSection?: Array<{
-      cardTitle: {
-        en: string;
-        hi: string;
-      };
-      driveImage: string;
-    }>;
-  };
   heading1?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      type: 'color';
-      value: File | string;
+      color: string;
     };
     headerSection: {
       leftImage?: File | string;
@@ -645,8 +575,7 @@ export type IAnnuallySection = BaseModel & {
   heading2?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      type: 'color';
-      value: File | string;
+      color: string;
     };
     headerSection: {
       leftImage?: File | string;
@@ -665,8 +594,7 @@ export type IAnnuallySection = BaseModel & {
   heading3?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      type: 'color';
-      value: File | string;
+      color: string;
     };
     headerSection: {
       title: {
@@ -695,6 +623,11 @@ export type IAnnuallySection = BaseModel & {
         en: string;
         hi: string;
       };
+    };
+  };
+  overview?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
     };
   };
 };
@@ -794,6 +727,43 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design15) {
         clonedData.design15 = await processNestedAWSFields(clonedData.design15);
       }
+      if (clonedData.design16) {
+        clonedData.design16 = await processNestedAWSFields(clonedData.design16);
+      }
+      if (clonedData.design17) {
+        clonedData.design17 = await processNestedAWSFields(clonedData.design17);
+      }
+      if (clonedData.design18) {
+        clonedData.design18 = await processNestedAWSFields(clonedData.design18);
+      }
+      if (clonedData.design19) {
+        clonedData.design19 = await processNestedAWSFields(clonedData.design19);
+      }
+      if (clonedData.design21) {
+        clonedData.design21 = await processNestedAWSFields(clonedData.design21);
+      }
+
+      if (clonedData.design22) {
+        clonedData.design22 = await processNestedAWSFields(clonedData.design22);
+      }
+      if (clonedData.heading1) {
+        clonedData.heading1 = await processNestedAWSFields(clonedData.heading1);
+      }
+      if (clonedData.heading2) {
+        clonedData.heading2 = await processNestedAWSFields(clonedData.heading2);
+      }
+      if (clonedData.heading3) {
+        clonedData.heading3 = await processNestedAWSFields(clonedData.heading3);
+      }
+      if (clonedData.faq1) {
+        clonedData.faq1 = await processNestedAWSFields(clonedData.faq1);
+      }
+      if (clonedData.faq2) {
+        clonedData.faq2 = await processNestedAWSFields(clonedData.faq2);
+      }
+      if (clonedData.overview) {
+        clonedData.overview = await processNestedAWSFields(clonedData.overview);
+      }
 
       const formData = new FormData();
       const reqData: any = {
@@ -862,8 +832,46 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         design15: clonedData.design15
           ? JSON.stringify(clonedData.design15)
+          : JSON.stringify({}),
+        design16: clonedData.design16
+          ? JSON.stringify(clonedData.design16)
+          : JSON.stringify({}),
+        design17: clonedData.design17
+          ? JSON.stringify(clonedData.design17)
+          : JSON.stringify({}),
+        design18: clonedData.design18
+          ? JSON.stringify(clonedData.design18)
+          : JSON.stringify({}),
+        design19: clonedData.design19
+          ? JSON.stringify(clonedData.design19)
+          : JSON.stringify({}),
+        design21: clonedData.design21
+          ? JSON.stringify(clonedData.design21)
+          : JSON.stringify({}),
+        design22: clonedData.design22
+          ? JSON.stringify(clonedData.design22)
+          : JSON.stringify({}),
+        heading1: clonedData.heading1
+          ? JSON.stringify(clonedData.heading1)
+          : JSON.stringify({}),
+        heading2: clonedData.heading2
+          ? JSON.stringify(clonedData.heading2)
+          : JSON.stringify({}),
+        heading3: clonedData.heading3
+          ? JSON.stringify(clonedData.heading3)
+          : JSON.stringify({}),
+        faq1: clonedData.faq1
+          ? JSON.stringify(clonedData.faq1)
+          : JSON.stringify({}),
+        faq2: clonedData.faq2
+          ? JSON.stringify(clonedData.faq2)
+          : JSON.stringify({}),
+        overview: clonedData.overview
+          ? JSON.stringify(clonedData.overview)
           : JSON.stringify({})
       };
+
+      console.log('The designData 18 value is:', clonedData?.design19);
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {

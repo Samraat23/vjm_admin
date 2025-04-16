@@ -79,6 +79,7 @@ export default function ListForm() {
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [featuredImage, setFeaturedImage] = React.useState<File | null>(null);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
+  const [seoImage, setSeoImage] = React.useState<File | null>(null);
   const [otherImages, setOtherImages] = React.useState<File[]>([]);
   const [existingImagesURL, setExistingImagesURL] = React.useState<string[]>(
     []
@@ -655,6 +656,56 @@ export default function ListForm() {
                             value={(bData as IBook)?.metaKeywords || ''}
                             onChange={handleInputChange}
                           />
+
+                          <div className="space-y-1">
+                            <CustomTextEditor
+                              name="customCode"
+                              label="Custom Code (Header)"
+                              value={(bData as IBook)?.customCode || ''}
+                              onChange={(value) =>
+                                handleInputChange({
+                                  target: {
+                                    name: 'customCode',
+                                    value: value,
+                                    type: 'text'
+                                  }
+                                })
+                              }
+                            />
+                          </div>
+
+                          <FormItem className="space-y-3">
+                            <FormLabel>SEO Image</FormLabel>
+                            <FileUploader
+                              value={seoImage ? [seoImage] : []}
+                              onValueChange={(newFiles: any) => {
+                                setSeoImage(newFiles[0] || null);
+                                handleInputChange({
+                                  target: {
+                                    name: 'seoImage',
+                                    type: 'file',
+                                    files: newFiles
+                                  }
+                                });
+                              }}
+                              accept={{ 'image/*': [] }}
+                              maxSize={1024 * 1024 * 2}
+                            />{' '}
+                            <>
+                              {typeof (bData as IBook)?.seoImage ===
+                                'string' && (
+                                <>
+                                  <div className="max-h-48 space-y-4">
+                                    <FileViewCard
+                                      existingImageURL={
+                                        (bData as IBook)?.seoImage
+                                      }
+                                    />
+                                  </div>
+                                </>
+                              )}
+                            </>
+                          </FormItem>
 
                           <FormItem className="space-y-3">
                             <FormLabel>Desktop Banner Image</FormLabel>

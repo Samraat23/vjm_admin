@@ -17,6 +17,8 @@ export type IPoojaList = BaseModel & {
   metaTitle?: string;
   metaKeywords?: string;
   metaDescription?: string;
+  customCode?: string;
+  seoImage?: string;
   active?: boolean;
   desk_banner_image?: string | File;
   mob_banner_image?: string | File;
@@ -193,6 +195,8 @@ export const addEditPoojaList = createAsyncThunk<
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         metaKeywords: data.metaKeywords,
+        customCode: data.customCode,
+        seoImage: data.seoImage,
         sequence: data.sequence,
         desk_banner_image: data.desk_banner_image,
         mob_banner_image: data.mob_banner_image,

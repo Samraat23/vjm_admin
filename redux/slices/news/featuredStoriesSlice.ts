@@ -13,6 +13,8 @@ export type IFeaturedStories = BaseModel & {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
+  customCode?: string;
+  seoImage?: string;
   active?: boolean;
   readMore?: boolean;
   thumbnailImage?: File[] | string;
@@ -117,6 +119,8 @@ export const addEditFeaturedStoriesList = createAsyncThunk<
         metaDescription: data.metaDescription,
         readMore: data.readMore,
         metaKeyword: data.metaKeyword,
+        customCode: data.customCode,
+        seoImage: data.seoImage,
         active: data.active,
         thumbnailImage: data.thumbnailImage,
         contentItems: clonedData.contentItems

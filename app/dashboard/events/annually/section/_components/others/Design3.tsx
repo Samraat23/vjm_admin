@@ -99,7 +99,7 @@ export default function Design3({
       updatedList[index] = {
         ...updatedList[index],
         [keys[0]]: {
-          ...updatedList[index][keys[0]],
+          ...(updatedList[index] as Record<string, any>)[keys[0]],
           [keys[1]]: value
         }
       };
@@ -158,16 +158,16 @@ export default function Design3({
             {/* Section Type  */}
             <CustomDropdown
               label="Section Type"
-              name="design3.backgroundSection.sectiontype.name"
+              name="design3.backgroundSection.sectionType"
               required={true}
               placeholder="Select Section Type"
               value={
                 (cData as IAnnuallySection)?.design3?.backgroundSection
-                  ?.sectiontype?.name
+                  ?.sectionType
               }
               defaultValue={
                 (cData as IAnnuallySection)?.design3?.backgroundSection
-                  ?.sectiontype?.name || ''
+                  ?.sectionType || ''
               }
               data={[
                 { _id: 'full', name: 'Full' },
@@ -176,7 +176,7 @@ export default function Design3({
               onChange={(value) =>
                 handleInputChange({
                   target: {
-                    name: 'design3.backgroundSection.sectiontype.name',
+                    name: 'design3.backgroundSection.sectionType',
                     value: value.value
                   }
                 })
@@ -392,7 +392,7 @@ export default function Design3({
                       handleLogoSectionChange(
                         index,
                         'logoImage',
-                        newFiles[0] || null
+                        (newFiles as File[])[0] || null
                       )
                     }
                     accept={{ 'image/*': [] }}

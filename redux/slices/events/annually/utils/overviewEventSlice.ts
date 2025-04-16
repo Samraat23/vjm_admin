@@ -97,19 +97,6 @@ export type IAnnuallyOverview = BaseModel & {
         hi?: string;
       };
     };
-    extraDetailListSection?: {
-      active?: boolean;
-      title?: { en?: string; hi?: string };
-      description?: {
-        en?: string;
-        hi?: string;
-      };
-      extraDetails: {
-        logoImage?: File | string;
-        title: { en?: string; hi?: string };
-        description: { en?: string; hi?: string };
-      }[];
-    };
   };
   design3?: {
     headerSection?: {

@@ -9,16 +9,17 @@ import { title } from 'process';
 
 // Define author type
 export type IAuthor = {
-  _id: string;
-  name: string;
-  slug: string;
-  title: {
+  _id?: string;
+  name?: string;
+  slug?: string;
+  title?: {
     en: string;
     hi: string;
   };
-  banner_image: string;
-  thumbnail_image: string;
-  author_image: string;
+  banner_image?: string;
+  mob_banner_image?: string;
+  thumbnail_image?: string;
+  author_image?: string;
 };
 
 // Initial state
@@ -118,6 +119,7 @@ export const addEditAuthor = createAsyncThunk<
       title: data.title ? JSON.stringify(data.title) : undefined,
       author_image: data.author_image,
       banner_image: data.banner_image,
+      mob_banner_image: data.mob_banner_image,
       thumbnail_image: data.thumbnail_image
     };
 

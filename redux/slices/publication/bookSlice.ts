@@ -35,6 +35,8 @@ export type IBook = BaseModel & {
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
+  customCode?: string;
+  seoImage?: string;
   tags?: ITag[];
   categories?: IPublicationCategory[];
   authors?: IAuthor[];
@@ -159,6 +161,8 @@ export const addEditBookList = createAsyncThunk<
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         metaKeywords: data.metaKeywords,
+        customCode: data.customCode,
+        seoImage: data.seoImage,
         web: data.web ? JSON.stringify(data.web) : undefined,
         app: data.app ? JSON.stringify(data.app) : undefined,
         spiritual_book: data.spiritual_book

@@ -17,16 +17,47 @@ export default function Design16({
   cData: any;
   handleInputChange: any;
 }) {
-  const [design1LeftImage, setDesign1LeftImage] = useState<File | null>(null);
-  const [design1RightImage, setDesign1RightImage] = useState<File | null>(null);
-  const [design1FeaturedImage, setDesign1FeaturedImage] = useState<File | null>(
+  const [titleBackgroundImage, setTitleBackgroundImage] = useState<File | null>(
     null
   );
-  const [design1DetailSectionBtImage, setDesign1DetailSectionBtImage] =
-    useState<File | null>(null);
+  const [featuredImage, setFeaturedImage] = useState<File | null>(null);
+
+  console.log('The cData value is:', cData);
 
   return (
     <>
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>BASIC DETIAL SECTION</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            <CustomTextField
+              name="name"
+              label="Design Name"
+              type="text"
+              value={(cData as IAnnuallySection)?.name || ''}
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="sequence"
+              label="Sequence"
+              type="number"
+              value={(cData as IAnnuallySection)?.sequence || ''}
+              onChange={handleInputChange}
+            />
+
+            <CustomTextField
+              name="scrollCSSId"
+              label="Scroll CSS ID"
+              value={(cData as IAnnuallySection)?.scrollCSSId}
+              type="text"
+              onChange={handleInputChange}
+            />
+          </form>
+        </CardContent>
+      </Card>
+
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -34,36 +65,41 @@ export default function Design16({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
+            {/* Section Type  */}
+            <CustomDropdown
+              label="Section Type"
+              name="design16.backgroundSection.sectionType"
+              required={true}
+              placeholder="Select Section Type"
+              value={
+                (cData as IAnnuallySection)?.design16?.backgroundSection
+                  ?.sectionType
+              }
+              defaultValue={
+                (cData as IAnnuallySection)?.design16?.backgroundSection
+                  ?.sectionType || ''
+              }
+              data={[
+                { _id: 'full', name: 'Full' },
+                { _id: 'container', name: 'Container' }
+              ]}
+              onChange={(value) =>
+                handleInputChange({
+                  target: {
+                    name: 'design16.backgroundSection.sectionType',
+                    value: value.value
+                  }
+                })
+              }
+            />
             <CustomTextField
-              name="design1.backgroundSection.value"
+              name="design16.backgroundSection.color"
               label="Background Color"
               type="color"
               value={
-                (cData as IAnnuallySection)?.design1?.backgroundSection
-                  ?.value || ''
+                (cData as IAnnuallySection)?.design16?.backgroundSection
+                  ?.color || ''
               }
-              onChange={handleInputChange}
-            />
-
-            <CustomTextField
-              name="design1.backgroundSection.sequence"
-              label="Sequence"
-              type="number"
-              value={
-                (cData as IAnnuallySection)?.design1?.backgroundSection
-                  ?.sequence || ''
-              }
-              onChange={handleInputChange}
-            />
-
-            <CustomTextField
-              name="design1.backgroundSection.scrollCSSId"
-              label="Scroll CSS ID"
-              value={
-                (cData as IAnnuallySection)?.design1?.backgroundSection
-                  ?.scrollCSSId
-              }
-              type="text"
               onChange={handleInputChange}
             />
           </form>
@@ -77,50 +113,17 @@ export default function Design16({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
-            <FormItem className="space-y-3">
-              <FormLabel>Left Image</FormLabel>
-              <FileUploader
-                value={design1FeaturedImage ? [design1FeaturedImage] : []}
-                onValueChange={(newFiles: any) => {
-                  setDesign1FeaturedImage(newFiles[0] || null);
-                  handleInputChange({
-                    target: {
-                      name: 'design1.featuredImageSection.featuredImage',
-                      type: 'file',
-                      files: newFiles
-                    }
-                  });
-                }}
-                accept={{ 'image/*': [] }}
-                maxSize={1024 * 1024 * 2}
-              />{' '}
-              <>
-                {typeof (cData as IAnnuallySection)?.design1
-                  ?.featuredImageSection?.featuredImage === 'string' && (
-                  <>
-                    <div className="max-h-48 space-y-4">
-                      <FileViewCard
-                        existingImageURL={
-                          (cData as IAnnuallySection)?.design1
-                            ?.featuredImageSection?.featuredImage
-                        }
-                      />
-                    </div>
-                  </>
-                )}
-              </>
-            </FormItem>
             <CustomDropdown
-              label="Image Alignment"
-              name="design1.featuredImageSection.imageAlignment"
+              label="Featured Image Alignment"
+              name="design16.featuredImageSection.imageAlignment"
               required={true}
               placeholder="Select Content Type"
               value={
-                (cData as IAnnuallySection)?.design1?.featuredImageSection
+                (cData as IAnnuallySection)?.design16?.featuredImageSection
                   ?.imageAlignment
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design1?.featuredImageSection
+                (cData as IAnnuallySection)?.design16?.featuredImageSection
                   ?.imageAlignment || ''
               }
               data={[
@@ -130,12 +133,45 @@ export default function Design16({
               onChange={(value) =>
                 handleInputChange({
                   target: {
-                    name: 'design1.featuredImageSection.imageAlignment',
+                    name: 'design16.featuredImageSection.imageAlignment',
                     value: value.value
                   }
                 })
               }
             />
+            <FormItem className="space-y-3">
+              <FormLabel>Featured Image</FormLabel>
+              <FileUploader
+                value={featuredImage ? [featuredImage] : []}
+                onValueChange={(newFiles: any) => {
+                  setFeaturedImage(newFiles[0] || null);
+                  handleInputChange({
+                    target: {
+                      name: 'design16.featuredImageSection.featuredImage',
+                      type: 'file',
+                      files: newFiles
+                    }
+                  });
+                }}
+                accept={{ 'image/*': [] }}
+                maxSize={1024 * 1024 * 2}
+              />{' '}
+              <>
+                {typeof (cData as IAnnuallySection)?.design16
+                  ?.featuredImageSection?.featuredImage === 'string' && (
+                  <>
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={
+                          (cData as IAnnuallySection)?.design16
+                            ?.featuredImageSection?.featuredImage
+                        }
+                      />
+                    </div>
+                  </>
+                )}
+              </>
+            </FormItem>
           </form>
         </CardContent>
       </Card>
@@ -148,14 +184,14 @@ export default function Design16({
 
         <CardContent>
           <FormItem className="space-y-3">
-            <FormLabel> Image</FormLabel>
+            <FormLabel>Title Background Image</FormLabel>
             <FileUploader
-              value={design1FeaturedImage ? [design1FeaturedImage] : []}
+              value={titleBackgroundImage ? [titleBackgroundImage] : []}
               onValueChange={(newFiles: any) => {
-                setDesign1FeaturedImage(newFiles[0] || null);
+                setTitleBackgroundImage(newFiles[0] || null);
                 handleInputChange({
                   target: {
-                    name: 'design1.featuredImageSection.featuredImage',
+                    name: 'design16.detailSection.titleBackgroundImage',
                     type: 'file',
                     files: newFiles
                   }
@@ -165,14 +201,14 @@ export default function Design16({
               maxSize={1024 * 1024 * 2}
             />{' '}
             <>
-              {typeof (cData as IAnnuallySection)?.design1?.featuredImageSection
-                ?.featuredImage === 'string' && (
+              {typeof (cData as IAnnuallySection)?.design16?.detailSection
+                ?.titleBackgroundImage === 'string' && (
                 <>
                   <div className="max-h-48 space-y-4">
                     <FileViewCard
                       existingImageURL={
-                        (cData as IAnnuallySection)?.design1
-                          ?.featuredImageSection?.featuredImage
+                        (cData as IAnnuallySection)?.design16?.detailSection
+                          ?.titleBackgroundImage
                       }
                     />
                   </div>
@@ -187,7 +223,7 @@ export default function Design16({
             <Switch
               className="!m-0"
               checked={
-                (cData as IAnnuallySection)?.design1?.detailSection
+                (cData as IAnnuallySection)?.design16?.detailSection
                   ?.buttonActive
               }
               // onCheckedChange={handleToggle}
@@ -195,7 +231,7 @@ export default function Design16({
                 handleInputChange({
                   target: {
                     type: 'checkbox',
-                    name: 'design1.detailSection.buttonActive',
+                    name: 'design16.detailSection.buttonActive',
                     checked
                   }
                 })
@@ -203,16 +239,16 @@ export default function Design16({
               aria-label="Toggle Active Status"
             />
           </div>
-          {(cData as IAnnuallySection)?.design1?.detailSection
+          {(cData as IAnnuallySection)?.design16?.detailSection
             ?.buttonActive && (
             <>
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 {/* Button Link */}
                 <CustomTextField
-                  name="design1.detailSection.buttonLink"
+                  name="design16.detailSection.buttonLink"
                   label="Button Link"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
+                    (cData as IAnnuallySection)?.design16?.detailSection
                       ?.buttonLink || ''
                   }
                   onChange={handleInputChange}
@@ -221,11 +257,11 @@ export default function Design16({
                 {/* Button Alignment */}
                 <CustomDropdown
                   label="Button Alignment"
-                  name="design1.detailSection.buttonAlignment"
+                  name="design16.detailSection.buttonAlignment"
                   required={true}
                   placeholder="Select Button Alignment Type"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
+                    (cData as IAnnuallySection)?.design16?.detailSection
                       ?.buttonAlignment
                   }
                   defaultValue={''}
@@ -237,7 +273,7 @@ export default function Design16({
                   onChange={(value) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.buttonAlignment',
+                        name: 'design16.detailSection.buttonAlignment',
                         value: value.value
                       }
                     })
@@ -245,11 +281,11 @@ export default function Design16({
                 />
                 {/* Button Label Color */}
                 <CustomTextField
-                  name="design1.detailSection.buttonLabelColor"
+                  name="design16.detailSection.buttonLabelColor"
                   label="Button Label Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
+                    (cData as IAnnuallySection)?.design16?.detailSection
                       ?.buttonLabelColor || ''
                   }
                   onChange={handleInputChange}
@@ -257,54 +293,16 @@ export default function Design16({
 
                 {/* Button Background Color */}
                 <CustomTextField
-                  name="design1.detailSection.buttonLabelColor"
+                  name="design16.detailSection.buttonBgColor"
                   label="Button Background Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
-                      ?.buttonLabelColor || ''
+                    (cData as IAnnuallySection)?.design16?.detailSection
+                      ?.buttonBgColor || ''
                   }
                   onChange={handleInputChange}
                 />
               </div>
-
-              <FormItem className="space-y-3">
-                <FormLabel>Button Logo Image</FormLabel>
-                <FileUploader
-                  value={
-                    design1DetailSectionBtImage
-                      ? [design1DetailSectionBtImage]
-                      : []
-                  }
-                  onValueChange={(newFiles: any) => {
-                    setDesign1DetailSectionBtImage(newFiles[0] || null);
-                    handleInputChange({
-                      target: {
-                        name: 'design1.detailSection.buttonLogoImage',
-                        type: 'file',
-                        files: newFiles
-                      }
-                    });
-                  }}
-                  accept={{ 'image/*': [] }}
-                  maxSize={1024 * 1024 * 2}
-                />{' '}
-                <>
-                  {typeof (cData as IAnnuallySection)?.design1?.detailSection
-                    ?.buttonLogoImage === 'string' && (
-                    <>
-                      <div className="max-h-48 space-y-4">
-                        <FileViewCard
-                          existingImageURL={
-                            (cData as IAnnuallySection)?.design1?.detailSection
-                              ?.buttonLogoImage
-                          }
-                        />
-                      </div>
-                    </>
-                  )}
-                </>
-              </FormItem>
             </>
           )}
 
@@ -327,16 +325,16 @@ export default function Design16({
             <TabsContent value="english">
               <div className="space-y-3">
                 <CustomTextEditor
-                  name="design1.detailSection.title.en"
+                  name="design16.detailSection.title.en"
                   label="Title English"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection?.title
+                    (cData as IAnnuallySection)?.design16?.detailSection?.title
                       ?.en || ''
                   }
                   onChange={(value: any) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.title.en',
+                        name: 'design16.detailSection.title.en',
                         value: value,
                         type: 'text'
                       }
@@ -344,18 +342,18 @@ export default function Design16({
                   }
                 />
                 <CustomTextEditor
-                  name="design1.detailSection.description.en"
+                  name="design16.detailSection.description.en"
                   // control={form.control}
                   label="Description English"
                   placeholder="Enter description english"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
+                    (cData as IAnnuallySection)?.design16?.detailSection
                       ?.description?.en
                   }
                   onChange={(value: any) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.description.en',
+                        name: 'design16.detailSection.description.en',
                         value: value,
                         type: 'text'
                       }
@@ -365,13 +363,13 @@ export default function Design16({
               </div>
 
               {/* button label English*/}
-              {(cData as IAnnuallySection)?.design1?.detailSection
+              {(cData as IAnnuallySection)?.design16?.detailSection
                 ?.buttonActive && (
                 <CustomTextField
-                  name="design1.detailSection.buttonLabel.en"
+                  name="design16.detailSection.buttonLabel.en"
                   label="Button Label English"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
+                    (cData as IAnnuallySection)?.design16?.detailSection
                       ?.buttonLabel?.en || ''
                   }
                   onChange={handleInputChange}
@@ -382,16 +380,16 @@ export default function Design16({
             <TabsContent value="hindi">
               <div className="space-y-3">
                 <CustomTextEditor
-                  name="design1.detailSection.title.hi"
+                  name="design16.detailSection.title.hi"
                   label="Title Hindi"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection?.title
+                    (cData as IAnnuallySection)?.design16?.detailSection?.title
                       ?.hi || ''
                   }
                   onChange={(value) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.title.hi',
+                        name: 'design16.detailSection.title.hi',
                         value: value,
                         type: 'text'
                       }
@@ -399,30 +397,30 @@ export default function Design16({
                   }
                 />
                 <CustomTextEditor
-                  name="design1.detailSection.description.hi"
+                  name="design16.detailSection.description.hi"
                   label="Description Hindi"
                   placeholder="Enter description hindi"
                   value={
-                    (cData as IAnnuallySection)?.design1?.detailSection
+                    (cData as IAnnuallySection)?.design16?.detailSection
                       ?.description?.hi || ''
                   }
                   onChange={(value: any) =>
                     handleInputChange({
                       target: {
-                        name: 'design1.detailSection.description.hi',
+                        name: 'design16.detailSection.description.hi',
                         value: value,
                         type: 'text'
                       }
                     })
                   }
                 />
-                {(cData as IAnnuallySection)?.design1?.detailSection
+                {(cData as IAnnuallySection)?.design16?.detailSection
                   ?.buttonActive && (
                   <CustomTextField
-                    name="design1.detailSection.buttonLabel.hi"
+                    name="design16.detailSection.buttonLabel.hi"
                     label="Button Label Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design1?.detailSection
+                      (cData as IAnnuallySection)?.design16?.detailSection
                         ?.buttonLabel?.hi || ''
                     }
                     onChange={handleInputChange}

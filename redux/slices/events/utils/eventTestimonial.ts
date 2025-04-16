@@ -88,7 +88,7 @@ export const addEditEventTestimonialList = createAsyncThunk<
       }
       if (response?.success) {
         dispatch(addEditEventTestimonialListSuccess());
-        dispatch(fetchEventTestomonialList());
+        dispatch(fetchEventTestomonialList({ eventId: data?.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
