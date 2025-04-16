@@ -37,7 +37,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design1?: {
     backgroundSection?: {
-      sectiontype?: 'full' | 'container';
+      sectionType?: 'full' | 'container';
       color: string;
     };
     featuredImageSection?: {
@@ -89,9 +89,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design3?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       backgroundImage: string;
     };
     detailSection?: {
