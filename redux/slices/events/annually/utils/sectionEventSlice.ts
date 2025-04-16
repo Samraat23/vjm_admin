@@ -1,3 +1,5 @@
+import Faq2 from '@/app/dashboard/events/annually/section/_components/others/Faq/Faq2';
+import Faq1 from '@/app/dashboard/events/annually/section/_components/others/Faq/FaqDesign1';
 import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
@@ -626,8 +628,7 @@ export type IAnnuallySection = BaseModel & {
   heading1?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      type: 'color';
-      value: File | string;
+      color: string;
     };
     headerSection: {
       leftImage?: File | string;
@@ -645,8 +646,7 @@ export type IAnnuallySection = BaseModel & {
   heading2?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      type: 'color';
-      value: File | string;
+      color: string;
     };
     headerSection: {
       leftImage?: File | string;
@@ -665,8 +665,7 @@ export type IAnnuallySection = BaseModel & {
   heading3?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
-      type: 'color';
-      value: File | string;
+      color: string;
     };
     headerSection: {
       title: {
@@ -695,6 +694,11 @@ export type IAnnuallySection = BaseModel & {
         en: string;
         hi: string;
       };
+    };
+  };
+  overview?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
     };
   };
 };
@@ -794,6 +798,24 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design15) {
         clonedData.design15 = await processNestedAWSFields(clonedData.design15);
       }
+      if (clonedData.heading1) {
+        clonedData.heading1 = await processNestedAWSFields(clonedData.heading1);
+      }
+      if (clonedData.heading2) {
+        clonedData.heading2 = await processNestedAWSFields(clonedData.heading2);
+      }
+      if (clonedData.heading3) {
+        clonedData.heading3 = await processNestedAWSFields(clonedData.heading3);
+      }
+      if (clonedData.faq1) {
+        clonedData.faq1 = await processNestedAWSFields(clonedData.faq1);
+      }
+      if (clonedData.faq2) {
+        clonedData.faq2 = await processNestedAWSFields(clonedData.faq2);
+      }
+      if (clonedData.overview) {
+        clonedData.overview = await processNestedAWSFields(clonedData.overview);
+      }
 
       const formData = new FormData();
       const reqData: any = {
@@ -862,6 +884,24 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         design15: clonedData.design15
           ? JSON.stringify(clonedData.design15)
+          : JSON.stringify({}),
+        heading1: clonedData.heading1
+          ? JSON.stringify(clonedData.heading1)
+          : JSON.stringify({}),
+        heading2: clonedData.heading2
+          ? JSON.stringify(clonedData.heading2)
+          : JSON.stringify({}),
+        heading3: clonedData.heading3
+          ? JSON.stringify(clonedData.heading3)
+          : JSON.stringify({}),
+        faq1: clonedData.faq1
+          ? JSON.stringify(clonedData.faq1)
+          : JSON.stringify({}),
+        faq2: clonedData.faq2
+          ? JSON.stringify(clonedData.faq2)
+          : JSON.stringify({}),
+        overview: clonedData.overview
+          ? JSON.stringify(clonedData.overview)
           : JSON.stringify({})
       };
 

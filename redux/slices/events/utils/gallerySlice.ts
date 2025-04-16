@@ -92,7 +92,7 @@ export const addEditEventGalleryList = createAsyncThunk<
       }
       if (response?.success) {
         dispatch(addEditGalleryEventListSuccess());
-        dispatch(fetchGalleryEventList());
+        dispatch(fetchGalleryEventList({ eventId: reqData?.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
