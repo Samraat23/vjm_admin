@@ -384,7 +384,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design20?: {
     backgroundSection?: {
-      value?: string;
+      color?: string;
       sectionType?: 'full' | 'container';
     };
     headingSection?: {
@@ -402,7 +402,6 @@ export type IAnnuallySection = BaseModel & {
         buttonAlignment?: 'left' | 'right' | 'center';
         buttonLabelColor?: string;
         buttonBgColor?: string;
-        buttonLogoImage?: File | string;
         buttonLabel?: {
           en?: string;
           hi?: string;

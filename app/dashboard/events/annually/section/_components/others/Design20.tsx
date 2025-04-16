@@ -93,6 +93,38 @@ export default function Design20({
 
   return (
     <>
+      {/* Basic Detail Section */}
+      <Card className="mx-auto mb-16 w-full">
+        <CardHeader className="flex flex-row items-center justify-center gap-10">
+          <CardTitle>BASIC DETAIL SECTION</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form className="space-y-8">
+            <CustomTextField
+              name="design20.basicDetailSection.name"
+              label="Design Name"
+              type="text"
+              value={cData?.design20?.basicDetailSection?.name || ''}
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="design20.basicDetailSection.sequence"
+              label="Sequence"
+              type="number"
+              value={cData?.design20?.basicDetailSection?.sequence || ''}
+              onChange={handleInputChange}
+            />
+            <CustomTextField
+              name="design20.basicDetailSection.scrollCSSId"
+              label="Scroll CSS ID"
+              value={cData?.design20?.basicDetailSection?.scrollCSSId || ''}
+              type="text"
+              onChange={handleInputChange}
+            />
+          </form>
+        </CardContent>
+      </Card>
+
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -101,12 +133,12 @@ export default function Design20({
         <CardContent>
           <form className="space-y-8">
             <CustomTextField
-              name="design20.backgroundSection.value"
+              name="design20.backgroundSection.color"
               label="Background Color"
               type="color"
               value={
                 (cData as IAnnuallySection)?.design20?.backgroundSection
-                  ?.value || ''
+                  ?.color || ''
               }
               onChange={handleInputChange}
             />
@@ -369,31 +401,6 @@ export default function Design20({
                             }
                           />
                         </div>
-
-                        <FormItem className="space-y-3">
-                          <FormLabel>Button Logo Image</FormLabel>
-                          <FileUploader
-                            value={
-                              item.buttonLogoImage ? [item.buttonLogoImage] : []
-                            }
-                            onValueChange={(newFiles) =>
-                              handleFieldChange(
-                                index,
-                                'buttonLogoImage',
-                                newFiles[0] || ''
-                              )
-                            }
-                            accept={{ 'image/*': [] }}
-                            maxSize={1024 * 1024 * 2}
-                          />
-                          {typeof item.buttonLogoImage === 'string' && (
-                            <div className="max-h-48 space-y-4">
-                              <FileViewCard
-                                existingImageURL={item.buttonLogoImage}
-                              />
-                            </div>
-                          )}
-                        </FormItem>
                       </>
                     )}
 
