@@ -2,7 +2,10 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
+import {
+  IAnnuallySection,
+  updateAnnuallySectionData
+} from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -11,21 +14,49 @@ import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { Button } from '@/components/ui/button';
 import { Loader2, Plus, Trash2, X } from 'lucide-react';
+import { useAppDispatch } from '@/redux/hooks';
 
 export default function Design19({
   cData,
-  handleInputChange,
-  items,
-  setItems
+  handleInputChange
 }: {
   cData: any;
   handleInputChange: any;
-  items: any;
-  setItems: any;
 }) {
-  const [design3BackgroundImage, setDesign3BackgroundImage] =
-    useState<File | null>(null);
+  const dispatch = useAppDispatch();
   const [backgroundImage, setBackgroundImage] = useState<File | null>(null);
+
+  type ItemType = {
+    cardImage: File | string | null;
+    title: { en: string; hi: string };
+    location: { en: string; hi: string };
+  };
+
+  const [items, setItems] = useState<ItemType[]>([
+    {
+      cardImage: null,
+      title: { en: '', hi: '' },
+      location: { en: '', hi: '' }
+    }
+  ]);
+
+  React.useEffect(() => {
+    if (cData?.design19 && Array.isArray(cData.design19.cardSection)) {
+      const normalizedItems = cData.design19.cardSection.map((item: any) => ({
+        cardImage: item.cardImage ?? null, // this can be a string
+        title: {
+          en: item.title?.en ?? '',
+          hi: item.title?.hi ?? ''
+        },
+        location: {
+          en: item.location?.en ?? '',
+          hi: item.location?.hi ?? ''
+        }
+      }));
+
+      setItems(normalizedItems);
+    }
+  }, [(cData as IAnnuallySection)?.design19?.cardSection]);
 
   const addItem = () => {
     setItems([
@@ -33,7 +64,7 @@ export default function Design19({
       {
         cardImage: null,
         title: { en: '', hi: '' },
-        description: { en: '', hi: '' }
+        location: { en: '', hi: '' }
       }
     ]);
   };
@@ -43,6 +74,58 @@ export default function Design19({
     updatedItems.splice(index, 1);
     setItems(updatedItems);
   };
+
+  // New function to handle input changes specifically for the items array
+  const handleItemChange = (index: number, field: string, value: string) => {
+    const updatedItems = [...items];
+
+    // Handle nested fields like 'title.en', 'description.hi', etc.
+    if (field.includes('.')) {
+      const [mainField, subField] = field.split('.');
+      updatedItems[index] = {
+        ...updatedItems[index],
+        [mainField]: {
+          ...(updatedItems[index][mainField as keyof ItemType] as any),
+          [subField]: value
+        }
+      };
+    } else {
+      updatedItems[index] = {
+        ...updatedItems[index],
+        [field]: value
+      };
+    }
+    setItems(updatedItems);
+    dispatch(
+      updateAnnuallySectionData({ 'design19.cardSection': updatedItems })
+    );
+  };
+
+  const handleFileChange = (index: number, file: File | null) => {
+    // Deep clone the array
+    const updatedItems = [...items];
+
+    // Clone the specific item at index
+    const updatedItem = { ...updatedItems[index] };
+
+    // Update the logoImage field (handling the mutable file object)
+    updatedItem.cardImage = file;
+
+    // Replace the modified item with the updated item
+    updatedItems[index] = updatedItem;
+
+    // Update the state and dispatch the update
+    setItems(updatedItems);
+    dispatch(
+      updateAnnuallySectionData({
+        [`design19.cardSection`]: updatedItems
+      })
+    );
+  };
+
+  console.log('The items value is design19:', items);
+  console.log('The cData value of Design 19 is:', cData);
+
   return (
     <>
       {/* Basic Detail Section */}
@@ -53,24 +136,23 @@ export default function Design19({
         <CardContent>
           <form className="space-y-8">
             <CustomTextField
-              name="design22.basicDetailSection.name"
+              name="name"
               label="Design Name"
               type="text"
-              value={cData?.design19?.basicDetailSection?.name || ''}
+              value={(cData as IAnnuallySection)?.name || ''}
               onChange={handleInputChange}
             />
-
             <CustomTextField
-              name="design22.basicDetailSection.sequence"
+              name="sequence"
               label="Sequence"
               type="number"
-              value={cData?.design19?.basicDetailSection?.sequence || ''}
+              value={(cData as IAnnuallySection)?.sequence || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
-              name="design22.basicDetailSection.scrollCSSId"
+              name="scrollCSSId"
               label="Scroll CSS ID"
-              value={cData?.design19?.basicDetailSection?.scrollCSSId || ''}
+              value={(cData as IAnnuallySection)?.scrollCSSId || ''}
               type="text"
               onChange={handleInputChange}
             />
@@ -85,49 +167,6 @@ export default function Design19({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
-            <FormItem className="space-y-3">
-              <FormLabel>Background Image</FormLabel>
-              <FileUploader
-                value={backgroundImage ? [backgroundImage] : []}
-                onValueChange={(newFiles: any) => {
-                  setBackgroundImage(newFiles[0] || null);
-                  handleInputChange({
-                    target: {
-                      name: 'design19.backgroundSection.backgroundImage',
-                      type: 'file',
-                      files: newFiles
-                    }
-                  });
-                }}
-                accept={{ 'image/*': [] }}
-                maxSize={1024 * 1024 * 2}
-              />
-              <>
-                {typeof (cData as IAnnuallySection)?.design19?.backgroundSection
-                  ?.value === 'string' && (
-                  <>
-                    <div className="max-h-48 space-y-4">
-                      <FileViewCard
-                        existingImageURL={
-                          (cData as IAnnuallySection)?.design19
-                            ?.backgroundSection?.value
-                        }
-                      />
-                    </div>
-                  </>
-                )}
-              </>
-            </FormItem>
-            <CustomTextField
-              name="design19.backgroundSection.value"
-              label="Background Color"
-              type="color"
-              value={
-                (cData as IAnnuallySection)?.design19?.backgroundSection
-                  ?.value || ''
-              }
-              onChange={handleInputChange}
-            />
             <CustomDropdown
               label="Section Type"
               name="design19.backgroundSection.sectionType"
@@ -154,6 +193,39 @@ export default function Design19({
                 })
               }
             />
+            <FormItem className="space-y-3">
+              <FormLabel>Background Image</FormLabel>
+              <FileUploader
+                value={backgroundImage ? [backgroundImage] : []}
+                onValueChange={(newFiles: any) => {
+                  setBackgroundImage(newFiles[0] || null);
+                  handleInputChange({
+                    target: {
+                      name: 'design19.backgroundSection.backgroundImage',
+                      type: 'file',
+                      files: newFiles
+                    }
+                  });
+                }}
+                accept={{ 'image/*': [] }}
+                maxSize={1024 * 1024 * 2}
+              />
+              <>
+                {typeof (cData as IAnnuallySection)?.design19?.backgroundSection
+                  ?.backgroundImage === 'string' && (
+                  <>
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={
+                          (cData as IAnnuallySection)?.design19
+                            ?.backgroundSection?.backgroundImage
+                        }
+                      />
+                    </div>
+                  </>
+                )}
+              </>
+            </FormItem>
           </form>
         </CardContent>
       </Card>
@@ -164,13 +236,13 @@ export default function Design19({
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
-            {/* // Map through items for each logo entry */}
-            {items?.map((item: any, index: any) => (
+            {/* Map through items for each card entry */}
+            {items?.map((item: any, index: number) => (
               <div
                 key={index}
                 className="relative mb-6 gap-5 rounded-md border p-4 shadow-sm"
               >
-                {/* Remove Button - Now completely outside the tabs structure */}
+                {/* Remove Button */}
                 {items.length > 1 && (
                   <Button
                     type="button"
@@ -182,29 +254,109 @@ export default function Design19({
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 )}
-
                 {/* File Upload for Logo Image */}
-                <FormItem className="mt-4 space-y-3">
+                <FormItem className="space-y-3">
                   <FormLabel>Card Image</FormLabel>
-                  <FileUploader
-                    value={item.cardImage ? [item.cardImage] : []}
-                    onValueChange={(newFiles) => {
-                      const updatedItems = [...items];
-                      updatedItems[index] = {
-                        ...updatedItems[index],
-                        cardImage: (newFiles as File[])[0] || null
-                      };
-                      setItems(updatedItems);
-                    }}
-                    accept={{ 'image/*': [] }}
-                    maxSize={1024 * 1024 * 2}
-                  />
+                  {typeof item.cardImage !== 'string' && (
+                    <FileUploader
+                      value={item.cardImage ? [item.cardImage] : []}
+                      onValueChange={(value) => {
+                        if (Array.isArray(value)) {
+                          handleFileChange(index, value[0] || null);
+                        }
+                        return value;
+                      }}
+                      accept={{ 'image/*': [] }}
+                      maxSize={1024 * 1024 * 2}
+                    />
+                  )}
+
+                  {/* Optional Preview if needed */}
                   {typeof item.cardImage === 'string' && (
                     <div className="max-h-48 space-y-4">
                       <FileViewCard existingImageURL={item.cardImage} />
                     </div>
                   )}
                 </FormItem>
+                <div className="mt-8">
+                  <Tabs defaultValue="english" className="w-full">
+                    {/* Tabs Header */}
+                    <TabsList className="mb-4 flex w-full space-x-2 p-0">
+                      <TabsTrigger
+                        value="english"
+                        className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                      >
+                        English
+                      </TabsTrigger>
+                      <TabsTrigger
+                        value="hindi"
+                        className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                      >
+                        Hindi
+                      </TabsTrigger>
+                    </TabsList>
+
+                    {/* English Inputs - FIXED */}
+                    <TabsContent value="english">
+                      <div className="pb-4">
+                        <CustomTextField
+                          name={`item.title.en.${index}`}
+                          label="Card Title (English)"
+                          placeholder="Enter title in English"
+                          value={item.title?.en || ''}
+                          onChange={(e) =>
+                            handleItemChange(index, 'title.en', e.target.value)
+                          }
+                        />
+                      </div>
+                      <div className="pb-4">
+                        <CustomTextField
+                          name={`item.location.en.${index}`}
+                          label="Card Location (English)"
+                          placeholder="Enter Location in English"
+                          value={item.location?.en || ''}
+                          onChange={(e) =>
+                            handleItemChange(
+                              index,
+                              'location.en',
+                              e.target.value
+                            )
+                          }
+                        />
+                      </div>
+                    </TabsContent>
+
+                    {/* Hindi Inputs - FIXED */}
+                    <TabsContent value="hindi">
+                      <div className="pb-4">
+                        <CustomTextField
+                          name={`title.hi`}
+                          label="Card Title (Hindi)"
+                          placeholder="Enter title in Hindi"
+                          value={item.title?.hi || ''}
+                          onChange={(e) =>
+                            handleItemChange(index, 'title.hi', e.target.value)
+                          }
+                        />
+                      </div>
+                      <div className="pb-4">
+                        <CustomTextField
+                          name={`item.location.hi.${index}`}
+                          label="Card Location (Hindi)"
+                          placeholder="Enter Location in Hindi"
+                          value={item.location?.hi || ''}
+                          onChange={(e) =>
+                            handleItemChange(
+                              index,
+                              'location.hi',
+                              e.target.value
+                            )
+                          }
+                        />
+                      </div>
+                    </TabsContent>
+                  </Tabs>
+                </div>
               </div>
             ))}
 
@@ -212,12 +364,12 @@ export default function Design19({
             <div className="flex justify-center">
               <Button
                 type="button"
-                onClick={() => addItem()}
+                onClick={addItem}
                 variant="outline"
                 className="flex items-center gap-2"
               >
                 <Plus className="h-4 w-4" />
-                Add Logo Item
+                Add Card Image
               </Button>
             </div>
           </form>

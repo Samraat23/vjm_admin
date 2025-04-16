@@ -81,6 +81,7 @@ import Faq1 from './others/Faq/FaqDesign1';
 import Faq2 from './others/Faq/Faq2';
 
 import { useRouter, useSearchParams } from 'next/navigation';
+import Overview from './others/Overview/Overview';
 import Donation1 from './others/Donation/donation1';
 import Donation from './others/Donation/donation1';
 import Design10 from './others/Design10';
@@ -678,6 +679,13 @@ const ListForm = () => {
                   )}
                   {designState?.donation && (
                     <Donation
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+
+                  {designState?.overview && (
+                    <Overview
                       cData={cData}
                       handleInputChange={handleInputChange}
                     />

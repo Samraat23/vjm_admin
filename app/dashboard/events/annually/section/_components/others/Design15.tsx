@@ -88,7 +88,7 @@ export default function Design15({
               onChange={(value) =>
                 handleInputChange({
                   target: {
-                    name: 'design15.backgroundSection.sectiontype',
+                    name: 'design15.backgroundSection.sectionType',
                     value: value.value
                   }
                 })
