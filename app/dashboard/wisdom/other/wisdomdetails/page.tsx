@@ -200,16 +200,15 @@ const Page = () => {
                           />
                           <div className="space-y-1">
                             <CustomTextEditor
-                              name="customCode_Header"
+                              name="customCode"
                               label="Custom Code (Header)"
                               value={
-                                (cData as IDetailsConfigPage)
-                                  ?.customCode_Header || ''
+                                (cData as IDetailsConfigPage)?.customCode || ''
                               }
                               onChange={(value) =>
                                 handleInputChange({
                                   target: {
-                                    name: 'customCode_Header',
+                                    name: 'customCode',
                                     value: value,
                                     type: 'text'
                                   }
@@ -226,7 +225,7 @@ const Page = () => {
                                 setSeoImage(newFiles[0] || null);
                                 handleInputChange({
                                   target: {
-                                    name: 'seo_image',
+                                    name: 'seoImage',
                                     type: 'file',
                                     files: newFiles
                                   }
@@ -237,12 +236,12 @@ const Page = () => {
                             />{' '}
                             <>
                               {typeof (cData as IDetailsConfigPage)
-                                ?.seo_image === 'string' && (
+                                ?.seoImage === 'string' && (
                                 <>
                                   <div className="max-h-48 space-y-4">
                                     <FileViewCard
                                       existingImageURL={
-                                        (cData as IDetailsConfigPage)?.seo_image
+                                        (cData as IDetailsConfigPage)?.seoImage
                                       }
                                     />
                                   </div>

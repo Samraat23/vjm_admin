@@ -12,6 +12,8 @@ export type ILoginPage = {
   metaDescription?: string;
   metaKeyword?: string;
   logoImage?: string;
+  customCode?: string;
+  seoImage?: string;
 
   web?: {
     title: {
@@ -76,10 +78,14 @@ export const addEditLoginPage = createAsyncThunk<
         metaTitle: updatedData.metaTitle,
         metaDescription: updatedData.metaDescription,
         metaKeyword: updatedData.metaKeyword,
+        customCode: updatedData.customCode,
+        seoImage: updatedData.seoImage,
         logoImage: updatedData.logoImage,
         web: updatedData.web ? JSON.stringify(updatedData.web) : undefined,
         app: updatedData.app ? JSON.stringify(updatedData.app) : undefined
       };
+
+      console.log('data', reqData);
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {

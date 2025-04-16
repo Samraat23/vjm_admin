@@ -17,8 +17,8 @@ export type IWisdomCategory = BaseModel & {
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
-  customCode_Header?: string;
-  seo_image?: string;
+  customCode?: string;
+  seoImage?: string;
   sequence?: number;
   banner_image?: string;
   mob_banner_image?: string;
@@ -97,8 +97,8 @@ export type IWisdom = BaseModel & {
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
-  customCode_Header?: string;
-  seo_image?: string;
+  customCode?: string;
+  seoImage?: string;
   mob_banner_image?: string;
   sequence?: number;
   banner_image?: string;
@@ -203,8 +203,8 @@ export type IWisdomPodcastAlbum = BaseModel & {
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
-  customCode_Header?: string;
-  seo_image?: string;
+  customCode?: string;
+  seoImage?: string;
   sequence?: number;
   desk_banner_image?: File[];
   mob_banner_image?: File[];
@@ -284,8 +284,8 @@ export type IWisdomPodcastEpisode = BaseModel & {
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
-  customCode_Header?: string;
-  seo_image?: string;
+  customCode?: string;
+  seoImage?: string;
   mob_banner_image?: string;
   sequence?: number;
   banner_image?: string;
@@ -659,8 +659,8 @@ export const addEditWisdomCategory = createAsyncThunk<
       tags: data.tags ? data.tags?.map((tag) => tag?._id).join(',') : [],
       metaKeywords: data.metaKeywords,
       metaDescription: data.metaDescription,
-      customCode_Header: data.customCode_Header,
-      seo_image: data.seo_image,
+      customCode: data.customCode,
+      seoImage: data.seoImage,
       web: data.web ? JSON.stringify(data.web) : undefined,
       app: data.app ? JSON.stringify(data.app) : undefined,
       logo_image: data.logo_image,
@@ -804,8 +804,8 @@ export const addEditWisdomList = createAsyncThunk<
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         metaKeywords: data.metaKeywords,
-        customCode_Header: data.customCode_Header,
-        seo_image: data.seo_image,
+        customCode: data.customCode,
+        seoImage: data.seoImage,
         mob_banner_image: data.mob_banner_image,
         sequence: data.sequence,
         banner_image: data.banner_image,
@@ -1023,8 +1023,8 @@ export const addEditWisdomPodcastAlbumList = createAsyncThunk<
         sequence: data.sequence,
         metaKeywords: data.metaKeywords,
         metaDescription: data.metaDescription,
-        customCode_Header: data.customCode_Header,
-        seo_image: data.seo_image,
+        customCode: data.customCode,
+        seoImage: data.seoImage,
         trailer: data.trailer ? JSON.stringify(data.trailer) : undefined,
         web: data.web ? JSON.stringify(data.web) : undefined,
         app: data.app ? JSON.stringify(data.app) : undefined,
@@ -1151,8 +1151,8 @@ export const addEditWisdomPodcastEpisodeList = createAsyncThunk<
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         metaKeywords: data.metaKeywords,
-        customCode_Header: data.customCode_Header,
-        seo_image: data.seo_image,
+        customCode: data.customCode,
+        seoImage: data.seoImage,
         mob_banner_image: data.mob_banner_image,
         duration: data.duration ? JSON.stringify(data.duration) : undefined,
         web: data.web ? JSON.stringify(data.web) : undefined,

@@ -40,6 +40,7 @@ const Page = () => {
   } = useAppSelector((state) => state.authRegister);
 
   const [LogoImage, setLogoImage] = React.useState<File | null>(null);
+  const [seoImage, setSeoImage] = React.useState<File | null>(null);
 
   useEffect(() => {
     dispatch(fetchRegisterPage(null));
@@ -188,6 +189,56 @@ const Page = () => {
                             value={(cData as IRegisterPage)?.metaKeyword || ''}
                             onChange={handleInputChange}
                           />
+
+                          <div className="space-y-1">
+                            <CustomTextEditor
+                              name="customCode"
+                              label="Custom Code (Header)"
+                              value={(cData as IRegisterPage)?.customCode || ''}
+                              onChange={(value) =>
+                                handleInputChange({
+                                  target: {
+                                    name: 'customCode',
+                                    value: value,
+                                    type: 'text'
+                                  }
+                                })
+                              }
+                            />
+                          </div>
+
+                          <FormItem className="space-y-3">
+                            <FormLabel>SEO Image</FormLabel>
+                            <FileUploader
+                              value={seoImage ? [seoImage] : []}
+                              onValueChange={(newFiles: any) => {
+                                setSeoImage(newFiles[0] || null);
+                                handleInputChange({
+                                  target: {
+                                    name: 'seoImage',
+                                    type: 'file',
+                                    files: newFiles
+                                  }
+                                });
+                              }}
+                              accept={{ 'image/*': [] }}
+                              maxSize={1024 * 1024 * 2}
+                            />{' '}
+                            <>
+                              {typeof (cData as IRegisterPage)?.seoImage ===
+                                'string' && (
+                                <>
+                                  <div className="max-h-48 space-y-4">
+                                    <FileViewCard
+                                      existingImageURL={
+                                        (cData as IRegisterPage)?.seoImage
+                                      }
+                                    />
+                                  </div>
+                                </>
+                              )}
+                            </>
+                          </FormItem>
 
                           <FormItem className="space-y-3">
                             <FormLabel>Logo Image</FormLabel>

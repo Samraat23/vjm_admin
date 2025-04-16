@@ -11,6 +11,9 @@ export type IPublicationCategory = BaseModel & {
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
+  customCode?: string;
+  seoImage?: string;
+  mob_banner_image?: string;
   sequence?: number;
   tags?: ITag[];
   banner_image?: File[];
@@ -153,6 +156,9 @@ export const addEditPublicationCategory = createAsyncThunk<
         tags: data.tags ? data.tags?.map((tag) => tag?._id).join(',') : [],
         metaKeywords: data?.metaKeywords,
         metaDescription: data?.metaDescription,
+        customCode: data?.customCode,
+        seoImage: data?.seoImage,
+        mob_banner_image: data?.mob_banner_image,
         web: data?.web ? JSON.stringify(data.web) : undefined,
         app: data?.app ? JSON.stringify(data.app) : undefined,
         logo_image: data?.logo_image,

@@ -10,8 +10,8 @@ export type IWisdomConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
-  customCode_Header?: string;
-  seo_image?: string;
+  customCode?: string;
+  seoImage?: string;
 
   web?: {
     web_images: {
@@ -61,8 +61,8 @@ export type IPrayerConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
-  customCode_Header?: string;
-  seo_image?: string;
+  customCode?: string;
+  seoImage?: string;
 
   web?: {
     web_images: {
@@ -119,8 +119,8 @@ export type IDetailsConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
-  customCode_Header?: string;
-  seo_image?: string;
+  customCode?: string;
+  seoImage?: string;
 
   web?: {
     web_images: {
@@ -166,8 +166,8 @@ export type ICategoryConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
-  customCode_Header?: string;
-  seo_image?: string;
+  customCode?: string;
+  seoImage?: string;
 
   web?: {
     web_images: {
@@ -216,8 +216,8 @@ export type IWisdomPodcastConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
-  customCode_Header?: string;
-  seo_image?: string;
+  customCode?: string;
+  seoImage?: string;
 
   web?: {
     web_images: {
@@ -345,8 +345,8 @@ export const addEditWisdomConfigPage = createAsyncThunk<
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
-        customCode_Header: clonedData.customCode_Header,
-        seo_image: clonedData.seo_image,
+        customCode: clonedData.customCode,
+        seoImage: clonedData.seoImage,
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };
@@ -454,8 +454,8 @@ export const addEditWisdomConfigPrayer = createAsyncThunk<
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
-        customCode_Header: clonedData.customCode_Header,
-        seo_image: clonedData.seo_image,
+        customCode: clonedData.customCode,
+        seoImage: clonedData.seoImage,
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };
@@ -563,8 +563,8 @@ export const addEditWisdomConfigDetails = createAsyncThunk<
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
-        customCode_Header: clonedData.customCode_Header,
-        seo_image: clonedData.seo_image,
+        customCode: clonedData.customCode,
+        seoImage: clonedData.seoImage,
 
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
@@ -675,8 +675,8 @@ export const addEditWisdomConfigCategory = createAsyncThunk<
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
-        customCode_Header: clonedData.customCode_Header,
-        seo_image: clonedData.seo_image,
+        customCode: clonedData.customCode,
+        seoImage: clonedData.seoImage,
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };

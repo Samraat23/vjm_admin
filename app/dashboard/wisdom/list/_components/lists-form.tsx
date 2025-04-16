@@ -957,15 +957,13 @@ export default function ListForm() {
 
                           <div className="space-y-1">
                             <CustomTextEditor
-                              name="customCode_Header"
+                              name="customCode"
                               label="Custom Code (Header)"
-                              value={
-                                (wData as IWisdom)?.customCode_Header || ''
-                              }
+                              value={(wData as IWisdom)?.customCode || ''}
                               onChange={(value) =>
                                 handleInputChange({
                                   target: {
-                                    name: 'customCode_Header',
+                                    name: 'customCode',
                                     value: value,
                                     type: 'text'
                                   }
@@ -982,7 +980,7 @@ export default function ListForm() {
                                 setSeoImage(newFiles[0] || null);
                                 handleInputChange({
                                   target: {
-                                    name: 'seo_image',
+                                    name: 'seoImage',
                                     type: 'file',
                                     files: newFiles
                                   }
@@ -992,13 +990,13 @@ export default function ListForm() {
                               maxSize={1024 * 1024 * 2}
                             />{' '}
                             <>
-                              {typeof (wData as IWisdom)?.seo_image ===
+                              {typeof (wData as IWisdom)?.seoImage ===
                                 'string' && (
                                 <>
                                   <div className="max-h-48 space-y-4">
                                     <FileViewCard
                                       existingImageURL={
-                                        (wData as IWisdom)?.seo_image
+                                        (wData as IWisdom)?.seoImage
                                       }
                                     />
                                   </div>

@@ -10,6 +10,8 @@ export type IFeaturedStoriesConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
+  customCode?: string;
+  seoImage?: string;
 
   web?: {
     webImages: {
@@ -68,6 +70,8 @@ export type IPressReleaseConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
+  customCode?: string;
+  seoImage?: string;
 
   web?: {
     webImages: {
@@ -177,6 +181,8 @@ export const addEditFeaturedStoriesConfig = createAsyncThunk<
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
+        customCode: clonedData.customCode,
+        seoImage: clonedData.seoImage,
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };
@@ -285,6 +291,8 @@ export const addEditPressReleaseConfig = createAsyncThunk<
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
+        customCode: clonedData.customCode,
+        seoImage: clonedData.seoImage,
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };

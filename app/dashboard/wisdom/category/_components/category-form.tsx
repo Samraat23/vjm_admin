@@ -294,16 +294,15 @@ export default function CategoryForm() {
                             />
                             <div className="space-y-1">
                               <CustomTextEditor
-                                name="customCode_Header"
+                                name="customCode"
                                 label="Custom Code (Header)"
                                 value={
-                                  (cData as IWisdomCategory)
-                                    ?.customCode_Header || ''
+                                  (cData as IWisdomCategory)?.customCode || ''
                                 }
                                 onChange={(value) =>
                                   handleInputChange({
                                     target: {
-                                      name: 'customCode_Header',
+                                      name: 'customCode',
                                       value: value,
                                       type: 'text'
                                     }
@@ -320,7 +319,7 @@ export default function CategoryForm() {
                                   setSeoImage(newFiles[0] || null);
                                   handleInputChange({
                                     target: {
-                                      name: 'seo_image',
+                                      name: 'seoImage',
                                       type: 'file',
                                       files: newFiles
                                     }
@@ -330,13 +329,13 @@ export default function CategoryForm() {
                                 maxSize={1024 * 1024 * 2}
                               />{' '}
                               <>
-                                {typeof (cData as IWisdomCategory)
-                                  ?.seo_image === 'string' && (
+                                {typeof (cData as IWisdomCategory)?.seoImage ===
+                                  'string' && (
                                   <>
                                     <div className="max-h-48 space-y-4">
                                       <FileViewCard
                                         existingImageURL={
-                                          (cData as IWisdomCategory)?.seo_image
+                                          (cData as IWisdomCategory)?.seoImage
                                         }
                                       />
                                     </div>
