@@ -102,6 +102,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
           </form>
         </CardContent>
       </Card>
+
       {/* Background Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
@@ -137,12 +138,12 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
               }
             />
             <CustomTextField
-              name="design11.backgroundSection.color"
+              name="design11.backgroundSection.value"
               label="Background Color"
               type="color"
               value={
                 (cData as IAnnuallySection)?.design11?.backgroundSection
-                  ?.color || ''
+                  ?.value || ''
               }
               onChange={handleInputChange}
             />

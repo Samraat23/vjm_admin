@@ -22,6 +22,7 @@ export type IAnnuallySection = BaseModel & {
     design7: boolean;
     design8: boolean;
     design9: boolean;
+    design10: boolean;
 
     design11: boolean;
     design12: boolean;
@@ -36,7 +37,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design1?: {
     backgroundSection?: {
-      sectiontype?: 'full' | 'container';
+      sectionType?: 'full' | 'container';
       color: string;
     };
     featuredImageSection?: {
@@ -61,9 +62,7 @@ export type IAnnuallySection = BaseModel & {
 
   design2?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       backgroundImage: string;
     };
     detailSection?: {
@@ -90,9 +89,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design3?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       backgroundImage: string;
     };
     detailSection?: {
@@ -116,9 +113,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design4?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       value: File | string;
       color: string;
     };
@@ -141,7 +136,32 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
-
+  design10?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundImage: string;
+    };
+    detailSection?: {
+      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLabel: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
   design11?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
@@ -274,9 +294,7 @@ export type IAnnuallySection = BaseModel & {
 
   design5?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       value: File | string;
     };
     featuredVideoSection?: {
@@ -285,9 +303,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design6?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       value: File | string;
       color: string;
     };
@@ -369,18 +385,18 @@ export type IAnnuallySection = BaseModel & {
     };
   };
   design9?: {
-    sectionType?: 'full' | 'container';
     backgroundSection?: {
-      value: File | string;
+      sectionType?: 'full' | 'container';
+      backgroundBgColor?: string;
     };
     detailSection?: {
-      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
+      detailAlignment?: 'left' | 'right';
       title: { en?: string; hi?: string };
       description: { en?: string; hi?: string };
       appleLink: string;
       googleLink: string;
-      leftImage?: File | string;
-      rightImage?: File | string;
+      detailAlignImage?: File | string;
+      mainFeaturedImage?: File | string;
     };
   };
 
@@ -743,6 +759,9 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design8) {
         clonedData.design8 = await processNestedAWSFields(clonedData.design8);
       }
+      if (clonedData.design10) {
+        clonedData.design10 = await processNestedAWSFields(clonedData.design10);
+      }
 
       if (clonedData.design9) {
         clonedData.design9 = await processNestedAWSFields(clonedData.design9);
@@ -782,7 +801,8 @@ export const addEditAnnuallySection = createAsyncThunk<
               design6: false,
               design7: false,
               design8: false,
-              design9: false
+              design9: false,
+              design10: false
             }),
         design1: clonedData.design1
           ? JSON.stringify(clonedData.design1)
@@ -811,6 +831,9 @@ export const addEditAnnuallySection = createAsyncThunk<
 
         design9: clonedData.design9
           ? JSON.stringify(clonedData.design9)
+          : JSON.stringify({}),
+        design10: clonedData.design10
+          ? JSON.stringify(clonedData.design10)
           : JSON.stringify({}),
 
         design11: clonedData.design11

@@ -2,7 +2,9 @@ import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
+import { uploadAWSFile } from '@/utils/UploadNestedFiles';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { cloneDeep } from 'lodash';
 
 export type IFeaturedStories = BaseModel & {
   title?: string;
@@ -14,6 +16,7 @@ export type IFeaturedStories = BaseModel & {
   active?: boolean;
   readMore?: boolean;
   thumbnailImage?: File[] | string;
+  contentItems?: { type: 'video' | 'image'; value: string }[];
   web?: {
     title: {
       en?: string;
@@ -84,6 +87,27 @@ export const addEditFeaturedStoriesList = createAsyncThunk<
         return rejectWithValue('Please Provide Details');
       }
 
+      // Create a deep clone of data to avoid mutating the original object
+      const clonedData = cloneDeep(data);
+
+      if (clonedData?.contentItems?.length) {
+        const updatedItems = await Promise.all(
+          clonedData?.contentItems?.map(
+            async (item: { type: 'video' | 'image'; value: any }) => {
+              if (item?.type === 'image' && item?.value instanceof File) {
+                const updatedUrl = await uploadAWSFile(item.value);
+                return { ...item, value: updatedUrl };
+              }
+              return item; // return video items or already-uploaded image URLs as is
+            }
+          )
+        );
+
+        if (clonedData) {
+          clonedData.contentItems = updatedItems;
+        }
+      }
+
       const formData = new FormData();
       const reqData: any = {
         title: data.title,
@@ -95,6 +119,9 @@ export const addEditFeaturedStoriesList = createAsyncThunk<
         metaKeyword: data.metaKeyword,
         active: data.active,
         thumbnailImage: data.thumbnailImage,
+        contentItems: clonedData.contentItems
+          ? JSON.stringify(clonedData?.contentItems)
+          : undefined,
         web: data.web ? JSON.stringify(data.web) : undefined,
         app: data.app ? JSON.stringify(data.app) : undefined
       };

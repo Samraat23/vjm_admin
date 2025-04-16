@@ -187,16 +187,18 @@ export default function ListForm() {
   const form = useForm({});
 
   useEffect(() => {
-    const title = (bData as IBook)?.title;
-    if (title) {
-      const generatedSlug = slugify(title, {
-        lower: true,
-        strict: true,
-        trim: true
-      });
-      dispatch(updateBookListData({ ['slug']: generatedSlug }));
+    if (!entityId) {
+      const title = (bData as IBook)?.title;
+      if (title) {
+        const generatedSlug = slugify(title, {
+          lower: true,
+          strict: true,
+          trim: true
+        });
+        dispatch(updateBookListData({ ['slug']: generatedSlug }));
+      }
     }
-  }, [(bData as IBook)?.title]);
+  }, [(bData as IBook)?.title, entityId]);
 
   useEffect(() => {
     if (entityId) {

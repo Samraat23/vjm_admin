@@ -81,6 +81,9 @@ import Faq1 from './others/Faq/FaqDesign1';
 import Faq2 from './others/Faq/Faq2';
 
 import { useRouter, useSearchParams } from 'next/navigation';
+import Donation1 from './others/Donation/donation1';
+import Donation from './others/Donation/donation1';
+import Design10 from './others/Design10';
 
 type DesignOption = {
   id: string;
@@ -565,6 +568,12 @@ const ListForm = () => {
                       handleInputChange={handleInputChange}
                     />
                   )}
+                  {designState?.design10 && (
+                    <Design10
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
                   {designState?.design11 && (
                     <Design11
                       cData={cData}
@@ -666,6 +675,12 @@ const ListForm = () => {
                   )}
                   {designState?.faq2 && (
                     <Faq2 cData={cData} handleInputChange={handleInputChange} />
+                  )}
+                  {designState?.donation && (
+                    <Donation
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
                   )}
                 </>
               </Form>

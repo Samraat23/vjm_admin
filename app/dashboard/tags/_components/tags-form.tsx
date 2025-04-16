@@ -77,16 +77,18 @@ export default function TagForm() {
   };
 
   React.useEffect(() => {
-    const name = (bData as ITag)?.name;
-    if (name) {
-      const generatedSlug = slugify(name, {
-        lower: true,
-        strict: true,
-        trim: true
-      });
-      dispatch(updateTagData({ ['slug']: generatedSlug }));
+    if (!entityId) {
+      const name = (bData as ITag)?.name;
+      if (name) {
+        const generatedSlug = slugify(name, {
+          lower: true,
+          strict: true,
+          trim: true
+        });
+        dispatch(updateTagData({ ['slug']: generatedSlug }));
+      }
     }
-  }, [(bData as ITag)?.name]);
+  }, [(bData as ITag)?.name, entityId]);
 
   function onSubmit() {
     dispatch(addEditTag(entityId || null))
