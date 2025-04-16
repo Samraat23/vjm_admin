@@ -220,7 +220,7 @@ export default function Design7({
             }
             defaultValue={
               (cData as IAnnuallySection)?.design7?.detailSection
-                ?.titleAlignment || ''
+                ?.titleAlignment || 'center'
             }
             data={[
               { _id: 'left', name: 'Left' },
@@ -383,7 +383,7 @@ export default function Design7({
                           required={true}
                           placeholder="Select Button Alignment"
                           value={item.buttonAlignment}
-                          defaultValue={item.buttonAlignment || ''}
+                          defaultValue={item.buttonAlignment || 'center'}
                           data={[
                             { _id: 'left', name: 'Left' },
                             { _id: 'right', name: 'Right' },
