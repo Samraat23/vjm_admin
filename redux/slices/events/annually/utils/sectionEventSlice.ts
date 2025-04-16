@@ -375,9 +375,7 @@ export type IAnnuallySection = BaseModel & {
       scrollCSSId?: string;
     };
     backgroundSection?: {
-      type: 'color';
-      value: File | string;
-      backgrounImage: string;
+      backgroundImage: string;
       sectionType?: 'full' | 'container';
     };
     cardSection?: Array<{
@@ -750,7 +748,12 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design17) {
         clonedData.design17 = await processNestedAWSFields(clonedData.design17);
       }
-
+      if (clonedData.design18) {
+        clonedData.design18 = await processNestedAWSFields(clonedData.design18);
+      }
+      if (clonedData.design19) {
+        clonedData.design19 = await processNestedAWSFields(clonedData.design19);
+      }
       if (clonedData.design21) {
         clonedData.design21 = await processNestedAWSFields(clonedData.design21);
       }
@@ -851,6 +854,12 @@ export const addEditAnnuallySection = createAsyncThunk<
         design17: clonedData.design17
           ? JSON.stringify(clonedData.design17)
           : JSON.stringify({}),
+        design18: clonedData.design18
+          ? JSON.stringify(clonedData.design18)
+          : JSON.stringify({}),
+        design19: clonedData.design19
+          ? JSON.stringify(clonedData.design19)
+          : JSON.stringify({}),
         design21: clonedData.design21
           ? JSON.stringify(clonedData.design21)
           : JSON.stringify({}),
@@ -876,6 +885,8 @@ export const addEditAnnuallySection = createAsyncThunk<
           ? JSON.stringify(clonedData.overview)
           : JSON.stringify({})
       };
+
+      console.log('The designData 18 value is:', clonedData?.design19);
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {

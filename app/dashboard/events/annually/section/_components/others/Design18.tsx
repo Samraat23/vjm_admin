@@ -33,23 +33,24 @@ export default function Design18({
         <CardContent>
           <form className="space-y-8">
             <CustomTextField
-              name="design18.basicDetailSection.name"
+              name="name"
               label="Design Name"
               type="text"
-              value={cData?.design18?.basicDetailSection?.name || ''}
+              value={(cData as IAnnuallySection)?.name || ''}
               onChange={handleInputChange}
             />
+
             <CustomTextField
-              name="design18.basicDetailSection.sequence"
+              name="sequence"
               label="Sequence"
               type="number"
-              value={cData?.design18?.basicDetailSection?.sequence || ''}
+              value={(cData as IAnnuallySection)?.sequence || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
-              name="design18.basicDetailSection.scrollCSSId"
+              name="scrollCSSId"
               label="Scroll CSS ID"
-              value={cData?.design18?.basicDetailSection?.scrollCSSId || ''}
+              value={(cData as IAnnuallySection)?.scrollCSSId || ''}
               type="text"
               onChange={handleInputChange}
             />
