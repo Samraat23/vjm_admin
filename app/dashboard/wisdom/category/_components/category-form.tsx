@@ -493,6 +493,25 @@ export default function CategoryForm() {
                                 }
                               />
                             </div>
+                            <div className="space-y-1">
+                              <CustomTextEditor
+                                name="web.bottomDescription.en"
+                                label="Bottom Description"
+                                value={
+                                  (cData as IWisdomCategory)?.web
+                                    ?.bottomDescription?.en || ''
+                                }
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'web.bottomDescription.en',
+                                      value: value,
+                                      type: 'text'
+                                    }
+                                  })
+                                }
+                              />
+                            </div>
                           </CardContent>
                         </TabsContent>
 
@@ -547,6 +566,25 @@ export default function CategoryForm() {
                                   handleInputChange({
                                     target: {
                                       name: 'web.description.hi',
+                                      value: value,
+                                      type: 'text'
+                                    }
+                                  })
+                                }
+                              />
+                            </div>
+                            <div className="space-y-1">
+                              <CustomTextEditor
+                                name="web.bottomDescription.hi"
+                                label="Bottom Description"
+                                value={
+                                  (cData as IWisdomCategory)?.web
+                                    ?.bottomDescription?.hi || ''
+                                }
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'web.bottomDescription.hi',
                                       value: value,
                                       type: 'text'
                                     }

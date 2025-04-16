@@ -33,6 +33,10 @@ export type IWisdomCategory = BaseModel & {
       en?: string;
       hi?: string;
     };
+    bottomDescription: {
+      en?: string;
+      hi?: string;
+    };
     active: boolean;
   };
   app?: {
