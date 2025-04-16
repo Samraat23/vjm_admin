@@ -64,7 +64,7 @@ export default function Design2({
             {/* Section Type  */}
             <CustomDropdown
               label="Section Type"
-              name="design2.backgroundSection.sectionType.name"
+              name="design2.backgroundSection.sectionType"
               required={true}
               placeholder="Select Section Type"
               value={
@@ -82,7 +82,7 @@ export default function Design2({
               onChange={(value) =>
                 handleInputChange({
                   target: {
-                    name: 'design2.backgroundSection.sectionType.name',
+                    name: 'design2.backgroundSection.sectionType',
                     value: value.value
                   }
                 })
