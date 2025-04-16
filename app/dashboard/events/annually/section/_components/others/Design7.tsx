@@ -224,7 +224,8 @@ export default function Design7({
             }
             data={[
               { _id: 'left', name: 'Left' },
-              { _id: 'right', name: 'Right' }
+              { _id: 'right', name: 'Right' },
+              { _id: 'center', name: 'Center' }
             ]}
             onChange={(value) =>
               handleInputChange({
