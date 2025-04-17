@@ -6,14 +6,11 @@ import {
   IAnnuallySection,
   updateAnnuallySectionData
 } from '@/redux/slices/events/annually/utils/sectionEventSlice';
-import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { useAppDispatch } from '@/redux/hooks';
 
 type Design11PageProps = {

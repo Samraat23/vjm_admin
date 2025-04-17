@@ -6,7 +6,6 @@ import {
   IAnnuallySection,
   updateAnnuallySectionData
 } from '@/redux/slices/events/annually/utils/sectionEventSlice';
-import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
@@ -26,93 +25,122 @@ export default function Design3({
   const dispatch = useDispatch();
   const [design3BackgroundImage, setDesign3BackgroundImage] =
     useState<File | null>(null);
-  const [logoSectionList, setLogoSectionList] = useState([
-    { logoImage: '', logoTitle: { en: '', hi: '' } }
+
+  type ItemType = {
+    logoImage: File | string | null;
+    title: { en: string; hi: string };
+  };
+
+  const [items, setItems] = useState<ItemType[]>([
+    {
+      logoImage: null,
+      title: { en: '', hi: '' }
+    }
   ]);
 
+  const hasInitialized = React.useRef(false);
+
   useEffect(() => {
-    if (cData?.design3?.logoSection) {
-      setLogoSectionList(cData.design3.logoSection);
+    if (!cData?.design3) return;
+    if (hasInitialized.current) return;
+
+    const logoSection = cData.design3.logoSection;
+
+    if (!Array.isArray(logoSection) || logoSection.length === 0) {
+      const defaultItem: ItemType = {
+        logoImage: null,
+        title: { en: '', hi: '' }
+      };
+
+      setItems([defaultItem]);
+      dispatch(
+        updateAnnuallySectionData({
+          'design3.logoSection': [defaultItem]
+        })
+      );
+    } else {
+      const normalizedItems = logoSection.map((item: any) => ({
+        logoImage: item.logoImage ?? null,
+        title: {
+          en: item.title?.en ?? '',
+          hi: item.title?.hi ?? ''
+        }
+      }));
+
+      setItems(normalizedItems);
     }
-  }, [cData?.design3?.logoSection]);
 
-  const handleAddLogoSection = () => {
-    const updatedList = [
-      ...logoSectionList,
-      { logoImage: '', logoTitle: { en: '', hi: '' } }
+    hasInitialized.current = true;
+  }, [cData?.design3]);
+
+  const addItem = () => {
+    const newItems = [
+      ...items,
+      {
+        logoImage: null,
+        title: { en: '', hi: '' }
+      }
     ];
-    setLogoSectionList(updatedList);
-    dispatch(updateAnnuallySectionData({ 'design3.logoSection': updatedList }));
+    setItems(newItems);
+    dispatch(updateAnnuallySectionData({ 'design3.logoSection': newItems }));
   };
 
-  const handleRemoveLogoSectionData = (index: number) => {
-    const updatedList = logoSectionList.filter((_, i) => i !== index);
-    setLogoSectionList(updatedList);
-    dispatch(updateAnnuallySectionData({ 'design3.logoSection': updatedList }));
+  const removeItem = (index: number) => {
+    const updatedItems = [...items];
+    updatedItems.splice(index, 1);
+
+    // Ensure at least one item remains
+    const finalItems =
+      updatedItems.length > 0
+        ? updatedItems
+        : [{ logoImage: null, title: { en: '', hi: '' } }];
+
+    setItems(finalItems);
+    dispatch(updateAnnuallySectionData({ 'design3.logoSection': finalItems }));
   };
 
-  // const handleLogoSectionChange = (
-  //   index: number,
-  //   field: string,
-  //   value: any
-  // ) => {
-  //   const updatedList = logoSectionList.map((item, i) => {
-  //     if (i !== index) return item;
-  //     const updatedItem = {
-  //       ...item,
-  //       logoTitle: { ...item.logoTitle } // clone to avoid mutating original
-  //     };
+  const handleItemChange = (index: number, field: string, value: string) => {
+    const updatedItems = [...items];
 
-  //     if (field === 'logoTitle.en') {
-  //       updatedItem.logoTitle.en = value as string;
-  //     } else if (field === 'logoTitle.hi') {
-  //       updatedItem.logoTitle.hi = value as string;
-  //     } else if (field === 'logoImage') {
-  //       updatedItem.logoImage = value as string;
-  //     }
-
-  //     return updatedItem;
-  //     // Deep clone to avoid modifying frozen state
-  //     // const newItem = JSON.parse(JSON.stringify(item));
-
-  //     // if (field === 'logoImage') {
-  //     //   newItem.logoImage = value;
-  //     // } else if (field === 'logoTitle.en') {
-  //     //   newItem.logoTitle.en = value;
-  //     // } else if (field === 'logoTitle.hi') {
-  //     //   newItem.logoTitle.hi = value;
-  //     // }
-
-  //     // return newItem;
-  //   });
-  //   console.log('upadted list data is...', updatedList);
-  //   setLogoSectionList(updatedList);
-  //   dispatch(updateAnnuallySectionData({ 'design3.logoSection': updatedList }));
-  // };
-
-  const handleLogoSectionChange = (index: number, path: string, value: any) => {
-    const updatedList = [...logoSectionList];
-    const keys = path.split('.');
-
-    // Deeply set nested value (e.g., logoTitle.en)
-    if (keys.length === 2) {
-      updatedList[index] = {
-        ...updatedList[index],
-        [keys[0]]: {
-          ...(updatedList[index] as Record<string, any>)[keys[0]],
-          [keys[1]]: value
+    if (field.includes('.')) {
+      const [mainField, subField] = field.split('.');
+      updatedItems[index] = {
+        ...updatedItems[index],
+        [mainField]: {
+          ...(updatedItems[index][mainField as keyof ItemType] as any),
+          [subField]: value
         }
       };
     } else {
-      updatedList[index] = {
-        ...updatedList[index],
-        [path]: value
+      updatedItems[index] = {
+        ...updatedItems[index],
+        [field]: value
       };
     }
 
-    setLogoSectionList(updatedList);
-    dispatch(updateAnnuallySectionData({ 'design3.logoSection': updatedList }));
+    setItems(updatedItems);
+    dispatch(
+      updateAnnuallySectionData({ 'design3.logoSection': updatedItems })
+    );
   };
+
+  const handleFileChange = (index: number, file: File | null) => {
+    const updatedItems = [...items];
+    updatedItems[index] = {
+      ...updatedItems[index],
+      logoImage: file
+    };
+
+    setItems(updatedItems);
+    dispatch(
+      updateAnnuallySectionData({
+        'design3.logoSection': updatedItems
+      })
+    );
+  };
+
+  console.log('🧩 Items:', items);
+  console.log('📦 cData:', cData);
 
   return (
     <>
@@ -319,104 +347,124 @@ export default function Design3({
         </CardContent>
       </Card>
 
-      {/* LOGO SECTION */}
+      {/* Logo Details List Section */}
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
-          <CardTitle>LOGO SECTION</CardTitle>
+          <CardTitle>CARD SECTION</CardTitle>
         </CardHeader>
         <CardContent>
-          {logoSectionList.map((item, index) => (
-            <div
-              key={index}
-              className="relative mb-6 rounded-md border p-4 shadow-sm"
-            >
-              {logoSectionList.length > 1 && (
-                <Button
-                  type="button"
-                  variant="destructive"
-                  size="icon"
-                  onClick={() => handleRemoveLogoSectionData(index)}
-                  className="absolute right-2 top-2 z-10"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              )}
-
-              <Tabs defaultValue="english" className="mt-6 w-full">
-                <TabsList className="mb-4 flex w-full space-x-2 p-0">
-                  <TabsTrigger value="english" className="flex-1">
-                    English
-                  </TabsTrigger>
-                  <TabsTrigger value="hindi" className="flex-1">
-                    Hindi
-                  </TabsTrigger>
-                </TabsList>
-
-                <TabsContent value="english">
-                  <CustomTextField
-                    name={`items[${index}].logoTitle.en`}
-                    label="Logo Title (English)"
-                    value={item.logoTitle?.en || ''}
-                    onChange={(e) =>
-                      handleLogoSectionChange(
-                        index,
-                        'logoTitle.en',
-                        e.target.value
-                      )
-                    }
-                  />
-                </TabsContent>
-
-                <TabsContent value="hindi">
-                  <CustomTextField
-                    name={`items[${index}].logoTitle.hi`}
-                    label="Logo Title (Hindi)"
-                    value={item.logoTitle?.hi || ''}
-                    onChange={(e) =>
-                      handleLogoSectionChange(
-                        index,
-                        'logoTitle.hi',
-                        e.target.value
-                      )
-                    }
-                  />
-                </TabsContent>
-              </Tabs>
-
-              <FormItem className="mt-4 space-y-3">
-                <FormLabel>Logo Image</FormLabel>
-                {typeof item.logoImage !== 'string' && (
+          <form className="space-y-8">
+            {/* Map through items for each card entry */}
+            {items?.map((item: any, index: number) => (
+              <div
+                key={index}
+                className="relative mb-6 gap-5 rounded-md border p-4 shadow-sm"
+              >
+                {/* Remove Button */}
+                {items.length > 1 && (
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    size="icon"
+                    onClick={() => removeItem(index)}
+                    className="absolute right-2 top-2 z-10"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                )}
+                {/* File Upload for Logo Image */}
+                <FormItem className="space-y-3">
+                  <FormLabel>Logo Image</FormLabel>
                   <FileUploader
-                    value={item.logoImage ? [item.logoImage] : []}
-                    onValueChange={(newFiles) =>
-                      handleLogoSectionChange(
-                        index,
-                        'logoImage',
-                        (newFiles as File[])[0] || null
-                      )
+                    value={
+                      typeof item.logoImage === 'string'
+                        ? []
+                        : item.logoImage
+                        ? [item.logoImage]
+                        : []
                     }
+                    onValueChange={(value) => {
+                      if (Array.isArray(value)) {
+                        handleFileChange(index, value[0] || null);
+                      }
+                      return value;
+                    }}
                     accept={{ 'image/*': [] }}
                     maxSize={1024 * 1024 * 2}
                   />
-                )}
-                {typeof item.logoImage === 'string' && (
-                  <FileViewCard existingImageURL={item.logoImage} />
-                )}
-              </FormItem>
-            </div>
-          ))}
 
-          <div className="flex justify-center">
-            <Button
-              type="button"
-              onClick={handleAddLogoSection}
-              variant="outline"
-              className="flex items-center gap-2"
-            >
-              <Plus className="h-4 w-4" />
-              Add Logo Item
-            </Button>
-          </div>
+                  {/* Optional Preview if needed */}
+                  {typeof item.logoImage === 'string' && (
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard existingImageURL={item.logoImage} />
+                    </div>
+                  )}
+                </FormItem>
+                <div className="mt-8">
+                  <Tabs defaultValue="english" className="w-full">
+                    {/* Tabs Header */}
+                    <TabsList className="mb-4 flex w-full space-x-2 p-0">
+                      <TabsTrigger
+                        value="english"
+                        className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                      >
+                        English
+                      </TabsTrigger>
+                      <TabsTrigger
+                        value="hindi"
+                        className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                      >
+                        Hindi
+                      </TabsTrigger>
+                    </TabsList>
+
+                    {/* English Inputs - FIXED */}
+                    <TabsContent value="english">
+                      <div className="pb-4">
+                        <CustomTextField
+                          name={`item.title.en.${index}`}
+                          label="Logo Title (English)"
+                          placeholder="Enter title in English"
+                          value={item.title?.en || ''}
+                          onChange={(e) =>
+                            handleItemChange(index, 'title.en', e.target.value)
+                          }
+                        />
+                      </div>
+                    </TabsContent>
+
+                    {/* Hindi Inputs - FIXED */}
+                    <TabsContent value="hindi">
+                      <div className="pb-4">
+                        <CustomTextField
+                          name={`title.hi`}
+                          label="Logo Title (Hindi)"
+                          placeholder="Enter title in Hindi"
+                          value={item.title?.hi || ''}
+                          onChange={(e) =>
+                            handleItemChange(index, 'title.hi', e.target.value)
+                          }
+                        />
+                      </div>
+                    </TabsContent>
+                  </Tabs>
+                </div>
+              </div>
+            ))}
+
+            {/* Add Button */}
+            <div className="flex justify-center">
+              <Button
+                type="button"
+                onClick={addItem}
+                variant="outline"
+                className="flex items-center gap-2"
+              >
+                <Plus className="h-4 w-4" />
+                Add Logo Image
+              </Button>
+            </div>
+          </form>
         </CardContent>
       </Card>
     </>
