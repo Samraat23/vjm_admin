@@ -93,12 +93,12 @@ export default function Design6({
               }
             />
             <CustomTextField
-              name="design6.backgroundSection.value"
+              name="design6.backgroundSection.color"
               label="Background Color"
               type="color"
               value={
                 (cData as IAnnuallySection)?.design6?.backgroundSection
-                  ?.value || ''
+                  ?.color || ''
               }
               onChange={handleInputChange}
             />
