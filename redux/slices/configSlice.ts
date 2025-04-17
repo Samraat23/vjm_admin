@@ -786,6 +786,8 @@ export const addEditWisdomPodcastConfigPage = createAsyncThunk<
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
+        customCode: clonedData.customCode,
+        seoImage: clonedData.seoImage,
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };
