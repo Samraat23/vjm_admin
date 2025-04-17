@@ -10,6 +10,8 @@ export type IPublicationConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
+  customCode?: string;
+  seoImage?: string;
   web?: {
     web_images: {
       desk_banner_image?: string;
@@ -118,7 +120,8 @@ export type ISpiritualConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
-
+  customCode?: string;
+  seoImage?: string;
   web?: {
     web_images: {
       desk_banner_image?: string;
@@ -197,7 +200,8 @@ export type IEbookConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
-
+  customCode?: string;
+  seoImage?: string;
   web?: {
     web_images: {
       desk_banner_image?: string;
@@ -276,7 +280,8 @@ export type IJeevanSanchetnaConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
-
+  customCode?: string;
+  seoImage?: string;
   web?: {
     web_images: {
       desk_banner_image?: string;
@@ -359,7 +364,8 @@ export type INewsLatterConfigPage = {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
-
+  customCode?: string;
+  seoImage?: string;
   web?: {
     web_images: {
       desk_banner_image?: string;
@@ -501,6 +507,8 @@ export const addEditPublicationConfigPage = createAsyncThunk<
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
+        customCode: clonedData.customCode,
+        seoImage: clonedData.seoImage,
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };
@@ -606,6 +614,8 @@ export const addEditPublicationConfigSpiritual = createAsyncThunk<
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
+        customCode: clonedData.customCode,
+        seoImage: clonedData.seoImage,
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };
@@ -715,6 +725,8 @@ export const addEditPublicationConfigEbook = createAsyncThunk<
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
+        customCode: clonedData.customCode,
+        seoImage: clonedData.seoImage,
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };
@@ -820,6 +832,8 @@ export const addEditPublicationConfigNewsLatter = createAsyncThunk<
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
+        customCode: clonedData.customCode,
+        seoImage: clonedData.seoImage,
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };
@@ -924,6 +938,8 @@ export const addEditPublicationConfigJeevanSanchetna = createAsyncThunk<
         metaTitle: clonedData.metaTitle,
         metaDescription: clonedData.metaDescription,
         metaKeyword: clonedData.metaKeyword,
+        customCode: clonedData.customCode,
+        seoImage: clonedData.seoImage,
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };

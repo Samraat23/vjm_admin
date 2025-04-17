@@ -12,6 +12,8 @@ export type IForgotPage = {
   metaDescription?: string;
   metaKeyword?: string;
   logoImage?: string;
+  customCode?: string;
+  seoImage?: string;
 
   web?: {
     title: {
@@ -76,6 +78,8 @@ export const addEditForgotPage = createAsyncThunk<
         metaTitle: updatedData.metaTitle,
         metaDescription: updatedData.metaDescription,
         metaKeyword: updatedData.metaKeyword,
+        customCode: updatedData.customCode,
+        seoImage: updatedData.seoImage,
         logoImage: updatedData.logoImage,
         web: updatedData.web ? JSON.stringify(updatedData.web) : undefined,
         app: updatedData.app ? JSON.stringify(updatedData.app) : undefined

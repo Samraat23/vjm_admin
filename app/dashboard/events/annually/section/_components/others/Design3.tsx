@@ -99,7 +99,7 @@ export default function Design3({
       updatedList[index] = {
         ...updatedList[index],
         [keys[0]]: {
-          ...updatedList[index][keys[0]],
+          ...(updatedList[index] as Record<string, any>)[keys[0]],
           [keys[1]]: value
         }
       };
@@ -392,7 +392,7 @@ export default function Design3({
                       handleLogoSectionChange(
                         index,
                         'logoImage',
-                        newFiles[0] || null
+                        (newFiles as File[])[0] || null
                       )
                     }
                     accept={{ 'image/*': [] }}

@@ -11,6 +11,8 @@ export type IPressRelease = BaseModel & {
   metaTitle?: string;
   metaDescription?: string;
   metaKeyword?: string;
+  customCode?: string;
+  seoImage?: string;
   active?: boolean;
   readMore?: boolean;
   thumbnailImage?: File[] | string;
@@ -91,6 +93,8 @@ export const addEditPressReleaseList = createAsyncThunk<
         sequence: data.sequence,
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
+        customCode: data.customCode,
+        seoImage: data.seoImage,
         readMore: data.readMore,
         metaKeyword: data.metaKeyword,
         active: data.active,

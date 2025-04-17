@@ -49,6 +49,8 @@ export default function CategoryForm() {
   const [bannerImage, setBannerImage] = React.useState<File | null>(null);
   const [logoImage, setLogoImage] = React.useState<File | null>(null);
   const [thumbnailImage, setThumbnailImage] = React.useState<File | null>(null);
+  const [seoImage, setSeoImage] = React.useState<File | null>(null);
+  const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [tagQuery, setTagQuery] = React.useState<string>('');
 
   const form = useForm({
@@ -294,6 +296,96 @@ export default function CategoryForm() {
                               }
                               onChange={handleInputChange}
                             />
+
+                            <div className="space-y-1">
+                              <CustomTextEditor
+                                name="customCode"
+                                label="Custom Code (Header)"
+                                value={
+                                  (cData as IPublicationCategory)?.customCode ||
+                                  ''
+                                }
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'customCode',
+                                      value: value,
+                                      type: 'text'
+                                    }
+                                  })
+                                }
+                              />
+                            </div>
+
+                            <FormItem className="space-y-3">
+                              <FormLabel>SEO Image</FormLabel>
+                              <FileUploader
+                                value={seoImage ? [seoImage] : []}
+                                onValueChange={(newFiles: any) => {
+                                  setSeoImage(newFiles[0] || null);
+                                  handleInputChange({
+                                    target: {
+                                      name: 'seoImage',
+                                      type: 'file',
+                                      files: newFiles
+                                    }
+                                  });
+                                }}
+                                accept={{ 'image/*': [] }}
+                                maxSize={1024 * 1024 * 2}
+                              />{' '}
+                              <>
+                                {typeof (cData as IPublicationCategory)
+                                  ?.seoImage === 'string' && (
+                                  <>
+                                    <div className="max-h-48 space-y-4">
+                                      <FileViewCard
+                                        existingImageURL={
+                                          (cData as IPublicationCategory)
+                                            ?.seoImage
+                                        }
+                                      />
+                                    </div>
+                                  </>
+                                )}
+                              </>
+                            </FormItem>
+
+                            <FormItem className="space-y-3">
+                              <FormLabel>
+                                Mobile Banner Image (Website)
+                              </FormLabel>
+                              <FileUploader
+                                value={mobBannerImage ? [mobBannerImage] : []}
+                                onValueChange={(newFiles: any) => {
+                                  setMobBannerImage(newFiles[0] || null);
+                                  handleInputChange({
+                                    target: {
+                                      name: 'mob_banner_image',
+                                      type: 'file',
+                                      files: newFiles
+                                    }
+                                  });
+                                }}
+                                accept={{ 'image/*': [] }}
+                                maxSize={1024 * 1024 * 2}
+                              />{' '}
+                              <>
+                                {typeof (cData as IPublicationCategory)
+                                  ?.mob_banner_image === 'string' && (
+                                  <>
+                                    <div className="max-h-48 space-y-4">
+                                      <FileViewCard
+                                        existingImageURL={
+                                          (cData as IPublicationCategory)
+                                            ?.mob_banner_image
+                                        }
+                                      />
+                                    </div>
+                                  </>
+                                )}
+                              </>
+                            </FormItem>
 
                             <FormItem className="space-y-3">
                               <FormLabel>Banner Image</FormLabel>
