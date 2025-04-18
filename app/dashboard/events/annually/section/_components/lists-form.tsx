@@ -89,6 +89,7 @@ import Design22 from './others/Design22';
 import Heading1 from './others/Heading/Heading1';
 import Heading2 from './others/Heading/Heading2';
 import Heading3 from './others/Heading/Heading3';
+import Heading4 from './others/Heading/Heading4';
 import Faq1 from './others/Faq/FaqDesign1';
 import Faq2 from './others/Faq/Faq2';
 
@@ -172,6 +173,7 @@ const defaultDesignState = {
   heading1: false,
   heading2: false,
   heading3: false,
+  heading4: false,
   faq1: false,
   faq2: false,
   donation: false,
@@ -690,6 +692,12 @@ const ListForm = () => {
                   )}
                   {designState?.heading3 && (
                     <Heading3
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.heading4 && (
+                    <Heading4
                       cData={cData}
                       handleInputChange={handleInputChange}
                     />
