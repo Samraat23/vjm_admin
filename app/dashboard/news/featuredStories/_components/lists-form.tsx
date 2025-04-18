@@ -55,9 +55,9 @@ export default function ListForm() {
 
   const form = useForm({});
 
-  const [contentItems, setContentItems] = React.useState([
-    { type: 'video', value: '' }
-  ]);
+  const [contentItems, setContentItems] = React.useState<
+    { type: string; value: string | File }[]
+  >([{ type: 'video', value: '' }]);
 
   console.log('The content items value is:', contentItems);
 
@@ -158,7 +158,13 @@ export default function ListForm() {
 
   const handleRemoveContent = (index: number) => {
     if (contentItems.length > 1) {
-      setContentItems(contentItems.filter((_, i) => i !== index));
+      const updatedItems = contentItems.filter((_, i) => i !== index);
+      setContentItems(updatedItems);
+      dispatch(
+        updateFeaturedStoriesListData({
+          contentItems: updatedItems
+        })
+      );
     }
   };
 
@@ -268,19 +274,31 @@ export default function ListForm() {
                                   }
                                 />
                               ) : (
-                                <Input
-                                  type="file"
-                                  accept="image/*"
-                                  onChange={(e) =>
-                                    handleContentValueChange(
-                                      index,
-                                      e.target.files?.[0] || ''
-                                    )
-                                  }
-                                />
+                                // input image file section
+                                <div className="flex w-full items-center gap-2">
+                                  <Input
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={(e) =>
+                                      handleContentValueChange(
+                                        index,
+                                        e.target.files?.[0] || ''
+                                      )
+                                    }
+                                  />
+                                  {item.value && (
+                                    <img
+                                      src={
+                                        typeof item.value === 'string'
+                                          ? item.value // Use existing image URL
+                                          : URL.createObjectURL(item.value) // Use new image file
+                                      }
+                                      alt="Uploaded"
+                                      className="h-10 w-16 object-cover"
+                                    />
+                                  )}
+                                </div>
                               )}
-
-                              {/* Add & Remove Buttons */}
                               <Button
                                 type="button"
                                 onClick={handleAddContent}

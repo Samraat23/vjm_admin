@@ -126,6 +126,235 @@ const Page = () => {
               </CardHeader>
             </Card>
 
+            {/* Extra Details Content Section */}
+            <Card className="mx-auto mb-16 w-full">
+              <CardHeader className="flex flex-row items-center justify-center gap-10">
+                <CardTitle>EXTRA DETAILS SECTION</CardTitle>
+                <Switch
+                  className="!m-0"
+                  checked={
+                    (cData as ISpecialConfig)?.specialExtraDetailsSection
+                      ?.active
+                  }
+                  // onCheckedChange={handleToggle}
+                  onCheckedChange={(checked: any) =>
+                    handleInputChange({
+                      target: {
+                        type: 'checkbox',
+                        name: 'specialExtraDetailsSection.active',
+                        checked
+                      }
+                    })
+                  }
+                  aria-label="Toggle Active Status"
+                />
+              </CardHeader>
+              <CardContent>
+                <form className="space-y-8">
+                  {(cData as ISpecialConfig)?.specialExtraDetailsSection
+                    ?.active && (
+                    <Tabs defaultValue="english" className="mt-4 w-full">
+                      <TabsList className="flex w-full space-x-2 p-0">
+                        <TabsTrigger
+                          value="english"
+                          className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                        >
+                          English
+                        </TabsTrigger>
+                        <TabsTrigger
+                          value="hindi"
+                          className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                        >
+                          Hindi
+                        </TabsTrigger>
+                      </TabsList>
+
+                      <TabsContent value="english">
+                        <div className="space-y-3">
+                          <CustomTextField
+                            name="specialExtraDetailsSection.title.en"
+                            // control={form.control}
+                            label="Title"
+                            placeholder="Enter Title"
+                            value={
+                              (cData as ISpecialConfig)
+                                ?.specialExtraDetailsSection?.title?.en
+                            }
+                            onChange={handleInputChange}
+                          />
+                          <CustomTextEditor
+                            name="specialExtraDetailsSection.shortDescription.en"
+                            label="Short Description"
+                            value={
+                              (cData as ISpecialConfig)
+                                ?.specialExtraDetailsSection?.shortDescription
+                                ?.en || ''
+                            }
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'specialExtraDetailsSection.shortDescription.en',
+                                  value: value,
+                                  type: 'text'
+                                }
+                              })
+                            }
+                          />
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="hindi">
+                        <div className="space-y-3">
+                          <CustomTextField
+                            name="specialExtraDetailsSection.title.hi"
+                            // control={form.control}
+                            label="Title"
+                            placeholder="Enter Title"
+                            value={
+                              (cData as ISpecialConfig)
+                                ?.specialExtraDetailsSection?.title?.hi
+                            }
+                            onChange={handleInputChange}
+                          />
+                          <CustomTextEditor
+                            name="specialExtraDetailsSection.shortDescription.hi"
+                            label="Short Description"
+                            value={
+                              (cData as ISpecialConfig)
+                                ?.specialExtraDetailsSection?.shortDescription
+                                ?.hi || ''
+                            }
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'specialExtraDetailsSection.shortDescription.hi',
+                                  value: value,
+                                  type: 'text'
+                                }
+                              })
+                            }
+                          />
+                        </div>
+                      </TabsContent>
+                    </Tabs>
+                  )}
+                </form>
+              </CardContent>
+            </Card>
+
+            {/* Special Cultural Section */}
+            <Card className="mx-auto mb-16 w-full">
+              <CardHeader className="flex flex-row items-center justify-center gap-10">
+                <CardTitle>CULTURAL SECTION</CardTitle>
+                <Switch
+                  className="!m-0"
+                  checked={
+                    (cData as ISpecialConfig)?.specialCulturalSection?.active
+                  }
+                  // onCheckedChange={handleToggle}
+                  onCheckedChange={(checked: any) =>
+                    handleInputChange({
+                      target: {
+                        type: 'checkbox',
+                        name: 'specialCulturalSection.active',
+                        checked
+                      }
+                    })
+                  }
+                  aria-label="Toggle Active Status"
+                />
+              </CardHeader>
+              <CardContent>
+                <form className="space-y-8">
+                  {(cData as ISpecialConfig)?.specialCulturalSection
+                    ?.active && (
+                    <Tabs defaultValue="english" className="mt-4 w-full">
+                      <TabsList className="flex w-full space-x-2 p-0">
+                        <TabsTrigger
+                          value="english"
+                          className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                        >
+                          English
+                        </TabsTrigger>
+                        <TabsTrigger
+                          value="hindi"
+                          className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                        >
+                          Hindi
+                        </TabsTrigger>
+                      </TabsList>
+
+                      <TabsContent value="english">
+                        <div className="space-y-3">
+                          <CustomTextField
+                            name="specialCulturalSection.title.en"
+                            // control={form.control}
+                            label="Title"
+                            placeholder="Enter Title"
+                            value={
+                              (cData as ISpecialConfig)?.specialCulturalSection
+                                ?.title?.en
+                            }
+                            onChange={handleInputChange}
+                          />
+                          <CustomTextEditor
+                            name="specialCulturalSection.shortDescription.en"
+                            label="Short Description"
+                            value={
+                              (cData as ISpecialConfig)?.specialCulturalSection
+                                ?.shortDescription?.en || ''
+                            }
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'specialCulturalSection.shortDescription.en',
+                                  value: value,
+                                  type: 'text'
+                                }
+                              })
+                            }
+                          />
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="hindi">
+                        <div className="space-y-3">
+                          <CustomTextField
+                            name="specialCulturalSection.title.hi"
+                            // control={form.control}
+                            label="Title"
+                            placeholder="Enter Title"
+                            value={
+                              (cData as ISpecialConfig)?.specialCulturalSection
+                                ?.title?.hi
+                            }
+                            onChange={handleInputChange}
+                          />
+                          <CustomTextEditor
+                            name="specialCulturalSection.shortDescription.hi"
+                            label="Short Description"
+                            value={
+                              (cData as ISpecialConfig)?.specialCulturalSection
+                                ?.shortDescription?.hi || ''
+                            }
+                            onChange={(value) =>
+                              handleInputChange({
+                                target: {
+                                  name: 'specialCulturalSection.shortDescription.hi',
+                                  value: value,
+                                  type: 'text'
+                                }
+                              })
+                            }
+                          />
+                        </div>
+                      </TabsContent>
+                    </Tabs>
+                  )}
+                </form>
+              </CardContent>
+            </Card>
+
             {/* Mid Content Section */}
             <Card className="mx-auto mb-16 w-full">
               <CardHeader className="flex flex-row items-center justify-center gap-10">
