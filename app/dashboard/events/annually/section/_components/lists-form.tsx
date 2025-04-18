@@ -14,7 +14,7 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Form } from '@/components/ui/form';
 import { Loader2 } from 'lucide-react';
 import PageContainer from '@/components/layout/page-container';
-import design1 from '../utils/design 1.png';
+import design1 from '../utils/design1.jpg';
 import design2 from '../utils/design 2.png';
 import design3 from '../utils/design 3.png';
 import design4 from '../utils/design4.png';
@@ -36,9 +36,21 @@ import design19 from '../utils/design19.jpg';
 import design20 from '../utils/design20.jpg';
 import design21 from '../utils/design21.jpg';
 import design22 from '../utils/design22.jpg';
+import design23 from '../utils/design23.jpg';
+import design24 from '../utils/design24.jpg';
+import design25 from '../utils/design25.jpg';
+import design26 from '../utils/design26.jpg';
+import design27 from '../utils/design27.jpg';
+import design28 from '../utils/design28.jpg';
+import design29 from '../utils/design29.jpg';
+import design30 from '../utils/design30.jpg';
+import design31 from '../utils/design31.jpg';
+import design32 from '../utils/design32.jpg';
+import design33 from '../utils/design33.jpg';
 import heading1 from '../utils/heading1.jpg';
 import heading2 from '../utils/heading2.jpg';
 import heading3 from '../utils/heading3.jpg';
+import heading4 from '../utils/heading4.png';
 import faq1 from '../utils/faq1.jpg';
 import faq2 from '../utils/faq2.jpg';
 import donation from '../utils/donation.jpg';
@@ -77,6 +89,7 @@ import Design22 from './others/Design22';
 import Heading1 from './others/Heading/Heading1';
 import Heading2 from './others/Heading/Heading2';
 import Heading3 from './others/Heading/Heading3';
+import Heading4 from './others/Heading/Heading4';
 import Faq1 from './others/Faq/FaqDesign1';
 import Faq2 from './others/Faq/Faq2';
 
@@ -113,9 +126,21 @@ const designOptions: DesignOption[] = [
   { id: 'design20', src: design20 },
   { id: 'design21', src: design21 },
   { id: 'design22', src: design22 },
+  { id: 'design23', src: design23 },
+  { id: 'design24', src: design24 },
+  { id: 'design25', src: design25 },
+  { id: 'design26', src: design26 },
+  { id: 'design27', src: design27 },
+  { id: 'design28', src: design28 },
+  { id: 'design29', src: design29 },
+  { id: 'design30', src: design30 },
+  { id: 'design31', src: design31 },
+  { id: 'design32', src: design32 },
+  { id: 'design33', src: design33 },
   { id: 'heading1', src: heading1 },
   { id: 'heading2', src: heading2 },
   { id: 'heading3', src: heading3 },
+  { id: 'heading4', src: heading4 },
   { id: 'faq1', src: faq1 },
   { id: 'faq2', src: faq2 },
   { id: 'donation', src: donation },
@@ -148,6 +173,7 @@ const defaultDesignState = {
   heading1: false,
   heading2: false,
   heading3: false,
+  heading4: false,
   faq1: false,
   faq2: false,
   donation: false,
@@ -666,6 +692,12 @@ const ListForm = () => {
                   )}
                   {designState?.heading3 && (
                     <Heading3
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.heading4 && (
+                    <Heading4
                       cData={cData}
                       handleInputChange={handleInputChange}
                     />

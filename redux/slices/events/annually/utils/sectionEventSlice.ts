@@ -601,6 +601,19 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+  heading4?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      color: string;
+    };
+    headerSection: {
+      bottomImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
   faq1?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
@@ -758,6 +771,11 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.heading3) {
         clonedData.heading3 = await processNestedAWSFields(clonedData.heading3);
       }
+
+      if (clonedData.heading4) {
+        clonedData.heading4 = await processNestedAWSFields(clonedData.heading4);
+      }
+
       if (clonedData.faq1) {
         clonedData.faq1 = await processNestedAWSFields(clonedData.faq1);
       }
@@ -862,6 +880,9 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         heading3: clonedData.heading3
           ? JSON.stringify(clonedData.heading3)
+          : JSON.stringify({}),
+        heading4: clonedData.heading4
+          ? JSON.stringify(clonedData.heading4)
           : JSON.stringify({}),
         faq1: clonedData.faq1
           ? JSON.stringify(clonedData.faq1)

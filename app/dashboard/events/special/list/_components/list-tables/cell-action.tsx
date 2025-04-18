@@ -89,6 +89,15 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           >
             <CalendarDays className="mr-2 h-4 w-4" /> Competition
           </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/special/cultural?eventId=${data._id}`
+              )
+            }
+          >
+            <View className="mr-2 h-4 w-4" /> Cultural
+          </DropdownMenuItem>
 
           <DropdownMenuItem
             onClick={() =>
