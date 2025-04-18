@@ -137,6 +137,7 @@ export default function ListForm() {
       dispatch(addEditFeaturedStoriesList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
+            setSeoImage(null);
             router.push('/dashboard/news/featuredStories');
             toast.success(response?.payload?.message);
           } else {

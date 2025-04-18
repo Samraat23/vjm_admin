@@ -171,6 +171,8 @@ export default function PodcastAlbumForm() {
       dispatch(addEditWisdomPodcastAlbumList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
+            setSeoImage(null);
+            setMobBannerImage(null);
             router.push('/dashboard/wisdom/podcast/album');
             toast.success(response?.payload?.message);
           } else {

@@ -115,6 +115,7 @@ const Page = () => {
             setAppBannerImage(null);
             setMobBannerImage(null);
             setDeskBannerImage(null);
+            setSeoImage(null);
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);

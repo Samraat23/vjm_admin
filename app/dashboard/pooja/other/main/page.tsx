@@ -106,6 +106,7 @@ const Page = () => {
           setVideoBannerImage(null);
           setOnlinePoojaImage(null);
           setOfflinePoojaImage(null);
+          setSeoImage(null);
           toast.success(response?.payload?.message);
         } else {
           toast.error(response.payload);

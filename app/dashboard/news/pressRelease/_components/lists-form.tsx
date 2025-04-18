@@ -115,6 +115,7 @@ export default function ListForm() {
       dispatch(addEditPressReleaseList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
+            setSeoImage(null);
             router.push('/dashboard/news/pressRelease');
             toast.success(response?.payload?.message);
           } else {
