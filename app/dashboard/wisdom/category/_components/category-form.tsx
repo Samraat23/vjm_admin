@@ -159,6 +159,8 @@ export default function CategoryForm() {
       dispatch(addEditWisdomCategory(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
+            setSeoImage(null);
+            setMobBannerImage(null);
             router.push('/dashboard/wisdom/category');
             toast.success(response?.payload?.message);
           } else {

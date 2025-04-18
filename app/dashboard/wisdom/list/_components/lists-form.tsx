@@ -212,6 +212,8 @@ export default function ListForm() {
     try {
       dispatch(addEditWisdomList(entityId || null)).then((response: any) => {
         if (!response?.error) {
+          setSeoImage(null);
+          setMobBannerImage(null);
           router.push('/dashboard/wisdom/list');
           toast.success(response?.payload?.message);
         } else {

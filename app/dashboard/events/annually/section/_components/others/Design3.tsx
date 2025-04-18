@@ -274,10 +274,16 @@ export default function Design3({
           />
           <Tabs defaultValue="english" className="mt-4 w-full">
             <TabsList className="flex w-full space-x-2 p-0">
-              <TabsTrigger value="english" className="flex-1">
+              <TabsTrigger
+                value="english"
+                className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+              >
                 English
               </TabsTrigger>
-              <TabsTrigger value="hindi" className="flex-1">
+              <TabsTrigger
+                value="hindi"
+                className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+              >
                 Hindi
               </TabsTrigger>
             </TabsList>

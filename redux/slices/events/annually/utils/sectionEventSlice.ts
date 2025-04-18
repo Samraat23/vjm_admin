@@ -395,27 +395,25 @@ export type IAnnuallySection = BaseModel & {
       belowImage?: string;
     };
     detailSection?: {
-      cardSectionList?: Array<{
-        cardImage: string;
-        buttonActive: boolean;
-        buttonLink: string;
-        buttonAlignment?: 'left' | 'right' | 'center';
-        buttonLabelColor?: string;
-        buttonBgColor?: string;
-        buttonLabel?: {
-          en?: string;
-          hi?: string;
-        };
-        title: {
-          en: string;
-          hi: string;
-        };
-        description: {
-          en: string;
-          hi: string;
-        };
-      }>;
-    };
+      cardImage: string;
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+    }[];
   };
   design21: {
     backgroundSection?: {
@@ -623,6 +621,11 @@ export type IAnnuallySection = BaseModel & {
         en: string;
         hi: string;
       };
+    };
+  };
+  donation?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
     };
   };
   overview?: {
