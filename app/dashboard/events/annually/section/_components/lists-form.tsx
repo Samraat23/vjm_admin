@@ -82,8 +82,8 @@ import Faq2 from './others/Faq/Faq2';
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import Overview from './others/Overview/Overview';
-import Donation1 from './others/Donation/donation1';
-import Donation from './others/Donation/donation1';
+import Donation1 from './others/Donation/Donation';
+import Donation from './others/Donation/Donation';
 import Design10 from './others/Design10';
 
 type DesignOption = {

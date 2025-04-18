@@ -26,43 +26,66 @@ export default function Design20({
   const dispatch = useDispatch();
   const [design20HeadingBelowImage, setDesign20HeadingBelowImage] =
     useState<File | null>(null);
-  const [cardSectionList, setCardSectionList] = useState<any[]>([]);
+  const [detailSection, setDetailSection] = useState<any[]>([]);
 
-  // Sync cardSectionList with cData
   useEffect(() => {
-    if (cData?.design20?.detailSection?.cardSectionList) {
-      setCardSectionList(cData.design20.detailSection.cardSectionList);
+    if (cData?.design20?.detailSection) {
+      setDetailSection(cData.design20.detailSection);
+    } else {
+      const defaultCard = {
+        cardImage: null,
+        title: { en: '', hi: '' },
+        description: { en: '', hi: '' },
+        buttonLabel: { en: '', hi: '' },
+        buttonLogoImage: null,
+        buttonBgColor: '',
+        buttonLabelColor: '',
+        buttonAlignment: 'center',
+        buttonLink: '',
+        buttonActive: false
+      };
+      setDetailSection([defaultCard]);
+      dispatch(
+        updateAnnuallySectionData({
+          'design20.detailSection': [defaultCard]
+        })
+      );
     }
-  }, [cData?.design20?.detailSection?.cardSectionList]);
+  }, [cData?.design20?.detailSection, dispatch]);
 
-  const updateCardSectionList = (updatedItems: any[]) => {
-    setCardSectionList(updatedItems);
+  const updatedetailSection = (updatedItems: any[]) => {
+    setDetailSection(updatedItems);
     dispatch(
       updateAnnuallySectionData({
-        'design20.detailSection.cardSectionList': updatedItems
+        'design20.detailSection': updatedItems
       })
     );
   };
 
-  const handleAddCardSection = () => {
+  const handleAddDetailSection = () => {
     const newCard = {
-      cardImage: '',
+      cardImage: null,
       title: { en: '', hi: '' },
       description: { en: '', hi: '' },
       buttonLabel: { en: '', hi: '' },
-      buttonLogoImage: '',
+      buttonLogoImage: null,
       buttonBgColor: '',
       buttonLabelColor: '',
-      buttonAlignment: '',
+      buttonAlignment: 'center',
       buttonLink: '',
       buttonActive: false
     };
-    updateCardSectionList([...cardSectionList, newCard]);
+    updatedetailSection([...detailSection, newCard]);
   };
 
-  const handleRemoveCardSectionData = (index: number) => {
-    const updatedList = cardSectionList.filter((_, i) => i !== index);
-    updateCardSectionList(updatedList);
+  const handleRemoveDetailSectionData = (index: number) => {
+    if (detailSection.length <= 1) {
+      // Ensure at least one card remains
+      return;
+    }
+
+    const updatedList = detailSection.filter((_, i) => i !== index);
+    updatedetailSection(updatedList);
   };
 
   const handleNestedFieldChange = (
@@ -71,7 +94,7 @@ export default function Design20({
     lang: string,
     value: any
   ) => {
-    const updatedItems = [...cardSectionList];
+    const updatedItems = [...detailSection];
     updatedItems[index] = {
       ...updatedItems[index],
       [field]: {
@@ -79,16 +102,16 @@ export default function Design20({
         [lang]: value
       }
     };
-    updateCardSectionList(updatedItems);
+    updatedetailSection(updatedItems);
   };
 
   const handleFieldChange = (index: number, key: string, value: any) => {
-    const updatedItems = [...cardSectionList];
+    const updatedItems = [...detailSection];
     updatedItems[index] = {
       ...updatedItems[index],
       [key]: value
     };
-    updateCardSectionList(updatedItems);
+    updatedetailSection(updatedItems);
   };
 
   return (
@@ -101,23 +124,23 @@ export default function Design20({
         <CardContent>
           <form className="space-y-8">
             <CustomTextField
-              name="design20.basicDetailSection.name"
+              name="name"
               label="Design Name"
               type="text"
-              value={cData?.design20?.basicDetailSection?.name || ''}
+              value={cData?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
-              name="design20.basicDetailSection.sequence"
+              name="sequence"
               label="Sequence"
               type="number"
-              value={cData?.design20?.basicDetailSection?.sequence || ''}
+              value={cData?.sequence || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
-              name="design20.basicDetailSection.scrollCSSId"
+              name="scrollCSSId"
               label="Scroll CSS ID"
-              value={cData?.design20?.basicDetailSection?.scrollCSSId || ''}
+              value={cData?.scrollCSSId || ''}
               type="text"
               onChange={handleInputChange}
             />
@@ -153,7 +176,7 @@ export default function Design20({
               }
               defaultValue={
                 (cData as IAnnuallySection)?.design20?.backgroundSection
-                  ?.sectionType
+                  ?.sectionType || 'container'
               }
               data={[
                 { _id: 'full', name: 'Full' },
@@ -285,17 +308,17 @@ export default function Design20({
         <CardContent>
           <div className="mt-8">
             <form className="space-y-8">
-              {cardSectionList.map((item, index) => (
+              {detailSection.map((item, index) => (
                 <div
                   key={index}
                   className="relative mb-6 gap-5 rounded-md border p-4 shadow-sm"
                 >
-                  {cardSectionList.length > 1 && (
+                  {detailSection.length > 1 && (
                     <Button
                       type="button"
                       variant="destructive"
                       size="icon"
-                      onClick={() => handleRemoveCardSectionData(index)}
+                      onClick={() => handleRemoveDetailSectionData(index)}
                       className="absolute right-2 top-2 z-10"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -303,20 +326,20 @@ export default function Design20({
                   )}
 
                   <FormItem className="mt-4 space-y-3">
-                    <FormLabel>Logo Image</FormLabel>
+                    <FormLabel>Card Image</FormLabel>
                     <FileUploader
                       value={item.cardImage ? [item.cardImage] : []}
                       onValueChange={(newFiles) =>
                         handleFieldChange(
                           index,
                           'cardImage',
-                          (newFiles as File[])[0] || ''
+                          (newFiles as File[])[0] || null
                         )
                       }
                       accept={{ 'image/*': [] }}
                       maxSize={1024 * 1024 * 2}
                     />
-                    {typeof item.cardImage === 'string' && (
+                    {typeof item.cardImage === 'string' && item.cardImage && (
                       <div className="max-h-48 space-y-4">
                         <FileViewCard existingImageURL={item.cardImage} />
                       </div>
@@ -328,7 +351,7 @@ export default function Design20({
                       </FormLabel>
                       <Switch
                         className="!m-0"
-                        checked={item.buttonActive}
+                        checked={item.buttonActive || false}
                         onCheckedChange={(checked) =>
                           handleFieldChange(index, 'buttonActive', checked)
                         }
@@ -357,7 +380,7 @@ export default function Design20({
                             name={`buttonAlignment_${index}`}
                             required={true}
                             placeholder="Select Button Alignment"
-                            value={item.buttonAlignment}
+                            value={item.buttonAlignment || 'center'}
                             defaultValue={item.buttonAlignment || 'center'}
                             data={[
                               { _id: 'left', name: 'Left' },
@@ -521,7 +544,7 @@ export default function Design20({
               <div className="flex justify-center">
                 <Button
                   type="button"
-                  onClick={handleAddCardSection}
+                  onClick={handleAddDetailSection}
                   variant="outline"
                   className="flex items-center gap-2"
                 >
