@@ -147,9 +147,7 @@ export default function Design2({
             }
             data={[
               { _id: 'left', name: 'Left' },
-              { _id: 'right', name: 'Right' },
-              { _id: 'bottom', name: 'Bottom' },
-              { _id: 'top', name: 'Top' }
+              { _id: 'right', name: 'Right' }
             ]}
             onChange={(value) =>
               handleInputChange({

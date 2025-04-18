@@ -26,70 +26,183 @@ export default function Design7({
   const dispatch = useDispatch();
   const [design7BackgroundImage, setDesign7BackgroundImage] =
     useState<File | null>(null);
-  const [design7DetailSectionBtImage, setDesign7DetailSectionBtImage] =
-    useState<File | null>(null);
-  const [cardSectionList, setCardSectionList] = useState<any[]>([]);
 
-  useEffect(() => {
-    if (cData?.design7?.cardSection) {
-      setCardSectionList(cData.design7.cardSection);
-    }
-  }, [cData?.design7?.cardSection]);
-
-  const updateCardSectionList = (updatedItems: any[]) => {
-    setCardSectionList(updatedItems);
-    dispatch(
-      updateAnnuallySectionData({ 'design7.cardSection': updatedItems })
-    );
+  type cardType = {
+    cardImage: File | string | null;
+    buttonActive: Boolean;
+    buttonLink: string;
+    buttonAlignment: 'left' | 'right' | 'center';
+    buttonLabelColor: string;
+    buttonBgColor: string;
+    title: { en: string; hi: string };
+    description: { en: string; hi: string };
+    buttonLabel: { en: string; hi: string };
   };
 
-  const handleAddCardSection = () => {
-    const newCard = {
-      cardImage: '',
+  const [items, setItems] = useState<cardType[]>([
+    {
+      cardImage: null,
       title: { en: '', hi: '' },
       description: { en: '', hi: '' },
       buttonLabel: { en: '', hi: '' },
-      buttonLogoImage: '',
+      buttonAlignment: 'left',
       buttonBgColor: '',
       buttonLabelColor: '',
-      buttonAlignment: '',
-      buttonLink: '',
-      buttonActive: false
-    };
-    updateCardSectionList([...cardSectionList, newCard]);
+      buttonActive: false,
+      buttonLink: ''
+    }
+  ]);
+
+  const hasInitialized = React.useRef(false);
+
+  useEffect(() => {
+    if (!cData?.design7) return;
+    if (hasInitialized.current) return;
+
+    const cardSection = cData.design7.cardSection;
+
+    if (!Array.isArray(cardSection) || cardSection.length === 0) {
+      const defaultItem: cardType = {
+        cardImage: null,
+        title: { en: '', hi: '' },
+        description: { en: '', hi: '' },
+        buttonLabel: { en: '', hi: '' },
+        buttonAlignment: 'left',
+        buttonBgColor: '',
+        buttonLabelColor: '',
+        buttonActive: false,
+        buttonLink: ''
+      };
+
+      setItems([defaultItem]);
+      dispatch(
+        updateAnnuallySectionData({
+          'design7.cardSection': [defaultItem]
+        })
+      );
+    } else {
+      const normalizedItems = cardSection.map((item: any) => ({
+        cardImage: item.cardImage ?? null,
+        title: {
+          en: item.title?.en ?? '',
+          hi: item.title?.hi ?? ''
+        },
+        description: {
+          en: item.description?.en ?? '',
+          hi: item.description?.hi ?? ''
+        },
+        buttonLabel: {
+          en: item?.buttonLabel?.en ?? '',
+          hi: item.buttonLabel?.hi ?? ''
+        },
+        buttonActive: item?.buttonActive ?? false,
+        buttonLink: item?.buttonLink ?? '',
+        buttonLabelColor: item?.buttonLabelColor ?? '',
+        buttonBgColor: item?.buttonBgColor ?? '',
+        buttonAlignment: item?.buttonAlignment ?? 'left'
+      }));
+
+      setItems(normalizedItems);
+    }
+
+    hasInitialized.current = true;
+  }, [cData?.design7]);
+
+  const addItem = () => {
+    const newItems = [
+      ...items,
+      {
+        cardImage: null,
+        title: { en: '', hi: '' },
+        description: { en: '', hi: '' },
+        buttonLabel: { en: '', hi: '' },
+        buttonAlignment: 'left' as 'left' | 'right' | 'center',
+        buttonBgColor: '',
+        buttonLabelColor: '',
+        buttonActive: false,
+        buttonLink: ''
+      }
+    ];
+    setItems(newItems);
+    dispatch(updateAnnuallySectionData({ 'design7.cardSection': newItems }));
   };
 
-  const handleRemoveCardSectionData = (index: number) => {
-    const updatedList = cardSectionList.filter((_, i) => i !== index);
-    updateCardSectionList(updatedList);
+  const removeItem = (index: number) => {
+    const updatedItems = [...items];
+    updatedItems.splice(index, 1);
+
+    // Ensure at least one item remains
+    const finalItems =
+      updatedItems.length > 0
+        ? updatedItems
+        : [
+            {
+              cardImage: null,
+              title: { en: '', hi: '' },
+              description: { en: '', hi: '' },
+              buttonLabel: { en: '', hi: '' },
+              buttonAlignment: 'left' as 'left' | 'right' | 'center',
+              buttonBgColor: '',
+              buttonLabelColor: '',
+              buttonActive: false,
+              buttonLink: ''
+            }
+          ];
+
+    setItems(finalItems);
+    dispatch(updateAnnuallySectionData({ 'design3.cardSection': finalItems }));
   };
 
-  const handleNestedFieldChange = (
+  const handleItemChange = (
     index: number,
     field: string,
-    lang: string,
-    value: any
+    value: string | boolean
   ) => {
-    const updatedItems = [...cardSectionList];
-    updatedItems[index] = {
-      ...updatedItems[index],
-      [field]: {
-        ...updatedItems[index][field],
-        [lang]: value
-      }
-    };
-    updateCardSectionList(updatedItems);
+    const updatedItems = [...items];
+
+    if (field.includes('.')) {
+      const [mainField, subField] = field.split('.');
+      updatedItems[index] = {
+        ...updatedItems[index],
+        [mainField]: {
+          ...(updatedItems[index][mainField as keyof cardType] as any),
+          [subField]: value
+        }
+      };
+    } else {
+      updatedItems[index] = {
+        ...updatedItems[index],
+        [field]: value
+      };
+    }
+
+    setItems(updatedItems);
+    dispatch(
+      updateAnnuallySectionData({ 'design3.cardSection': updatedItems })
+    );
   };
 
-  const handleFieldChange = (index: number, key: string, value: any) => {
-    const updatedItems = [...cardSectionList];
-    updatedItems[index] = {
-      ...updatedItems[index],
-      [key]: value
-    };
-    updateCardSectionList(updatedItems);
+  const handleFileChange = (index: number, file: File | null) => {
+    console.log('The HandleFileChange Value is:', index, file);
+    setItems((prevItems) => {
+      const updatedItems = [...prevItems];
+      updatedItems[index] = {
+        ...updatedItems[index],
+        cardImage: file
+      };
+
+      dispatch(
+        updateAnnuallySectionData({
+          'design3.cardSection': updatedItems
+        })
+      );
+
+      return updatedItems;
+    });
   };
 
+  console.log('🧩 Items Design 7:', items);
+  console.log('📦 cData Design 7:', cData);
   return (
     <>
       {/* Basic Details  */}
@@ -303,159 +416,141 @@ export default function Design7({
       </Card>
 
       {/* Card Section */}
-
       <Card className="mx-auto mb-16 w-full">
         <CardHeader className="flex flex-row items-center justify-center gap-10">
-          <CardTitle>CARDS</CardTitle>
+          <CardTitle>CARD SECTION</CardTitle>
         </CardHeader>
         <CardContent>
           <form className="space-y-8">
-            {cardSectionList.map((item, index) => (
+            {/* Map through items for each card entry */}
+            {items?.map((item: any, index: number) => (
               <div
                 key={index}
                 className="relative mb-6 gap-5 rounded-md border p-4 shadow-sm"
               >
-                {cardSectionList.length > 1 && (
+                {/* Remove Button */}
+                {items.length > 1 && (
                   <Button
                     type="button"
                     variant="destructive"
                     size="icon"
-                    onClick={() => handleRemoveCardSectionData(index)}
+                    onClick={() => removeItem(index)}
                     className="absolute right-2 top-2 z-10"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
                 )}
-
-                <FormItem className="mt-4 space-y-3">
+                {/* File Upload for Card Image */}
+                <FormItem className="space-y-3">
                   <FormLabel>Card Image</FormLabel>
                   <FileUploader
-                    value={item.cardImage ? [item.cardImage] : []}
-                    onValueChange={(newFiles) =>
-                      handleFieldChange(
-                        index,
-                        'cardImage',
-                        (newFiles as File[])[0] || ''
-                      )
+                    value={
+                      typeof item.cardImage === 'string'
+                        ? []
+                        : item.cardImage
+                        ? [item.cardImage]
+                        : []
                     }
+                    onValueChange={(value) => {
+                      if (Array.isArray(value)) {
+                        handleFileChange(index, value[0] || null);
+                      }
+                      return value;
+                    }}
                     accept={{ 'image/*': [] }}
                     maxSize={1024 * 1024 * 2}
                   />
+
+                  {/* Optional Preview if needed */}
                   {typeof item.cardImage === 'string' && (
                     <div className="max-h-48 space-y-4">
                       <FileViewCard existingImageURL={item.cardImage} />
                     </div>
                   )}
+                </FormItem>
 
-                  <div className="mt-5 flex items-center gap-10">
-                    <FormLabel className="mb-5 text-sm font-normal">
-                      Display Button
-                    </FormLabel>
-                    <Switch
-                      className="!m-0"
-                      checked={item.buttonActive}
-                      onCheckedChange={(checked) =>
-                        handleFieldChange(index, 'buttonActive', checked)
-                      }
-                      aria-label="Toggle Active Status"
-                    />
-                  </div>
+                <div className="mt-5 flex items-center gap-10">
+                  <FormLabel className="text-sm font-normal">
+                    Display Button
+                  </FormLabel>
+                  <Switch
+                    className="!m-0"
+                    checked={item.buttonActive}
+                    onCheckedChange={(checked) =>
+                      handleItemChange(index, 'buttonActive', checked)
+                    }
+                    aria-label="Toggle Active Status"
+                  />
+                </div>
 
-                  {item.buttonActive && (
-                    <>
-                      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                        <CustomTextField
-                          name={`design7.cardSection[${index}].buttonLink`}
-                          label="Button Link"
-                          value={item.buttonLink || ''}
-                          onChange={(e) =>
-                            handleFieldChange(
-                              index,
-                              'buttonLink',
-                              e.target.value
-                            )
-                          }
-                        />
+                {item.buttonActive && (
+                  <>
+                    <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                      <CustomTextField
+                        name={`buttonLink`}
+                        label="Button Link"
+                        value={item.buttonLink || ''}
+                        onChange={(e) =>
+                          handleItemChange(index, 'buttonLink', e.target.value)
+                        }
+                      />
 
-                        <CustomDropdown
-                          label="Button Alignment"
-                          name={`design7.cardSection[${index}].buttonAlignment`}
-                          required={true}
-                          placeholder="Select Button Alignment"
-                          value={item.buttonAlignment}
-                          defaultValue={item.buttonAlignment || 'center'}
-                          data={[
-                            { _id: 'left', name: 'Left' },
-                            { _id: 'right', name: 'Right' },
-                            { _id: 'center', name: 'Center' }
-                          ]}
-                          onChange={(value) =>
-                            handleFieldChange(
-                              index,
-                              'buttonAlignment',
-                              value.value
-                            )
-                          }
-                        />
+                      <CustomDropdown
+                        label="Button Alignment"
+                        name={`buttonAlignment`}
+                        required={true}
+                        placeholder="Select Button Alignment"
+                        value={item.buttonAlignment}
+                        defaultValue={item.buttonAlignment || 'center'}
+                        data={[
+                          { _id: 'left', name: 'Left' },
+                          { _id: 'right', name: 'Right' },
+                          { _id: 'center', name: 'Center' }
+                        ]}
+                        onChange={(value) =>
+                          handleItemChange(
+                            index,
+                            'buttonAlignment',
+                            value.value
+                          )
+                        }
+                      />
 
-                        <CustomTextField
-                          name={`design7.cardSection[${index}].buttonLabelColor`}
-                          label="Button Label Color"
-                          type="color"
-                          value={item.buttonLabelColor || ''}
-                          onChange={(e) =>
-                            handleFieldChange(
-                              index,
-                              'buttonLabelColor',
-                              e.target.value
-                            )
-                          }
-                        />
+                      <CustomTextField
+                        name={`design7.cardSection[${index}].buttonLabelColor`}
+                        label="Button Label Color"
+                        type="color"
+                        value={item.buttonLabelColor || ''}
+                        onChange={(e) =>
+                          handleItemChange(
+                            index,
+                            'buttonLabelColor',
+                            e.target.value
+                          )
+                        }
+                      />
 
-                        <CustomTextField
-                          name={`design7.cardSection[${index}].buttonBgColor`}
-                          label="Button Background Color"
-                          type="color"
-                          value={item.buttonBgColor || ''}
-                          onChange={(e) =>
-                            handleFieldChange(
-                              index,
-                              'buttonBgColor',
-                              e.target.value
-                            )
-                          }
-                        />
-                      </div>
+                      <CustomTextField
+                        name={`design7.cardSection[${index}].buttonBgColor`}
+                        label="Button Background Color"
+                        type="color"
+                        value={item.buttonBgColor || ''}
+                        onChange={(e) =>
+                          handleItemChange(
+                            index,
+                            'buttonBgColor',
+                            e.target.value
+                          )
+                        }
+                      />
+                    </div>
+                  </>
+                )}
 
-                      <FormItem className="space-y-3">
-                        <FormLabel>Button Logo Image</FormLabel>
-                        <FileUploader
-                          value={
-                            item.buttonLogoImage ? [item.buttonLogoImage] : []
-                          }
-                          onValueChange={(newFiles) =>
-                            handleFieldChange(
-                              index,
-                              'buttonLogoImage',
-                              newFiles[0] || ''
-                            )
-                          }
-                          accept={{ 'image/*': [] }}
-                          maxSize={1024 * 1024 * 2}
-                        />
-                        {typeof item.buttonLogoImage === 'string' && (
-                          <div className="max-h-48 space-y-4">
-                            <FileViewCard
-                              existingImageURL={item.buttonLogoImage}
-                            />
-                          </div>
-                        )}
-                      </FormItem>
-                    </>
-                  )}
-
-                  <Tabs defaultValue="english" className="mt-4 w-full">
-                    <TabsList className="flex w-full space-x-2 p-0">
+                <div className="mt-8">
+                  <Tabs defaultValue="english" className="w-full">
+                    {/* Tabs Header */}
+                    <TabsList className="mb-4 flex w-full space-x-2 p-0">
                       <TabsTrigger
                         value="english"
                         className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
@@ -470,82 +565,82 @@ export default function Design7({
                       </TabsTrigger>
                     </TabsList>
 
+                    {/* English Inputs - FIXED */}
                     <TabsContent value="english">
-                      <div className="space-y-3">
-                        <CustomTextEditor
-                          name={`design7.cardSection[${index}].title.en`}
-                          label="Title English"
+                      <div className="pb-4">
+                        <CustomTextField
+                          name={`item.title.en.${index}`}
+                          label="Card Title (English)"
+                          placeholder="Enter title in English"
                           value={item.title?.en || ''}
-                          onChange={(value) =>
-                            handleNestedFieldChange(index, 'title', 'en', value)
+                          onChange={(e) =>
+                            handleItemChange(index, 'title.en', e.target.value)
                           }
                         />
-                        <CustomTextEditor
-                          name={`design7.cardSection[${index}].description.en`}
-                          label="Short Description English"
-                          placeholder="Enter Short Description English"
-                          value={item.description?.en || ''}
-                          onChange={(value) =>
-                            handleNestedFieldChange(
+                      </div>
+                      <CustomTextField
+                        name={`item.description.en.${index}`}
+                        label="Card Description (English)"
+                        placeholder="Enter Description in English"
+                        value={item.description?.en || ''}
+                        onChange={(e) =>
+                          handleItemChange(
+                            index,
+                            'description.en',
+                            e.target.value
+                          )
+                        }
+                      />
+                      {item.buttonActive && (
+                        <CustomTextField
+                          name={`item.buttonLabel.en.${index}`}
+                          label="Button Label English"
+                          value={item.buttonLabel?.en || ''}
+                          onChange={(e) =>
+                            handleItemChange(
                               index,
-                              'description',
-                              'en',
-                              value
+                              'buttonLabel.en',
+                              e.target.value
                             )
                           }
                         />
-                        {item.buttonActive && (
-                          <CustomTextField
-                            name={`design7.cardSection[${index}].buttonLabel.en`}
-                            label="Button Label English"
-                            value={item.buttonLabel?.en || ''}
-                            onChange={(e) =>
-                              handleNestedFieldChange(
-                                index,
-                                'buttonLabel',
-                                'en',
-                                e.target.value
-                              )
-                            }
-                          />
-                        )}
-                      </div>
+                      )}
                     </TabsContent>
 
+                    {/* Hindi Inputs - FIXED */}
                     <TabsContent value="hindi">
-                      <div className="space-y-3">
-                        <CustomTextEditor
-                          name={`design7.cardSection[${index}].title.hi`}
-                          label="Title Hindi"
+                      <div className="pb-4">
+                        <CustomTextField
+                          name={`title.hi.${index}`}
+                          label="Card Title (Hindi)"
+                          placeholder="Enter title in Hindi"
                           value={item.title?.hi || ''}
-                          onChange={(value) =>
-                            handleNestedFieldChange(index, 'title', 'hi', value)
+                          onChange={(e) =>
+                            handleItemChange(index, 'title.hi', e.target.value)
                           }
                         />
-                        <CustomTextEditor
-                          name={`design7.cardSection[${index}].description.hi`}
-                          label="Short Description Hindi"
-                          placeholder="Enter Short Description Hindi"
+                        <CustomTextField
+                          name={`item.description.hi.${index}`}
+                          label="Card Description (Hindi)"
+                          placeholder="Enter Description in Hindi"
                           value={item.description?.hi || ''}
-                          onChange={(value) =>
-                            handleNestedFieldChange(
+                          onChange={(e) =>
+                            handleItemChange(
                               index,
-                              'description',
-                              'hi',
-                              value
+                              'description.hi',
+                              e.target.value
                             )
                           }
                         />
                         {item.buttonActive && (
                           <CustomTextField
-                            name={`design7.cardSection[${index}].buttonLabel.hi`}
+                            name={`item.buttonLabel.hi.${index}`}
                             label="Button Label Hindi"
                             value={item.buttonLabel?.hi || ''}
                             onChange={(e) =>
-                              handleNestedFieldChange(
+                              handleItemChange(
                                 index,
-                                'buttonLabel',
-                                'hi',
+                                'buttonLabel.hi',
                                 e.target.value
                               )
                             }
@@ -554,19 +649,20 @@ export default function Design7({
                       </div>
                     </TabsContent>
                   </Tabs>
-                </FormItem>
+                </div>
               </div>
             ))}
 
+            {/* Add Button */}
             <div className="flex justify-center">
               <Button
                 type="button"
-                onClick={handleAddCardSection}
+                onClick={addItem}
                 variant="outline"
                 className="flex items-center gap-2"
               >
                 <Plus className="h-4 w-4" />
-                Add Card
+                Add Card Image
               </Button>
             </div>
           </form>

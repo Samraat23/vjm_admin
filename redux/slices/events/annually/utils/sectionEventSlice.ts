@@ -75,7 +75,7 @@ export type IAnnuallySection = BaseModel & {
       backgroundImage: string;
     };
     detailSection?: {
-      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
+      detailAlignment?: 'left' | 'right';
       title: {
         en: string;
         hi: string;
