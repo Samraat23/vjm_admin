@@ -24,6 +24,28 @@ export type ISpecialConfig = BaseModel & {
       hi?: string;
     };
   };
+  specialCulturalSection?: {
+    active?: boolean;
+    title?: {
+      en?: string;
+      hi?: string;
+    };
+    shortDescription?: {
+      en?: string;
+      hi?: string;
+    };
+  };
+  specialExtraDetailsSection?: {
+    active?: boolean;
+    title?: {
+      en?: string;
+      hi?: string;
+    };
+    shortDescription?: {
+      en?: string;
+      hi?: string;
+    };
+  };
   competitionSpecialEventSection?: {
     active?: boolean;
   };
@@ -95,6 +117,12 @@ export const addEditSpecialEvnetConfig = createAsyncThunk<
           : JSON.stringify({ active: false }),
         specialMidSection: clonedData.specialMidSection
           ? JSON.stringify(clonedData.specialMidSection)
+          : JSON.stringify({ active: false }),
+        specialExtraDetailsSection: clonedData.specialExtraDetailsSection
+          ? JSON.stringify(clonedData.specialExtraDetailsSection)
+          : JSON.stringify({ active: false }),
+        specialCulturalSection: clonedData.specialCulturalSection
+          ? JSON.stringify(clonedData.specialCulturalSection)
           : JSON.stringify({ active: false }),
         competitionSpecialEventSection:
           clonedData.competitionSpecialEventSection
