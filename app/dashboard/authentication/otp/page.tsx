@@ -108,6 +108,7 @@ const Page = () => {
       dispatch(addEditOTPPage(null)).then((response: any) => {
         if (!response?.error) {
           setLogoImage(null);
+          setSeoImage(null);
           toast.success(response?.payload?.message);
         } else {
           toast.error(response.payload);

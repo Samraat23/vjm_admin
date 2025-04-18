@@ -255,6 +255,7 @@ export default function ListForm() {
     try {
       dispatch(addEditBookList(entityId || null)).then((response: any) => {
         if (!response?.error) {
+          setSeoImage(null);
           router.push('/dashboard/publication/books/list');
           toast.success(response?.payload?.message);
         } else {

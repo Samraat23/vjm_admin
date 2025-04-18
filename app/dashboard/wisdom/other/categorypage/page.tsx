@@ -112,6 +112,8 @@ const Page = () => {
     try {
       dispatch(addEditWisdomConfigCategory(null)).then((response: any) => {
         if (!response?.error) {
+          setSeoImage(null);
+          setMobBannerImage(null);
           toast.success(response?.payload?.message);
         } else {
           toast.error(response.payload);

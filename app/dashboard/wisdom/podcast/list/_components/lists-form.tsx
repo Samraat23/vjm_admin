@@ -179,6 +179,8 @@ export default function ListForm() {
       dispatch(addEditWisdomPodcastEpisodeList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
+            setSeoImage(null);
+            setMobBannerImage(null);
             router.push('/dashboard/wisdom/podcast/list');
             toast.success(response?.payload?.message);
           } else {

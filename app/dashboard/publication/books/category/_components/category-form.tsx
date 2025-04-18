@@ -158,6 +158,7 @@ export default function CategoryForm() {
       dispatch(addEditPublicationCategory(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
+            setSeoImage(null);
             router.push('/dashboard/publication/books/category');
             toast.success(response?.payload?.message);
           } else {
