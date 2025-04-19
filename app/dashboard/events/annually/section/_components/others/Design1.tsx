@@ -29,10 +29,12 @@ export default function Design1({
     useState<File | null>(null);
   const dispatch = useAppDispatch();
 
-  const handleDropdownChange = (e: any) => {
+  const handleRadioChange = (e: any) => {
     const { name, value } = e;
     dispatch(updateAnnuallySectionData({ [name]: value }));
   };
+
+  console.log('The cData value is Design 1:', cData);
 
   return (
     <>
@@ -125,12 +127,12 @@ export default function Design1({
           <form className="space-y-8">
             <CustomRadioSelector
               name="design1.featuredDataSection.type"
-              label="Image/Video"
+              label="Featured Data Type"
               options={[
                 { value: 'image', label: 'Image' },
                 { value: 'video', label: 'Video' }
               ]}
-              onChange={handleDropdownChange}
+              onChange={handleRadioChange}
               value={
                 (cData as IAnnuallySection)?.design1?.featuredDataSection
                   ?.type || ''
@@ -139,7 +141,7 @@ export default function Design1({
             {(cData as IAnnuallySection)?.design1?.featuredDataSection?.type ===
               'image' && (
               <FormItem className="space-y-3">
-                <FormLabel>Gallery Image</FormLabel>
+                <FormLabel>Featured Image</FormLabel>
                 <FileUploader
                   value={design1FeaturedImage ? [design1FeaturedImage] : []}
                   onValueChange={(newFiles: any) => {
@@ -215,7 +217,7 @@ export default function Design1({
               </>
             </FormItem> */}
             <CustomDropdown
-              label="Image Alignment"
+              label="Data Alignment"
               name="design1.featuredImageSection.alignment"
               required={true}
               placeholder="Select Content Type"

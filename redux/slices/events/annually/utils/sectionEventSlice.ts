@@ -152,7 +152,7 @@ export type IAnnuallySection = BaseModel & {
       backgroundImage: string;
     };
     detailSection?: {
-      detailAlignment?: 'left' | 'right' | 'bottom' | 'top';
+      detailAlignment?: 'bottom' | 'top';
       title: {
         en: string;
         hi: string;
@@ -170,6 +170,7 @@ export type IAnnuallySection = BaseModel & {
         en?: string;
         hi?: string;
       };
+      backgroundColor: string;
     };
   };
   design11?: {
