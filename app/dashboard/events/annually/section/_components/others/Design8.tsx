@@ -13,7 +13,6 @@ import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { Button } from '@/components/ui/button';
-import { Plus, Trash2 } from 'lucide-react';
 import { useDispatch } from 'react-redux';
 import { Input } from '@/components/ui/input';
 
@@ -35,18 +34,44 @@ export default function Design8({
   const [design8BackgroundImage, setDesign8BackgroundImage] =
     useState<File | null>(null);
 
-  const [contentItems, setContentItems] = React.useState([
+  interface contentItem {
+    type: string;
+    value: File | string;
+  }
+
+  const [contentItems, setContentItems] = React.useState<contentItem[]>([
     { type: 'video', value: '' }
   ]);
 
+  const hasInitialized = React.useRef(false);
+
   useEffect(() => {
-    if (
-      cData?.design8?.multipleImageVideoSection?.contentItems &&
-      Array.isArray(cData.design8.multipleImageVideoSection.contentItems)
-    ) {
-      setContentItems(cData.design8.multipleImageVideoSection.contentItems);
+    if (!cData?.design8) return;
+    if (hasInitialized.current) return;
+
+    const contentItems =
+      cData?.design8?.multipleImageVideoSection?.contentItems;
+
+    if (!Array.isArray(contentItems) || contentItems?.length === 0) {
+      const defaultItem: contentItem = {
+        type: 'video' as string,
+        value: ''
+      };
+      setContentItems([defaultItem]);
+      dispatch(
+        updateAnnuallySectionData({
+          'design8.multipleImageVideoSection.contentItems': [defaultItem]
+        })
+      );
+    } else {
+      const normalizedItems = contentItems?.map((item: contentItem) => ({
+        type: item?.type ?? 'video',
+        value: item?.value ?? ''
+      }));
+      setContentItems(normalizedItems);
     }
-  }, [cData]);
+    hasInitialized.current = true;
+  }, [(cData as IAnnuallySection)?.design8]);
 
   const handleContentTypeChange = (index: number, type: string) => {
     const updatedItems = [...contentItems];
@@ -86,6 +111,9 @@ export default function Design8({
       })
     );
   };
+
+  console.log('The cData design8 value is:', cData);
+  console.log('The contentItems value is:', contentItems);
 
   return (
     <>
@@ -208,12 +236,11 @@ export default function Design8({
             }
             defaultValue={
               (cData as IAnnuallySection)?.design8?.detailSection
-                ?.detailAlignment || ''
+                ?.detailAlignment || 'left'
             }
             data={[
               { _id: 'left', name: 'Left' },
-              { _id: 'right', name: 'Right' },
-              { _id: 'center', name: 'Center' }
+              { _id: 'right', name: 'Right' }
             ]}
             onChange={(value) =>
               handleInputChange({
@@ -382,16 +409,29 @@ export default function Design8({
                       }
                     />
                   ) : (
-                    <Input
-                      type="file"
-                      accept="image/*"
-                      onChange={(e) =>
-                        handleContentValueChange(
-                          index,
-                          e.target.files?.[0] || ''
-                        )
-                      }
-                    />
+                    <div className="flex w-full items-center gap-2">
+                      <Input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) =>
+                          handleContentValueChange(
+                            index,
+                            e.target.files?.[0] || ''
+                          )
+                        }
+                      />
+                      {item.value && (
+                        <img
+                          src={
+                            typeof item.value === 'string'
+                              ? item.value // Use existing image URL
+                              : URL.createObjectURL(item.value) // Use new image file
+                          }
+                          alt="Uploaded"
+                          className="h-10 w-16 object-cover"
+                        />
+                      )}
+                    </div>
                   )}
 
                   {/* Add & Remove Buttons */}

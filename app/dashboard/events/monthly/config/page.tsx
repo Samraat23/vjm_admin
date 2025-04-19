@@ -61,7 +61,11 @@ const Page = () => {
     null
   );
 
-  const [contentItems, setContentItems] = React.useState([
+  interface contentItem {
+    type: string;
+    value: File | string;
+  }
+  const [contentItems, setContentItems] = React.useState<contentItem[]>([
     { type: 'video', value: '' }
   ]);
 
@@ -433,16 +437,29 @@ const Page = () => {
                             }
                           />
                         ) : (
-                          <Input
-                            type="file"
-                            accept="image/*"
-                            onChange={(e) =>
-                              handleContentValueChange(
-                                index,
-                                e.target.files?.[0] || ''
-                              )
-                            }
-                          />
+                          <div className="flex w-full items-center gap-2">
+                            <Input
+                              type="file"
+                              accept="image/*"
+                              onChange={(e) =>
+                                handleContentValueChange(
+                                  index,
+                                  e.target.files?.[0] || ''
+                                )
+                              }
+                            />
+                            {item.value && (
+                              <img
+                                src={
+                                  typeof item.value === 'string'
+                                    ? item.value // Use existing image URL
+                                    : URL.createObjectURL(item.value) // Use new image file
+                                }
+                                alt="Uploaded"
+                                className="h-10 w-16 object-cover"
+                              />
+                            )}
+                          </div>
                         )}
 
                         {/* Add & Remove Buttons */}

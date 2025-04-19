@@ -150,7 +150,7 @@ export default function Design7({
           ];
 
     setItems(finalItems);
-    dispatch(updateAnnuallySectionData({ 'design3.cardSection': finalItems }));
+    dispatch(updateAnnuallySectionData({ 'design7.cardSection': finalItems }));
   };
 
   const handleItemChange = (
@@ -178,7 +178,7 @@ export default function Design7({
 
     setItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({ 'design3.cardSection': updatedItems })
+      updateAnnuallySectionData({ 'design7.cardSection': updatedItems })
     );
   };
 
@@ -193,7 +193,7 @@ export default function Design7({
 
       dispatch(
         updateAnnuallySectionData({
-          'design3.cardSection': updatedItems
+          'design7.cardSection': updatedItems
         })
       );
 

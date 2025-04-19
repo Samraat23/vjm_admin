@@ -49,9 +49,10 @@ export type IAnnuallySection = BaseModel & {
       sectionType?: 'full' | 'container';
       color: string;
     };
-    featuredImageSection?: {
-      featuredImage?: File | string;
-      imageAlignment?: 'left' | 'right';
+    featuredDataSection?: {
+      type: 'image' | 'video';
+      alignment?: 'left' | 'right';
+      value?: File | string;
     };
     detailSection?: {
       title: { en?: string; hi?: string };
@@ -442,9 +443,7 @@ export type IAnnuallySection = BaseModel & {
 
   design5?: {
     backgroundSection?: {
-      sectiontype?: {
-        name?: 'full' | 'container';
-      };
+      sectionType?: 'full' | 'container';
       value: File | string;
     };
     featuredVideoSection?: {

@@ -67,7 +67,7 @@ export default function Design5({
               }
               defaultValue={
                 (cData as IAnnuallySection)?.design5?.backgroundSection
-                  ?.sectionType || ''
+                  ?.sectionType || 'full'
               }
               data={[
                 { _id: 'full', name: 'Full' },
