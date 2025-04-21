@@ -478,6 +478,7 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+
   design7?: {
     sectionType?: 'full' | 'container';
     backgroundSection?: {
@@ -514,6 +515,7 @@ export type IAnnuallySection = BaseModel & {
       };
     }>;
   };
+
   design8?: {
     sectionType?: 'full' | 'container';
     backgroundSection?: {
@@ -549,6 +551,13 @@ export type IAnnuallySection = BaseModel & {
       googleLink: string;
       detailAlignImage?: File | string;
       mainFeaturedImage?: File | string;
+    };
+  };
+
+  design23?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundImage?: File | string;
     };
   };
 
@@ -762,6 +771,10 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design22) {
         clonedData.design22 = await processNestedAWSFields(clonedData.design22);
       }
+
+      if (clonedData.design23) {
+        clonedData.design23 = await processNestedAWSFields(clonedData.design23);
+      }
       if (clonedData.heading1) {
         clonedData.heading1 = await processNestedAWSFields(clonedData.heading1);
       }
@@ -871,6 +884,9 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         design22: clonedData.design22
           ? JSON.stringify(clonedData.design22)
+          : JSON.stringify({}),
+        design23: clonedData.design23
+          ? JSON.stringify(clonedData.design23)
           : JSON.stringify({}),
         heading1: clonedData.heading1
           ? JSON.stringify(clonedData.heading1)

@@ -74,6 +74,7 @@ import Design6 from './others/Design6';
 import Design7 from './others/Design7';
 import Design8 from './others/Design8';
 import Design9 from './others/Design9';
+import Design10 from './others/Design10';
 import Design11 from './others/Design11';
 import Design12 from './others/Design12';
 import Design13 from './others/Design13';
@@ -86,17 +87,17 @@ import Design19 from './others/Design19';
 import Design20 from './others/Design20';
 import Design21 from './others/Design21';
 import Design22 from './others/Design22';
+import Design23 from './others/Design23';
 import Heading1 from './others/Heading/Heading1';
 import Heading2 from './others/Heading/Heading2';
 import Heading3 from './others/Heading/Heading3';
 import Heading4 from './others/Heading/Heading4';
 import Faq1 from './others/Faq/FaqDesign1';
 import Faq2 from './others/Faq/Faq2';
-
-import { useRouter, useSearchParams } from 'next/navigation';
 import Overview from './others/Overview/Overview';
 import Donation from './others/Donation/Donation';
-import Design10 from './others/Design10';
+
+import { useRouter, useSearchParams } from 'next/navigation';
 
 type DesignOption = {
   id: string;
@@ -170,6 +171,7 @@ const defaultDesignState = {
   design20: false,
   design21: false,
   design22: false,
+  design23: false,
   heading1: false,
   heading2: false,
   heading3: false,
@@ -675,6 +677,12 @@ const ListForm = () => {
                       cData={cData}
                       items={items}
                       setItems={setItems}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design23 && (
+                    <Design23
+                      cData={cData}
                       handleInputChange={handleInputChange}
                     />
                   )}
