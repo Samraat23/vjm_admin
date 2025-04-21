@@ -98,6 +98,12 @@ import Overview from './others/Overview/Overview';
 import Donation from './others/Donation/Donation';
 
 import { useRouter, useSearchParams } from 'next/navigation';
+import Design24 from './others/Design24';
+import Design25 from './others/Design25';
+import Design26 from './others/Design26';
+import Design27 from './others/Design27';
+import Design28 from './others/Design28';
+import Design29 from './others/Design29';
 
 type DesignOption = {
   id: string;
@@ -172,6 +178,14 @@ const defaultDesignState = {
   design21: false,
   design22: false,
   design23: false,
+  design24: false,
+  design25: false,
+  design26: false,
+  design27: false,
+  design28: false,
+  design29: false,
+  design30: false,
+  design31: false,
   heading1: false,
   heading2: false,
   heading3: false,
@@ -624,8 +638,6 @@ const ListForm = () => {
                     <Design14
                       cData={cData}
                       handleInputChange={handleInputChange}
-                      items={items}
-                      setItems={setItems}
                     />
                   )}
                   {designState?.design15 && (
@@ -655,8 +667,6 @@ const ListForm = () => {
                   {designState?.design19 && (
                     <Design19
                       cData={cData}
-                      items={items}
-                      setItems={setItems}
                       handleInputChange={handleInputChange}
                     />
                   )}
@@ -675,13 +685,47 @@ const ListForm = () => {
                   {designState?.design22 && (
                     <Design22
                       cData={cData}
-                      items={items}
-                      setItems={setItems}
                       handleInputChange={handleInputChange}
                     />
                   )}
                   {designState?.design23 && (
                     <Design23
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design24 && (
+                    <Design24
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design25 && (
+                    <Design25
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design26 && (
+                    <Design26
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design27 && (
+                    <Design27
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design28 && (
+                    <Design28
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design29 && (
+                    <Design29
                       cData={cData}
                       handleInputChange={handleInputChange}
                     />

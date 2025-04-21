@@ -3,10 +3,7 @@ import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
 import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
-import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
 
@@ -17,10 +14,14 @@ export default function Design23({
   cData: any;
   handleInputChange: any;
 }) {
-  const [design23BackgroundImage, setdesign23BackgroundImage] =
-    useState<File | null>(null);
+  const [deskBackgroundImage, setDeskBackgroundImage] = useState<File | null>(
+    null
+  );
+  const [mobBackgroundImage, setMobBackgroundImage] = useState<File | null>(
+    null
+  );
 
-  console.log('The cData value is Heading:', cData);
+  console.log('The cData value in Design 23:', cData);
 
   return (
     <>
@@ -92,14 +93,14 @@ export default function Design23({
               }
             />
             <FormItem className="space-y-3">
-              <FormLabel className="pt-4">Background Image</FormLabel>
+              <FormLabel className="pt-4">Desktop Background Image</FormLabel>
               <FileUploader
-                value={design23BackgroundImage ? [design23BackgroundImage] : []}
+                value={deskBackgroundImage ? [deskBackgroundImage] : []}
                 onValueChange={(newFiles: any) => {
-                  setdesign23BackgroundImage(newFiles[0] || null);
+                  setDeskBackgroundImage(newFiles[0] || null);
                   handleInputChange({
                     target: {
-                      name: 'design23.backgroundSection.backgroundImage',
+                      name: 'design23.backgroundSection.deskBackgroundImage',
                       type: 'file',
                       files: newFiles
                     }
@@ -110,13 +111,48 @@ export default function Design23({
               />
               <>
                 {typeof (cData as IAnnuallySection)?.design23?.backgroundSection
-                  ?.backgroundImage === 'string' && (
+                  ?.deskBackgroundImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
                           (cData as IAnnuallySection)?.design23
-                            ?.backgroundSection?.backgroundImage
+                            ?.backgroundSection?.deskBackgroundImage
+                        }
+                      />
+                    </div>
+                  </>
+                )}
+              </>
+            </FormItem>
+            <FormItem className="space-y-3">
+              <FormLabel className="pt-4">
+                Mobile Background Image (Website)
+              </FormLabel>
+              <FileUploader
+                value={mobBackgroundImage ? [mobBackgroundImage] : []}
+                onValueChange={(newFiles: any) => {
+                  setMobBackgroundImage(newFiles[0] || null);
+                  handleInputChange({
+                    target: {
+                      name: 'design23.backgroundSection.mobBackgroundImage',
+                      type: 'file',
+                      files: newFiles
+                    }
+                  });
+                }}
+                accept={{ 'image/*': [] }}
+                maxSize={1024 * 1024 * 2}
+              />
+              <>
+                {typeof (cData as IAnnuallySection)?.design23?.backgroundSection
+                  ?.mobBackgroundImage === 'string' && (
+                  <>
+                    <div className="max-h-48 space-y-4">
+                      <FileViewCard
+                        existingImageURL={
+                          (cData as IAnnuallySection)?.design23
+                            ?.backgroundSection?.mobBackgroundImage
                         }
                       />
                     </div>
