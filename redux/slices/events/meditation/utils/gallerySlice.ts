@@ -43,7 +43,7 @@ export const addEditEventGalleryList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
-        annuallyGallaryEvents: {
+        mediatationGalleryEvents: {
           singleGalleryEventState: { data }
         }
       } = getState();
@@ -80,13 +80,13 @@ export const addEditEventGalleryList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/annually-gallery-events/create', {
+        response = await fetchApi('/meditation-gallery-events/create', {
           method: 'POST',
           body: formData
         });
       } else {
         response = await fetchApi(
-          `/annually-gallery-events/update/${entityId}`,
+          `/meditation-gallery-events/update/${entityId}`,
           {
             method: 'PUT',
             body: formData
@@ -95,7 +95,7 @@ export const addEditEventGalleryList = createAsyncThunk<
       }
       if (response?.success) {
         dispatch(addEditGalleryEventListSuccess());
-        dispatch(fetchGalleryEventList());
+        dispatch(fetchGalleryEventList({ eventId: data?.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -132,7 +132,7 @@ export const fetchGalleryEventList = createAsyncThunk<
       dispatch(fetchGalleryEventListStart());
 
       const response = await fetchApi(
-        `/annually-gallery-events/all/${eventId}?page=${page || 1}&limit=${
+        `/meditation-gallery-events/all/${eventId}?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''
@@ -174,7 +174,7 @@ export const fetchSingleGalleryEventList = createAsyncThunk<
     try {
       dispatch(fetchSingleGalleryEventListStart());
       const response = await fetchApi(
-        `/annually-gallery-events/get/${entityId}`,
+        `/meditation-gallery-events/get/${entityId}`,
         {
           method: 'GET'
         }
