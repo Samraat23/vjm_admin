@@ -23,7 +23,7 @@ import {
   IGiftSlider,
   updateGiftSliderData,
   addEditGiftSliderList
-} from '@/redux/slices/events/annually/utils/annuallyGiftSliderSlice';
+} from '@/redux/slices/events/meditation/utils/meditationGiftSliderSlice';
 
 export default function EventListTable({
   data,

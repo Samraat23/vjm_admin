@@ -1,18 +1,9 @@
 import { DataTable } from '@/components/ui/table/data-table';
-import {
-  addEditWisdomPodcastEpisodeList,
-  IWisdomPodcastEpisode,
-  updateWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
 import { ColumnDef } from '@tanstack/react-table';
 import { useAppDispatch } from '@/redux/hooks';
 import { toast } from 'sonner';
 import { CellAction } from './cell-action';
 import { Switch } from '@/components/ui/switch';
-import { DataTableSearch } from '@/components/ui/table/data-table-search';
-import { DataTableFilterBox } from '@/components/ui/table/data-table-filter-box';
-import { Button } from '@/components/ui/button';
-import { DataTableResetFilter } from '@/components/ui/table/data-table-reset-filter';
 import {
   FIELD_OPTIONS,
   STATUS_OPTIONS,
@@ -22,7 +13,7 @@ import {
   addEditEventTestimonialList,
   IEventTestimonial,
   updateEventTestimonialListData
-} from '@/redux/slices/events/utils/eventTestimonial';
+} from '@/redux/slices/events/annually/utils/testimonialSlice';
 
 export default function EventListTable({
   data,
