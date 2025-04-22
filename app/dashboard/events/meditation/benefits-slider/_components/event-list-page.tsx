@@ -14,14 +14,12 @@ import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';
-
+import { fetchSingleMeditationEventList } from '@/redux/slices/events/meditation/meditationEventSlice';
 import {
   fetchBenefitsSliderList,
   IBenefitsSlider,
   setBenefitsSliderData
-} from '@/redux/slices/events/annually/utils/annuallyBenefitsSlice';
-
-import { fetchSingleAnnuallyEventList } from '@/redux/slices/events/annually/utils/annuallyEventSlice';
+} from '@/redux/slices/events/meditation/utils/meditationBenefitsSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -47,18 +45,18 @@ export default function EventListPage({
       data: benefitsSliderEventData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.benefitsSlidersEvents);
+  } = useAppSelector((state) => state.meditationBenefitSlider);
 
   const {
-    singleAnnuallyEventState: { data }
-  } = useAppSelector((state) => state.annuallyEvents);
+    singleMeditationEventState: { data }
+  } = useAppSelector((state) => state.meditationEvents);
 
   console.log('The Data value is:', data);
 
   useEffect(() => {
     dispatch(fetchBenefitsSliderList({ page, pageSize, eventId }));
     dispatch(setBenefitsSliderData(null));
-    dispatch(fetchSingleAnnuallyEventList(eventId));
+    dispatch(fetchSingleMeditationEventList(eventId));
   }, [page, pageSize, eventId]);
 
   // You can safely assume `eData` is populated now
@@ -88,7 +86,7 @@ export default function EventListPage({
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/annually/benefits-slider/add?eventId=${eventId}`}
+                  href={`/dashboard/events/meditation/benefits-slider/add?eventId=${eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New

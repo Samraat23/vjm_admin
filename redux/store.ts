@@ -70,6 +70,10 @@ import annuallyGalleryReducer from './slices/events/annually/utils/gallerySlice'
 import meditationEventsTestimonialReducer from './slices/events/meditation/utils/eventTestimonial';
 import introScreenReducer from './slices/introScreenSlice';
 
+import meditationBenefitSliderReducer from './slices/events/meditation/utils/meditationBenefitsSlice';
+import meditationGalleryEventsReducer from './slices/events/meditation/utils/gallerySlice';
+import meditationSectionsEventReducer from './slices/events/meditation/utils/sectionEventSlice';
+
 export const makeStore = () => {
   return configureStore({
     reducer: {
@@ -150,7 +154,11 @@ export const makeStore = () => {
       annuallyGallaryEvents: annuallyGalleryReducer,
       specialEventConfig: specialEventConfigReducer,
 
-      introScreen: introScreenReducer
+      introScreen: introScreenReducer,
+
+      meditationBenefitSlider: meditationBenefitSliderReducer,
+      mediatationGalleryEvents: meditationGalleryEventsReducer,
+      meditationSections: meditationSectionsEventReducer
     }
   });
 };

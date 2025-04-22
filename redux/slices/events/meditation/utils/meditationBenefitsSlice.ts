@@ -49,7 +49,7 @@ export const addEditBenefitsSliderList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
-        benefitsSlidersEvents: {
+        meditationBenefitSlider: {
           singleBenefitsSliderState: { data }
         }
       } = getState();
@@ -78,13 +78,13 @@ export const addEditBenefitsSliderList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/benefits-slider-annually/create', {
+        response = await fetchApi('/benefits-slider-meditation/create', {
           method: 'POST',
           body: formData
         });
       } else {
         response = await fetchApi(
-          `/benefits-slider-annually/update/${entityId}`,
+          `/benefits-slider-meditation/update/${entityId}`,
           {
             method: 'PUT',
             body: formData
@@ -93,7 +93,7 @@ export const addEditBenefitsSliderList = createAsyncThunk<
       }
       if (response?.success) {
         dispatch(addEditBenefitsSliderSuccess());
-        dispatch(fetchBenefitsSliderList());
+        dispatch(fetchBenefitsSliderList({ eventId: data?.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -128,7 +128,7 @@ export const fetchBenefitsSliderList = createAsyncThunk<
     dispatch(fetchBenefitsSliderListStart());
 
     const response = await fetchApi(
-      `/benefits-slider-annually/all/${eventId}?page=${page || 1}&limit=${
+      `/benefits-slider-meditation/all/${eventId}?page=${page || 1}&limit=${
         pageSize || 5
       }&field=${field || ''}&text=${keyword || ''}&active=${
         active || ''
@@ -169,7 +169,7 @@ export const fetchSingleBenefitsSlider = createAsyncThunk<
     try {
       dispatch(fetchSingleBenefitsSliderStart());
       const response = await fetchApi(
-        `/benefits-slider-annually/get/${entityId}`,
+        `/benefits-slider-meditation/get/${entityId}`,
         {
           method: 'GET'
         }

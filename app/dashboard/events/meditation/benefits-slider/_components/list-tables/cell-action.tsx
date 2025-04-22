@@ -8,9 +8,9 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-// import { IEventSlider } from '@/redux/slices/events/utils/eventSliderSlice';
+import { IBenefitsSlider } from '@/redux/slices/events/meditation/utils/meditationBenefitsSlice';
+import { IEventSlider } from '@/redux/slices/events/utils/eventSliderSlice';
 
-import { IBenefitsSlider } from '@/redux/slices/events/annually/utils/annuallyBenefitsSlice';
 import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -49,7 +49,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/annually/benefits-slider/edit?id=${data._id}&eventId=${eventId}`
+                `/dashboard/events/meditation/benefits-slider/edit?id=${data._id}&eventId=${eventId}`
               )
             }
           >
