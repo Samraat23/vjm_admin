@@ -49,7 +49,7 @@ export const addEditGiftSliderList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
-        giftSlidersEvents: {
+        meditationGiftSlidersEvents: {
           singleGiftSliderState: { data }
         }
       } = getState();
@@ -78,19 +78,22 @@ export const addEditGiftSliderList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/gift-slider-annually/create', {
+        response = await fetchApi('/gift-slider-meditation/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/gift-slider-annually/update/${entityId}`, {
-          method: 'PUT',
-          body: formData
-        });
+        response = await fetchApi(
+          `/gift-slider-meditation/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: formData
+          }
+        );
       }
       if (response?.success) {
         dispatch(addEditGiftSliderSuccess());
-        dispatch(fetchGiftSliderList());
+        dispatch(fetchGiftSliderList({ eventId: data?.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
@@ -125,7 +128,7 @@ export const fetchGiftSliderList = createAsyncThunk<
     dispatch(fetchGiftSliderListStart());
 
     const response = await fetchApi(
-      `/gift-slider-annually/all/${eventId}?page=${page || 1}&limit=${
+      `/gift-slider-meditation/all/${eventId}?page=${page || 1}&limit=${
         pageSize || 5
       }&field=${field || ''}&text=${keyword || ''}&active=${
         active || ''
@@ -165,9 +168,12 @@ export const fetchSingleGiftSlider = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue }) => {
     try {
       dispatch(fetchSingleGiftSliderStart());
-      const response = await fetchApi(`/gift-slider-annually/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/gift-slider-meditation/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(fetchSingleGiftSliderSuccess(response.giftSliderEventData));
         return response;

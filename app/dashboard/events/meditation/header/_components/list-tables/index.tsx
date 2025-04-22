@@ -22,7 +22,7 @@ import {
   addEditHeaderEventList,
   IHeaderEvent,
   updateHeaderEventListData
-} from '@/redux/slices/events/annually/utils/headerEventSlice';
+} from '@/redux/slices/events/meditation/utils/headerEventSlice';
 
 export default function EventListTable({
   data,

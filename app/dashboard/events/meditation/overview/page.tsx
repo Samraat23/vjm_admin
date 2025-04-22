@@ -28,11 +28,11 @@ import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { useSearchParams } from 'next/navigation';
 import {
-  addEditAnnualOverviewConfig,
-  fetchAnnualOverview,
-  IAnnuallyOverview,
-  updateAnnualOverviewData
-} from '@/redux/slices/events/annually/utils/overviewEventSlice';
+  addEditMeditationOverviewConfig,
+  fetchMeditationOverview,
+  IMeditationOverview,
+  updateMeditationOverviewData
+} from '@/redux/slices/events/meditation/utils/overviewEventSlice';
 
 type DesignOption = {
   id: string;
@@ -92,8 +92,8 @@ const Page = () => {
     useState<File | null>(null);
 
   const {
-    annuallyOverviewState: { data: cData, addEditLoading }
-  } = useAppSelector((state) => state.annualyOverview);
+    meditationOverviewState: { data: cData, addEditLoading }
+  } = useAppSelector((state) => state.meditationOverview);
 
   const [overviewList, setOverviewList] = useState([
     {
@@ -125,8 +125,8 @@ const Page = () => {
 
   React.useEffect(() => {
     if (eventId) {
-      dispatch(fetchAnnualOverview(eventId));
-      dispatch(updateAnnualOverviewData({ eventId: eventId }));
+      dispatch(fetchMeditationOverview(eventId));
+      dispatch(updateMeditationOverviewData({ eventId: eventId }));
     }
   }, [eventId]);
 
@@ -136,7 +136,7 @@ const Page = () => {
     );
     setDesignState(updatedState);
     setShowForm(true);
-    dispatch(updateAnnualOverviewData({ ['designState']: updatedState }));
+    dispatch(updateMeditationOverviewData({ ['designState']: updatedState }));
   };
 
   const selectedDesign = Object.keys(designState).find(
@@ -145,15 +145,15 @@ const Page = () => {
 
   React.useEffect(() => {
     // If the Redux state is empty, initialize it with the local state
-    if (!(cData as IAnnuallyOverview)?.designState) {
-      dispatch(updateAnnualOverviewData({ designState: designState }));
+    if (!(cData as IMeditationOverview)?.designState) {
+      dispatch(updateMeditationOverviewData({ designState: designState }));
     }
-  }, [(cData as IAnnuallyOverview)?.designState, dispatch, designState]);
+  }, [(cData as IMeditationOverview)?.designState, dispatch, designState]);
 
   React.useEffect(() => {
     if (cData && !Array.isArray(cData)) {
       const fetchedList =
-        (cData as IAnnuallyOverview)?.design1?.overviewListSection || [];
+        (cData as IMeditationOverview)?.design1?.overviewListSection || [];
 
       const normalizedList = fetchedList.map((item) => ({
         title: {
@@ -168,7 +168,7 @@ const Page = () => {
 
       setOverviewList(normalizedList);
     }
-  }, [(cData as IAnnuallyOverview)?.design1?.overviewListSection]);
+  }, [(cData as IMeditationOverview)?.design1?.overviewListSection]);
 
   React.useEffect(() => {
     if (cData?.designState) {
@@ -198,7 +198,7 @@ const Page = () => {
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updateAnnualOverviewData({
+      updateMeditationOverviewData({
         [name]:
           type === 'file'
             ? files[0]
@@ -214,18 +214,20 @@ const Page = () => {
   const handleSubmit = () => {
     try {
       console.log('The Handle Submit Button is Called');
-      dispatch(addEditAnnualOverviewConfig(eventId)).then((response: any) => {
-        if (!response?.error) {
-          // setDesign1HeaderBottomImage(null);
-          // setFaqBottomImage(null);
-          // setArticleNewsBlogLogoImage(null);
-          // setSocialImpactLogoImage(null);
-          // setGalleryLogoImage(null);
-          toast.success(response?.payload?.message);
-        } else {
-          toast.error(response.payload);
+      dispatch(addEditMeditationOverviewConfig(eventId)).then(
+        (response: any) => {
+          if (!response?.error) {
+            // setDesign1HeaderBottomImage(null);
+            // setFaqBottomImage(null);
+            // setArticleNewsBlogLogoImage(null);
+            // setSocialImpactLogoImage(null);
+            // setGalleryLogoImage(null);
+            toast.success(response?.payload?.message);
+          } else {
+            toast.error(response.payload);
+          }
         }
-      });
+      );
     } catch (error: any) {
       toast.error('Something Went Wrong');
     }
@@ -244,7 +246,7 @@ const Page = () => {
     updated.splice(index, 1);
     setOverviewList(updated);
     dispatch(
-      updateAnnualOverviewData({ ['design1.overviewListSection']: updated })
+      updateMeditationOverviewData({ ['design1.overviewListSection']: updated })
     );
   };
 
@@ -270,7 +272,7 @@ const Page = () => {
 
     setOverviewList(updated);
     dispatch(
-      updateAnnualOverviewData({ ['design1.overviewListSection']: updated })
+      updateMeditationOverviewData({ ['design1.overviewListSection']: updated })
     );
   };
 
@@ -298,7 +300,7 @@ const Page = () => {
     // Update the state and dispatch the update
     setItems(updatedItems);
     dispatch(
-      updateAnnualOverviewData({
+      updateMeditationOverviewData({
         [`${selectedDesign}.extraDetailListSection.extraDetails`]: updatedItems
       })
     );
@@ -320,7 +322,7 @@ const Page = () => {
     // Update the state and dispatch the update
     setItems(updatedItems);
     dispatch(
-      updateAnnualOverviewData({
+      updateMeditationOverviewData({
         [`${selectedDesign}.extraDetailListSection.extraDetails`]: updatedItems
       })
     );
@@ -407,7 +409,7 @@ const Page = () => {
                           <Switch
                             className="!m-0"
                             checked={
-                              (cData as IAnnuallyOverview)?.design1
+                              (cData as IMeditationOverview)?.design1
                                 ?.headerSection?.active
                             }
                             // onCheckedChange={handleToggle}
@@ -423,7 +425,7 @@ const Page = () => {
                             aria-label="Toggle Active Status"
                           />
                         </CardHeader>
-                        {(cData as IAnnuallyOverview)?.design1?.headerSection
+                        {(cData as IMeditationOverview)?.design1?.headerSection
                           ?.active && (
                           <CardContent>
                             <form className="space-y-8">
@@ -451,14 +453,14 @@ const Page = () => {
                                   maxSize={1024 * 1024 * 2}
                                 />{' '}
                                 <>
-                                  {typeof (cData as IAnnuallyOverview)?.design1
-                                    ?.headerSection?.bottomImage ===
+                                  {typeof (cData as IMeditationOverview)
+                                    ?.design1?.headerSection?.bottomImage ===
                                     'string' && (
                                     <>
                                       <div className="max-h-48 space-y-4">
                                         <FileViewCard
                                           existingImageURL={
-                                            (cData as IAnnuallyOverview)
+                                            (cData as IMeditationOverview)
                                               ?.design1?.headerSection
                                               ?.bottomImage
                                           }
@@ -493,7 +495,7 @@ const Page = () => {
                                       name="design1.headerSection.title.en"
                                       label="Header Section Title English"
                                       value={
-                                        (cData as IAnnuallyOverview)?.design1
+                                        (cData as IMeditationOverview)?.design1
                                           ?.headerSection?.title?.en || ''
                                       }
                                       onChange={(value: any) =>
@@ -512,7 +514,7 @@ const Page = () => {
                                       label="Header Short Description English"
                                       placeholder="Enter Header Short Description English"
                                       value={
-                                        (cData as IAnnuallyOverview)?.design1
+                                        (cData as IMeditationOverview)?.design1
                                           ?.headerSection?.shortDescription
                                           ?.en || ''
                                       }
@@ -527,7 +529,7 @@ const Page = () => {
                                       name="design1.header.title.hi"
                                       label="Header Section Title Hindi"
                                       value={
-                                        (cData as IAnnuallyOverview)?.design1
+                                        (cData as IMeditationOverview)?.design1
                                           ?.headerSection?.title?.hi || ''
                                       }
                                       onChange={(value: any) =>
@@ -546,7 +548,7 @@ const Page = () => {
                                       label="Header Short Description Hindi"
                                       placeholder="Enter Header Short Description Hindi"
                                       value={
-                                        (cData as IAnnuallyOverview)?.design1
+                                        (cData as IMeditationOverview)?.design1
                                           ?.headerSection?.shortDescription
                                           ?.hi || ''
                                       }
@@ -570,7 +572,7 @@ const Page = () => {
                             <RadioGroup
                               className="flex space-x-4"
                               value={
-                                (cData as IAnnuallyOverview)?.design1
+                                (cData as IMeditationOverview)?.design1
                                   ?.backgroundSection?.type || ''
                               }
                               onValueChange={(value: 'image' | 'color') =>
@@ -591,7 +593,7 @@ const Page = () => {
                                 <span>Color</span>
                               </label>
                             </RadioGroup>
-                            {(cData as IAnnuallyOverview)?.design1
+                            {(cData as IMeditationOverview)?.design1
                               ?.backgroundSection?.type === 'image' && (
                               <FormItem className="space-y-3">
                                 <FormLabel>Background Image</FormLabel>
@@ -616,12 +618,12 @@ const Page = () => {
                                   accept={{ 'image/*': [] }}
                                   maxSize={1024 * 1024 * 2}
                                 />
-                                {typeof (cData as IAnnuallyOverview)?.design1
+                                {typeof (cData as IMeditationOverview)?.design1
                                   ?.backgroundSection?.value === 'string' && (
                                   <div className="max-h-48 space-y-4">
                                     <FileViewCard
                                       existingImageURL={
-                                        (cData as IAnnuallyOverview)?.design2
+                                        (cData as IMeditationOverview)?.design2
                                           ?.backgroundSection?.value || ''
                                       }
                                     />
@@ -629,14 +631,14 @@ const Page = () => {
                                 )}
                               </FormItem>
                             )}
-                            {(cData as IAnnuallyOverview)?.design1
+                            {(cData as IMeditationOverview)?.design1
                               ?.backgroundSection?.type === 'color' && (
                               <CustomTextField
                                 name="design1.backgroundSection.value"
                                 label="Background Color"
                                 type="color"
                                 value={
-                                  (cData as IAnnuallyOverview)?.design1
+                                  (cData as IMeditationOverview)?.design1
                                     ?.backgroundSection?.value || ''
                                 }
                                 onChange={handleInputChange}
@@ -646,7 +648,7 @@ const Page = () => {
                               name="design1.backgroundSection.scrollCSSId"
                               label="Scroll CSS ID"
                               value={
-                                (cData as IAnnuallyOverview)?.design1
+                                (cData as IMeditationOverview)?.design1
                                   ?.backgroundSection?.scrollCSSId || ''
                               }
                               type="text"
@@ -685,15 +687,15 @@ const Page = () => {
                                 maxSize={1024 * 1024 * 2}
                               />{' '}
                               <>
-                                {typeof (cData as IAnnuallyOverview)?.design1
+                                {typeof (cData as IMeditationOverview)?.design1
                                   ?.featuredImageSection?.featuredImage ===
                                   'string' && (
                                   <>
                                     <div className="max-h-48 space-y-4">
                                       <FileViewCard
                                         existingImageURL={
-                                          (cData as IAnnuallyOverview)?.design1
-                                            ?.featuredImageSection
+                                          (cData as IMeditationOverview)
+                                            ?.design1?.featuredImageSection
                                             ?.featuredImage
                                         }
                                       />
@@ -709,11 +711,11 @@ const Page = () => {
                               required={true}
                               placeholder="Select Content Type"
                               value={
-                                (cData as IAnnuallyOverview)?.design1
+                                (cData as IMeditationOverview)?.design1
                                   ?.featuredImageSection?.imageAlignment
                               }
                               defaultValue={
-                                (cData as IAnnuallyOverview)?.design1
+                                (cData as IMeditationOverview)?.design1
                                   ?.featuredImageSection?.imageAlignment || ''
                               }
                               data={[
@@ -736,7 +738,7 @@ const Page = () => {
                               <Switch
                                 className="!m-0"
                                 checked={
-                                  (cData as IAnnuallyOverview)?.design1
+                                  (cData as IMeditationOverview)?.design1
                                     ?.featuredImageSection?.buttonActive
                                 }
                                 onCheckedChange={(checked: any) =>
@@ -751,7 +753,7 @@ const Page = () => {
                                 aria-label="Toggle Active Status"
                               />
                             </div>
-                            {(cData as IAnnuallyOverview)?.design1
+                            {(cData as IMeditationOverview)?.design1
                               ?.featuredImageSection?.buttonActive && (
                               <>
                                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -760,7 +762,7 @@ const Page = () => {
                                     name="design1.featuredImageSection.buttonLink"
                                     label="Button Link"
                                     value={
-                                      (cData as IAnnuallyOverview)?.design1
+                                      (cData as IMeditationOverview)?.design1
                                         ?.featuredImageSection?.buttonLink
                                     }
                                     onChange={handleInputChange}
@@ -773,11 +775,11 @@ const Page = () => {
                                     required={true}
                                     placeholder="Select Button Alignment Type"
                                     value={
-                                      (cData as IAnnuallyOverview)?.design1
+                                      (cData as IMeditationOverview)?.design1
                                         ?.featuredImageSection?.buttonAlignment
                                     }
                                     defaultValue={
-                                      (cData as IAnnuallyOverview)?.design1
+                                      (cData as IMeditationOverview)?.design1
                                         ?.featuredImageSection
                                         ?.buttonAlignment || ''
                                     }
@@ -801,7 +803,7 @@ const Page = () => {
                                     label="Button Label Color"
                                     type="color"
                                     value={
-                                      (cData as IAnnuallyOverview)?.design1
+                                      (cData as IMeditationOverview)?.design1
                                         ?.featuredImageSection
                                         ?.buttonLabelColor || ''
                                     }
@@ -814,7 +816,7 @@ const Page = () => {
                                     label="Button Background Color"
                                     type="color"
                                     value={
-                                      (cData as IAnnuallyOverview)?.design1
+                                      (cData as IMeditationOverview)?.design1
                                         ?.featuredImageSection?.buttonBgColor ||
                                       ''
                                     }
@@ -846,14 +848,14 @@ const Page = () => {
                                     maxSize={1024 * 1024 * 2}
                                   />{' '}
                                   <>
-                                    {typeof (cData as IAnnuallyOverview)
+                                    {typeof (cData as IMeditationOverview)
                                       ?.design1?.featuredImageSection
                                       ?.buttonLogoImage === 'string' && (
                                       <>
                                         <div className="max-h-48 space-y-4">
                                           <FileViewCard
                                             existingImageURL={
-                                              (cData as IAnnuallyOverview)
+                                              (cData as IMeditationOverview)
                                                 ?.design1?.featuredImageSection
                                                 ?.buttonLogoImage
                                             }
@@ -889,9 +891,9 @@ const Page = () => {
                                         label="Button Label English"
                                         placeholder="Enter the Button Label English"
                                         value={
-                                          (cData as IAnnuallyOverview)?.design1
-                                            ?.featuredImageSection?.buttonLabel
-                                            ?.en || ''
+                                          (cData as IMeditationOverview)
+                                            ?.design1?.featuredImageSection
+                                            ?.buttonLabel?.en || ''
                                         }
                                         onChange={handleInputChange}
                                       />
@@ -905,9 +907,9 @@ const Page = () => {
                                         label="Button Label Hindi"
                                         placeholder="Enter the Button Label Hindi"
                                         value={
-                                          (cData as IAnnuallyOverview)?.design1
-                                            ?.featuredImageSection?.buttonLabel
-                                            ?.hi || ''
+                                          (cData as IMeditationOverview)
+                                            ?.design1?.featuredImageSection
+                                            ?.buttonLabel?.hi || ''
                                         }
                                         onChange={handleInputChange}
                                       />
@@ -1046,7 +1048,7 @@ const Page = () => {
                           <Switch
                             className="!m-0"
                             checked={
-                              (cData as IAnnuallyOverview)?.design2
+                              (cData as IMeditationOverview)?.design2
                                 ?.headerSection?.active
                             }
                             onCheckedChange={(checked: any) =>
@@ -1061,7 +1063,7 @@ const Page = () => {
                             aria-label="Toggle Active Status"
                           />
                         </CardHeader>
-                        {(cData as IAnnuallyOverview)?.design2?.headerSection
+                        {(cData as IMeditationOverview)?.design2?.headerSection
                           ?.active && (
                           <CardContent>
                             <form className="space-y-8">
@@ -1089,14 +1091,14 @@ const Page = () => {
                                   maxSize={1024 * 1024 * 2}
                                 />{' '}
                                 <>
-                                  {typeof (cData as IAnnuallyOverview)?.design2
-                                    ?.headerSection?.bottomImage ===
+                                  {typeof (cData as IMeditationOverview)
+                                    ?.design2?.headerSection?.bottomImage ===
                                     'string' && (
                                     <>
                                       <div className="max-h-48 space-y-4">
                                         <FileViewCard
                                           existingImageURL={
-                                            (cData as IAnnuallyOverview)
+                                            (cData as IMeditationOverview)
                                               ?.design2?.headerSection
                                               ?.bottomImage
                                           }
@@ -1131,7 +1133,7 @@ const Page = () => {
                                       name="design2.headerSection.title.en"
                                       label="Header Section Title English"
                                       value={
-                                        (cData as IAnnuallyOverview)?.design2
+                                        (cData as IMeditationOverview)?.design2
                                           ?.headerSection?.title?.en || ''
                                       }
                                       onChange={(value: any) =>
@@ -1149,7 +1151,7 @@ const Page = () => {
                                       label="Header Short Description English"
                                       placeholder="Enter header short description english"
                                       value={
-                                        (cData as IAnnuallyOverview)?.design2
+                                        (cData as IMeditationOverview)?.design2
                                           ?.headerSection?.shortDescription
                                           ?.en || ''
                                       }
@@ -1164,7 +1166,7 @@ const Page = () => {
                                       name="design2.headerSection.title.hi"
                                       label="Header Section Title Hindi"
                                       value={
-                                        (cData as IAnnuallyOverview)?.design2
+                                        (cData as IMeditationOverview)?.design2
                                           ?.headerSection?.title?.hi || ''
                                       }
                                       onChange={(value: any) =>
@@ -1182,7 +1184,7 @@ const Page = () => {
                                       label="Header Short Description Hindi"
                                       placeholder="Enter header short description hindi"
                                       value={
-                                        (cData as IAnnuallyOverview)?.design2
+                                        (cData as IMeditationOverview)?.design2
                                           ?.headerSection?.shortDescription
                                           ?.hi || ''
                                       }
@@ -1206,7 +1208,7 @@ const Page = () => {
                             <RadioGroup
                               className="flex space-x-4"
                               value={
-                                (cData as IAnnuallyOverview)?.design2
+                                (cData as IMeditationOverview)?.design2
                                   ?.backgroundSection?.type || ''
                               }
                               onValueChange={(value: 'image' | 'color') =>
@@ -1227,7 +1229,7 @@ const Page = () => {
                                 <span>Color</span>
                               </label>
                             </RadioGroup>
-                            {(cData as IAnnuallyOverview)?.design2
+                            {(cData as IMeditationOverview)?.design2
                               ?.backgroundSection?.type === 'image' && (
                               <FormItem className="space-y-3">
                                 <FormLabel>Background Image</FormLabel>
@@ -1252,12 +1254,12 @@ const Page = () => {
                                   accept={{ 'image/*': [] }}
                                   maxSize={1024 * 1024 * 2}
                                 />
-                                {typeof (cData as IAnnuallyOverview)?.design2
+                                {typeof (cData as IMeditationOverview)?.design2
                                   ?.backgroundSection?.value === 'string' && (
                                   <div className="max-h-48 space-y-4">
                                     <FileViewCard
                                       existingImageURL={
-                                        (cData as IAnnuallyOverview)?.design2
+                                        (cData as IMeditationOverview)?.design2
                                           ?.backgroundSection?.value || ''
                                       }
                                     />
@@ -1265,14 +1267,14 @@ const Page = () => {
                                 )}
                               </FormItem>
                             )}
-                            {(cData as IAnnuallyOverview)?.design2
+                            {(cData as IMeditationOverview)?.design2
                               ?.backgroundSection?.type === 'color' && (
                               <CustomTextField
                                 name="design2.backgroundSection.value"
                                 label="Background Color"
                                 type="color"
                                 value={
-                                  (cData as IAnnuallyOverview)?.design2
+                                  (cData as IMeditationOverview)?.design2
                                     ?.backgroundSection?.value || ''
                                 }
                                 onChange={handleInputChange}
@@ -1282,7 +1284,7 @@ const Page = () => {
                               name="design2.backgroundSection.scrollCSSId"
                               label="Scroll CSS ID"
                               value={
-                                (cData as IAnnuallyOverview)?.design2
+                                (cData as IMeditationOverview)?.design2
                                   ?.backgroundSection?.scrollCSSId
                               }
                               type="text"
@@ -1295,7 +1297,7 @@ const Page = () => {
                               <Switch
                                 className="!m-0"
                                 checked={
-                                  (cData as IAnnuallyOverview)?.design2
+                                  (cData as IMeditationOverview)?.design2
                                     ?.backgroundSection?.overlayColorActive
                                 }
                                 onCheckedChange={(checked: any) =>
@@ -1310,7 +1312,7 @@ const Page = () => {
                                 aria-label="Toggle Active Status"
                               />
                             </div>
-                            {(cData as IAnnuallyOverview)?.design2
+                            {(cData as IMeditationOverview)?.design2
                               ?.backgroundSection?.overlayColorActive && (
                               <>
                                 <CustomTextField
@@ -1318,7 +1320,7 @@ const Page = () => {
                                   label="Background Color"
                                   type="color"
                                   value={
-                                    (cData as IAnnuallyOverview)?.design2
+                                    (cData as IMeditationOverview)?.design2
                                       ?.backgroundSection?.overlayColor || ''
                                   }
                                   onChange={handleInputChange}
@@ -1358,15 +1360,15 @@ const Page = () => {
                                 maxSize={1024 * 1024 * 2}
                               />{' '}
                               <>
-                                {typeof (cData as IAnnuallyOverview)?.design2
+                                {typeof (cData as IMeditationOverview)?.design2
                                   ?.featuredImageSection?.featuredImage ===
                                   'string' && (
                                   <>
                                     <div className="max-h-48 space-y-4">
                                       <FileViewCard
                                         existingImageURL={
-                                          (cData as IAnnuallyOverview)?.design2
-                                            ?.featuredImageSection
+                                          (cData as IMeditationOverview)
+                                            ?.design2?.featuredImageSection
                                             ?.featuredImage
                                         }
                                       />
@@ -1381,11 +1383,11 @@ const Page = () => {
                               required={true}
                               placeholder="Select Content Type"
                               value={
-                                (cData as IAnnuallyOverview)?.design2
+                                (cData as IMeditationOverview)?.design2
                                   ?.featuredImageSection?.imageAlignment
                               }
                               defaultValue={
-                                (cData as IAnnuallyOverview)?.design2
+                                (cData as IMeditationOverview)?.design2
                                   ?.featuredImageSection?.imageAlignment || ''
                               }
                               data={[
@@ -1419,7 +1421,7 @@ const Page = () => {
                               <Switch
                                 className="!m-0"
                                 checked={
-                                  (cData as IAnnuallyOverview)?.design2
+                                  (cData as IMeditationOverview)?.design2
                                     ?.overviewSection?.buttonActive
                                 }
                                 onCheckedChange={(checked: any) =>
@@ -1434,7 +1436,7 @@ const Page = () => {
                                 aria-label="Toggle Active Status"
                               />
                             </div>
-                            {(cData as IAnnuallyOverview)?.design2
+                            {(cData as IMeditationOverview)?.design2
                               ?.overviewSection?.buttonActive && (
                               <>
                                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -1442,7 +1444,7 @@ const Page = () => {
                                     name="design2.overviewSection.buttonLink"
                                     label="Button Link"
                                     value={
-                                      (cData as IAnnuallyOverview)?.design2
+                                      (cData as IMeditationOverview)?.design2
                                         ?.overviewSection?.buttonLink || ''
                                     }
                                     onChange={handleInputChange}
@@ -1453,11 +1455,11 @@ const Page = () => {
                                     required={true}
                                     placeholder="Select Button Alignment Type"
                                     value={
-                                      (cData as IAnnuallyOverview)?.design2
+                                      (cData as IMeditationOverview)?.design2
                                         ?.overviewSection?.buttonAlignment
                                     }
                                     defaultValue={
-                                      (cData as IAnnuallyOverview)?.design2
+                                      (cData as IMeditationOverview)?.design2
                                         ?.overviewSection?.buttonAlignment || ''
                                     }
                                     data={[
@@ -1479,7 +1481,7 @@ const Page = () => {
                                     label="Button Label Color"
                                     type="color"
                                     value={
-                                      (cData as IAnnuallyOverview)?.design2
+                                      (cData as IMeditationOverview)?.design2
                                         ?.overviewSection?.buttonLabelColor ||
                                       ''
                                     }
@@ -1491,7 +1493,7 @@ const Page = () => {
                                     label="Button Background Color"
                                     type="color"
                                     value={
-                                      (cData as IAnnuallyOverview)?.design2
+                                      (cData as IMeditationOverview)?.design2
                                         ?.overviewSection?.buttonBgColor || ''
                                     }
                                     onChange={handleInputChange}
@@ -1522,14 +1524,14 @@ const Page = () => {
                                     maxSize={1024 * 1024 * 2}
                                   />{' '}
                                   <>
-                                    {typeof (cData as IAnnuallyOverview)
+                                    {typeof (cData as IMeditationOverview)
                                       ?.design2?.overviewSection
                                       ?.buttonLogoImage === 'string' && (
                                       <>
                                         <div className="max-h-48 space-y-4">
                                           <FileViewCard
                                             existingImageURL={
-                                              (cData as IAnnuallyOverview)
+                                              (cData as IMeditationOverview)
                                                 ?.design2?.overviewSection
                                                 ?.buttonLogoImage
                                             }
@@ -1563,7 +1565,7 @@ const Page = () => {
                                   label="Overview Title (English)"
                                   placeholder="Enter title in English"
                                   value={
-                                    (cData as IAnnuallyOverview)?.design2
+                                    (cData as IMeditationOverview)?.design2
                                       ?.overviewSection?.title?.en || ''
                                   }
                                   onChange={handleInputChange}
@@ -1571,7 +1573,7 @@ const Page = () => {
                                 <CustomTextEditor
                                   label="Overview Description (English)"
                                   value={
-                                    (cData as IAnnuallyOverview)?.design2
+                                    (cData as IMeditationOverview)?.design2
                                       ?.overviewSection?.description?.en || ''
                                   }
                                   onChange={(value) =>
@@ -1588,7 +1590,7 @@ const Page = () => {
                                   name="design2.overviewSection.buttonLabel.en"
                                   label="Button Label English"
                                   value={
-                                    (cData as IAnnuallyOverview)?.design2
+                                    (cData as IMeditationOverview)?.design2
                                       ?.overviewSection?.buttonLabel?.en || ''
                                   }
                                   onChange={handleInputChange}
@@ -1601,7 +1603,7 @@ const Page = () => {
                                   label="Overview Title (Hindi)"
                                   placeholder="Enter title in Hindi"
                                   value={
-                                    (cData as IAnnuallyOverview)?.design2
+                                    (cData as IMeditationOverview)?.design2
                                       ?.overviewSection?.title?.hi || ''
                                   }
                                   onChange={handleInputChange}
@@ -1609,7 +1611,7 @@ const Page = () => {
                                 <CustomTextEditor
                                   label="Overview Description (Hindi)"
                                   value={
-                                    (cData as IAnnuallyOverview)?.design2
+                                    (cData as IMeditationOverview)?.design2
                                       ?.overviewSection?.description?.hi || ''
                                   }
                                   onChange={(value) =>
@@ -1626,7 +1628,7 @@ const Page = () => {
                                   name="design2.overviewSection.buttonLabel.hi"
                                   label="Button Label Hindi"
                                   value={
-                                    (cData as IAnnuallyOverview)?.design2
+                                    (cData as IMeditationOverview)?.design2
                                       ?.overviewSection?.buttonLabel?.hi || ''
                                   }
                                   onChange={handleInputChange}
@@ -1648,7 +1650,7 @@ const Page = () => {
                           <Switch
                             className="!m-0"
                             checked={
-                              (cData as IAnnuallyOverview)?.design3
+                              (cData as IMeditationOverview)?.design3
                                 ?.headerSection?.active
                             }
                             onCheckedChange={(checked: any) =>
@@ -1663,7 +1665,7 @@ const Page = () => {
                             aria-label="Toggle Active Status"
                           />
                         </CardHeader>
-                        {(cData as IAnnuallyOverview)?.design3?.headerSection
+                        {(cData as IMeditationOverview)?.design3?.headerSection
                           ?.active && (
                           <CardContent>
                             <form className="space-y-8">
@@ -1691,14 +1693,14 @@ const Page = () => {
                                   maxSize={1024 * 1024 * 2}
                                 />{' '}
                                 <>
-                                  {typeof (cData as IAnnuallyOverview)?.design3
-                                    ?.headerSection?.bottomImage ===
+                                  {typeof (cData as IMeditationOverview)
+                                    ?.design3?.headerSection?.bottomImage ===
                                     'string' && (
                                     <>
                                       <div className="max-h-48 space-y-4">
                                         <FileViewCard
                                           existingImageURL={
-                                            (cData as IAnnuallyOverview)
+                                            (cData as IMeditationOverview)
                                               ?.design3?.headerSection
                                               ?.bottomImage
                                           }
@@ -1733,7 +1735,7 @@ const Page = () => {
                                       name="design3.headerSection.title.en"
                                       label="Header Section Title English"
                                       value={
-                                        (cData as IAnnuallyOverview)?.design3
+                                        (cData as IMeditationOverview)?.design3
                                           ?.headerSection?.title?.en || ''
                                       }
                                       onChange={(value: any) =>
@@ -1751,7 +1753,7 @@ const Page = () => {
                                       label="Header Short Description English"
                                       placeholder="Enter header short description english"
                                       value={
-                                        (cData as IAnnuallyOverview)?.design3
+                                        (cData as IMeditationOverview)?.design3
                                           ?.headerSection?.shortDescription
                                           ?.en || ''
                                       }
@@ -1766,7 +1768,7 @@ const Page = () => {
                                       name="design3.headerSection.title.hi"
                                       label="Header Section Title Hindi"
                                       value={
-                                        (cData as IAnnuallyOverview)?.design3
+                                        (cData as IMeditationOverview)?.design3
                                           ?.headerSection?.title?.hi || ''
                                       }
                                       onChange={(value: any) =>
@@ -1784,7 +1786,7 @@ const Page = () => {
                                       label="Header Short Description Hindi"
                                       placeholder="Enter header short description hindi"
                                       value={
-                                        (cData as IAnnuallyOverview)?.design3
+                                        (cData as IMeditationOverview)?.design3
                                           ?.headerSection?.shortDescription
                                           ?.hi || ''
                                       }
@@ -1808,7 +1810,7 @@ const Page = () => {
                             <RadioGroup
                               className="flex space-x-4"
                               value={
-                                (cData as IAnnuallyOverview)?.design3
+                                (cData as IMeditationOverview)?.design3
                                   ?.backgroundSection?.type || ''
                               }
                               onValueChange={(value: 'image' | 'color') =>
@@ -1829,7 +1831,7 @@ const Page = () => {
                                 <span>Color</span>
                               </label>
                             </RadioGroup>
-                            {(cData as IAnnuallyOverview)?.design3
+                            {(cData as IMeditationOverview)?.design3
                               ?.backgroundSection?.type === 'image' && (
                               <FormItem className="space-y-3">
                                 <FormLabel>Background Image</FormLabel>
@@ -1854,12 +1856,12 @@ const Page = () => {
                                   accept={{ 'image/*': [] }}
                                   maxSize={1024 * 1024 * 2}
                                 />
-                                {typeof (cData as IAnnuallyOverview)?.design3
+                                {typeof (cData as IMeditationOverview)?.design3
                                   ?.backgroundSection?.value === 'string' && (
                                   <div className="max-h-48 space-y-4">
                                     <FileViewCard
                                       existingImageURL={
-                                        (cData as IAnnuallyOverview)?.design3
+                                        (cData as IMeditationOverview)?.design3
                                           ?.backgroundSection?.value || ''
                                       }
                                     />
@@ -1867,14 +1869,14 @@ const Page = () => {
                                 )}
                               </FormItem>
                             )}
-                            {(cData as IAnnuallyOverview)?.design3
+                            {(cData as IMeditationOverview)?.design3
                               ?.backgroundSection?.type === 'color' && (
                               <CustomTextField
                                 name="design3.backgroundSection.value"
                                 label="Background Color"
                                 type="color"
                                 value={
-                                  (cData as IAnnuallyOverview)?.design3
+                                  (cData as IMeditationOverview)?.design3
                                     ?.backgroundSection?.value || ''
                                 }
                                 onChange={handleInputChange}
@@ -1884,7 +1886,7 @@ const Page = () => {
                               name="design3.backgroundSection.scrollCSSId"
                               label="Scroll CSS ID"
                               value={
-                                (cData as IAnnuallyOverview)?.design3
+                                (cData as IMeditationOverview)?.design3
                                   ?.backgroundSection?.scrollCSSId
                               }
                               type="text"
@@ -1908,7 +1910,7 @@ const Page = () => {
                               <Switch
                                 className="!m-0"
                                 checked={
-                                  (cData as IAnnuallyOverview)?.design3
+                                  (cData as IMeditationOverview)?.design3
                                     ?.overviewSection?.buttonActive
                                 }
                                 onCheckedChange={(checked: any) =>
@@ -1923,7 +1925,7 @@ const Page = () => {
                                 aria-label="Toggle Active Status"
                               />
                             </div>
-                            {(cData as IAnnuallyOverview)?.design3
+                            {(cData as IMeditationOverview)?.design3
                               ?.overviewSection?.buttonActive && (
                               <>
                                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -1931,7 +1933,7 @@ const Page = () => {
                                     name="design3.overviewSection.buttonLink"
                                     label="Button Link"
                                     value={
-                                      (cData as IAnnuallyOverview)?.design3
+                                      (cData as IMeditationOverview)?.design3
                                         ?.overviewSection?.buttonLink || ''
                                     }
                                     onChange={handleInputChange}
@@ -1942,11 +1944,11 @@ const Page = () => {
                                     required={true}
                                     placeholder="Select Button Alignment Type"
                                     value={
-                                      (cData as IAnnuallyOverview)?.design3
+                                      (cData as IMeditationOverview)?.design3
                                         ?.overviewSection?.buttonAlignment
                                     }
                                     defaultValue={
-                                      (cData as IAnnuallyOverview)?.design3
+                                      (cData as IMeditationOverview)?.design3
                                         ?.overviewSection?.buttonAlignment || ''
                                     }
                                     data={[
@@ -1968,7 +1970,7 @@ const Page = () => {
                                     label="Button Label Color"
                                     type="color"
                                     value={
-                                      (cData as IAnnuallyOverview)?.design3
+                                      (cData as IMeditationOverview)?.design3
                                         ?.overviewSection?.buttonLabelColor ||
                                       ''
                                     }
@@ -1980,7 +1982,7 @@ const Page = () => {
                                     label="Button Background Color"
                                     type="color"
                                     value={
-                                      (cData as IAnnuallyOverview)?.design3
+                                      (cData as IMeditationOverview)?.design3
                                         ?.overviewSection?.buttonBgColor || ''
                                     }
                                     onChange={handleInputChange}
@@ -2011,14 +2013,14 @@ const Page = () => {
                                     maxSize={1024 * 1024 * 2}
                                   />{' '}
                                   <>
-                                    {typeof (cData as IAnnuallyOverview)
+                                    {typeof (cData as IMeditationOverview)
                                       ?.design3?.overviewSection
                                       ?.buttonLogoImage === 'string' && (
                                       <>
                                         <div className="max-h-48 space-y-4">
                                           <FileViewCard
                                             existingImageURL={
-                                              (cData as IAnnuallyOverview)
+                                              (cData as IMeditationOverview)
                                                 ?.design3?.overviewSection
                                                 ?.buttonLogoImage
                                             }
@@ -2052,7 +2054,7 @@ const Page = () => {
                                   label="Overview Title (English)"
                                   placeholder="Enter title in English"
                                   value={
-                                    (cData as IAnnuallyOverview)?.design3
+                                    (cData as IMeditationOverview)?.design3
                                       ?.overviewSection?.title?.en || ''
                                   }
                                   onChange={handleInputChange}
@@ -2060,7 +2062,7 @@ const Page = () => {
                                 <CustomTextEditor
                                   label="Overview Description (English)"
                                   value={
-                                    (cData as IAnnuallyOverview)?.design3
+                                    (cData as IMeditationOverview)?.design3
                                       ?.overviewSection?.description?.en || ''
                                   }
                                   onChange={(value) =>
@@ -2077,7 +2079,7 @@ const Page = () => {
                                   name="design3.overviewSection.buttonLabel.en"
                                   label="Button Label English"
                                   value={
-                                    (cData as IAnnuallyOverview)?.design3
+                                    (cData as IMeditationOverview)?.design3
                                       ?.overviewSection?.buttonLabel?.en || ''
                                   }
                                   onChange={handleInputChange}
@@ -2090,7 +2092,7 @@ const Page = () => {
                                   label="Overview Title (Hindi)"
                                   placeholder="Enter title in Hindi"
                                   value={
-                                    (cData as IAnnuallyOverview)?.design3
+                                    (cData as IMeditationOverview)?.design3
                                       ?.overviewSection?.title?.hi || ''
                                   }
                                   onChange={handleInputChange}
@@ -2098,7 +2100,7 @@ const Page = () => {
                                 <CustomTextEditor
                                   label="Overview Description (Hindi)"
                                   value={
-                                    (cData as IAnnuallyOverview)?.design3
+                                    (cData as IMeditationOverview)?.design3
                                       ?.overviewSection?.description?.hi || ''
                                   }
                                   onChange={(value) =>
@@ -2115,7 +2117,7 @@ const Page = () => {
                                   name="design3.overviewSection.buttonLabel.hi"
                                   label="Button Label Hindi"
                                   value={
-                                    (cData as IAnnuallyOverview)?.design3
+                                    (cData as IMeditationOverview)?.design3
                                       ?.overviewSection?.buttonLabel?.hi || ''
                                   }
                                   onChange={handleInputChange}
@@ -2133,7 +2135,7 @@ const Page = () => {
                           <Switch
                             className="!m-0"
                             checked={
-                              (cData as IAnnuallyOverview)?.design3
+                              (cData as IMeditationOverview)?.design3
                                 ?.extraDetailListSection?.active
                             }
                             // onCheckedChange={handleToggle}

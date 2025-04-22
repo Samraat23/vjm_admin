@@ -54,6 +54,7 @@ import annuallyEventReducer from './slices/events/annually/utils/annuallyEventSl
 import specialEventReducer from './slices/events/special/specialEventSlice';
 import headerEventReducer from './slices/events/annually/utils/headerEventSlice';
 import annualFaqReducer from './slices/events/annually/utils/annuallyFaqSlice';
+import annuallyEventsTestimonialReducer from './slices/events/annually/utils/testimonialSlice';
 import homeSliderEventReducer from './slices/events/special/utils/eventSliderSlice';
 import homeAboutEventReducer from './slices/events/special/utils/eventAboutSlice';
 import annualOverviewReducer from './slices/events/annually/utils/overviewEventSlice';
@@ -68,6 +69,10 @@ import specialCulturalReducer from './slices/events/special/utils/eventCulturalS
 import annuallySectionsEventReducer from './slices/events/annually/utils/sectionEventSlice';
 import annuallyGalleryReducer from './slices/events/annually/utils/gallerySlice';
 import meditationEventsTestimonialReducer from './slices/events/meditation/utils/eventTestimonial';
+import meditationHeaderEventsReducer from './slices/events/meditation/utils/headerEventSlice';
+import meditationOverviewReducer from './slices/events/meditation/utils/overviewEventSlice';
+import meditationGiftSlidersEventsReducer from './slices/events/meditation/utils/meditationGiftSliderSlice';
+
 import introScreenReducer from './slices/introScreenSlice';
 
 export const makeStore = () => {
@@ -133,12 +138,16 @@ export const makeStore = () => {
       annualEventsFaq: annualFaqReducer,
       homeSliderEvents: homeSliderEventReducer,
       specialAboutEvents: homeAboutEventReducer,
-
+      annuallyEventsTestimonial: annuallyEventsTestimonialReducer,
       annualyOverview: annualOverviewReducer,
 
       // Meditation
       meditationEvents: meditationEventsReducer,
       meditationEventsTestimonial: meditationEventsTestimonialReducer,
+      meditationHeaderEvents: meditationHeaderEventsReducer,
+      meditationOverview: meditationOverviewReducer,
+      meditationGiftSlidersEvents: meditationGiftSlidersEventsReducer,
+
       specialGalleryEvent: specialGalleryReducer,
       specialWhyJoin: specialWhyJoinReducer,
       specialCompetitionEvent: specialCompetitonReducer,
