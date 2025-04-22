@@ -47,6 +47,8 @@ import design30 from '../utils/design30.jpg';
 import design31 from '../utils/design31.jpg';
 import design32 from '../utils/design32.jpg';
 import design33 from '../utils/design33.jpg';
+import design34 from '../utils/Design34.jpeg';
+import design35 from '../utils/Design35.jpeg';
 import heading1 from '../utils/heading1.jpg';
 import heading2 from '../utils/heading2.jpg';
 import heading3 from '../utils/heading3.jpg';
@@ -88,6 +90,15 @@ import Design20 from './others/Design20';
 import Design21 from './others/Design21';
 import Design22 from './others/Design22';
 import Design23 from './others/Design23';
+import Design24 from './others/Design24';
+import Design25 from './others/Design25';
+import Design26 from './others/Design26';
+import Design27 from './others/Design27';
+import Design28 from './others/Design28';
+import Design29 from './others/Design29';
+import Design30 from './others/Design30';
+import Design31 from './others/Design31';
+
 import Heading1 from './others/Heading/Heading1';
 import Heading2 from './others/Heading/Heading2';
 import Heading3 from './others/Heading/Heading3';
@@ -98,12 +109,6 @@ import Overview from './others/Overview/Overview';
 import Donation from './others/Donation/Donation';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import Design24 from './others/Design24';
-import Design25 from './others/Design25';
-import Design26 from './others/Design26';
-import Design27 from './others/Design27';
-import Design28 from './others/Design28';
-import Design29 from './others/Design29';
 
 type DesignOption = {
   id: string;
@@ -144,6 +149,8 @@ const designOptions: DesignOption[] = [
   { id: 'design31', src: design31 },
   { id: 'design32', src: design32 },
   { id: 'design33', src: design33 },
+  { id: 'design34', src: design34 },
+  { id: 'design35', src: design35 },
   { id: 'heading1', src: heading1 },
   { id: 'heading2', src: heading2 },
   { id: 'heading3', src: heading3 },
@@ -726,6 +733,18 @@ const ListForm = () => {
                   )}
                   {designState?.design29 && (
                     <Design29
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design30 && (
+                    <Design30
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design31 && (
+                    <Design31
                       cData={cData}
                       handleInputChange={handleInputChange}
                     />

@@ -91,7 +91,7 @@ export const addEditOTPPage = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/otp/create-or-update', {
+      let response = await fetchApi(`/auth-config/otp/create-or-update`, {
         method: 'POST',
         body: formData
       });
@@ -120,7 +120,7 @@ export const fetchOTPPage = createAsyncThunk<any, null, { state: RootState }>(
     try {
       dispatch(fetchOTPStart());
 
-      const response = await fetchApi(`/otp/get`, {
+      const response = await fetchApi(`/auth-config/otp/get`, {
         method: 'GET'
       });
 

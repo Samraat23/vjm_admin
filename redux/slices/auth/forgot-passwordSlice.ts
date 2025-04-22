@@ -91,10 +91,13 @@ export const addEditForgotPage = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/forgot-password/create-or-update', {
-        method: 'POST',
-        body: formData
-      });
+      let response = await fetchApi(
+        `/auth-config/forgot-password/create-or-update`,
+        {
+          method: 'POST',
+          body: formData
+        }
+      );
 
       if (response?.success) {
         dispatch(addEditForgotSuccess());
@@ -122,7 +125,7 @@ export const fetchForgotPage = createAsyncThunk<
   try {
     dispatch(fetchForgotStart());
 
-    const response = await fetchApi(`/forgot-password/get`, {
+    const response = await fetchApi(`/auth-config/forgot-password/get`, {
       method: 'GET'
     });
 
