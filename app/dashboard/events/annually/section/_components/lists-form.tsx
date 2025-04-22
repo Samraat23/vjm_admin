@@ -109,6 +109,10 @@ import Overview from './others/Overview/Overview';
 import Donation from './others/Donation/Donation';
 
 import { useRouter, useSearchParams } from 'next/navigation';
+import Design32 from './others/Design32';
+import Design33 from './others/Design33';
+import Design34 from './others/Design34';
+import Design35 from './others/Design35';
 
 type DesignOption = {
   id: string;
@@ -193,6 +197,10 @@ const defaultDesignState = {
   design29: false,
   design30: false,
   design31: false,
+  design32: false,
+  design33: false,
+  design34: false,
+  design35: false,
   heading1: false,
   heading2: false,
   heading3: false,
@@ -745,6 +753,30 @@ const ListForm = () => {
                   )}
                   {designState?.design31 && (
                     <Design31
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design32 && (
+                    <Design32
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design33 && (
+                    <Design33
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design34 && (
+                    <Design34
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design35 && (
+                    <Design35
                       cData={cData}
                       handleInputChange={handleInputChange}
                     />
