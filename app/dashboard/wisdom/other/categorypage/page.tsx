@@ -621,12 +621,12 @@ const Page = () => {
                   <TabsContent value="app">
                     <Card>
                       <CardHeader className="flex flex-row items-center justify-center gap-5">
-                        <CardTitle className="">
-                          CATEGORY PAGE CONFIG APPLICATION
+                        <CardTitle className="my-20">
+                          Currently Category Web App Page is Not Require
                         </CardTitle>
                       </CardHeader>
 
-                      <div className="space-y-2 p-6 pt-0 ">
+                      {/* <div className="space-y-2 p-6 pt-0 ">
                         <FormItem className="space-y-3">
                           <FormLabel>Application Banner Image</FormLabel>
                           <FileUploader
@@ -663,8 +663,8 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
-                      </div>
-                      <Tabs defaultValue="English" className="mt-4 w-full">
+                      </div> */}
+                      {/* <Tabs defaultValue="English" className="mt-4 w-full">
                         <TabsList className="flex w-full space-x-2 p-0">
                           <TabsTrigger
                             value="English"
@@ -680,7 +680,7 @@ const Page = () => {
                           </TabsTrigger>
                         </TabsList>
 
-                        {/* English Content */}
+                        
                         <TabsContent value="English">
                           <div>
                             <CardHeader className="flex flex-row items-center justify-between">
@@ -723,7 +723,6 @@ const Page = () => {
                           </div>
                         </TabsContent>
 
-                        {/* Hindi Content */}
                         <TabsContent value="Hindi">
                           <div>
                             <CardHeader className="flex flex-row items-center justify-between">
@@ -765,7 +764,7 @@ const Page = () => {
                             </CardContent>
                           </div>
                         </TabsContent>
-                      </Tabs>
+                      </Tabs> */}
                     </Card>
                   </TabsContent>
                 </Tabs>
@@ -773,7 +772,7 @@ const Page = () => {
             </form>
           </Form>
         </CardContent>
-        <CardFooter
+        {/* <CardFooter
           style={{
             display: 'flex',
             justifyContent: 'center',
@@ -783,7 +782,7 @@ const Page = () => {
           <Button type="submit" onClick={() => handleSubmit()}>
             Submit
           </Button>
-        </CardFooter>
+        </CardFooter> */}
       </Card>
     </PageContainer>
   );

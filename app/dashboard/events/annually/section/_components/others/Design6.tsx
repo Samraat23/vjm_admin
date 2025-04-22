@@ -75,10 +75,6 @@ export default function Design6({
                 (cData as IAnnuallySection)?.design6?.backgroundSection
                   ?.sectionType
               }
-              defaultValue={
-                (cData as IAnnuallySection)?.design6?.backgroundSection
-                  ?.sectionType || ''
-              }
               data={[
                 { _id: 'full', name: 'Full' },
                 { _id: 'container', name: 'Container' }

@@ -23,7 +23,7 @@ import {
   IHeaderEvent,
   updateHeaderEventListData,
   fetchHeaderEventList
-} from '@/redux/slices/events/annually/utils/headerEventSlice';
+} from '@/redux/slices/events/meditation/utils/headerEventSlice';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -133,7 +133,9 @@ export default function ListForm() {
       dispatch(addEditHeaderEventList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push(`/dashboard/events/annually/header?eventId=${eventId}`);
+            router.push(
+              `/dashboard/events/meditation/header?eventId=${eventId}`
+            );
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);

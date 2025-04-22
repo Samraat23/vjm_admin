@@ -91,7 +91,7 @@ export const addEditRegisterPage = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/register/create-or-update', {
+      let response = await fetchApi(`/auth-config/register/create-or-update`, {
         method: 'POST',
         body: formData
       });
@@ -122,7 +122,7 @@ export const fetchRegisterPage = createAsyncThunk<
   try {
     dispatch(fetchRegisterStart());
 
-    const response = await fetchApi(`/register/get`, {
+    const response = await fetchApi(`/auth-config/register/get`, {
       method: 'GET'
     });
 

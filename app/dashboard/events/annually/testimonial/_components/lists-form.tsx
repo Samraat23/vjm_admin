@@ -28,7 +28,7 @@ import {
   fetchSingleTestimonialList,
   IEventTestimonial,
   updateEventTestimonialListData
-} from '@/redux/slices/events/utils/eventTestimonial';
+} from '@/redux/slices/events/annually/utils/testimonialSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -41,39 +41,17 @@ export default function ListForm() {
     singleEventTestimonialState: {
       loading: eventTestimonialLoading,
       addEditLoading,
-      data: wData = []
+      data: tData = []
     }
-  } = useAppSelector((state) => state.eventTestimonial);
-
-  console.log('The Data value is:', wData);
-
-  // const {
-  //   tagListState: {
-  //     loading: tagListLoading,
-  //     data: tagsList = []
-  //     // pagination: { totalCount }
-  //   }
-  // } = useAppSelector((state) => state.tags);
-  // const [bannerImage, setBannerImage] = React.useState<File | null>(null);
-
-  // Code for the Multiple Selection on Search For Category DropDown
-  const [categoryQuery, setCategoryQuery] = React.useState<string>('');
-  // Debounced function for searching categories
-  const debouncedSearchCategory = React.useCallback(
-    debounce((query) => {
-      if (query) {
-        dispatch(fetchEventTestomonialList({ field: 'name', keyword: query }));
-      }
-    }, 800),
-    [dispatch]
-  );
+  } = useAppSelector((state) => state.annuallyEventsTestimonial);
 
   // useEffect for Fetching the Dropdown data
+
   useEffect(() => {
-    if (eventId) {
-      dispatch(fetchEventTestomonialList());
+    if (entityId) {
+      dispatch(fetchSingleTestimonialList(entityId));
     }
-  }, [eventId]);
+  }, [entityId]);
 
   const form = useForm();
 
@@ -83,7 +61,7 @@ export default function ListForm() {
     }
   }, [eventId]);
 
-  // console.log("The wData value is:", wData)
+  // console.log("The tData value is:", tData)
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
@@ -105,7 +83,7 @@ export default function ListForm() {
     const requiredFields: (keyof IEventTestimonial)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IEventTestimonial)?.[field]
+      (field) => !(tData as IEventTestimonial)?.[field]
     );
 
     if (missingFields.length > 0) {
@@ -127,7 +105,7 @@ export default function ListForm() {
         (response: any) => {
           if (!response?.error) {
             router.push(
-              `/dashboard/events/monthly/testimonial?eventId=${eventId}`
+              `/dashboard/events/annually/testimonial?eventId=${eventId}`
             );
             toast.success(response?.payload?.message);
           } else {
@@ -150,7 +128,7 @@ export default function ListForm() {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Monthly Event Testimonial List
+            Annually Event Testimonial List
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -178,8 +156,8 @@ export default function ListForm() {
                           // control={form.control}
                           label="Title"
                           required={true}
-                          placeholder="Enter your monthly event title"
-                          value={(wData as IEventTestimonial)?.name}
+                          placeholder="Enter your event title"
+                          value={(tData as IEventTestimonial)?.name}
                           onChange={handleInputChange}
                         />
 
@@ -189,7 +167,7 @@ export default function ListForm() {
                           label="Sequence"
                           placeholder="Enter your Sequence"
                           type="number"
-                          value={(wData as IEventTestimonial)?.sequence || ''}
+                          value={(tData as IEventTestimonial)?.sequence || ''}
                           onChange={handleInputChange}
                         />
                         <CustomTextField
@@ -197,11 +175,11 @@ export default function ListForm() {
                           // control={form.control}
                           label="Testimonial Video link"
                           placeholder="Enter your video testimonial link"
-                          value={(wData as IEventTestimonial)?.link}
+                          value={(tData as IEventTestimonial)?.link}
                           onChange={handleInputChange}
                         />
 
-                        <Tabs defaultValue="English" className="mt-4 w-full">
+                        {/* <Tabs defaultValue="English" className="mt-4 w-full">
                           <TabsList className="flex w-full space-x-2 p-0">
                             <TabsTrigger
                               value="English"
@@ -225,7 +203,7 @@ export default function ListForm() {
                                 label="Testifier or Witness Name"
                                 placeholder="Enter the Testifier or Wistness Name"
                                 value={
-                                  (wData as IEventTestimonial)?.content
+                                  (tData as IEventTestimonial)?.content
                                     ?.testifier?.en || ''
                                 }
                                 onChange={handleInputChange}
@@ -241,14 +219,14 @@ export default function ListForm() {
                                 label="Testifier or Witness Name"
                                 placeholder="Enter the Testifier or Wistness Name"
                                 value={
-                                  (wData as IEventTestimonial)?.content
+                                  (tData as IEventTestimonial)?.content
                                     ?.testifier.hi || ''
                                 }
                                 onChange={handleInputChange}
                               />
                             </>
                           </TabsContent>
-                        </Tabs>
+                        </Tabs> */}
                       </form>
                     </Form>
                   </CardContent>

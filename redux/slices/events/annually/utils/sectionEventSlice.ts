@@ -45,6 +45,8 @@ export type IAnnuallySection = BaseModel & {
     design27: boolean;
     design28: boolean;
     design29: boolean;
+    design30: boolean;
+    design31: boolean;
     heading1: boolean;
     heading2: boolean;
     heading3: boolean;
@@ -461,7 +463,7 @@ export type IAnnuallySection = BaseModel & {
   };
   design6?: {
     backgroundSection?: {
-      sectiontype?: {
+      sectionType?: {
         name?: 'full' | 'container';
       };
       value: File | string;
@@ -679,6 +681,41 @@ export type IAnnuallySection = BaseModel & {
         hi: string;
       };
     }[];
+  };
+
+  design30?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundImage?: File | string | null;
+    };
+    detailSection?: {
+      detailAlignment?: 'left' | 'right';
+      title?: {
+        en: string;
+        hi: string;
+      };
+      description?: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  design31?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundImage?: File | string | null;
+    };
+    detailSection?: {
+      featuredImage?: File | string | null;
+      title?: {
+        en: string;
+        hi: string;
+      };
+      description?: {
+        en: string;
+        hi: string;
+      };
+    };
   };
   heading1?: {
     backgroundSection?: {
@@ -912,6 +949,12 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design29) {
         clonedData.design29 = await processNestedAWSFields(clonedData.design29);
       }
+      if (clonedData.design30) {
+        clonedData.design30 = await processNestedAWSFields(clonedData.design30);
+      }
+      if (clonedData.design31) {
+        clonedData.design31 = await processNestedAWSFields(clonedData.design31);
+      }
       if (clonedData.heading1) {
         clonedData.heading1 = await processNestedAWSFields(clonedData.heading1);
       }
@@ -1042,6 +1085,12 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         design29: clonedData.design29
           ? JSON.stringify(clonedData.design29)
+          : JSON.stringify({}),
+        design30: clonedData.design30
+          ? JSON.stringify(clonedData.design30)
+          : JSON.stringify({}),
+        design31: clonedData.design31
+          ? JSON.stringify(clonedData.design31)
           : JSON.stringify({}),
         heading1: clonedData.heading1
           ? JSON.stringify(clonedData.heading1)
