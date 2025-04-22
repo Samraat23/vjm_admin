@@ -72,7 +72,7 @@ export default function ListForm() {
         field: '',
         active: '',
         exportData: true,
-        entityId: entityId || ''
+        eventId: eventId || ''
       })
     );
   }, [dispatch]);
