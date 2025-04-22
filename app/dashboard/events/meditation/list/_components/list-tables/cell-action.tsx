@@ -16,12 +16,14 @@ import {
   CalendarDays,
   Edit,
   FileQuestion,
+  FileQuestionIcon,
   GalleryHorizontal,
   MailOpen,
   MonitorCog,
   MoreHorizontal,
   SeparatorVertical,
   Settings2,
+  Settings2Icon,
   Trash,
   View
 } from 'lucide-react';
@@ -69,49 +71,33 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/meditation/slider?eventId=${data._id}`
+                `/dashboard/events/meditation/header?eventId=${data._id}`
               )
             }
           >
-            <Settings2 className="mr-2 h-4 w-4" /> Hero Slider
+            <Settings2 className="mr-2 h-4  w-4" /> Header
           </DropdownMenuItem>
-          {/* <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/meditation/upcoming-program?eventId=${data._id}`
-              )
-            }
-          >
-            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Upcoming Program
-          </DropdownMenuItem> */}
-          {/* <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/meditation/calendar?eventId=${data._id}`
-              )
-            }
-          >
-            <CalendarDays className="mr-2 h-4 w-4" /> Calendar
-          </DropdownMenuItem> */}
 
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/meditation/sub-events-list?eventId=${data._id}`
+                `/dashboard/events/meditation/overview?eventId=${data._id}`
               )
             }
           >
-            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Sub Events
+            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Overview
           </DropdownMenuItem>
+
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/meditation/common-sub-events?eventId=${data._id}`
+                `/dashboard/events/meditation/gift-slider?eventId=${data._id}`
               )
             }
           >
-            <MailOpen className="mr-2 h-4 w-4" /> General & Common Events
+            <Settings2Icon className="mr-2 h-4 w-4" /> Gift Slider
           </DropdownMenuItem>
+
           <DropdownMenuItem
             onClick={() =>
               router.push(
@@ -119,8 +105,19 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
               )
             }
           >
-            <FileQuestion className="mr-2 h-4 w-4" /> FAQ's
+            <FileQuestionIcon className="mr-2 h-4 w-4" /> FAQ's
           </DropdownMenuItem>
+
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/meditation/benefits-slider?eventId=${data._id}`
+              )
+            }
+          >
+            <FileQuestionIcon className="mr-2 h-4 w-4" /> Benefits
+          </DropdownMenuItem>
+
           <DropdownMenuItem
             onClick={() =>
               router.push(
@@ -133,12 +130,13 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/meditation/social-impact?eventId=${data._id}`
+                `/dashboard/events/meditation/section?eventId=${data._id}`
               )
             }
           >
-            <SeparatorVertical className="mr-2 h-4 w-4" /> Social Impact
+            <FileQuestionIcon className="mr-2 h-4 w-4" /> Sections
           </DropdownMenuItem>
+
           <DropdownMenuItem
             onClick={() =>
               router.push(
@@ -146,8 +144,9 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
               )
             }
           >
-            <GalleryHorizontal className="mr-2 h-4 w-4" /> Gallery
+            <FileQuestionIcon className="mr-2 h-4 w-4" /> Gallery
           </DropdownMenuItem>
+
           <DropdownMenuItem
             onClick={() =>
               router.push(

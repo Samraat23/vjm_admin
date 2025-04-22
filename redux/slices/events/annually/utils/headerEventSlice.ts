@@ -188,8 +188,9 @@ export const fetchSingleHeaderEventList = createAsyncThunk<
           method: 'GET'
         }
       );
+      console.log('response.HeaderData', response.HeaderData);
       if (response?.success) {
-        dispatch(fetchSingleHeaderEventListSuccess(response.HeaderEventData));
+        dispatch(fetchSingleHeaderEventListSuccess(response.HeaderData));
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';

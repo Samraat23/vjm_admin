@@ -21,6 +21,8 @@ export default function Design10({
     useState<File | null>(null);
   const [design10BackgroundImage, setDesign10BackgroundImage] =
     useState<File | null>(null);
+
+  console.log('The Design 10 cData value is:', cData);
   return (
     <>
       <Card className="mx-auto mb-16 w-full">
@@ -143,11 +145,9 @@ export default function Design10({
             }
             defaultValue={
               (cData as IAnnuallySection)?.design10?.detailSection
-                ?.detailAlignment || ''
+                ?.detailAlignment || 'top'
             }
             data={[
-              { _id: 'left', name: 'Left' },
-              { _id: 'right', name: 'Right' },
               { _id: 'bottom', name: 'Bottom' },
               { _id: 'top', name: 'Top' }
             ]}
@@ -159,6 +159,17 @@ export default function Design10({
                 }
               })
             }
+          />
+
+          <CustomTextField
+            name="design10.detailSection.backgroundColor"
+            label="Background Color"
+            type="color"
+            value={
+              (cData as IAnnuallySection)?.design10?.detailSection
+                ?.backgroundColor || ''
+            }
+            onChange={handleInputChange}
           />
 
           <div className="itmes-center mt-5 flex gap-10">

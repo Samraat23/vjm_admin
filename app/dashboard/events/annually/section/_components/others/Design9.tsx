@@ -18,6 +18,8 @@ export default function Design9({
 }) {
   const [detailAlignImage, setDetailAlignImage] = useState<File | null>(null);
   const [mainFeaturedImage, setMainFeaturedImage] = useState<File | null>(null);
+
+  console.log('The cData value is Design 9 is:', cData);
   return (
     <>
       {/* Basic Details  */}
@@ -90,7 +92,7 @@ export default function Design9({
               <CustomTextField
                 name="design9.backgroundSection.backgroundBgColor"
                 label="Background Color"
-                type="text"
+                type="color"
                 value={
                   (cData as IAnnuallySection)?.design9?.backgroundSection
                     ?.backgroundBgColor || ''

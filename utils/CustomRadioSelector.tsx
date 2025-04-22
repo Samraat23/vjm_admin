@@ -11,7 +11,7 @@ import { FieldValues, FieldPath, Control } from 'react-hook-form';
 
 interface CustomRadioSelectorProps<TFieldValues extends FieldValues> {
   name: FieldPath<TFieldValues>;
-  control: Control<TFieldValues>;
+  control?: Control<TFieldValues>;
   label: string;
   value?: string;
   options: { value: string; label: string }[];
