@@ -43,17 +43,42 @@ export type IWisdomConfigPage = {
     };
     bannerStatus?: boolean;
   };
+
   app?: {
     app_images: {
       app_banner_image?: string;
+      app_thumbnail_image?: string;
+      app_book_image?: string;
+      app_quotes_image?: string;
     };
-    title: {
-      en: string;
-      hi: string;
+    want_to_explore: {
+      app_explore_image?: string;
+      sequence: any;
+      content_type: string;
+      sort: string;
+      category: string;
+    }[];
+    video: {
+      video_link: string;
     };
-    description: {
-      en: string;
-      hi: string;
+    thumbnail: {
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+    book: {
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+
+    quotes: {
+      title: {
+        en: string;
+        hi: string;
+      };
     };
   };
 };
