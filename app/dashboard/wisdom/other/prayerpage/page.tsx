@@ -723,15 +723,16 @@ const Page = () => {
                   </TabsContent>
 
                   {/* App Tab Content */}
+
                   <TabsContent value="app">
                     <Card>
                       <CardHeader className="flex flex-row items-center justify-center gap-5">
-                        <CardTitle className="">
-                          PRAYER PAGE CONFIG APPLICATION
+                        <CardTitle className="my-20">
+                          Currently Web App Page is Not Require
                         </CardTitle>
                       </CardHeader>
 
-                      <div className="space-y-2 p-6 pt-0 ">
+                      {/* <div className="space-y-2 p-6 pt-0 ">
                         <FormItem className="space-y-3">
                           <FormLabel>Application Banner Image</FormLabel>
                           <FileUploader
@@ -768,9 +769,9 @@ const Page = () => {
                             )}
                           </>
                         </FormItem>
-                      </div>
+                      </div> */}
                       <Tabs defaultValue="English" className="mt-4 w-full">
-                        <TabsList className="flex w-full space-x-2 p-0">
+                        {/* <TabsList className="flex w-full space-x-2 p-0">
                           <TabsTrigger
                             value="English"
                             className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
@@ -783,10 +784,10 @@ const Page = () => {
                           >
                             Hindi
                           </TabsTrigger>
-                        </TabsList>
+                        </TabsList> */}
 
                         {/* English Content */}
-                        <TabsContent value="English">
+                        {/* <TabsContent value="English">
                           <div>
                             <CardHeader className="flex flex-row items-center justify-between">
                               <CardTitle>APPLICATION-ENGLISH</CardTitle>
@@ -826,10 +827,10 @@ const Page = () => {
                               </div>
                             </CardContent>
                           </div>
-                        </TabsContent>
+                        </TabsContent> */}
 
                         {/* Hindi Content */}
-                        <TabsContent value="Hindi">
+                        {/* <TabsContent value="Hindi">
                           <div>
                             <CardHeader className="flex flex-row items-center justify-between">
                               <CardTitle>APPLICATION-HINDI</CardTitle>
@@ -869,7 +870,7 @@ const Page = () => {
                               </div>
                             </CardContent>
                           </div>
-                        </TabsContent>
+                        </TabsContent> */}
                       </Tabs>
                     </Card>
                   </TabsContent>
@@ -878,7 +879,7 @@ const Page = () => {
             </form>
           </Form>
         </CardContent>
-        <CardFooter
+        {/* <CardFooter
           style={{
             display: 'flex',
             justifyContent: 'center',
@@ -888,7 +889,7 @@ const Page = () => {
           <Button type="submit" onClick={() => handleSubmit()}>
             Submit
           </Button>
-        </CardFooter>
+        </CardFooter> */}
       </Card>
     </PageContainer>
   );

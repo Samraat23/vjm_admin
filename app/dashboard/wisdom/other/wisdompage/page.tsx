@@ -24,6 +24,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
+import { useState } from 'react';
+import { Loader2, Plus, Trash2, X } from 'lucide-react';
 import {
   addEditWisdomConfigPage,
   fetchWisdomConfigPage,
@@ -31,6 +33,7 @@ import {
   updateWisdomConfigPage
 } from '@/redux/slices/configSlice';
 import CustomTextEditor from '@/utils/CustomTextEditor';
+import CustomDropdown from '@/utils/CustomDropdown';
 
 const Page = () => {
   const dispatch = useAppDispatch();
@@ -42,9 +45,96 @@ const Page = () => {
   );
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
+  const [appThumbNailImage, setAppThumbNailImage] = React.useState<File | null>(
+    null
+  );
+  const [appExploreImage, setAppExploreImage] = React.useState<File | null>(
+    null
+  );
+  const [appBookThumbnailImage, setAppBookThumbnailImage] =
+    React.useState<File | null>(null);
+  const [appQuotesImage, setAppQuotesImage] = React.useState<File | null>(null);
   const [seoImage, setSeoImage] = React.useState<File | null>(null);
   const [advertisementImage, setAdvertisementImage] =
     React.useState<File | null>(null);
+
+  type ItemType = {
+    app_explore_image: File | string | null;
+    sequence: number | null;
+    content_Type: string | null;
+    sort: string | null;
+    category: string | null;
+  };
+
+  const [items, setItems] = useState<ItemType[]>([
+    {
+      app_explore_image: null,
+      sequence: null, // Changed from "number" to null
+      content_Type: null,
+      sort: null,
+      category: null
+    }
+  ]);
+  React.useEffect(() => {
+    // First typecast cData to prevent 'never[]' type issues
+    const configData = cData as IWisdomConfigPage;
+
+    // Then check if app exists and want_to_explore is an array
+    if (
+      configData?.app?.want_to_explore &&
+      Array.isArray(configData.app.want_to_explore)
+    ) {
+      const normalizedItems = configData.app.want_to_explore.map((item) => ({
+        app_explore_image: item.app_explore_image ?? null,
+        sequence: item.sequence ?? null,
+        content_Type: item.content_type ?? null,
+        sort: item.sort ?? null,
+        category: item.category ?? null
+      }));
+
+      setItems(normalizedItems);
+    }
+  }, [cData]);
+
+  const addItem = () => {
+    setItems([
+      ...items,
+      {
+        app_explore_image: null,
+        sequence: null,
+        content_Type: null,
+        sort: null,
+        category: null
+      }
+    ]);
+  };
+
+  const removeItem = (index: number) => {
+    const updatedItems = [...items];
+    updatedItems.splice(index, 1);
+    setItems(updatedItems);
+  };
+
+  const handleItemChange = (index: number, field: string, value: any) => {
+    const updatedItems = [...items];
+
+    // Use lodash set or similar to handle nested paths
+    const setNestedValue = (obj: any, path: string, value: any) => {
+      const parts = path.split('.');
+      let current = obj;
+
+      for (let i = 0; i < parts.length - 1; i++) {
+        if (!current[parts[i]]) current[parts[i]] = {};
+        current = current[parts[i]];
+      }
+
+      current[parts[parts.length - 1]] = value;
+      return obj;
+    };
+
+    setNestedValue(updatedItems[index], field, value);
+    setItems(updatedItems);
+  };
 
   useEffect(() => {
     dispatch(fetchWisdomConfigPage(null));
@@ -108,10 +198,14 @@ const Page = () => {
     try {
       dispatch(addEditWisdomConfigPage(null)).then((response: any) => {
         if (!response?.error) {
-          setAppBannerImage(null);
+          // setAppBannerImage(null);
+          setAppThumbNailImage(null);
           setMobBannerImage(null);
           setDeskBannerImage(null);
+          setAppExploreImage(null);
+          setAppBookThumbnailImage(null);
           setSeoImage(null);
+          setAppQuotesImage(null);
           toast.success(response?.payload?.message);
         } else {
           toast.error(response.payload);
@@ -121,6 +215,8 @@ const Page = () => {
       toast.error('Something Went Wrong');
     }
   };
+
+  console.log('wisdome data', cData);
 
   return (
     <PageContainer scrollable>
@@ -650,14 +746,14 @@ const Page = () => {
 
                       <div className="space-y-2 p-6 pt-0 ">
                         <FormItem className="space-y-3">
-                          <FormLabel>Application Banner Image</FormLabel>
+                          <FormLabel>Thumbnail Image</FormLabel>
                           <FileUploader
-                            value={appBannerImage ? [appBannerImage] : []}
+                            value={appThumbNailImage ? [appThumbNailImage] : []}
                             onValueChange={(newFiles: any) => {
-                              setAppBannerImage(newFiles[0] || null);
+                              setAppThumbNailImage(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'app.app_images.app_banner_image',
+                                  name: 'app.app_images.app_thumbnail_image',
                                   type: 'file',
                                   files: newFiles
                                 }
@@ -671,13 +767,333 @@ const Page = () => {
                           />
                           <>
                             {typeof (cData as IWisdomConfigPage)?.app
-                              ?.app_images?.app_banner_image === 'string' && (
+                              ?.app_images?.app_thumbnail_image ===
+                              'string' && (
                               <>
                                 <div className="max-h-48 space-y-4">
                                   <FileCard
                                     existingImageURL={
                                       (cData as IWisdomConfigPage)?.app
-                                        ?.app_images?.app_banner_image
+                                        ?.app_images?.app_thumbnail_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
+                        <Label htmlFor="name">Video Link</Label>
+                        <Input
+                          name="app.video_link"
+                          placeholder="Enter your Advertisement Link"
+                          value={
+                            (cData as IWisdomConfigPage)?.app?.video?.video_link
+                          }
+                          onChange={handleInputChange}
+                        />
+                      </div>
+                      <Tabs defaultValue="English" className="mt-4 w-full">
+                        <TabsList className="flex w-full space-x-2 p-0">
+                          <TabsTrigger
+                            value="English"
+                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                          >
+                            English
+                          </TabsTrigger>
+                          <TabsTrigger
+                            value="Hindi"
+                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                          >
+                            Hindi
+                          </TabsTrigger>
+                        </TabsList>
+
+                        {/* English Content */}
+                        <TabsContent value="English">
+                          <div>
+                            <CardHeader className="flex flex-row items-center justify-between">
+                              <CardTitle>THUMBNAIL TITLE - ENGLISH</CardTitle>
+                            </CardHeader>
+
+                            <CardContent className="space-y-2">
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="app.thumbnail.title.en"
+                                  label="Title"
+                                  value={
+                                    (cData as IWisdomConfigPage)?.app?.thumbnail
+                                      ?.title?.en || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'app.thumbnail.title.en',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
+                                />
+                              </div>
+                            </CardContent>
+                          </div>
+                        </TabsContent>
+
+                        {/* Hindi Content */}
+                        <TabsContent value="Hindi">
+                          <div>
+                            <CardHeader className="flex flex-row items-center justify-between">
+                              <CardTitle>THUMBNAIL TITLE - HINDI</CardTitle>
+                            </CardHeader>
+
+                            <CardContent className="space-y-2">
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="app.thumbnail.title.hi"
+                                  label="Title"
+                                  value={
+                                    (cData as IWisdomConfigPage)?.app?.thumbnail
+                                      ?.title?.hi || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'app.thumbnail.title.hi',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
+                                />
+                              </div>
+                            </CardContent>
+                          </div>
+                        </TabsContent>
+                      </Tabs>
+                    </Card>
+
+                    {/* want to explore section */}
+
+                    <Card className="my-5">
+                      <CardHeader className="flex flex-row items-center justify-center gap-5">
+                        <CardTitle className="text-xl">
+                          WANT TO EXPLORE SECTION
+                        </CardTitle>
+                      </CardHeader>
+                      <div>
+                        {items?.map((item: any, index: number) => (
+                          <div
+                            key={index}
+                            className="relative mb-6 gap-5 rounded-md border p-4 shadow-sm"
+                          >
+                            {items.length > 1 && (
+                              <Button
+                                type="button"
+                                variant="destructive"
+                                size="icon"
+                                onClick={() => removeItem(index)}
+                                className="absolute right-2 top-2 z-10"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </Button>
+                            )}
+                            <div>
+                              <FormItem className="space-y-3 px-8">
+                                <FormLabel>Explore Image</FormLabel>
+                                <FileUploader
+                                  value={
+                                    item.app_explore_image
+                                      ? [item.app_explore_image]
+                                      : []
+                                  }
+                                  onValueChange={(newFiles: any) => {
+                                    const fileValue = newFiles[0] || null;
+                                    handleItemChange(
+                                      index,
+                                      'app_explore_image',
+                                      fileValue
+                                    );
+
+                                    // Also update parent component state
+                                    handleInputChange({
+                                      target: {
+                                        name: `app.want_to_explore[${index}].app_explore_image`,
+                                        type: 'file',
+                                        files: newFiles
+                                      }
+                                    });
+                                  }}
+                                  accept={{ 'image/*': [] }}
+                                  maxSize={1024 * 1024 * 2}
+                                />
+                                {typeof item.app_explore_image === 'string' && (
+                                  <div className="max-h-48 space-y-4">
+                                    <FileCard
+                                      existingImageURL={item.app_explore_image}
+                                    />
+                                  </div>
+                                )}
+                              </FormItem>
+                            </div>
+                            <div className="px-8 py-4">
+                              <CustomTextField
+                                name={`app.want_to_explore[${index}].sequence`}
+                                label="Sequence"
+                                placeholder="Enter your Sequence"
+                                type="number"
+                                value={item.sequence || ''}
+                                onChange={(e) => {
+                                  handleItemChange(
+                                    index,
+                                    'sequence',
+                                    e.target.value
+                                  );
+                                  handleInputChange({
+                                    target: {
+                                      name: `app.want_to_explore[${index}].sequence`,
+                                      value: e.target.value
+                                    }
+                                  });
+                                }}
+                              />
+                            </div>
+                            <div className="px-8 py-4">
+                              <CustomDropdown
+                                label="Content Type"
+                                name={`app.want_to_explore[${index}].content_type`}
+                                required={true}
+                                placeholder="Select Content Type"
+                                value={item.content_type || ''}
+                                defaultValue={item.content_type || ''}
+                                data={[
+                                  { _id: 'article', name: 'ARTICLE' },
+                                  { _id: 'video', name: 'VIDEO' },
+                                  { _id: 'audio', name: 'AUDIO' },
+                                  { _id: 'quotes', name: 'QUOTES' },
+                                  { _id: 'jaago', name: 'JAAGO' },
+                                  { _id: 'prayer', name: 'PRAYER' },
+                                  { _id: 'podcast', name: 'PODCAST' }
+                                ]}
+                                onChange={(value) => {
+                                  handleItemChange(
+                                    index,
+                                    'content_type',
+                                    value.value
+                                  );
+                                  handleInputChange({
+                                    target: {
+                                      name: `app.want_to_explore[${index}].content_type`,
+                                      value: value.value
+                                    }
+                                  });
+                                }}
+                              />
+                            </div>
+
+                            <div className="px-8 py-4">
+                              <CustomDropdown
+                                label="Sort"
+                                name={`app.want_to_explore[${index}].sort`}
+                                required={true}
+                                placeholder="Sort"
+                                value={item.sort || ''}
+                                defaultValue={item.sort || ''}
+                                data={[
+                                  { _id: 'a to z', name: 'A to Z' },
+                                  { _id: 'z to a', name: 'Z to A' },
+                                  { _id: 'newest', name: 'NEWEST' },
+                                  { _id: 'oldest', name: 'OLDEST' }
+                                ]}
+                                onChange={(value) => {
+                                  handleItemChange(index, 'sort', value.value);
+                                  handleInputChange({
+                                    target: {
+                                      name: `app.want_to_explore[${index}].sort`,
+                                      value: value.value
+                                    }
+                                  });
+                                }}
+                              />
+                            </div>
+
+                            <div className="px-8 py-4">
+                              <CustomTextField
+                                name={`app.want_to_explore[${index}].category`}
+                                label="Category"
+                                placeholder="Enter Category"
+                                value={item.category || ''}
+                                onChange={(e) => {
+                                  handleItemChange(
+                                    index,
+                                    'category',
+                                    e.target.value
+                                  );
+                                  handleInputChange({
+                                    target: {
+                                      name: `app.want_to_explore[${index}].category`,
+                                      value: e.target.value
+                                    }
+                                  });
+                                }}
+                              />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="flex justify-center pb-4">
+                        <Button
+                          type="button"
+                          onClick={addItem}
+                          variant="outline"
+                          className="flex items-center gap-2"
+                        >
+                          <Plus className="h-4 w-4" />
+                          Add Explore Item
+                        </Button>
+                      </div>
+                    </Card>
+
+                    {/* book section */}
+                    <Card className="my-5">
+                      <CardHeader className="mx-4">
+                        <CardTitle className="flex flex-row items-center justify-center gap-5">
+                          BOOK SECTION
+                        </CardTitle>
+                      </CardHeader>
+                      <div className="my-5">
+                        <FormItem className="mx-8 ">
+                          <FormLabel>Book Thumbnail Image</FormLabel>
+                          <FileUploader
+                            value={
+                              appBookThumbnailImage
+                                ? [appBookThumbnailImage]
+                                : []
+                            }
+                            onValueChange={(newFiles: any) => {
+                              setAppBookThumbnailImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'app.app_images.app_book_image',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            // onUpload={handleInputChange}
+                            accept={{ 'image/*': [] }}
+                            // maxFiles={2}
+                            maxSize={1024 * 1024 * 2}
+                            // multiple
+                          />
+                          <>
+                            {typeof (cData as IWisdomConfigPage)?.app
+                              ?.app_images?.app_book_image === 'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileCard
+                                    existingImageURL={
+                                      (cData as IWisdomConfigPage)?.app
+                                        ?.app_images?.app_book_image
                                     }
                                   />
                                 </div>
@@ -712,33 +1128,21 @@ const Page = () => {
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
                                 <CustomTextEditor
-                                  name="app.title.en"
+                                  name="app.book.title.en"
                                   label="Title"
                                   value={
-                                    (cData as IWisdomConfigPage)?.app?.title
-                                      ?.en || ''
+                                    (cData as IWisdomConfigPage)?.app?.book
+                                      ?.title?.en || ''
                                   }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'app.title.en',
+                                        name: 'app.book.title.en',
                                         value: value,
                                         type: 'text'
                                       }
                                     })
                                   }
-                                />
-                              </div>
-                              <div className="space-y-1">
-                                <Label htmlFor="name">Description</Label>
-                                <Input
-                                  name="app.description.en"
-                                  placeholder="Enter your Title"
-                                  value={
-                                    (cData as IWisdomConfigPage)?.app
-                                      ?.description?.en || ''
-                                  }
-                                  onChange={handleInputChange}
                                 />
                               </div>
                             </CardContent>
@@ -754,18 +1158,17 @@ const Page = () => {
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <Label htmlFor="app.title.hi">Title</Label>
                                 <CustomTextEditor
-                                  name="app.title.hi"
+                                  name="app.book.title.hi"
                                   label="Title"
                                   value={
-                                    (cData as IWisdomConfigPage)?.app?.title
-                                      ?.hi || ''
+                                    (cData as IWisdomConfigPage)?.app?.book
+                                      ?.title?.hi || ''
                                   }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'app.title.hi',
+                                        name: 'app.book.title.hi',
                                         value: value,
                                         type: 'text'
                                       }
@@ -773,16 +1176,126 @@ const Page = () => {
                                   }
                                 />
                               </div>
+                            </CardContent>
+                          </div>
+                        </TabsContent>
+                      </Tabs>
+                    </Card>
+                    {/* quotes section */}
+                    <Card className="my-5">
+                      <CardHeader className="mx-4 flex flex-row items-center justify-center gap-5">
+                        <CardTitle>QUOTES SECTION</CardTitle>
+                      </CardHeader>
+                      <div className="my-5">
+                        <FormItem className="mx-8 ">
+                          <FormLabel>Quotes Image</FormLabel>
+                          <FileUploader
+                            value={appQuotesImage ? [appQuotesImage] : []}
+                            onValueChange={(newFiles: any) => {
+                              setAppQuotesImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'app.app_images.app_quotes_image',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            // onUpload={handleInputChange}
+                            accept={{ 'image/*': [] }}
+                            // maxFiles={2}
+                            maxSize={1024 * 1024 * 2}
+                            // multiple
+                          />
+                          <>
+                            {typeof (cData as IWisdomConfigPage)?.app
+                              ?.app_images?.app_quotes_image === 'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileCard
+                                    existingImageURL={
+                                      (cData as IWisdomConfigPage)?.app
+                                        ?.app_images?.app_quotes_image
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
+                      </div>
+                      <Tabs defaultValue="English" className="mt-4 w-full">
+                        <TabsList className="flex w-full space-x-2 p-0">
+                          <TabsTrigger
+                            value="English"
+                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                          >
+                            English
+                          </TabsTrigger>
+                          <TabsTrigger
+                            value="Hindi"
+                            className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                          >
+                            Hindi
+                          </TabsTrigger>
+                        </TabsList>
+
+                        {/* English Content */}
+                        <TabsContent value="English">
+                          <div>
+                            <CardHeader className="flex flex-row items-center justify-between">
+                              <CardTitle>APPLICATION-ENGLISH</CardTitle>
+                            </CardHeader>
+
+                            <CardContent className="space-y-2">
                               <div className="space-y-1">
-                                <Label htmlFor="name">Description</Label>
-                                <Input
-                                  name="app.description.hi"
-                                  placeholder="Enter your Title"
+                                <CustomTextEditor
+                                  name="app.quotes.title.en"
+                                  label="Title"
                                   value={
-                                    (cData as IWisdomConfigPage)?.app
-                                      ?.description?.hi || ''
+                                    (cData as IWisdomConfigPage)?.app?.quotes
+                                      ?.title?.en || ''
                                   }
-                                  onChange={handleInputChange}
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'app.quotes.title.en',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
+                                />
+                              </div>
+                            </CardContent>
+                          </div>
+                        </TabsContent>
+
+                        {/* Hindi Content */}
+                        <TabsContent value="Hindi">
+                          <div>
+                            <CardHeader className="flex flex-row items-center justify-between">
+                              <CardTitle>APPLICATION-HINDI</CardTitle>
+                            </CardHeader>
+
+                            <CardContent className="space-y-2">
+                              <div className="space-y-1">
+                                <CustomTextEditor
+                                  name="app.quotes.title.hi"
+                                  label="Title"
+                                  value={
+                                    (cData as IWisdomConfigPage)?.app?.quotes
+                                      ?.title?.hi || ''
+                                  }
+                                  onChange={(value) =>
+                                    handleInputChange({
+                                      target: {
+                                        name: 'app.quotes.title.hi',
+                                        value: value,
+                                        type: 'text'
+                                      }
+                                    })
+                                  }
                                 />
                               </div>
                             </CardContent>
