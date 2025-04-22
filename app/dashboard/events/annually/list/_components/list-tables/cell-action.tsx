@@ -75,24 +75,6 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           >
             <Settings2 className="mr-2 h-4  w-4" /> Header
           </DropdownMenuItem>
-          {/* <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/annually/upcoming-program?eventId=${data._id}`
-              )
-            }
-          >
-            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Upcoming Program
-          </DropdownMenuItem> */}
-          {/* <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/annually/calendar?eventId=${data._id}`
-              )
-            }
-          >
-            <CalendarDays className="mr-2 h-4 w-4" /> Calendar
-          </DropdownMenuItem> */}
 
           <DropdownMenuItem
             onClick={() =>
@@ -132,6 +114,15 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
             <FileQuestionIcon className="mr-2 h-4 w-4" /> Benefits
           </DropdownMenuItem>
 
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/annually/testimonial?eventId=${data._id}`
+              )
+            }
+          >
+            <View className="mr-2 h-4 w-4" /> Testimonial
+          </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() =>
               router.push(

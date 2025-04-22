@@ -38,9 +38,17 @@ export type IAnnuallySection = BaseModel & {
     design20: boolean;
     design21: boolean;
     design22: boolean;
+    design23: boolean;
+    design24: boolean;
+    design25: boolean;
+    design26: boolean;
+    design27: boolean;
+    design28: boolean;
+    design29: boolean;
     heading1: boolean;
     heading2: boolean;
     heading3: boolean;
+    heading4: boolean;
     faq1: boolean;
     faq2: boolean;
   };
@@ -478,8 +486,8 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+
   design7?: {
-    sectionType?: 'full' | 'container';
     backgroundSection?: {
       sectionType?: 'full' | 'container';
       backgroundImage?: string;
@@ -514,6 +522,7 @@ export type IAnnuallySection = BaseModel & {
       };
     }>;
   };
+
   design8?: {
     sectionType?: 'full' | 'container';
     backgroundSection?: {
@@ -552,6 +561,125 @@ export type IAnnuallySection = BaseModel & {
     };
   };
 
+  design23?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      deskBackgroundImage?: File | string;
+      mobBackgroundImage?: File | string;
+    };
+  };
+  design24?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+    };
+    headerSection?: {
+      title?: {
+        en: string;
+        hi: string;
+      };
+    };
+    detailSection?: {
+      mapLink?: String;
+      cardSection?: {
+        title: { en: string; hi: string };
+        description: { en: string; hi: string };
+      }[];
+    };
+  };
+  design25?: {
+    backgroundSection?: {
+      sectionType: 'full' | 'container';
+      color: string;
+    };
+    headerSection?: {
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  design26?: {
+    backgroundSection?: {
+      sectionType: 'full' | 'container';
+      color: string;
+    };
+    headerSection?: {
+      active?: boolean;
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+
+  design27?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundBgColor?: string;
+    };
+    cardSection?: {
+      cardImage: string;
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+    }[];
+  };
+
+  design28?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundBgColor?: string;
+    };
+    featuredImageSection?: {
+      firstImage?: File | string | null;
+      secondImage?: File | string | null;
+      thirdImage?: File | string | null;
+      fourthImage?: File | string | null;
+      fifthImage?: File | string | null;
+      title?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+    };
+  };
+  design29?: {
+    backgroundSection?: {
+      sectionType: 'full' | 'container';
+      backgroundBgColor: string;
+    };
+    featuredImageSection?: {
+      featuredImage?: File | string | null;
+      imageAlignment?: 'left' | 'right';
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+      buttonActive: boolean;
+      buttonLink: string;
+      buttonAlignment?: 'left' | 'right' | 'center';
+      buttonLabelColor?: string;
+      buttonBgColor?: string;
+      buttonLabel?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+    cardSection?: {
+      title: {
+        en: string;
+        hi: string;
+      };
+    }[];
+  };
   heading1?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
@@ -762,6 +890,28 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design22) {
         clonedData.design22 = await processNestedAWSFields(clonedData.design22);
       }
+
+      if (clonedData.design23) {
+        clonedData.design23 = await processNestedAWSFields(clonedData.design23);
+      }
+      if (clonedData.design24) {
+        clonedData.design24 = await processNestedAWSFields(clonedData.design24);
+      }
+      if (clonedData.design25) {
+        clonedData.design25 = await processNestedAWSFields(clonedData.design25);
+      }
+      if (clonedData.design26) {
+        clonedData.design26 = await processNestedAWSFields(clonedData.design26);
+      }
+      if (clonedData.design27) {
+        clonedData.design27 = await processNestedAWSFields(clonedData.design27);
+      }
+      if (clonedData.design28) {
+        clonedData.design28 = await processNestedAWSFields(clonedData.design28);
+      }
+      if (clonedData.design29) {
+        clonedData.design29 = await processNestedAWSFields(clonedData.design29);
+      }
       if (clonedData.heading1) {
         clonedData.heading1 = await processNestedAWSFields(clonedData.heading1);
       }
@@ -871,6 +1021,27 @@ export const addEditAnnuallySection = createAsyncThunk<
           : JSON.stringify({}),
         design22: clonedData.design22
           ? JSON.stringify(clonedData.design22)
+          : JSON.stringify({}),
+        design23: clonedData.design23
+          ? JSON.stringify(clonedData.design23)
+          : JSON.stringify({}),
+        design24: clonedData.design24
+          ? JSON.stringify(clonedData.design24)
+          : JSON.stringify({}),
+        design25: clonedData.design25
+          ? JSON.stringify(clonedData.design25)
+          : JSON.stringify({}),
+        design26: clonedData.design26
+          ? JSON.stringify(clonedData.design26)
+          : JSON.stringify({}),
+        design27: clonedData.design27
+          ? JSON.stringify(clonedData.design27)
+          : JSON.stringify({}),
+        design28: clonedData.design28
+          ? JSON.stringify(clonedData.design28)
+          : JSON.stringify({}),
+        design29: clonedData.design29
+          ? JSON.stringify(clonedData.design29)
           : JSON.stringify({}),
         heading1: clonedData.heading1
           ? JSON.stringify(clonedData.heading1)
