@@ -59,18 +59,18 @@ const Page = () => {
     React.useState<File | null>(null);
 
   type ItemType = {
-    app_explore_image: File | string | null;
+    thumbnailImage: File | string | null;
     sequence: number | null;
-    content_Type: string | null;
+    contentType: string | null;
     sort: string | null;
     category: string | null;
   };
 
   const [items, setItems] = useState<ItemType[]>([
     {
-      app_explore_image: null,
-      sequence: null, // Changed from "number" to null
-      content_Type: null,
+      thumbnailImage: null,
+      sequence: null,
+      contentType: null,
       sort: null,
       category: null
     }
@@ -81,16 +81,18 @@ const Page = () => {
 
     // Then check if app exists and want_to_explore is an array
     if (
-      configData?.app?.want_to_explore &&
-      Array.isArray(configData.app.want_to_explore)
+      configData?.app?.wantToExploreSection &&
+      Array.isArray(configData.app.wantToExploreSection)
     ) {
-      const normalizedItems = configData.app.want_to_explore.map((item) => ({
-        app_explore_image: item.app_explore_image ?? null,
-        sequence: item.sequence ?? null,
-        content_Type: item.content_type ?? null,
-        sort: item.sort ?? null,
-        category: item.category ?? null
-      }));
+      const normalizedItems: any = configData.app.wantToExploreSection.map(
+        (item) => ({
+          app_explore_image: item.thumbnailImage ?? null,
+          sequence: item.sequence ?? null,
+          content_Type: item.contentType ?? null,
+          sort: item.sort ?? null,
+          category: item.category ?? null
+        })
+      );
 
       setItems(normalizedItems);
     }
@@ -100,9 +102,9 @@ const Page = () => {
     setItems([
       ...items,
       {
-        app_explore_image: null,
+        thumbnailImage: null,
         sequence: null,
-        content_Type: null,
+        contentType: null,
         sort: null,
         category: null
       }
@@ -118,7 +120,6 @@ const Page = () => {
   const handleItemChange = (index: number, field: string, value: any) => {
     const updatedItems = [...items];
 
-    // Use lodash set or similar to handle nested paths
     const setNestedValue = (obj: any, path: string, value: any) => {
       const parts = path.split('.');
       let current = obj;
@@ -739,9 +740,7 @@ const Page = () => {
                   <TabsContent value="app">
                     <Card>
                       <CardHeader className="flex flex-row items-center justify-center gap-5">
-                        <CardTitle className="">
-                          WISDOM PAGE CONFIG APPLICATION
-                        </CardTitle>
+                        <CardTitle className="">MAIN TOP SECTION</CardTitle>
                       </CardHeader>
 
                       <div className="space-y-2 p-6 pt-0 ">
@@ -753,7 +752,7 @@ const Page = () => {
                               setAppThumbNailImage(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'app.app_images.app_thumbnail_image',
+                                  name: 'app.mainTopSection.thumbnailImage',
                                   type: 'file',
                                   files: newFiles
                                 }
@@ -767,14 +766,13 @@ const Page = () => {
                           />
                           <>
                             {typeof (cData as IWisdomConfigPage)?.app
-                              ?.app_images?.app_thumbnail_image ===
-                              'string' && (
+                              ?.mainTopSection?.thumbnailImage === 'string' && (
                               <>
                                 <div className="max-h-48 space-y-4">
                                   <FileCard
                                     existingImageURL={
                                       (cData as IWisdomConfigPage)?.app
-                                        ?.app_images?.app_thumbnail_image
+                                        ?.mainTopSection?.thumbnailImage
                                     }
                                   />
                                 </div>
@@ -784,10 +782,11 @@ const Page = () => {
                         </FormItem>
                         <Label htmlFor="name">Video Link</Label>
                         <Input
-                          name="app.video_link"
+                          name="app.mainTopSection.videoLink"
                           placeholder="Enter your Advertisement Link"
                           value={
-                            (cData as IWisdomConfigPage)?.app?.video?.video_link
+                            (cData as IWisdomConfigPage)?.app?.mainTopSection
+                              ?.videoLink
                           }
                           onChange={handleInputChange}
                         />
@@ -818,16 +817,16 @@ const Page = () => {
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
                                 <CustomTextEditor
-                                  name="app.thumbnail.title.en"
+                                  name="app.mainTopSection.title.en"
                                   label="Title"
                                   value={
-                                    (cData as IWisdomConfigPage)?.app?.thumbnail
-                                      ?.title?.en || ''
+                                    (cData as IWisdomConfigPage)?.app
+                                      ?.mainTopSection?.title?.en || ''
                                   }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'app.thumbnail.title.en',
+                                        name: 'app.mainTopSection.title.en',
                                         value: value,
                                         type: 'text'
                                       }
@@ -849,16 +848,16 @@ const Page = () => {
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
                                 <CustomTextEditor
-                                  name="app.thumbnail.title.hi"
+                                  name="app.mainTopSection.title.hi"
                                   label="Title"
                                   value={
-                                    (cData as IWisdomConfigPage)?.app?.thumbnail
-                                      ?.title?.hi || ''
+                                    (cData as IWisdomConfigPage)?.app
+                                      ?.mainTopSection?.title?.hi || ''
                                   }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'app.thumbnail.title.hi',
+                                        name: 'app.mainTopSection.title.hi',
                                         value: value,
                                         type: 'text'
                                       }
@@ -880,166 +879,167 @@ const Page = () => {
                           WANT TO EXPLORE SECTION
                         </CardTitle>
                       </CardHeader>
-                      <div>
-                        {items?.map((item: any, index: number) => (
-                          <div
-                            key={index}
-                            className="relative mb-6 gap-5 rounded-md border p-4 shadow-sm"
-                          >
-                            {items.length > 1 && (
-                              <Button
-                                type="button"
-                                variant="destructive"
-                                size="icon"
-                                onClick={() => removeItem(index)}
-                                className="absolute right-2 top-2 z-10"
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </Button>
-                            )}
-                            <div>
-                              <FormItem className="space-y-3 px-8">
-                                <FormLabel>Explore Image</FormLabel>
-                                <FileUploader
-                                  value={
-                                    item.app_explore_image
-                                      ? [item.app_explore_image]
-                                      : []
-                                  }
-                                  onValueChange={(newFiles: any) => {
-                                    const fileValue = newFiles[0] || null;
-                                    handleItemChange(
-                                      index,
-                                      'app_explore_image',
-                                      fileValue
-                                    );
 
-                                    // Also update parent component state
-                                    handleInputChange({
-                                      target: {
-                                        name: `app.want_to_explore[${index}].app_explore_image`,
-                                        type: 'file',
-                                        files: newFiles
-                                      }
-                                    });
-                                  }}
-                                  accept={{ 'image/*': [] }}
-                                  maxSize={1024 * 1024 * 2}
-                                />
-                                {typeof item.app_explore_image === 'string' && (
-                                  <div className="max-h-48 space-y-4">
-                                    <FileCard
-                                      existingImageURL={item.app_explore_image}
-                                    />
-                                  </div>
-                                )}
-                              </FormItem>
-                            </div>
-                            <div className="px-8 py-4">
-                              <CustomTextField
-                                name={`app.want_to_explore[${index}].sequence`}
-                                label="Sequence"
-                                placeholder="Enter your Sequence"
-                                type="number"
-                                value={item.sequence || ''}
-                                onChange={(e) => {
+                      {items?.map((item: any, index: number) => (
+                        <div
+                          key={index}
+                          className="relative mb-6 gap-5 p-4 shadow-sm"
+                        >
+                          {items.length > 1 && (
+                            <Button
+                              type="button"
+                              variant="destructive"
+                              size="icon"
+                              onClick={() => removeItem(index)}
+                              className="absolute right-2 top-2 z-10"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          )}
+                          <div>
+                            <FormItem className="space-y-3 px-8">
+                              <FormLabel>Explore Image</FormLabel>
+                              <FileUploader
+                                value={
+                                  item.thumbnailImage
+                                    ? [item.thumbnailImage]
+                                    : []
+                                }
+                                onValueChange={(newFiles: any) => {
+                                  const fileValue = newFiles[0] || null;
                                   handleItemChange(
                                     index,
-                                    'sequence',
-                                    e.target.value
+                                    'thumbnailImage',
+                                    fileValue
                                   );
-                                  handleInputChange({
-                                    target: {
-                                      name: `app.want_to_explore[${index}].sequence`,
-                                      value: e.target.value
-                                    }
-                                  });
-                                }}
-                              />
-                            </div>
-                            <div className="px-8 py-4">
-                              <CustomDropdown
-                                label="Content Type"
-                                name={`app.want_to_explore[${index}].content_type`}
-                                required={true}
-                                placeholder="Select Content Type"
-                                value={item.content_type || ''}
-                                defaultValue={item.content_type || ''}
-                                data={[
-                                  { _id: 'article', name: 'ARTICLE' },
-                                  { _id: 'video', name: 'VIDEO' },
-                                  { _id: 'audio', name: 'AUDIO' },
-                                  { _id: 'quotes', name: 'QUOTES' },
-                                  { _id: 'jaago', name: 'JAAGO' },
-                                  { _id: 'prayer', name: 'PRAYER' },
-                                  { _id: 'podcast', name: 'PODCAST' }
-                                ]}
-                                onChange={(value) => {
-                                  handleItemChange(
-                                    index,
-                                    'content_type',
-                                    value.value
-                                  );
-                                  handleInputChange({
-                                    target: {
-                                      name: `app.want_to_explore[${index}].content_type`,
-                                      value: value.value
-                                    }
-                                  });
-                                }}
-                              />
-                            </div>
 
-                            <div className="px-8 py-4">
-                              <CustomDropdown
-                                label="Sort"
-                                name={`app.want_to_explore[${index}].sort`}
-                                required={true}
-                                placeholder="Sort"
-                                value={item.sort || ''}
-                                defaultValue={item.sort || ''}
-                                data={[
-                                  { _id: 'a to z', name: 'A to Z' },
-                                  { _id: 'z to a', name: 'Z to A' },
-                                  { _id: 'newest', name: 'NEWEST' },
-                                  { _id: 'oldest', name: 'OLDEST' }
-                                ]}
-                                onChange={(value) => {
-                                  handleItemChange(index, 'sort', value.value);
+                                  // Also update parent component state
                                   handleInputChange({
                                     target: {
-                                      name: `app.want_to_explore[${index}].sort`,
-                                      value: value.value
+                                      // name: `app.want_to_explore[${index}].app_explore_image`,
+                                      name: `app.wantToExploreSection[${index}].thumbnailImage`,
+                                      type: 'file',
+                                      files: newFiles
                                     }
                                   });
                                 }}
+                                accept={{ 'image/*': [] }}
+                                maxSize={1024 * 1024 * 2}
                               />
-                            </div>
-
-                            <div className="px-8 py-4">
-                              <CustomTextField
-                                name={`app.want_to_explore[${index}].category`}
-                                label="Category"
-                                placeholder="Enter Category"
-                                value={item.category || ''}
-                                onChange={(e) => {
-                                  handleItemChange(
-                                    index,
-                                    'category',
-                                    e.target.value
-                                  );
-                                  handleInputChange({
-                                    target: {
-                                      name: `app.want_to_explore[${index}].category`,
-                                      value: e.target.value
-                                    }
-                                  });
-                                }}
-                              />
-                            </div>
+                              {typeof item.thumbnailImage === 'string' && (
+                                <div className="max-h-48 space-y-4">
+                                  <FileCard
+                                    existingImageURL={item.thumbnailImage}
+                                  />
+                                </div>
+                              )}
+                            </FormItem>
                           </div>
-                        ))}
-                      </div>
+                          <div className="px-8 py-4">
+                            <CustomTextField
+                              name={`app.wantToExploreSection[${index}].sequence`}
+                              label="Sequence"
+                              placeholder="Enter your Sequence"
+                              type="number"
+                              value={item.sequence || ''}
+                              onChange={(e) => {
+                                handleItemChange(
+                                  index,
+                                  'sequence',
+                                  e.target.value
+                                );
+                                handleInputChange({
+                                  target: {
+                                    name: `app.wantToExploreSection[${index}].sequence`,
+                                    value: e.target.value
+                                  }
+                                });
+                              }}
+                            />
+                          </div>
+                          <div className="px-8 py-4">
+                            <CustomDropdown
+                              label="Content Type"
+                              name={`app.wantToExploreSection[${index}].contentType`}
+                              required={true}
+                              placeholder="Select Content Type"
+                              value={item.contentType || ''}
+                              defaultValue={item.contentType || ''}
+                              data={[
+                                { _id: 'article', name: 'Article' },
+                                { _id: 'video', name: 'Video' },
+                                { _id: 'audio', name: 'Audio' },
+                                { _id: 'quotes', name: 'Qqotes' },
+                                { _id: 'jaago', name: 'Jaago' },
+                                { _id: 'prayer', name: 'Prayer' },
+                                { _id: 'podcast', name: 'Podcast' }
+                              ]}
+                              onChange={(value) => {
+                                handleItemChange(
+                                  index,
+                                  'contentType',
+                                  value.value
+                                );
+                                handleInputChange({
+                                  target: {
+                                    name: `app.wantToExploreSection[${index}].contentType`,
+                                    value: value.value
+                                  }
+                                });
+                              }}
+                            />
+                          </div>
+
+                          <div className="px-8 py-4">
+                            <CustomDropdown
+                              label="Sort"
+                              name={`app.wantToExploreSection[${index}].sort`}
+                              required={true}
+                              placeholder="Sort"
+                              value={item.sort || ''}
+                              defaultValue={item.sort || ''}
+                              data={[
+                                { _id: 'a to z', name: 'A to Z' },
+                                { _id: 'z to a', name: 'Z to A' },
+                                { _id: 'newest', name: 'Newest' },
+                                { _id: 'oldest', name: 'Oldest' }
+                              ]}
+                              onChange={(value) => {
+                                handleItemChange(index, 'sort', value.value);
+                                handleInputChange({
+                                  target: {
+                                    name: `app.wantToExploreSection[${index}].sort`,
+                                    value: value.value
+                                  }
+                                });
+                              }}
+                            />
+                          </div>
+
+                          <div className="px-8 py-4">
+                            <CustomTextField
+                              name={`app.wantToExploreSection[${index}].category`}
+                              label="Category"
+                              placeholder="Enter Category"
+                              value={item.category || ''}
+                              onChange={(e) => {
+                                handleItemChange(
+                                  index,
+                                  'category',
+                                  e.target.value
+                                );
+                                handleInputChange({
+                                  target: {
+                                    name: `app.wantToExploreSection[${index}].category`,
+                                    value: e.target.value
+                                  }
+                                });
+                              }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+
                       <div className="flex justify-center pb-4">
                         <Button
                           type="button"
@@ -1073,7 +1073,7 @@ const Page = () => {
                               setAppBookThumbnailImage(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'app.app_images.app_book_image',
+                                  name: 'app.bookSection.thumbnailImage',
                                   type: 'file',
                                   files: newFiles
                                 }
@@ -1087,13 +1087,13 @@ const Page = () => {
                           />
                           <>
                             {typeof (cData as IWisdomConfigPage)?.app
-                              ?.app_images?.app_book_image === 'string' && (
+                              ?.bookSection?.thumbnailImage === 'string' && (
                               <>
                                 <div className="max-h-48 space-y-4">
                                   <FileCard
                                     existingImageURL={
                                       (cData as IWisdomConfigPage)?.app
-                                        ?.app_images?.app_book_image
+                                        ?.bookSection?.thumbnailImage
                                     }
                                   />
                                 </div>
@@ -1103,7 +1103,7 @@ const Page = () => {
                         </FormItem>
                       </div>
                       <Tabs defaultValue="English" className="mt-4 w-full">
-                        <TabsList className="flex w-full space-x-2 p-0">
+                        <TabsList className="flex w-full  space-x-2 p-0">
                           <TabsTrigger
                             value="English"
                             className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
@@ -1122,22 +1122,22 @@ const Page = () => {
                         <TabsContent value="English">
                           <div>
                             <CardHeader className="flex flex-row items-center justify-between">
-                              <CardTitle>APPLICATION-ENGLISH</CardTitle>
+                              <CardTitle>BOOK TITLE -ENGLISH</CardTitle>
                             </CardHeader>
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
                                 <CustomTextEditor
-                                  name="app.book.title.en"
+                                  name="app.bookSection.title.en"
                                   label="Title"
                                   value={
-                                    (cData as IWisdomConfigPage)?.app?.book
-                                      ?.title?.en || ''
+                                    (cData as IWisdomConfigPage)?.app
+                                      ?.bookSection?.title?.en || ''
                                   }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'app.book.title.en',
+                                        name: 'app.bookSection.title.en',
                                         value: value,
                                         type: 'text'
                                       }
@@ -1153,22 +1153,22 @@ const Page = () => {
                         <TabsContent value="Hindi">
                           <div>
                             <CardHeader className="flex flex-row items-center justify-between">
-                              <CardTitle>APPLICATION-HINDI</CardTitle>
+                              <CardTitle>BOOK TITLE - HINDI</CardTitle>
                             </CardHeader>
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
                                 <CustomTextEditor
-                                  name="app.book.title.hi"
+                                  name="app.bookSection.title.hi"
                                   label="Title"
                                   value={
-                                    (cData as IWisdomConfigPage)?.app?.book
-                                      ?.title?.hi || ''
+                                    (cData as IWisdomConfigPage)?.app
+                                      ?.bookSection?.title?.hi || ''
                                   }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'app.book.title.hi',
+                                        name: 'app.bookSection.title.hi',
                                         value: value,
                                         type: 'text'
                                       }
@@ -1195,7 +1195,7 @@ const Page = () => {
                               setAppQuotesImage(newFiles[0] || null);
                               handleInputChange({
                                 target: {
-                                  name: 'app.app_images.app_quotes_image',
+                                  name: 'app.quoteSection.thumbnailImage',
                                   type: 'file',
                                   files: newFiles
                                 }
@@ -1209,13 +1209,13 @@ const Page = () => {
                           />
                           <>
                             {typeof (cData as IWisdomConfigPage)?.app
-                              ?.app_images?.app_quotes_image === 'string' && (
+                              ?.quoteSection?.thumbnailImage === 'string' && (
                               <>
                                 <div className="max-h-48 space-y-4">
                                   <FileCard
                                     existingImageURL={
                                       (cData as IWisdomConfigPage)?.app
-                                        ?.app_images?.app_quotes_image
+                                        ?.quoteSection?.thumbnailImage
                                     }
                                   />
                                 </div>
@@ -1244,22 +1244,22 @@ const Page = () => {
                         <TabsContent value="English">
                           <div>
                             <CardHeader className="flex flex-row items-center justify-between">
-                              <CardTitle>APPLICATION-ENGLISH</CardTitle>
+                              <CardTitle>QUOTES TITLE - ENGLISH</CardTitle>
                             </CardHeader>
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
                                 <CustomTextEditor
-                                  name="app.quotes.title.en"
+                                  name="app.quoteSection.title.en"
                                   label="Title"
                                   value={
-                                    (cData as IWisdomConfigPage)?.app?.quotes
-                                      ?.title?.en || ''
+                                    (cData as IWisdomConfigPage)?.app
+                                      ?.quoteSection?.title?.en || ''
                                   }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'app.quotes.title.en',
+                                        name: 'app.quoteSection.title.en',
                                         value: value,
                                         type: 'text'
                                       }
@@ -1275,22 +1275,22 @@ const Page = () => {
                         <TabsContent value="Hindi">
                           <div>
                             <CardHeader className="flex flex-row items-center justify-between">
-                              <CardTitle>APPLICATION-HINDI</CardTitle>
+                              <CardTitle>QUOTES TITLE - HINDI</CardTitle>
                             </CardHeader>
 
                             <CardContent className="space-y-2">
                               <div className="space-y-1">
                                 <CustomTextEditor
-                                  name="app.quotes.title.hi"
+                                  name="app.quoteSection.title.hi"
                                   label="Title"
                                   value={
-                                    (cData as IWisdomConfigPage)?.app?.quotes
-                                      ?.title?.hi || ''
+                                    (cData as IWisdomConfigPage)?.app
+                                      ?.quoteSection?.title?.hi || ''
                                   }
                                   onChange={(value) =>
                                     handleInputChange({
                                       target: {
-                                        name: 'app.quotes.title.hi',
+                                        name: 'app.quoteSection.title.hi',
                                         value: value,
                                         type: 'text'
                                       }
