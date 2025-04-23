@@ -79,11 +79,39 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
+                `/dashboard/events/annually/slider?eventId=${data._id}`
+              )
+            }
+          >
+            <Settings2 className="mr-2 h-4 w-4" /> Hero Slider
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
                 `/dashboard/events/annually/overview?eventId=${data._id}`
               )
             }
           >
             <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Overview
+          </DropdownMenuItem>
+
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/annually/competition?eventId=${data._id}`
+              )
+            }
+          >
+            <CalendarDays className="mr-2 h-4 w-4" /> Competition
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/annually/cultural?eventId=${data._id}`
+              )
+            }
+          >
+            <View className="mr-2 h-4 w-4" /> Cultural
           </DropdownMenuItem>
 
           <DropdownMenuItem

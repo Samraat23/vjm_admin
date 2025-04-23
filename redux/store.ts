@@ -40,6 +40,7 @@ import upcomingEventReducer from './slices/events/utils/upcomingProgramSlice';
 import calendarReducer from './slices/calendar/calendarSlice';
 import commonSubEventReducer from './slices/events/utils/commonSubEventSlice';
 import faqEventReducer from './slices/events/utils/eventFaqSlice';
+import faqSubEventReducer from './slices/events/utils/eventSubFaqSlice';
 import testimonialReducer from './slices/events/utils/eventTestimonial';
 import SocialImapctReducer from './slices/events/utils/eventSocialImpact';
 import galleryReducer from './slices/events/utils/gallerySlice';
@@ -135,6 +136,7 @@ export const makeStore = () => {
       eventSpeaking: eventSpeakingReducer,
       eventSubGallery: eventSubGalleryReducer,
       specialEvents: specialEventReducer,
+      subEventFaq: faqSubEventReducer,
 
       //annually
       annuallyEvents: annuallyEventReducer,

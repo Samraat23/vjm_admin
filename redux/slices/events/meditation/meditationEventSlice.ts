@@ -13,10 +13,6 @@ export type IMeditationEvent = BaseModel & {
       en?: string;
       hi?: string;
     };
-    eventLocation?: {
-      en?: string;
-      hi?: string;
-    };
   };
   sequence?: number;
   metaTitle?: string;

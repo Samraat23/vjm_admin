@@ -250,17 +250,6 @@ export default function ListForm() {
                                     }
                                     onChange={handleInputChange}
                                   />
-                                  <CustomTextField
-                                    name="content.eventLocation.en"
-                                    // control={form.control}
-                                    label="Event Location"
-                                    placeholder="Enter event location"
-                                    value={
-                                      (wData as IMeditationEvent)?.content
-                                        ?.eventLocation?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
                                 </>
                               </TabsContent>
 
@@ -274,17 +263,6 @@ export default function ListForm() {
                                     value={
                                       (wData as IMeditationEvent)?.content
                                         ?.title?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                  <CustomTextField
-                                    name="content.eventLocation.hi"
-                                    // control={form.control}
-                                    label="Event Location"
-                                    placeholder="Enter event location"
-                                    value={
-                                      (wData as IMeditationEvent)?.content
-                                        ?.eventLocation?.hi || ''
                                     }
                                     onChange={handleInputChange}
                                   />

@@ -49,12 +49,19 @@ import design32 from '../utils/design32.jpg';
 import design33 from '../utils/design33.jpg';
 import design34 from '../utils/Design34.jpeg';
 import design35 from '../utils/Design35.jpeg';
+import design36 from '../utils/design36.png';
+import design37 from '../utils/design37.png';
+import design38 from '../utils/design38.png';
+import design39 from '../utils/design39.png';
 import heading1 from '../utils/heading1.jpg';
 import heading2 from '../utils/heading2.jpg';
 import heading3 from '../utils/heading3.jpg';
 import heading4 from '../utils/heading4.png';
+import heading5 from '../utils/heading5.png';
 import faq1 from '../utils/faq1.jpg';
 import faq2 from '../utils/faq2.jpg';
+import faq3 from '../utils/faq3.png';
+import hero1 from '../utils/hero1.png';
 import donation from '../utils/donation.jpg';
 import overview from '../utils/overview.png';
 
@@ -113,6 +120,7 @@ import Design32 from './others/Design32';
 import Design33 from './others/Design33';
 import Design34 from './others/Design34';
 import Design35 from './others/Design35';
+import Hero1 from './others/Hero1';
 
 type DesignOption = {
   id: string;
@@ -120,6 +128,7 @@ type DesignOption = {
 };
 
 const designOptions: DesignOption[] = [
+  { id: 'hero1', src: hero1 },
   { id: 'design1', src: design1 },
   { id: 'design2', src: design2 },
   { id: 'design3', src: design3 },
@@ -155,18 +164,26 @@ const designOptions: DesignOption[] = [
   { id: 'design33', src: design33 },
   { id: 'design34', src: design34 },
   { id: 'design35', src: design35 },
+  { id: 'design36', src: design36 },
+  { id: 'design37', src: design37 },
+  { id: 'design38', src: design38 },
+  { id: 'design39', src: design39 },
   { id: 'heading1', src: heading1 },
   { id: 'heading2', src: heading2 },
   { id: 'heading3', src: heading3 },
   { id: 'heading4', src: heading4 },
+  { id: 'heading5', src: heading5 },
+
   { id: 'faq1', src: faq1 },
   { id: 'faq2', src: faq2 },
+  { id: 'faq3', src: faq3 },
   { id: 'donation', src: donation },
   { id: 'overview', src: overview }
 ];
 
 const defaultDesignState = {
-  design1: true,
+  hero1: true,
+  design1: false,
   design2: false,
   design3: false,
   design4: false,
@@ -201,12 +218,18 @@ const defaultDesignState = {
   design33: false,
   design34: false,
   design35: false,
+  design36: false,
+  design37: false,
+  design38: false,
+  design39: false,
   heading1: false,
   heading2: false,
   heading3: false,
   heading4: false,
+  heading5: false,
   faq1: false,
   faq2: false,
+  faq3: false,
   donation: false,
   overview: false
 };
@@ -571,6 +594,12 @@ const ListForm = () => {
             {showForm && (
               <Form {...form}>
                 <>
+                  {designState?.hero1 && (
+                    <Hero1
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
                   {designState?.design1 && (
                     <Design1
                       cData={cData}
