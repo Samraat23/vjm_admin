@@ -59,12 +59,13 @@ import overview from '../utils/overview.png';
 import { toast } from 'sonner';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { useForm } from 'react-hook-form';
+
 import {
-  addEditAnnuallySection,
-  fetchSingleAnnuallySection,
-  IAnnuallySection,
-  updateAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
+  addEditMeditationSection,
+  fetchSingleMeditationSection,
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 import Design1 from './others/Design1';
 import Design2 from './others/Design2';
 import Design3 from './others/Design3';
@@ -214,8 +215,8 @@ const ListForm = () => {
   const scrollContainerId = 'design-options-container';
 
   const {
-    singleAnnuallySection: { data: cData, addEditLoading }
-  } = useAppSelector((state) => state.annuallySections);
+    singleMeditationSection: { data: cData, addEditLoading }
+  } = useAppSelector((state) => state.meditationSections);
 
   const [overviewList, setOverviewList] = useState([
     {
@@ -253,7 +254,7 @@ const ListForm = () => {
     setDesignState(updatedState);
     setShowForm(true);
     dispatch(
-      updateAnnuallySectionData({
+      updateMeditationSectionData({
         ['designState']: updatedState,
         name: '',
         sequence: '',
@@ -264,14 +265,14 @@ const ListForm = () => {
 
   React.useEffect(() => {
     // If the Redux state is empty, initialize it with the local state
-    if (!(cData as IAnnuallySection)?.designState) {
-      dispatch(updateAnnuallySectionData({ designState: designState }));
+    if (!(cData as IMeditationSection)?.designState) {
+      dispatch(updateMeditationSectionData({ designState: designState }));
     }
-  }, [(cData as IAnnuallySection)?.designState, dispatch, designState]);
+  }, [(cData as IMeditationSection)?.designState, dispatch, designState]);
 
   React.useEffect(() => {
     if (entityId) {
-      dispatch(fetchSingleAnnuallySection(entityId));
+      dispatch(fetchSingleMeditationSection(entityId));
     }
   }, [entityId]);
 
@@ -282,7 +283,7 @@ const ListForm = () => {
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updateAnnuallySectionData({
+      updateMeditationSectionData({
         [name]:
           type === 'file'
             ? files[0]
@@ -311,7 +312,7 @@ const ListForm = () => {
   React.useEffect(() => {
     if (eventId) {
       dispatch(
-        updateAnnuallySectionData({
+        updateMeditationSectionData({
           eventId: eventId
         })
       );
@@ -361,11 +362,11 @@ const ListForm = () => {
   const handleSubmit = () => {
     try {
       console.log('The Handle Submit Button is Called');
-      dispatch(addEditAnnuallySection(entityId || null)).then(
+      dispatch(addEditMeditationSection(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
             router.push(
-              `/dashboard/events/annually/section?eventId=${eventId}`
+              `/dashboard/events/meditation/section?eventId=${eventId}`
             );
             toast.success(response?.payload?.message);
           } else {

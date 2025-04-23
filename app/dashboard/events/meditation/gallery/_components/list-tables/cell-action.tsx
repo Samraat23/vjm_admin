@@ -48,7 +48,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
             onClick={() =>
               router.push(
                 // `/dashboard/events/monthly/gallery/edit?id=${data._id}&eventId=${eventId}`
-                `/dashboard/events/annually/gallery/edit?id=${data._id}&eventId=${eventId}`
+                `/dashboard/events/meditation/gallery/edit?id=${data._id}&eventId=${eventId}`
               )
             }
           >

@@ -17,7 +17,7 @@ import {
   addEditEventGalleryList,
   IEventGallery,
   updateGalleryEventListData
-} from '@/redux/slices/events/annually/utils/gallerySlice';
+} from '@/redux/slices/events/meditation/utils/gallerySlice';
 
 export default function EventListTable({
   data,
