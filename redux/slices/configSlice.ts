@@ -45,36 +45,30 @@ export type IWisdomConfigPage = {
   };
 
   app?: {
-    app_images: {
-      app_banner_image?: string;
-      app_thumbnail_image?: string;
-      app_book_image?: string;
-      app_quotes_image?: string;
+    mainTopSection?: {
+      thumbnailImage?: File | string | null;
+      videoLink?: string;
+      title: {
+        en: string;
+        hi: string;
+      };
     };
-    want_to_explore: {
-      app_explore_image?: string;
-      sequence: any;
-      content_type: string;
-      sort: string;
-      category: string;
+    wantToExploreSection?: {
+      thumbnailImage?: File | string | null;
+      sequence?: number;
+      contentType?: string;
+      sort?: string;
+      category?: string;
     }[];
-    video: {
-      video_link: string;
-    };
-    thumbnail: {
+    bookSection?: {
+      thumbnailImage?: File | string | null;
       title: {
         en: string;
         hi: string;
       };
     };
-    book: {
-      title: {
-        en: string;
-        hi: string;
-      };
-    };
-
-    quotes: {
+    quoteSection?: {
+      thumbnailImage?: File | string | null;
       title: {
         en: string;
         hi: string;
@@ -356,15 +350,6 @@ export const addEditWisdomConfigPage = createAsyncThunk<
         clonedData.web.web_images = updatedWebContent; // Update cloned data
       }
 
-      let updatedAppContent = {};
-      if (clonedData.app?.app_images) {
-        updatedAppContent = await processNestedAWSFields(
-          clonedData.app.app_images || {}
-        );
-
-        clonedData.app.app_images = updatedAppContent; // Update cloned data
-      }
-
       const formData = new FormData();
       const reqData: any = {
         metaTitle: clonedData.metaTitle,
@@ -375,6 +360,8 @@ export const addEditWisdomConfigPage = createAsyncThunk<
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };
+
+      console.log('reqbody data come on', reqData);
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {

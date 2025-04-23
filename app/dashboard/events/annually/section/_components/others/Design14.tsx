@@ -41,7 +41,7 @@ export default function Design14({
   React.useEffect(() => {
     if (cData?.design14 && Array.isArray(cData.design14.cardSection)) {
       const normalizedItems = cData.design14.cardSection.map((item: any) => ({
-        cardImage: item.cardImage ?? null, // this can be a string
+        cardImage: item.cardImage ?? null,
         title: {
           en: item.title?.en ?? '',
           hi: item.title?.hi ?? ''

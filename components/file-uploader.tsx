@@ -273,7 +273,7 @@ interface FileCardProps {
   file?: File;
   onRemove?: () => void;
   progress?: number;
-  existingImageURL?: string;
+  existingImageURL?: any;
 }
 
 export function FileCard({
