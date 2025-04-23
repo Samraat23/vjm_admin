@@ -22,7 +22,7 @@ import {
   IEventSlider,
   updateSilderEventListData,
   addEditEventSliderList
-} from '@/redux/slices/events/special/utils/eventSliderSlice';
+} from '@/redux/slices/events/annually/utils/annuallySliderSlice';
 
 export default function EventListTable({
   data,

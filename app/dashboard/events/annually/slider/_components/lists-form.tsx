@@ -29,7 +29,7 @@ import {
   fetchSingleSliderEventList,
   IEventSlider,
   updateSilderEventListData
-} from '@/redux/slices/events/special/utils/eventSliderSlice';
+} from '@/redux/slices/events/annually/utils/annuallySliderSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -152,13 +152,6 @@ export default function ListForm() {
                           value={(wData as IEventSlider)?.sequence || ''}
                           onChange={handleInputChange}
                         />
-                        <CustomTextField
-                          name="time"
-                          label="Time"
-                          placeholder="Enter time"
-                          value={(wData as IEventSlider)?.time || ''}
-                          onChange={handleInputChange}
-                        />
 
                         <FormItem className="space-y-3">
                           <FormLabel>Slider Image</FormLabel>
@@ -230,82 +223,6 @@ export default function ListForm() {
                                 }
                               />
                             </div>
-                            <div className="mb-4">
-                              <CustomTextEditor
-                                name="description.en"
-                                // control={form.control}
-                                label="Description"
-                                value={
-                                  (wData as IEventSlider)?.description?.en || ''
-                                }
-                                onChange={(value) =>
-                                  handleInputChange({
-                                    target: {
-                                      name: 'description.en',
-                                      value: value,
-                                      type: 'text'
-                                    }
-                                  })
-                                }
-                              />
-                            </div>
-                            <div className="mb-4">
-                              <CustomTextEditor
-                                name="date.en"
-                                // control={form.control}
-                                label="Date"
-                                value={(wData as IEventSlider)?.date?.en || ''}
-                                onChange={(value) =>
-                                  handleInputChange({
-                                    target: {
-                                      name: 'date.en',
-                                      value: value,
-                                      type: 'text'
-                                    }
-                                  })
-                                }
-                              />
-                            </div>
-                            <div className="mb-4">
-                              <CustomTextEditor
-                                name="location.Address.en"
-                                // control={form.control}
-                                label="Location Address"
-                                value={
-                                  (wData as IEventSlider)?.location?.Address
-                                    ?.en || ''
-                                }
-                                onChange={(value) =>
-                                  handleInputChange({
-                                    target: {
-                                      name: 'location.Address.en',
-                                      value: value,
-                                      type: 'text'
-                                    }
-                                  })
-                                }
-                              />
-                            </div>
-                            <div className="mb-4">
-                              <CustomTextEditor
-                                name="location.city.en"
-                                // control={form.control}
-                                label="Location City"
-                                value={
-                                  (wData as IEventSlider)?.location?.city?.en ||
-                                  ''
-                                }
-                                onChange={(value) =>
-                                  handleInputChange({
-                                    target: {
-                                      name: 'location.city.en',
-                                      value: value,
-                                      type: 'text'
-                                    }
-                                  })
-                                }
-                              />
-                            </div>
                           </TabsContent>
 
                           <TabsContent value="Hindi">
@@ -319,82 +236,6 @@ export default function ListForm() {
                                   handleInputChange({
                                     target: {
                                       name: 'title.hi',
-                                      value: value,
-                                      type: 'text'
-                                    }
-                                  })
-                                }
-                              />
-                            </div>
-                            <div className="mb-4">
-                              <CustomTextEditor
-                                name="description.hi"
-                                // control={form.control}
-                                label="Description"
-                                value={
-                                  (wData as IEventSlider)?.description?.hi || ''
-                                }
-                                onChange={(value) =>
-                                  handleInputChange({
-                                    target: {
-                                      name: 'description.hi',
-                                      value: value,
-                                      type: 'text'
-                                    }
-                                  })
-                                }
-                              />
-                            </div>
-                            <div className="mb-4">
-                              <CustomTextEditor
-                                name="date.hi"
-                                // control={form.control}
-                                label="Date"
-                                value={(wData as IEventSlider)?.date?.hi || ''}
-                                onChange={(value) =>
-                                  handleInputChange({
-                                    target: {
-                                      name: 'date.hi',
-                                      value: value,
-                                      type: 'text'
-                                    }
-                                  })
-                                }
-                              />
-                            </div>
-                            <div className="mb-4">
-                              <CustomTextEditor
-                                name="location.Address.hi"
-                                // control={form.control}
-                                label="Location Address"
-                                value={
-                                  (wData as IEventSlider)?.location?.Address
-                                    ?.hi || ''
-                                }
-                                onChange={(value) =>
-                                  handleInputChange({
-                                    target: {
-                                      name: 'location.Address.hi',
-                                      value: value,
-                                      type: 'text'
-                                    }
-                                  })
-                                }
-                              />
-                            </div>
-                            <div className="mb-4">
-                              <CustomTextEditor
-                                name="location.city.hi"
-                                // control={form.control}
-                                label="Location City"
-                                value={
-                                  (wData as IEventSlider)?.location?.city?.hi ||
-                                  ''
-                                }
-                                onChange={(value) =>
-                                  handleInputChange({
-                                    target: {
-                                      name: 'location.city.hi',
                                       value: value,
                                       type: 'text'
                                     }

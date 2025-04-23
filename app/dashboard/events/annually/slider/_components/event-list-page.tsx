@@ -18,8 +18,8 @@ import {
   fetchSliderEventList,
   IEventSlider,
   setSliderEventListData
-} from '@/redux/slices/events/special/utils/eventSliderSlice';
-import { fetchSingleSpecialEventList } from '@/redux/slices/events/special/specialEventSlice';
+} from '@/redux/slices/events/annually/utils/annuallySliderSlice';
+import { fetchSingleAnnuallyEventList } from '@/redux/slices/events/annually/utils/annuallyEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -44,16 +44,16 @@ export default function EventListPage({
       data: sliderEventData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.homeSliderEvents);
+  } = useAppSelector((state) => state.annuallySliderEvents);
 
   const {
-    singleSpecialEventState: { data }
-  } = useAppSelector((state) => state.specialEvents);
+    singleAnnuallyEventState: { data }
+  } = useAppSelector((state) => state.annuallyEvents);
 
   useEffect(() => {
     dispatch(fetchSliderEventList({ page, pageSize, eventId }));
     dispatch(setSliderEventListData(null));
-    dispatch(fetchSingleSpecialEventList(eventId));
+    dispatch(fetchSingleAnnuallyEventList(eventId));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
@@ -81,7 +81,7 @@ export default function EventListPage({
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/special/slider/add?eventId=${eventId}`}
+                  href={`/dashboard/events/annually/slider/add?eventId=${eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New
