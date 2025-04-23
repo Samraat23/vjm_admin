@@ -12,6 +12,7 @@ import { IMonthlySubEvent } from '@/redux/slices/events/monthly/monthlySubEventS
 import {
   CalendarArrowUpIcon,
   Edit,
+  FileQuestion,
   GalleryHorizontal,
   MailOpen,
   MoreHorizontal,
@@ -88,6 +89,15 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
             }
           >
             <MailOpen className="mr-2 h-4 w-4" /> Who is Speaking
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/monthly/subFaq?subEventId=${data._id}&eventId=${eventId}`
+              )
+            }
+          >
+            <FileQuestion className="mr-2 h-4 w-4" /> FAQ
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() =>

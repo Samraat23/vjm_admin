@@ -33,6 +33,10 @@ export type IMonthlySubEvent = BaseModel & {
       en?: string;
       hi?: string;
     };
+    video?: {
+      en?: string;
+      hi?: string;
+    };
     time?: {
       en?: string;
       hi?: string;
