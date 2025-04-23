@@ -158,109 +158,67 @@ export default function ListForm() {
                             onSubmit={form.handleSubmit(handleSubmit)}
                             className="space-y-8"
                           >
-                            {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-                            <CustomTextField
-                              name="name"
-                              // control={form.control}
-                              label="Name"
-                              required={true}
-                              placeholder="Enter your monthly event title"
-                              value={(wData as IMonthlyEvent)?.name}
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
-                              required={true}
-                              name="slug"
-                              // control={form.control}
-                              label="Slug"
-                              placeholder="Enter your Slug"
-                              value={(wData as IMonthlyEvent)?.slug}
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
-                              name="shortDescription"
-                              // control={form.control}
-                              label="Short Description"
-                              required={true}
-                              placeholder="Enter your Wisdom Podcast Episode Short Description"
-                              value={(wData as IMonthlyEvent)?.shortDescription}
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
-                              name="sequence"
-                              // control={form.control}
-                              label="Sequence"
-                              placeholder="Enter your Sequence"
-                              type="number"
-                              value={(wData as IMonthlyEvent)?.sequence || ''}
-                              onChange={handleInputChange}
-                            />
+                            <div className="grid grid-cols-1 gap-6">
+                              <CustomTextField
+                                name="name"
+                                label="Name"
+                                required={true}
+                                placeholder="Enter your monthly event title"
+                                value={(wData as IMonthlyEvent)?.name}
+                                onChange={handleInputChange}
+                              />
 
-                            <div className="grid grid-cols-2 gap-4">
-                              <div className="grid-cols-1">
-                                <CustomTextField
-                                  name="startDateTime"
-                                  label="Event Start Date & Time"
-                                  type="datetime-local"
-                                  value={
-                                    (wData as IMonthlyEvent)?.startDateTime
-                                      ? formatDateTimeLocal(
-                                          new Date(
-                                            (wData as IMonthlyEvent)
-                                              ?.startDateTime || ''
-                                          )
-                                        )
-                                      : ''
-                                  }
-                                  onChange={handleInputChange}
-                                />
-                              </div>
-                              <div className="grid-cols-1">
-                                <CustomTextField
-                                  name="endDateTime"
-                                  label="Event End Date"
-                                  type="datetime-local"
-                                  value={
-                                    (wData as IMonthlyEvent)?.endDateTime
-                                      ? formatDateTimeLocal(
-                                          new Date(
-                                            (wData as IMonthlyEvent)
-                                              ?.endDateTime || ''
-                                          )
-                                        )
-                                      : ''
-                                  }
-                                  onChange={handleInputChange}
-                                />
-                              </div>
+                              <CustomTextField
+                                required={true}
+                                name="slug"
+                                label="Slug"
+                                placeholder="Enter your Slug"
+                                value={(wData as IMonthlyEvent)?.slug}
+                                onChange={handleInputChange}
+                              />
+
+                              <CustomTextField
+                                name="sequence"
+                                label="Sequence"
+                                placeholder="Enter your Sequence"
+                                type="number"
+                                value={(wData as IMonthlyEvent)?.sequence || ''}
+                                onChange={handleInputChange}
+                              />
                             </div>
 
-                            <CustomTextField
-                              name="metaTitle"
-                              // control={form.control}
-                              label="Meta Title"
-                              placeholder="Enter your Meta Title"
-                              value={(wData as IMonthlyEvent)?.metaTitle}
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
-                              name="metaDescription"
-                              // control={form.control}
-                              label="Meta Description"
-                              placeholder="Enter your Meta Description"
-                              value={(wData as IMonthlyEvent)?.metaDescription}
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
-                              name="metaKeywords"
-                              // control={form.control}
-                              label="Meta keywords"
-                              placeholder="Enter your Meta Keywords"
-                              value={
-                                (wData as IMonthlyEvent)?.metaKeywords || ''
-                              }
-                              onChange={handleInputChange}
-                            />
+                            {/* SEO Fields Section */}
+                            <div className="grid grid-cols-1 gap-6">
+                              <CustomTextField
+                                name="metaTitle"
+                                label="Meta Title"
+                                placeholder="Enter your Meta Title"
+                                value={(wData as IMonthlyEvent)?.metaTitle}
+                                onChange={handleInputChange}
+                              />
+
+                              <CustomTextField
+                                name="metaDescription"
+                                label="Meta Description"
+                                placeholder="Enter your Meta Description"
+                                value={
+                                  (wData as IMonthlyEvent)?.metaDescription
+                                }
+                                onChange={handleInputChange}
+                              />
+
+                              <CustomTextField
+                                name="metaKeywords"
+                                label="Meta keywords"
+                                placeholder="Enter your Meta Keywords"
+                                value={
+                                  (wData as IMonthlyEvent)?.metaKeywords || ''
+                                }
+                                onChange={handleInputChange}
+                              />
+                            </div>
+
+                            {/* Language Tabs Section */}
                             <Tabs
                               defaultValue="English"
                               className="mt-4 w-full"
@@ -281,35 +239,21 @@ export default function ListForm() {
                               </TabsList>
 
                               <TabsContent value="English">
-                                <>
+                                <div className="grid grid-cols-1 gap-6">
                                   <CustomTextField
                                     name="title.en"
-                                    // control={form.control}
                                     label="Title"
-                                    // required={true}
                                     placeholder="Enter your Title"
                                     value={(wData as IMonthlyEvent)?.title?.en}
                                     onChange={handleInputChange}
                                   />
-                                  <CustomTextField
-                                    name="eventLocation.en"
-                                    // control={form.control}
-                                    label="Event Location"
-                                    placeholder="Enter event location"
-                                    value={
-                                      (wData as IMonthlyEvent)?.eventLocation
-                                        ?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </>
+                                </div>
                               </TabsContent>
 
                               <TabsContent value="Hindi">
-                                <>
+                                <div className="grid grid-cols-1 gap-6">
                                   <CustomTextField
                                     name="title.hi"
-                                    // control={form.control}
                                     label="Title"
                                     placeholder="Enter your Title"
                                     value={
@@ -317,18 +261,7 @@ export default function ListForm() {
                                     }
                                     onChange={handleInputChange}
                                   />
-                                  <CustomTextField
-                                    name="eventLocation.hi"
-                                    // control={form.control}
-                                    label="Event Location"
-                                    placeholder="Enter event location"
-                                    value={
-                                      (wData as IMonthlyEvent)?.eventLocation
-                                        ?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                </>
+                                </div>
                               </TabsContent>
                             </Tabs>
                           </form>

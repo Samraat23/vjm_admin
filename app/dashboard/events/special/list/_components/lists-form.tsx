@@ -178,15 +178,6 @@ export default function ListForm() {
                               onChange={handleInputChange}
                             />
                             <CustomTextField
-                              name="links"
-                              // control={form.control}
-                              label="Links"
-                              required={true}
-                              placeholder="Enter your Video Links"
-                              value={(wData as ISpecialEvent)?.links}
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
                               name="sequence"
                               // control={form.control}
                               label="Sequence"
@@ -195,45 +186,6 @@ export default function ListForm() {
                               value={(wData as ISpecialEvent)?.sequence || ''}
                               onChange={handleInputChange}
                             />
-
-                            <div className="grid grid-cols-2 gap-4">
-                              <div className="grid-cols-1">
-                                <CustomTextField
-                                  name="startDateTime"
-                                  label="Event Start Date & Time"
-                                  type="datetime-local"
-                                  value={
-                                    (wData as ISpecialEvent)?.startDateTime
-                                      ? formatDateTimeLocal(
-                                          new Date(
-                                            (wData as ISpecialEvent)
-                                              ?.startDateTime || ''
-                                          )
-                                        )
-                                      : ''
-                                  }
-                                  onChange={handleInputChange}
-                                />
-                              </div>
-                              <div className="grid-cols-1">
-                                <CustomTextField
-                                  name="endDateTime"
-                                  label="Event End Date"
-                                  type="datetime-local"
-                                  value={
-                                    (wData as ISpecialEvent)?.endDateTime
-                                      ? formatDateTimeLocal(
-                                          new Date(
-                                            (wData as ISpecialEvent)
-                                              ?.endDateTime || ''
-                                          )
-                                        )
-                                      : ''
-                                  }
-                                  onChange={handleInputChange}
-                                />
-                              </div>
-                            </div>
 
                             <CustomTextField
                               name="metaTitle"
@@ -291,28 +243,6 @@ export default function ListForm() {
                                     value={(wData as ISpecialEvent)?.title?.en}
                                     onChange={handleInputChange}
                                   />
-                                  <CustomTextField
-                                    name="shortDescription.en"
-                                    // control={form.control}
-                                    label="Event Short Description"
-                                    placeholder="Enter Short Description"
-                                    value={
-                                      (wData as ISpecialEvent)?.shortDescription
-                                        ?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                  <CustomTextField
-                                    name="fullDescription.en"
-                                    // control={form.control}
-                                    label="Event Full Description"
-                                    placeholder="Enter Full Description"
-                                    value={
-                                      (wData as ISpecialEvent)?.fullDescription
-                                        ?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
                                 </>
                               </TabsContent>
 
@@ -325,28 +255,6 @@ export default function ListForm() {
                                     placeholder="Enter your Title"
                                     value={
                                       (wData as ISpecialEvent)?.title?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                  <CustomTextField
-                                    name="shortDescription.hi"
-                                    // control={form.control}
-                                    label="Event Short Description"
-                                    placeholder="Enter event location"
-                                    value={
-                                      (wData as ISpecialEvent)?.shortDescription
-                                        ?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                  <CustomTextField
-                                    name="fullDescription.hi"
-                                    // control={form.control}
-                                    label="Event Full Description"
-                                    placeholder="Enter Full Description"
-                                    value={
-                                      (wData as ISpecialEvent)?.fullDescription
-                                        ?.hi || ''
                                     }
                                     onChange={handleInputChange}
                                   />

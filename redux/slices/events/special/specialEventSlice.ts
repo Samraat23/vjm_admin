@@ -12,22 +12,11 @@ export type ISpecialEvent = BaseModel & {
     en?: string;
     hi?: string;
   };
-  links?: string;
   sequence?: number;
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
   active?: boolean;
-  startDateTime?: string;
-  endDateTime?: string;
-  shortDescription?: {
-    en?: string;
-    hi?: string;
-  };
-  fullDescription?: {
-    en?: string;
-    hi?: string;
-  };
 };
 
 const initialState = {
@@ -74,19 +63,10 @@ export const addEditSpecialEventList = createAsyncThunk<
         slug: data.slug,
         name: data.name,
         sequence: data.sequence,
-        links: data.links,
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
-        startDateTime: data.startDateTime,
-        endDateTime: data.endDateTime,
         metaKeywords: data.metaKeywords,
-        active: data.active,
-        shortDescription: data.shortDescription
-          ? JSON.stringify(data.shortDescription)
-          : undefined,
-        fullDescription: data.fullDescription
-          ? JSON.stringify(data.fullDescription)
-          : undefined
+        active: data.active
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
