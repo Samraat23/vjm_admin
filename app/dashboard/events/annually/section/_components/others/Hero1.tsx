@@ -17,6 +17,7 @@ export default function Hero1({
   cData: any;
   handleInputChange: any;
 }) {
+  console.log('The cData value of the HERO 1 is:', cData);
   return (
     <>
       {/* Detail Section */}

@@ -121,6 +121,12 @@ import Design33 from './others/Design33';
 import Design34 from './others/Design34';
 import Design35 from './others/Design35';
 import Hero1 from './others/Hero1';
+import Design36 from './others/Design36';
+import Design37 from './others/Design37';
+import Design38 from './others/Design38';
+import Design39 from './others/Design39';
+import Heading5 from './others/Heading/Heading5';
+import Faq3 from './others/Faq/Faq3';
 
 type DesignOption = {
   id: string;
@@ -810,6 +816,30 @@ const ListForm = () => {
                       handleInputChange={handleInputChange}
                     />
                   )}
+                  {designState?.design36 && (
+                    <Design36
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design37 && (
+                    <Design37
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design38 && (
+                    <Design38
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design39 && (
+                    <Design39
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
                   {designState?.heading1 && (
                     <Heading1
                       cData={cData}
@@ -834,11 +864,20 @@ const ListForm = () => {
                       handleInputChange={handleInputChange}
                     />
                   )}
+                  {designState?.heading5 && (
+                    <Heading5
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
                   {designState?.faq1 && (
                     <Faq1 cData={cData} handleInputChange={handleInputChange} />
                   )}
                   {designState?.faq2 && (
                     <Faq2 cData={cData} handleInputChange={handleInputChange} />
+                  )}
+                  {designState?.faq3 && (
+                    <Faq3 cData={cData} handleInputChange={handleInputChange} />
                   )}
                   {designState?.donation && (
                     <Donation

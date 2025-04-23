@@ -1,5 +1,3 @@
-import Faq2 from '@/app/dashboard/events/annually/section/_components/others/Faq/Faq2';
-import Faq1 from '@/app/dashboard/events/annually/section/_components/others/Faq/FaqDesign1';
 import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
@@ -775,6 +773,64 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+  design36?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+    };
+  };
+
+  design37?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundBgColor?: string;
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+    };
+  };
+
+  design38?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundBgColor?: string;
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+    };
+  };
+
+  design39?: {
+    backgroundSection?: {
+      sectionType: 'full' | 'container';
+      backgroundBgColor: string;
+    };
+    featuredImageSection?: {
+      featuredImage: File | string | null;
+      imageAlignment?: 'left' | 'center' | 'right';
+      imagePosition?: 'top' | 'bottom';
+    };
+    detailSection?: {
+      title?: {
+        en?: string;
+        hi?: string;
+      };
+      description?: {
+        en?: string;
+        hi?: string;
+      };
+      subTitle?: {
+        en?: string;
+        hi?: string;
+      };
+      quotes?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+
   heading1?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
