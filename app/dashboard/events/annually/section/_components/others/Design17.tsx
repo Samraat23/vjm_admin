@@ -34,19 +34,39 @@ export default function Design17({
     }
   ]);
 
+  const hasInitialized = React.useRef(false);
+
   React.useEffect(() => {
-    if (cData?.design17 && Array.isArray(cData.design17.cardSection)) {
-      const normalizedItems = cData.design17.cardSection.map((item: any) => ({
-        cardImage: item.cardImage ?? null, // this can be a string
+    if (!cData?.design17) return;
+    if (hasInitialized.current) return;
+
+    const cardSection = cData?.design17?.cardSection;
+
+    if (!Array.isArray(cardSection) || cardSection?.length === 0) {
+      const defaultItem: ItemType = {
+        cardImage: null,
         title: {
-          en: item.title?.en ?? '',
-          hi: item.title?.hi ?? ''
+          en: '',
+          hi: ''
+        }
+      };
+      setItems([defaultItem]);
+      dispatch(
+        updateAnnuallySectionData({ 'design17.cardSection': [defaultItem] })
+      );
+    } else {
+      const normalizedItems = cardSection?.map((item: ItemType) => ({
+        cardImage: item?.cardImage ?? null,
+        title: {
+          en: item?.title?.en ?? '',
+          hi: item?.title?.hi ?? ''
         }
       }));
-
       setItems(normalizedItems);
     }
-  }, [(cData as IAnnuallySection)?.design17?.cardSection]);
+
+    hasInitialized.current = true;
+  }, [cData?.design17]);
 
   const addItem = () => {
     setItems([

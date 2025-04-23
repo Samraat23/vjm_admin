@@ -38,23 +38,46 @@ export default function Design14({
     }
   ]);
 
+  const hasInitialized = React.useRef(false);
+
   React.useEffect(() => {
-    if (cData?.design14 && Array.isArray(cData.design14.cardSection)) {
-      const normalizedItems = cData.design14.cardSection.map((item: any) => ({
-        cardImage: item.cardImage ?? null,
+    if (!cData?.design14) return;
+    if (hasInitialized.current) return;
+
+    const cardSection = cData?.design14?.cardSection;
+
+    if (!Array.isArray(cardSection) || cardSection?.length === 0) {
+      const defaultItem: ItemType = {
+        cardImage: null,
         title: {
-          en: item.title?.en ?? '',
-          hi: item.title?.hi ?? ''
+          en: '',
+          hi: ''
         },
         description: {
-          en: item.description?.en ?? '',
-          hi: item.description?.hi ?? ''
+          en: '',
+          hi: ''
+        }
+      };
+      setItems([defaultItem]);
+      dispatch(
+        updateAnnuallySectionData({ 'design14.cardSection': [defaultItem] })
+      );
+    } else {
+      const normalizedItems = cardSection?.map((item: ItemType) => ({
+        cardImage: item?.cardImage ?? null,
+        title: {
+          en: item?.title?.en ?? '',
+          hi: item?.title?.hi ?? ''
+        },
+        description: {
+          en: item?.description?.en ?? '',
+          hi: item?.description?.hi ?? ''
         }
       }));
-
       setItems(normalizedItems);
     }
-  }, [(cData as IAnnuallySection)?.design14?.cardSection]);
+    hasInitialized.current = true;
+  }, [cData?.design14]);
 
   const addItem = () => {
     setItems([
