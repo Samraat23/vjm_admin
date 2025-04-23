@@ -40,23 +40,47 @@ export default function Design19({
     }
   ]);
 
+  const hasInitialized = React.useRef(false);
+
   React.useEffect(() => {
-    if (cData?.design19 && Array.isArray(cData.design19.cardSection)) {
-      const normalizedItems = cData.design19.cardSection.map((item: any) => ({
-        cardImage: item.cardImage ?? null, // this can be a string
+    if (!cData?.design19) return;
+    if (hasInitialized.current) return;
+
+    const cardSection = cData?.design19?.cardSection;
+
+    if (!Array.isArray(cardSection) || cardSection?.length === 0) {
+      const defaultItem: ItemType = {
+        cardImage: null,
         title: {
-          en: item.title?.en ?? '',
-          hi: item.title?.hi ?? ''
+          en: '',
+          hi: ''
         },
         location: {
-          en: item.location?.en ?? '',
-          hi: item.location?.hi ?? ''
+          en: '',
+          hi: ''
+        }
+      };
+      setItems([defaultItem]);
+      dispatch(
+        updateAnnuallySectionData({ 'design19.cardSection': [defaultItem] })
+      );
+    } else {
+      const normalizedItems = cardSection?.map((item: ItemType) => ({
+        cardImage: item?.cardImage ?? null,
+        title: {
+          en: item?.title?.en ?? '',
+          hi: item?.title?.hi ?? ''
+        },
+        location: {
+          en: item?.location?.en ?? '',
+          hi: item?.location?.hi ?? ''
         }
       }));
-
       setItems(normalizedItems);
     }
-  }, [(cData as IAnnuallySection)?.design19?.cardSection]);
+
+    hasInitialized.current = true;
+  }, [cData?.design19]);
 
   const addItem = () => {
     setItems([

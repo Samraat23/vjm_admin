@@ -15,6 +15,7 @@ export type IAnnuallySection = BaseModel & {
   scrollCSSId?: string;
   active?: boolean;
   designState?: {
+    hero1: boolean;
     design1: boolean;
     design2: boolean;
     design3: boolean;
@@ -25,7 +26,6 @@ export type IAnnuallySection = BaseModel & {
     design8: boolean;
     design9: boolean;
     design10: boolean;
-
     design11: boolean;
     design12: boolean;
     design13: boolean;
@@ -51,12 +51,25 @@ export type IAnnuallySection = BaseModel & {
     design33: boolean;
     design34: boolean;
     design35: boolean;
+    design36: boolean;
+    design37: boolean;
+    design38: boolean;
+    design39: boolean;
     heading1: boolean;
     heading2: boolean;
     heading3: boolean;
     heading4: boolean;
+    heading5: boolean;
     faq1: boolean;
     faq2: boolean;
+    faq3: boolean;
+    donation: boolean;
+    overview: boolean;
+  };
+  hero1?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+    };
   };
   design1?: {
     backgroundSection?: {

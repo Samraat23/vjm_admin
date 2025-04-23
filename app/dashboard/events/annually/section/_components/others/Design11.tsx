@@ -31,13 +31,50 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
 
   const [buttonLogoImage, setButtonLogoImage] = useState<File | null>(null);
 
-  const [videoLinkList, setVideoLinkList] = useState([{ videoLink: '' }]);
+  type videoList = {
+    videoLink?: string;
+  };
+  const [videoLinkList, setVideoLinkList] = useState<videoList[]>([
+    { videoLink: '' }
+  ]);
+
+  const hasInitialized = React.useRef(false);
+
+  console.log('The hasInitialized value is:', hasInitialized);
 
   React.useEffect(() => {
-    if (cData?.design11 && cData?.design11?.multiVideoSection) {
-      setVideoLinkList(cData?.design11?.multiVideoSection);
+    if (!cData?.design11) return;
+    if (hasInitialized.current) return;
+
+    const videoLinkList = cData?.design11?.multiVideoSection;
+
+    if (!Array.isArray(videoLinkList) || videoLinkList?.length === 0) {
+      const defaultItem: videoList = {
+        videoLink: ''
+      };
+
+      setVideoLinkList([defaultItem]);
+      dispatch(
+        updateAnnuallySectionData({
+          'design11.multiVideoSection': [defaultItem]
+        })
+      );
+    } else {
+      const normalizedItems = videoLinkList?.map((item: any) => ({
+        videoLink: item?.videoLink ?? ''
+      }));
+
+      setVideoLinkList(normalizedItems);
     }
-  }, [(cData as IAnnuallySection)?.design11]);
+
+    hasInitialized.current = true;
+  }, [cData?.design11]);
+
+  // React.useEffect(() => {
+  //   if (cData?.design11 && cData?.design11?.multiVideoSection) {
+  //     setVideoLinkList(cData?.design11?.multiVideoSection);
+  //   }
+  // }, [(cData as IAnnuallySection)?.design11]);
 
   // Add a new video link input
   const handleAddVideoLink = () => {

@@ -176,17 +176,6 @@ export default function ListForm() {
                               onChange={handleInputChange}
                             />
                             <CustomTextField
-                              name="shortDescription"
-                              // control={form.control}
-                              label="Short Description"
-                              required={true}
-                              placeholder="Enter your Wisdom Podcast Episode Short Description"
-                              value={
-                                (wData as IAnnuallyEvent)?.shortDescription
-                              }
-                              onChange={handleInputChange}
-                            />
-                            <CustomTextField
                               name="sequence"
                               // control={form.control}
                               label="Sequence"
@@ -196,44 +185,6 @@ export default function ListForm() {
                               onChange={handleInputChange}
                             />
 
-                            <div className="grid grid-cols-2 gap-4">
-                              <div className="grid-cols-1">
-                                <CustomTextField
-                                  name="startDateTime"
-                                  label="Event Start Date & Time"
-                                  type="datetime-local"
-                                  value={
-                                    (wData as IAnnuallyEvent)?.startDateTime
-                                      ? formatDateTimeLocal(
-                                          new Date(
-                                            (wData as IAnnuallyEvent)
-                                              ?.startDateTime || ''
-                                          )
-                                        )
-                                      : ''
-                                  }
-                                  onChange={handleInputChange}
-                                />
-                              </div>
-                              <div className="grid-cols-1">
-                                <CustomTextField
-                                  name="endDateTime"
-                                  label="Event End Date"
-                                  type="datetime-local"
-                                  value={
-                                    (wData as IAnnuallyEvent)?.endDateTime
-                                      ? formatDateTimeLocal(
-                                          new Date(
-                                            (wData as IAnnuallyEvent)
-                                              ?.endDateTime || ''
-                                          )
-                                        )
-                                      : ''
-                                  }
-                                  onChange={handleInputChange}
-                                />
-                              </div>
-                            </div>
                             <CustomTextField
                               name="metaTitle"
                               // control={form.control}
@@ -290,17 +241,6 @@ export default function ListForm() {
                                     value={(wData as IAnnuallyEvent)?.title?.en}
                                     onChange={handleInputChange}
                                   />
-                                  <CustomTextField
-                                    name="eventLocation.en"
-                                    // control={form.control}
-                                    label="Event Location"
-                                    placeholder="Enter event location"
-                                    value={
-                                      (wData as IAnnuallyEvent)?.eventLocation
-                                        ?.en || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
                                 </>
                               </TabsContent>
 
@@ -313,17 +253,6 @@ export default function ListForm() {
                                     placeholder="Enter your Title"
                                     value={
                                       (wData as IAnnuallyEvent)?.title?.hi || ''
-                                    }
-                                    onChange={handleInputChange}
-                                  />
-                                  <CustomTextField
-                                    name="eventLocation.hi"
-                                    // control={form.control}
-                                    label="Event Location"
-                                    placeholder="Enter event location"
-                                    value={
-                                      (wData as IAnnuallyEvent)?.eventLocation
-                                        ?.hi || ''
                                     }
                                     onChange={handleInputChange}
                                   />
