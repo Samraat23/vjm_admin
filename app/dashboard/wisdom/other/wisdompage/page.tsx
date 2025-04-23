@@ -58,7 +58,7 @@ const Page = () => {
   const [advertisementImage, setAdvertisementImage] =
     React.useState<File | null>(null);
 
-  type ItemType = {
+  type WantToExploreItem = {
     thumbnailImage: File | string | null;
     sequence: number | null;
     contentType: string | null;
@@ -66,7 +66,7 @@ const Page = () => {
     category: string | null;
   };
 
-  const [items, setItems] = useState<ItemType[]>([
+  const [items, setItems] = useState<WantToExploreItem[]>([
     {
       thumbnailImage: null,
       sequence: null,
@@ -75,66 +75,71 @@ const Page = () => {
       category: null
     }
   ]);
-  React.useEffect(() => {
-    // First typecast cData to prevent 'never[]' type issues
-    const configData = cData as IWisdomConfigPage;
-
-    // Then check if app exists and want_to_explore is an array
-    if (
-      configData?.app?.wantToExploreSection &&
-      Array.isArray(configData.app.wantToExploreSection)
-    ) {
-      const normalizedItems: any = configData.app.wantToExploreSection.map(
-        (item) => ({
-          app_explore_image: item.thumbnailImage ?? null,
-          sequence: item.sequence ?? null,
-          content_Type: item.contentType ?? null,
-          sort: item.sort ?? null,
-          category: item.category ?? null
-        })
-      );
-
-      setItems(normalizedItems);
-    }
-  }, [cData]);
 
   const addItem = () => {
-    setItems([
-      ...items,
-      {
-        thumbnailImage: null,
-        sequence: null,
-        contentType: null,
-        sort: null,
-        category: null
-      }
-    ]);
+    const newItem = {
+      thumbnailImage: null,
+      sequence: null,
+      contentType: null,
+      sort: null,
+      category: null
+    };
+
+    const updatedItems = [...items, newItem];
+    setItems(updatedItems);
+
+    const configData = cData as IWisdomConfigPage;
+    if (configData && configData.app) {
+      dispatch(
+        updateWisdomConfigPage({
+          app: {
+            ...configData.app,
+            wantToExploreSection: updatedItems
+          }
+        })
+      );
+    }
   };
 
   const removeItem = (index: number) => {
     const updatedItems = [...items];
     updatedItems.splice(index, 1);
     setItems(updatedItems);
+
+    // Type-safe update to the global state
+    const configData = cData as IWisdomConfigPage;
+    if (configData && configData.app) {
+      dispatch(
+        updateWisdomConfigPage({
+          app: {
+            ...configData.app,
+            wantToExploreSection: updatedItems
+          }
+        })
+      );
+    }
   };
 
   const handleItemChange = (index: number, field: string, value: any) => {
     const updatedItems = [...items];
-
-    const setNestedValue = (obj: any, path: string, value: any) => {
-      const parts = path.split('.');
-      let current = obj;
-
-      for (let i = 0; i < parts.length - 1; i++) {
-        if (!current[parts[i]]) current[parts[i]] = {};
-        current = current[parts[i]];
-      }
-
-      current[parts[parts.length - 1]] = value;
-      return obj;
+    updatedItems[index] = {
+      ...updatedItems[index],
+      [field]: value
     };
-
-    setNestedValue(updatedItems[index], field, value);
     setItems(updatedItems);
+
+    // Type-safe update to the global state
+    const configData = cData as IWisdomConfigPage;
+    if (configData && configData.app) {
+      dispatch(
+        updateWisdomConfigPage({
+          app: {
+            ...configData.app,
+            wantToExploreSection: updatedItems
+          }
+        })
+      );
+    }
   };
 
   useEffect(() => {
@@ -197,9 +202,20 @@ const Page = () => {
     }
 
     try {
+      // Type-safe access to cData.app
+      const configData = cData as IWisdomConfigPage;
+      dispatch(
+        updateWisdomConfigPage({
+          app: {
+            ...(configData && configData.app ? configData.app : {}),
+            wantToExploreSection: items
+          }
+        })
+      );
+
       dispatch(addEditWisdomConfigPage(null)).then((response: any) => {
         if (!response?.error) {
-          // setAppBannerImage(null);
+          // Reset image states
           setAppThumbNailImage(null);
           setMobBannerImage(null);
           setDeskBannerImage(null);

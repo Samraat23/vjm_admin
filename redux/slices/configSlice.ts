@@ -567,7 +567,7 @@ export const addEditWisdomConfigDetails = createAsyncThunk<
           clonedData.app.app_images || {}
         );
 
-        clonedData.app.app_images = updatedAppContent; // Update cloned data
+        clonedData.app.app_images = updatedAppContent;
       }
 
       const formData = new FormData();
