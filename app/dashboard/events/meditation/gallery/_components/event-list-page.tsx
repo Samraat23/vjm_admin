@@ -16,13 +16,12 @@ import {
   fetchGalleryEventList,
   IEventGallery,
   setGalleryEventListData
-} from '@/redux/slices/events/annually/utils/gallerySlice';
+} from '@/redux/slices/events/meditation/utils/gallerySlice';
 
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';
-import { fetchSingleAnnuallyEventList } from '@/redux/slices/events/annually/utils/annuallyEventSlice';
-
+import { fetchSingleMeditationEventList } from '@/redux/slices/events/meditation/meditationEventSlice';
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
   empPermissions: TCurrentEmployeePermission;
@@ -46,16 +45,16 @@ export default function EventListPage({
       data: galleryEventData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.annuallyGallaryEvents);
+  } = useAppSelector((state) => state.mediatationGalleryEvents);
 
   const {
-    singleAnnuallyEventState: { data }
-  } = useAppSelector((state) => state.annuallyEvents);
+    singleMeditationEventState: { data }
+  } = useAppSelector((state) => state.meditationEvents);
 
   useEffect(() => {
     dispatch(fetchGalleryEventList({ page, pageSize, eventId }));
     dispatch(setGalleryEventListData(null));
-    dispatch(fetchSingleAnnuallyEventList(eventId));
+    dispatch(fetchSingleMeditationEventList(eventId));
   }, [page, pageSize, eventId]);
 
   // You can safely assume `eData` is populated now
@@ -83,7 +82,7 @@ export default function EventListPage({
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/annually/gallery/add?eventId=${eventId}`}
+                  href={`/dashboard/events/meditation/gallery/add?eventId=${eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New

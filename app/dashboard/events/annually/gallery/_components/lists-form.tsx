@@ -46,7 +46,6 @@ export default function ListForm() {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const [galleryImage, setGalleryImage] = useState<File | null>(null);
-
   const {
     singleGalleryEventState: {
       loading: singleGalleryEventLoading,
@@ -142,11 +141,6 @@ export default function ListForm() {
       toast.error('Something Went Wrong');
     }
   };
-
-  const languageData = [
-    { _id: 'hi', name: 'Hindi' },
-    { _id: 'en', name: 'English' }
-  ];
 
   return (
     <PageContainer scrollable>

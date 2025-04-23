@@ -19,9 +19,9 @@ import {
   fetchGiftSliderList,
   IGiftSlider,
   setGiftSliderData
-} from '@/redux/slices/events/annually/utils/annuallyGiftSliderSlice';
+} from '@/redux/slices/events/meditation/utils/meditationGiftSliderSlice';
 
-import { fetchSingleAnnuallyEventList } from '@/redux/slices/events/annually/utils/annuallyEventSlice';
+import { fetchSingleMeditationEventList } from '@/redux/slices/events/meditation/meditationEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -47,18 +47,18 @@ export default function EventListPage({
       data: giftSliderEventData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.giftSlidersEvents);
+  } = useAppSelector((state) => state.meditationGiftSlidersEvents);
 
   const {
-    singleAnnuallyEventState: { data }
-  } = useAppSelector((state) => state.annuallyEvents);
+    singleMeditationEventState: { data }
+  } = useAppSelector((state) => state.meditationEvents);
 
   console.log('The Data value is:', data);
 
   useEffect(() => {
     dispatch(fetchGiftSliderList({ page, pageSize, eventId }));
     dispatch(setGiftSliderData(null));
-    dispatch(fetchSingleAnnuallyEventList(eventId));
+    dispatch(fetchSingleMeditationEventList(eventId));
   }, [page, pageSize, eventId]);
 
   // You can safely assume `eData` is populated now
@@ -88,7 +88,7 @@ export default function EventListPage({
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/annually/gift-slider/add?eventId=${eventId}`}
+                  href={`/dashboard/events/meditation/gift-slider/add?eventId=${eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New

@@ -215,7 +215,7 @@ export default function Design14({
         <CardContent>
           <CustomDropdown
             label="Detail Alignment"
-            name="design14.detailSection.titleAlignment"
+            name="design14.detailSection.detailAlignment"
             required={true}
             placeholder="Select Title Alignment"
             value={

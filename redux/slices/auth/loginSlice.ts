@@ -93,7 +93,7 @@ export const addEditLoginPage = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/login/create-or-update', {
+      let response = await fetchApi(`/auth-config/login/create-or-update`, {
         method: 'POST',
         body: formData
       });
@@ -122,7 +122,7 @@ export const fetchLoginPage = createAsyncThunk<any, null, { state: RootState }>(
     try {
       dispatch(fetchLoginStart());
 
-      const response = await fetchApi(`/login/get`, {
+      const response = await fetchApi(`/auth-config/login/get`, {
         method: 'GET'
       });
 

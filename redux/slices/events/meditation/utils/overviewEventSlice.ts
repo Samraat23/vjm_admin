@@ -9,7 +9,7 @@ import {
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { cloneDeep } from 'lodash';
 
-export type IAnnuallyOverview = BaseModel & {
+export type IMeditationOverview = BaseModel & {
   eventId?: string;
   designState?: {
     design1: boolean;
@@ -148,29 +148,29 @@ export type IAnnuallyOverview = BaseModel & {
 };
 
 const initialState = {
-  annuallyOverviewState: {
+  meditationOverviewState: {
     data: null,
     loading: null,
     addEditLoading: false,
     error: null
-  } as BaseState<IAnnuallyOverview | null>
+  } as BaseState<IMeditationOverview | null>
 };
 
-export const addEditAnnualOverviewConfig = createAsyncThunk<
+export const addEditMeditationOverviewConfig = createAsyncThunk<
   any,
   string | null,
   { state: RootState }
 >(
-  'annual-event/config',
+  'meditation-event/config',
   async (eventId, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
-        annualyOverview: {
-          annuallyOverviewState: { data }
+        meditationOverview: {
+          meditationOverviewState: { data }
         }
       } = getState();
 
-      dispatch(addEditAnnualOverviewConfigStart());
+      dispatch(addEditMeditationOverviewConfigStart());
 
       if (!data) {
         return rejectWithValue('Please Provide Details');
@@ -213,122 +213,122 @@ export const addEditAnnualOverviewConfig = createAsyncThunk<
       });
 
       let response = await fetchApi(
-        `/overview-annual/create-or-update/${eventId}`,
+        `/overview-meditation/create-or-update/${eventId}`,
         {
           method: 'POST',
           body: formData
         }
       );
       if (response?.success) {
-        dispatch(addEditAnnualOverviewConfigSuccess());
-        // dispatch(setAnnualOverviewData(null));
-        // dispatch(fetchAnnualOverview(null));
+        dispatch(addEditMeditationOverviewConfigSuccess());
+        // dispatch(setMeditationOverviewData(null));
+        // dispatch(fetchMeditationOverview(null));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong1!!';
-        dispatch(addEditAnnualOverviewConfigSuccess(errorMsg));
+        dispatch(addEditMeditationOverviewConfigSuccess(errorMsg));
         return rejectWithValue(errorMsg);
       }
     } catch (error: any) {
       const errorMsg = error?.message ?? 'Something Went Wrong!!';
-      dispatch(addEditAnnualOverviewConfigFailure(errorMsg));
+      dispatch(addEditMeditationOverviewConfigFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
 );
 
-export const fetchAnnualOverview = createAsyncThunk<
+export const fetchMeditationOverview = createAsyncThunk<
   any,
   string | null,
   { state: RootState }
 >(
-  'annual-event/fetchAnnualOverview',
+  'meditation-event/fetchMeditationOverview',
   async (eventId, { dispatch, rejectWithValue, getState }) => {
     try {
-      dispatch(fetchAnnualOverviewStart());
+      dispatch(fetchMeditationOverviewStart());
 
-      const response = await fetchApi(`/overview-annual/get/${eventId}`, {
+      const response = await fetchApi(`/overview-meditation/get/${eventId}`, {
         method: 'GET'
       });
       if (response?.success) {
-        dispatch(fetchAnnualOverviewSuccess(response?.data));
+        dispatch(fetchMeditationOverviewSuccess(response?.data));
         return response;
       } else {
         let errorMsg = response?.data?.message || 'Something Went Wrong';
-        dispatch(fetchAnnualOverviewFailure(errorMsg));
+        dispatch(fetchMeditationOverviewFailure(errorMsg));
         return rejectWithValue(errorMsg);
       }
     } catch (error: any) {
       let errorMsg = error?.message || 'Something Went Wrong';
-      dispatch(fetchAnnualOverviewFailure(errorMsg));
+      dispatch(fetchMeditationOverviewFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
 );
 
-const annuallyOverviewSlice = createSlice({
-  name: 'annualOverview',
+const meditationOverviewSlice = createSlice({
+  name: 'meditationOverview',
   initialState,
   reducers: {
-    fetchAnnualOverviewStart(state) {
-      (state.annuallyOverviewState.loading = true),
-        (state.annuallyOverviewState.loading = null);
+    fetchMeditationOverviewStart(state) {
+      (state.meditationOverviewState.loading = true),
+        (state.meditationOverviewState.loading = null);
     },
-    fetchAnnualOverviewSuccess(state, action) {
-      state.annuallyOverviewState.loading = false;
-      state.annuallyOverviewState.data = action.payload;
-      state.annuallyOverviewState.error = null;
+    fetchMeditationOverviewSuccess(state, action) {
+      state.meditationOverviewState.loading = false;
+      state.meditationOverviewState.data = action.payload;
+      state.meditationOverviewState.error = null;
     },
-    fetchAnnualOverviewFailure(state, action) {
-      (state.annuallyOverviewState.loading = false),
-        (state.annuallyOverviewState.data = action.payload);
-      state.annuallyOverviewState.error = null;
+    fetchMeditationOverviewFailure(state, action) {
+      (state.meditationOverviewState.loading = false),
+        (state.meditationOverviewState.data = action.payload);
+      state.meditationOverviewState.error = null;
     },
-    setAnnualOverviewData(state, action) {
-      state.annuallyOverviewState.data = action.payload;
+    setMeditationOverviewData(state, action) {
+      state.meditationOverviewState.data = action.payload;
     },
-    updateAnnualOverviewData(state, action) {
-      const oldData = state.annuallyOverviewState.data;
+    updateMeditationOverviewData(state, action) {
+      const oldData = state.meditationOverviewState.data;
       const keyFirst = Object.keys(action.payload)[0];
 
       if (keyFirst.includes('.')) {
         const newData = { ...oldData };
         setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
-        state.annuallyOverviewState.data = newData;
+        state.meditationOverviewState.data = newData;
       } else {
-        state.annuallyOverviewState.data = {
+        state.meditationOverviewState.data = {
           ...oldData,
           ...action.payload
         };
       }
     },
-    addEditAnnualOverviewConfigStart(state) {
-      state.annuallyOverviewState.loading = true;
-      state.annuallyOverviewState.addEditLoading = true;
-      state.annuallyOverviewState.error = null;
+    addEditMeditationOverviewConfigStart(state) {
+      state.meditationOverviewState.loading = true;
+      state.meditationOverviewState.addEditLoading = true;
+      state.meditationOverviewState.error = null;
     },
-    addEditAnnualOverviewConfigSuccess(state) {
-      state.annuallyOverviewState.loading = false;
-      state.annuallyOverviewState.addEditLoading = false;
-      state.annuallyOverviewState.error = null;
+    addEditMeditationOverviewConfigSuccess(state) {
+      state.meditationOverviewState.loading = false;
+      state.meditationOverviewState.addEditLoading = false;
+      state.meditationOverviewState.error = null;
     },
-    addEditAnnualOverviewConfigFailure(state, action) {
-      state.annuallyOverviewState.loading = false;
-      state.annuallyOverviewState.loading = false;
-      state.annuallyOverviewState.error = action.payload;
+    addEditMeditationOverviewConfigFailure(state, action) {
+      state.meditationOverviewState.loading = false;
+      state.meditationOverviewState.loading = false;
+      state.meditationOverviewState.error = action.payload;
     }
   }
 });
 
 export const {
-  addEditAnnualOverviewConfigFailure,
-  addEditAnnualOverviewConfigStart,
-  addEditAnnualOverviewConfigSuccess,
-  fetchAnnualOverviewFailure,
-  fetchAnnualOverviewStart,
-  fetchAnnualOverviewSuccess,
-  setAnnualOverviewData,
-  updateAnnualOverviewData
-} = annuallyOverviewSlice.actions;
+  addEditMeditationOverviewConfigFailure,
+  addEditMeditationOverviewConfigStart,
+  addEditMeditationOverviewConfigSuccess,
+  fetchMeditationOverviewFailure,
+  fetchMeditationOverviewStart,
+  fetchMeditationOverviewSuccess,
+  setMeditationOverviewData,
+  updateMeditationOverviewData
+} = meditationOverviewSlice.actions;
 
-export default annuallyOverviewSlice.reducer;
+export default meditationOverviewSlice.reducer;

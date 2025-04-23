@@ -16,8 +16,8 @@ import {
   fetchEventTestomonialList,
   IEventTestimonial,
   setEventTestimonialListData
-} from '@/redux/slices/events/utils/eventTestimonial';
-import { fetchSingleMonthlyEventList } from '@/redux/slices/events/monthly/monthyEventSlice';
+} from '@/redux/slices/events/annually/utils/testimonialSlice';
+import { fetchSingleAnnuallyEventList } from '@/redux/slices/events/annually/utils/annuallyEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -43,16 +43,16 @@ export default function EventListPage({
       data: eventTestimonialData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.eventTestimonial);
+  } = useAppSelector((state) => state.annuallyEventsTestimonial);
 
   const {
-    singleMonthlyEventState: { data }
-  } = useAppSelector((state) => state.monthlyEvents);
+    singleAnnuallyEventState: { data }
+  } = useAppSelector((state) => state.annuallyEvents);
 
   useEffect(() => {
     dispatch(fetchEventTestomonialList({ page, pageSize, eventId }));
     dispatch(setEventTestimonialListData(null));
-    dispatch(fetchSingleMonthlyEventList(eventId));
+    dispatch(fetchSingleAnnuallyEventList(eventId));
   }, [page, pageSize, eventId]);
 
   // You can safely assume `eData` is populated now
@@ -82,7 +82,7 @@ export default function EventListPage({
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/monthly/testimonial/add?eventId=${eventId}`}
+                  href={`/dashboard/events/annually/testimonial/add?eventId=${eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New

@@ -15,15 +15,6 @@ import {
 } from '@/components/ui/card';
 import { Form, FormItem, FormLabel } from '@/components/ui/form';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-
-import {
-  addEditEventGalleryList,
-  fetchGalleryEventList,
-  fetchSingleGalleryEventList,
-  IEventGallery,
-  updateGalleryEventListData
-} from '@/redux/slices/events/annually/utils/gallerySlice';
-
 import CustomTextField from '@/utils/CustomTextField';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
@@ -38,6 +29,13 @@ import CustomTextEditor from '@/utils/CustomTextEditor';
 import CustomAudioFileUploader from '@/utils/CustomAudioFileUploader';
 import { Loader2 } from 'lucide-react';
 import CustomRadioSelector from '@/utils/CustomRadioSelector';
+import {
+  addEditEventGalleryList,
+  fetchGalleryEventList,
+  fetchSingleGalleryEventList,
+  IEventGallery,
+  updateGalleryEventListData
+} from '@/redux/slices/events/meditation/utils/gallerySlice';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -53,7 +51,7 @@ export default function ListForm() {
       addEditLoading,
       data: wData = []
     }
-  } = useAppSelector((state) => state.annuallyGallaryEvents);
+  } = useAppSelector((state) => state.mediatationGalleryEvents);
 
   // Code for the Multiple Selection on Search For Category DropDown
   const [categoryQuery, setCategoryQuery] = React.useState<string>('');
@@ -130,7 +128,7 @@ export default function ListForm() {
           if (!response?.error) {
             // router.push(`/dashboard/events/monthly/gallery?eventId=${eventId}`);
             router.push(
-              `/dashboard/events/annually/gallery?eventId=${eventId}`
+              `/dashboard/events/meditation/gallery?eventId=${eventId}`
             );
             toast.success(response?.payload?.message);
           } else {
@@ -153,7 +151,7 @@ export default function ListForm() {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Annually Event Gallery List
+            Meditation Event Gallery List
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -175,7 +173,7 @@ export default function ListForm() {
                         name="name"
                         label="Name"
                         required={true}
-                        placeholder="Enter your monthly event name"
+                        placeholder="Enter your  event name"
                         value={(wData as IEventGallery)?.name || ''}
                         onChange={handleInputChange}
                       />

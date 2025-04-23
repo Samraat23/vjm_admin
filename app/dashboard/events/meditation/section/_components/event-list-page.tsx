@@ -12,20 +12,15 @@ import EmployeeNotAllwoed from '@/components/not-allowed';
 import { TCurrentEmployee, TCurrentEmployeePermission } from '@/types/globals';
 import EmployeeNotAllowedToAdd from '@/components/not-allowed-add';
 import EventListTable from './list-tables';
+
+import { fetchSingleMeditationEventList } from '@/redux/slices/events/meditation/meditationEventSlice';
+
 import {
-  fetchEventFaqList,
-  IEventFaq,
-  setEventFaqListData
-} from '@/redux/slices/events/annually/utils/annuallyFaqSlice';
-import {
-  fetchSingleAnnuallyEventList,
-  IAnnuallyEvent
-} from '@/redux/slices/events/annually/utils/annuallyEventSlice';
-import {
-  fetchAnnuallySectionList,
-  IAnnuallySection,
-  setAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
+  fetchMeditationSectionList,
+  IMeditationSection,
+  setMeditationSectionData,
+  fetchSingleMeditationSection
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -45,25 +40,25 @@ export default function EventListPage({
   const pageSize = parseInt(searchParams.get('limit') ?? '5', 10);
 
   const {
-    annuallySectionList: {
+    meditationSectionList: {
       loading: sectionLoading,
       data: sectionListData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.annuallySections);
+  } = useAppSelector((state) => state.meditationSections);
 
   const {
-    singleAnnuallyEventState: { data }
-  } = useAppSelector((state) => state.annuallyEvents);
+    singleMeditationEventState: { data }
+  } = useAppSelector((state) => state.meditationEvents);
 
   useEffect(() => {
-    dispatch(fetchAnnuallySectionList({ page, pageSize, eventId }));
-    dispatch(setAnnuallySectionData(null));
-    dispatch(fetchSingleAnnuallyEventList(eventId));
+    dispatch(fetchMeditationSectionList({ page, pageSize, eventId }));
+    dispatch(setMeditationSectionData(null));
+    dispatch(fetchSingleMeditationEventList(eventId));
   }, [page, pageSize, eventId]);
 
   // You can safely assume `eData` is populated now
-  const eventSectionList: IAnnuallySection[] = sectionListData;
+  const eventSectionList: IMeditationSection[] = sectionListData;
 
   if (empPermissions?.permission?.view === false) {
     return (
@@ -87,7 +82,7 @@ export default function EventListPage({
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/annually/section/add?eventId=${eventId}`}
+                  href={`/dashboard/events/meditation/section/add?eventId=${eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New

@@ -8,7 +8,7 @@ import { processNestedAWSFields } from '@/utils/UploadNestedFiles';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { cloneDeep } from 'lodash';
 
-export type IAnnuallySection = BaseModel & {
+export type IMeditationSection = BaseModel & {
   eventId?: string;
   name?: string;
   sequence?: string;
@@ -776,13 +776,13 @@ export type IAnnuallySection = BaseModel & {
   };
 };
 
-interface AnnuallySectionState {
-  annuallySectionList: PaginationState<IAnnuallySection[]>;
-  singleAnnuallySection: BaseState<IAnnuallySection | null>;
+interface MeditationSectionState {
+  meditationSectionList: PaginationState<IMeditationSection[]>;
+  singleMeditationSection: BaseState<IMeditationSection | null>;
 }
 
-const initialState: AnnuallySectionState = {
-  annuallySectionList: {
+const initialState: MeditationSectionState = {
+  meditationSectionList: {
     data: [],
     loading: false,
     error: null,
@@ -791,30 +791,30 @@ const initialState: AnnuallySectionState = {
       pageSize: 10,
       totalCount: 0
     }
-  } as PaginationState<IAnnuallySection[]>,
-  singleAnnuallySection: {
+  } as PaginationState<IMeditationSection[]>,
+  singleMeditationSection: {
     data: null,
     addEditLoading: false,
     loading: false,
     error: null
-  } as BaseState<IAnnuallySection | null>
+  } as BaseState<IMeditationSection | null>
 };
 
-// Add or edit annually section thunk
-export const addEditAnnuallySection = createAsyncThunk<
+// Add or edit meditation section thunk
+export const addEditMeditationSection = createAsyncThunk<
   any,
   string | null,
   { state: RootState }
 >(
-  'annually-section/addEdit',
+  'meditation-section/addEdit',
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
-        annuallySections: {
-          singleAnnuallySection: { data }
+        meditationSections: {
+          singleMeditationSection: { data }
         }
       } = getState();
-      dispatch(addEditAnnuallySectionStart());
+      dispatch(addEditMeditationSectionStart());
 
       if (!data) {
         return rejectWithValue('Please Provide Details');
@@ -1076,36 +1076,36 @@ export const addEditAnnuallySection = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/annually-section/create', {
+        response = await fetchApi('/meditation-section/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/annually-section/update/${entityId}`, {
+        response = await fetchApi(`/meditation-section/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
       }
 
       if (response?.success) {
-        dispatch(addEditAnnuallySectionSuccess());
-        dispatch(fetchAnnuallySectionList({ eventId: clonedData?.eventId }));
+        dispatch(addEditMeditationSectionSuccess());
+        dispatch(fetchMeditationSectionList({ eventId: clonedData?.eventId }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
-        dispatch(addEditAnnuallySectionFailure(errorMsg));
+        dispatch(addEditMeditationSectionFailure(errorMsg));
         return rejectWithValue(errorMsg);
       }
     } catch (error: any) {
       const errorMsg = error?.message ?? 'Something Went Wrong!!';
-      dispatch(addEditAnnuallySectionFailure(errorMsg));
+      dispatch(addEditMeditationSectionFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
 );
 
 // Fetch annually section list thunk
-export const fetchAnnuallySectionList = createAsyncThunk<
+export const fetchMeditationSectionList = createAsyncThunk<
   any,
   {
     page?: number;
@@ -1118,16 +1118,16 @@ export const fetchAnnuallySectionList = createAsyncThunk<
   } | void,
   { state: RootState }
 >(
-  'annually-sections/fetchList',
+  'meditation-sections/fetchList',
   async (input, { dispatch, rejectWithValue }) => {
     try {
       const { page, pageSize, keyword, field, active, exportData, eventId } =
         input || {};
 
-      dispatch(fetchAnnuallySectionListStart());
+      dispatch(fetchMeditationSectionListStart());
 
       const response = await fetchApi(
-        `/annually-section/all/${eventId}?page=${page || 1}&limit=${
+        `/meditation-section/all/${eventId}?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''
@@ -1138,13 +1138,13 @@ export const fetchAnnuallySectionList = createAsyncThunk<
       if (response?.success) {
         if (!input?.exportData) {
           dispatch(
-            fetchAnnuallySectionListSuccess({
-              data: response.sectionList as IAnnuallySection[],
+            fetchMeditationSectionListSuccess({
+              data: response.sectionList as IMeditationSection[],
               totalCount: response.totalSections
             })
           );
         } else {
-          dispatch(fetchAnnuallySectionExportLoading(false));
+          dispatch(fetchMeditationSectionExportLoading(false));
         }
         return response;
       } else {
@@ -1152,120 +1152,122 @@ export const fetchAnnuallySectionList = createAsyncThunk<
       }
     } catch (error: any) {
       const errorMsg = error?.message ?? 'Something Went Wrong!!';
-      dispatch(fetchAnnuallySectionListFailure(errorMsg));
+      dispatch(fetchMeditationSectionListFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
 );
 
 // Fetch single annually section thunk
-export const fetchSingleAnnuallySection = createAsyncThunk<
+export const fetchSingleMeditationSection = createAsyncThunk<
   any,
   string | null,
   { state: RootState }
 >(
-  'annually-sections/fetchSingle',
+  'meditation-sections/fetchSingle',
   async (entityId, { dispatch, rejectWithValue }) => {
     try {
-      dispatch(fetchSingleAnnuallySectionStart());
+      dispatch(fetchSingleMeditationSectionStart());
 
       if (!entityId) {
-        dispatch(fetchSingleAnnuallySectionFailure('Entity ID is required'));
+        dispatch(fetchSingleMeditationSectionFailure('Entity ID is required'));
         return rejectWithValue('Entity ID is required');
       }
 
-      const response = await fetchApi(`/annually-section/get/${entityId}`, {
+      const response = await fetchApi(`/meditation-section/get/${entityId}`, {
         method: 'GET'
       });
 
       if (response?.success) {
         dispatch(
-          fetchSingleAnnuallySectionSuccess(response.data as IAnnuallySection)
+          fetchSingleMeditationSectionSuccess(
+            response.data as IMeditationSection
+          )
         );
         return response;
       } else {
         const errorMsg = response?.data?.message || 'Something Went Wrong';
-        dispatch(fetchSingleAnnuallySectionFailure(errorMsg));
+        dispatch(fetchSingleMeditationSectionFailure(errorMsg));
         return rejectWithValue(errorMsg);
       }
     } catch (error: any) {
       const errorMsg = error?.message || 'Something Went Wrong';
-      dispatch(fetchSingleAnnuallySectionFailure(errorMsg));
+      dispatch(fetchSingleMeditationSectionFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
 );
 
-const annuallySectionSlice = createSlice({
+const meditationSectionSlice = createSlice({
   name: 'annuallySections',
   initialState,
   reducers: {
-    setAnnuallySectionData(state, action) {
-      state.singleAnnuallySection.data = action.payload as IAnnuallySection;
+    setMeditationSectionData(state, action) {
+      state.singleMeditationSection.data = action.payload as IMeditationSection;
     },
-    updateAnnuallySectionData(state, action) {
-      const oldData = state.singleAnnuallySection.data;
+    updateMeditationSectionData(state, action) {
+      const oldData = state.singleMeditationSection.data;
       const keyFirst = Object.keys(action.payload)[0];
 
       if (keyFirst.includes('.')) {
         const newData = { ...oldData } as any;
         setNestedProperty(newData, keyFirst, action.payload[keyFirst]);
-        state.singleAnnuallySection.data = newData as IAnnuallySection;
+        state.singleMeditationSection.data = newData as IMeditationSection;
       } else {
-        state.singleAnnuallySection.data = {
+        state.singleMeditationSection.data = {
           ...oldData,
           ...action.payload
-        } as IAnnuallySection;
+        } as IMeditationSection;
       }
     },
-    addEditAnnuallySectionStart(state) {
-      state.singleAnnuallySection.loading = true;
-      state.singleAnnuallySection.addEditLoading = true;
-      state.singleAnnuallySection.error = null;
+    addEditMeditationSectionStart(state) {
+      state.singleMeditationSection.loading = true;
+      state.singleMeditationSection.addEditLoading = true;
+      state.singleMeditationSection.error = null;
     },
-    addEditAnnuallySectionSuccess(state) {
-      state.singleAnnuallySection.loading = false;
-      state.singleAnnuallySection.addEditLoading = false;
-      state.singleAnnuallySection.error = null;
+    addEditMeditationSectionSuccess(state) {
+      state.singleMeditationSection.loading = false;
+      state.singleMeditationSection.addEditLoading = false;
+      state.singleMeditationSection.error = null;
     },
-    addEditAnnuallySectionFailure(state, action) {
-      state.singleAnnuallySection.loading = false;
-      state.singleAnnuallySection.addEditLoading = false;
-      state.singleAnnuallySection.error = action.payload;
+    addEditMeditationSectionFailure(state, action) {
+      state.singleMeditationSection.loading = false;
+      state.singleMeditationSection.addEditLoading = false;
+      state.singleMeditationSection.error = action.payload;
     },
-    fetchAnnuallySectionListStart(state) {
-      state.annuallySectionList.loading = true;
-      state.annuallySectionList.error = null;
+    fetchMeditationSectionListStart(state) {
+      state.meditationSectionList.loading = true;
+      state.meditationSectionList.error = null;
     },
-    fetchAnnuallySectionListSuccess(state, action) {
-      state.annuallySectionList.loading = false;
+    fetchMeditationSectionListSuccess(state, action) {
+      state.meditationSectionList.loading = false;
       const { data, totalCount } = action.payload;
-      state.annuallySectionList.data = data as IAnnuallySection[];
-      state.annuallySectionList.pagination.totalCount = totalCount;
-      state.annuallySectionList.error = null;
+      state.meditationSectionList.data = data as IMeditationSection[];
+      state.meditationSectionList.pagination.totalCount = totalCount;
+      state.meditationSectionList.error = null;
     },
-    fetchAnnuallySectionListFailure(state, action) {
-      state.annuallySectionList.loading = false;
-      state.annuallySectionList.error = action.payload;
+    fetchMeditationSectionListFailure(state, action) {
+      state.meditationSectionList.loading = false;
+      state.meditationSectionList.error = action.payload;
     },
-    fetchSingleAnnuallySectionStart(state) {
-      state.singleAnnuallySection.loading = true;
-      state.singleAnnuallySection.error = null;
+    fetchSingleMeditationSectionStart(state) {
+      state.singleMeditationSection.loading = true;
+      state.singleMeditationSection.error = null;
     },
-    fetchSingleAnnuallySectionSuccess(state, action) {
-      state.singleAnnuallySection.loading = false;
-      state.singleAnnuallySection.data = action.payload as IAnnuallySection;
-      state.singleAnnuallySection.error = null;
+    fetchSingleMeditationSectionSuccess(state, action) {
+      state.singleMeditationSection.loading = false;
+      state.singleMeditationSection.data = action.payload as IMeditationSection;
+      state.singleMeditationSection.error = null;
     },
-    fetchSingleAnnuallySectionFailure(state, action) {
-      state.singleAnnuallySection.loading = false;
-      state.singleAnnuallySection.error = action.payload;
+    fetchSingleMeditationSectionFailure(state, action) {
+      state.singleMeditationSection.loading = false;
+      state.singleMeditationSection.error = action.payload;
     },
-    fetchAnnuallySectionExportLoading(state, action) {
-      state.annuallySectionList.loading = action.payload;
+    fetchMeditationSectionExportLoading(state, action) {
+      state.meditationSectionList.loading = action.payload;
     },
-    resetSingleAnnuallySection(state) {
-      state.singleAnnuallySection = {
+    resetsingleMeditationSection(state) {
+      state.singleMeditationSection = {
         data: null,
         loading: false,
         error: null
@@ -1275,19 +1277,19 @@ const annuallySectionSlice = createSlice({
 });
 
 export const {
-  setAnnuallySectionData,
-  updateAnnuallySectionData,
-  addEditAnnuallySectionStart,
-  addEditAnnuallySectionSuccess,
-  addEditAnnuallySectionFailure,
-  fetchAnnuallySectionListStart,
-  fetchAnnuallySectionListSuccess,
-  fetchAnnuallySectionListFailure,
-  fetchAnnuallySectionExportLoading,
-  fetchSingleAnnuallySectionStart,
-  fetchSingleAnnuallySectionSuccess,
-  fetchSingleAnnuallySectionFailure,
-  resetSingleAnnuallySection
-} = annuallySectionSlice.actions;
+  setMeditationSectionData,
+  updateMeditationSectionData,
+  addEditMeditationSectionStart,
+  addEditMeditationSectionSuccess,
+  addEditMeditationSectionFailure,
+  fetchMeditationSectionListStart,
+  fetchMeditationSectionListSuccess,
+  fetchMeditationSectionListFailure,
+  fetchMeditationSectionExportLoading,
+  fetchSingleMeditationSectionStart,
+  fetchSingleMeditationSectionSuccess,
+  fetchSingleMeditationSectionFailure,
+  resetsingleMeditationSection
+} = meditationSectionSlice.actions;
 
-export default annuallySectionSlice.reducer;
+export default meditationSectionSlice.reducer;

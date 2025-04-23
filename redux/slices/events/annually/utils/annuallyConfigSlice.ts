@@ -11,40 +11,12 @@ import { cloneDeep } from 'lodash';
 
 export type IAnnuallyConfig = BaseModel & {
   eventId?: string;
-  faqSection?: {
-    active?: boolean;
-    title?: {
-      en?: string;
-      hi?: string;
-    };
-  };
-  giftSection?: {
-    active?: boolean;
-    leftImage?: string;
-    rightImage?: string;
-    bottomImage?: string;
-    content?: {
-      title?: {
-        en?: string;
-        hi?: string;
-      };
-      ShortDescription?: {
-        en?: string;
-        hi?: string;
-      };
-    };
-  };
-  benefitsSection?: {
-    active?: boolean;
-    title?: {
-      en?: string;
-      hi?: string;
-    };
-  };
+
   mainVideoSection?: {
     videoLink?: string;
     active?: boolean;
   };
+  headerType?: string;
 };
 
 const initialState = {
@@ -79,25 +51,6 @@ export const addEditAnnuallyEventConfig = createAsyncThunk<
       // Create a deep clone of data to avoid mutating the original object
       const clonedData = cloneDeep(data);
 
-      // Process AWS Fields for Image Uploads
-      if (clonedData.faqSection) {
-        clonedData.faqSection = await processNestedAWSFields(
-          clonedData.faqSection
-        );
-      }
-
-      if (clonedData.giftSection) {
-        clonedData.giftSection = await processNestedAWSFields(
-          clonedData.giftSection
-        );
-      }
-
-      if (clonedData.benefitsSection) {
-        clonedData.benefitsSection = await processNestedAWSFields(
-          clonedData.benefitsSection
-        );
-      }
-
       if (clonedData.mainVideoSection) {
         clonedData.mainVideoSection = {
           ...clonedData.mainVideoSection,
@@ -106,18 +59,10 @@ export const addEditAnnuallyEventConfig = createAsyncThunk<
       }
       const formData = new FormData();
       const reqData: any = {
-        faqSection: clonedData.faqSection
-          ? JSON.stringify(clonedData.faqSection)
-          : JSON.stringify({ active: false }),
-        giftSection: clonedData.giftSection
-          ? JSON.stringify(clonedData.giftSection)
-          : JSON.stringify({ active: false }),
-        benefitsSection: clonedData.benefitsSection
-          ? JSON.stringify(clonedData.benefitsSection)
-          : JSON.stringify({ active: false }),
         mainVideoSection: clonedData.mainVideoSection
           ? JSON.stringify(clonedData.mainVideoSection)
-          : JSON.stringify({ active: false })
+          : JSON.stringify({ active: false }),
+        headerType: clonedData.headerType
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -158,7 +103,7 @@ export const fetchAnnuallyEventConfig = createAsyncThunk<
   async (eventId, { dispatch, rejectWithValue }) => {
     try {
       dispatch(fetchAnnuallyEventConfigStart());
-
+      console.log('eventId page condig data', eventId);
       const response = await fetchApi(`/annually-event-config/get/${eventId}`, {
         method: 'GET'
       });

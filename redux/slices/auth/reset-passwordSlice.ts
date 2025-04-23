@@ -91,10 +91,13 @@ export const addEditResetPage = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/reset-password/create-or-update', {
-        method: 'POST',
-        body: formData
-      });
+      let response = await fetchApi(
+        `/auth-config/reset-password/create-or-update`,
+        {
+          method: 'POST',
+          body: formData
+        }
+      );
 
       if (response?.success) {
         dispatch(addEditResetSuccess());
@@ -120,7 +123,7 @@ export const fetchResetPage = createAsyncThunk<any, null, { state: RootState }>(
     try {
       dispatch(fetchResetStart());
 
-      const response = await fetchApi(`/reset-password/get`, {
+      const response = await fetchApi(`/auth-config/reset-password/get`, {
         method: 'GET'
       });
 

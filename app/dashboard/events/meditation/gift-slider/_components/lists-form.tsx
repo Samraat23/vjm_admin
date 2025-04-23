@@ -30,7 +30,7 @@ import {
   fetchSingleGiftSlider,
   IGiftSlider,
   updateGiftSliderData
-} from '@/redux/slices/events/annually/utils/annuallyGiftSliderSlice';
+} from '@/redux/slices/events/meditation/utils/meditationGiftSliderSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -43,7 +43,7 @@ export default function ListForm() {
 
   const {
     singleGiftSliderState: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.giftSlidersEvents);
+  } = useAppSelector((state) => state.meditationGiftSlidersEvents);
 
   console.log('The wData value is:', wData);
 
@@ -106,7 +106,7 @@ export default function ListForm() {
         (response: any) => {
           if (!response?.error) {
             router.push(
-              `/dashboard/events/annually/gift-slider?eventId=${eventId}`
+              `/dashboard/events/meditation/gift-slider?eventId=${eventId}`
             );
             toast.success(response?.payload?.message);
           } else {
@@ -124,7 +124,7 @@ export default function ListForm() {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Annually Gift Event Slider Form
+            Meditation Gift Event Slider Form
           </CardTitle>
         </CardHeader>
         <CardContent>

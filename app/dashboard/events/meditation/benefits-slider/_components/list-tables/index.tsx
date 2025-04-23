@@ -18,12 +18,11 @@ import {
   STATUS_OPTIONS,
   useListTableFilters
 } from './use-lists-table-filters';
-
 import {
+  addEditBenefitsSliderList,
   IBenefitsSlider,
-  updateBenefitsSliderData,
-  addEditBenefitsSliderList
-} from '@/redux/slices/events/annually/utils/annuallyBenefitsSlice';
+  updateBenefitsSliderData
+} from '@/redux/slices/events/meditation/utils/meditationBenefitsSlice';
 
 export default function EventListTable({
   data,

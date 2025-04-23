@@ -8,7 +8,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { IHeaderEvent } from '@/redux/slices/events/annually/utils/headerEventSlice';
+import { IHeaderEvent } from '@/redux/slices/events/meditation/utils/headerEventSlice';
 import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
 import { Slider } from '@radix-ui/react-slider';
 import {
@@ -61,21 +61,11 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/annually/header/edit?id=${data._id}&eventId=${eventId}`
+                `/dashboard/events/meditation/header/edit?id=${data._id}&eventId=${eventId}`
               )
             }
           >
             <Edit className="mr-2 h-4 w-4" /> Update
-          </DropdownMenuItem>
-
-          <DropdownMenuItem
-            onClick={() =>
-              router.push(
-                `/dashboard/events/annually/common-sub-events?eventId=${data._id}`
-              )
-            }
-          >
-            <MonitorCog className="mr-2 h-4 w-4" /> Page Detail
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

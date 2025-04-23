@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 // import { IEventSlider } from '@/redux/slices/events/utils/eventSliderSlice';
 
-import { IGiftSlider } from '@/redux/slices/events/annually/utils/annuallyGiftSliderSlice';
+import { IGiftSlider } from '@/redux/slices/events/meditation/utils/meditationGiftSliderSlice';
 import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -49,7 +49,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/annually/gift-slider/edit?id=${data._id}&eventId=${eventId}`
+                `/dashboard/events/meditation/gift-slider/edit?id=${data._id}&eventId=${eventId}`
               )
             }
           >

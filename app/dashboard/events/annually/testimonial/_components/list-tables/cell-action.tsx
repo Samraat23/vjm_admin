@@ -8,7 +8,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { IEventTestimonial } from '@/redux/slices/events/utils/eventTestimonial';
+import { IEventTestimonial } from '@/redux/slices/events/annually/utils/testimonialSlice';
 import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
 import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -48,7 +48,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/testimonial/edit?id=${data._id}&eventId=${eventId}`
+                `/dashboard/events/annually/testimonial/edit?id=${data._id}&eventId=${eventId}`
               )
             }
           >

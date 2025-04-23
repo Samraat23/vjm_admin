@@ -19,7 +19,8 @@ import {
   fetchHeaderEventList,
   IHeaderEvent,
   setHeaderEventListData
-} from '@/redux/slices/events/annually/utils/headerEventSlice';
+} from '@/redux/slices/events/meditation/utils/headerEventSlice';
+import { fetchSingleMeditationEventList } from '@/redux/slices/events/meditation/meditationEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -49,10 +50,15 @@ export default function EventListPage({
     }
   } = useAppSelector((state) => state.headerEvents);
 
+  const {
+    singleMeditationEventState: { data }
+  } = useAppSelector((state) => state.meditationEvents);
+
   useEffect(() => {
     dispatch(fetchHeaderEventList({ page, pageSize, eventId }));
     dispatch(setHeaderEventListData(null));
-  }, [page, pageSize]);
+    dispatch(fetchSingleMeditationEventList(eventId));
+  }, [page, pageSize, eventId]);
 
   // You can safely assume `eData` is populated now
   const headerEventList: IHeaderEvent[] = headerEventsData;
@@ -147,7 +153,7 @@ export default function EventListPage({
         <div className="space-y-4">
           <div className="flex items-start justify-between">
             <Heading
-              title={`Header Event List (${totalCount})`}
+              title={`${data?.name} Header Event List (${totalCount})`}
               description=""
             />
             <div className="flex gap-5">
@@ -156,7 +162,7 @@ export default function EventListPage({
               </Button>
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/annually/header/add?eventId=${eventId}`}
+                  href={`/dashboard/events/meditation/header/add?eventId=${eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New

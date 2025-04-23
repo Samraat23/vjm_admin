@@ -24,13 +24,12 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { Loader2 } from 'lucide-react';
-
 import {
   addEditBenefitsSliderList,
   fetchSingleBenefitsSlider,
   IBenefitsSlider,
   updateBenefitsSliderData
-} from '@/redux/slices/events/annually/utils/annuallyBenefitsSlice';
+} from '@/redux/slices/events/meditation/utils/meditationBenefitsSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -43,7 +42,7 @@ export default function ListForm() {
 
   const {
     singleBenefitsSliderState: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.benefitsSlidersEvents);
+  } = useAppSelector((state) => state.meditationBenefitSlider);
 
   console.log('The wData value is:', wData);
 
@@ -106,7 +105,7 @@ export default function ListForm() {
         (response: any) => {
           if (!response?.error) {
             router.push(
-              `/dashboard/events/annually/benefits-slider?eventId=${eventId}`
+              `/dashboard/events/meditation/benefits-slider?eventId=${eventId}`
             );
             toast.success(response?.payload?.message);
           } else {
@@ -124,7 +123,7 @@ export default function ListForm() {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Annually Benefits Event Slider Form
+            Meditation Benefits Event Slider Form
           </CardTitle>
         </CardHeader>
         <CardContent>
