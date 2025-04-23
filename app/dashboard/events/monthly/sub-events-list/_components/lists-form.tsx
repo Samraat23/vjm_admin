@@ -250,44 +250,40 @@ export default function ListForm() {
                               }
                               onChange={handleInputChange}
                             />
-                            <div className="grid grid-cols-2 gap-4">
-                              <div className="grid-cols-1">
-                                <CustomTextField
-                                  name="startDateTime"
-                                  label="Event Start Date & Time"
-                                  type="datetime-local"
-                                  value={
-                                    (eData as IMonthlySubEvent)?.startDateTime
-                                      ? formatDateTimeLocal(
-                                          new Date(
-                                            (eData as IMonthlySubEvent)
-                                              ?.startDateTime || ''
-                                          )
-                                        )
-                                      : ''
+                            <CustomTextEditor
+                              name="content.video.en"
+                              label="Sub Event English Video Content"
+                              value={
+                                (eData as IMonthlySubEvent)?.content?.video
+                                  ?.en || ''
+                              }
+                              onChange={(value) =>
+                                handleInputChange({
+                                  target: {
+                                    name: 'content.video.en',
+                                    type: 'text',
+                                    value: value
                                   }
-                                  onChange={handleInputChange}
-                                />
-                              </div>
-                              <div className="grid-cols-1">
-                                <CustomTextField
-                                  name="endDateTime"
-                                  label="Event End Date"
-                                  type="datetime-local"
-                                  value={
-                                    (eData as IMonthlySubEvent)?.endDateTime
-                                      ? formatDateTimeLocal(
-                                          new Date(
-                                            (eData as IMonthlySubEvent)
-                                              ?.endDateTime || ''
-                                          )
-                                        )
-                                      : ''
+                                })
+                              }
+                            />
+                            <CustomTextEditor
+                              name="content.video.hi"
+                              label="Sub Event Hindi Video Content"
+                              value={
+                                (eData as IMonthlySubEvent)?.content?.video
+                                  ?.hi || ''
+                              }
+                              onChange={(value) =>
+                                handleInputChange({
+                                  target: {
+                                    name: 'content.video.hi',
+                                    type: 'text',
+                                    value: value
                                   }
-                                  onChange={handleInputChange}
-                                />
-                              </div>
-                            </div>
+                                })
+                              }
+                            />
                             <CustomTextField
                               name="contact"
                               // control={form.control}

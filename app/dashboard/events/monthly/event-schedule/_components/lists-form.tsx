@@ -200,23 +200,37 @@ export default function ListForm() {
                       }
                       onChange={handleInputChange}
                     />
-                    <CustomTextField
+                    <CustomTextEditor
                       name="content.location.en"
                       label="Location"
-                      placeholder="Enter your Location"
                       value={
                         (eData as IEventSchedule)?.content?.location?.en || ''
                       }
-                      onChange={handleInputChange}
+                      onChange={(value) =>
+                        handleInputChange({
+                          target: {
+                            name: 'content.location.en',
+                            value: value,
+                            type: 'text'
+                          }
+                        })
+                      }
                     />
-                    <CustomTextField
+                    <CustomTextEditor
                       name="content.dateTime.en"
                       label="Date & Time"
-                      placeholder="Enter your Date & Time"
                       value={
                         (eData as IEventSchedule)?.content?.dateTime?.en || ''
                       }
-                      onChange={handleInputChange}
+                      onChange={(value) =>
+                        handleInputChange({
+                          target: {
+                            name: 'content.dateTime.en',
+                            value: value,
+                            type: 'text'
+                          }
+                        })
+                      }
                     />
                   </>
                 </TabsContent>
@@ -232,23 +246,37 @@ export default function ListForm() {
                       }
                       onChange={handleInputChange}
                     />
-                    <CustomTextField
+                    <CustomTextEditor
                       name="content.location.hi"
                       label="Location"
-                      placeholder="Enter your Location"
                       value={
                         (eData as IEventSchedule)?.content?.location?.hi || ''
                       }
-                      onChange={handleInputChange}
+                      onChange={(value) =>
+                        handleInputChange({
+                          target: {
+                            name: 'content.location.hi',
+                            value: value,
+                            type: 'text'
+                          }
+                        })
+                      }
                     />
-                    <CustomTextField
+                    <CustomTextEditor
                       name="content.dateTime.hi"
                       label="Date & Time"
-                      placeholder="Enter your Date & Time"
                       value={
                         (eData as IEventSchedule)?.content?.dateTime?.hi || ''
                       }
-                      onChange={handleInputChange}
+                      onChange={(value) =>
+                        handleInputChange({
+                          target: {
+                            name: 'content.dateTime.hi',
+                            value: value,
+                            type: 'text'
+                          }
+                        })
+                      }
                     />
                   </>
                 </TabsContent>

@@ -8,6 +8,8 @@ export type IEventSubSlider = BaseModel & {
   name?: string;
   sequence?: number;
   sliderImage?: File[] | string;
+  appImage?: string;
+  webMobImage?: string;
   active?: string;
   subEventId?: string;
   eventId?: string;
@@ -58,7 +60,9 @@ export const addEditEventSubSliderList = createAsyncThunk<
         eventId: data.eventId,
         sequence: data.sequence,
         active: data.active,
-        sliderImage: data.sliderImage
+        sliderImage: data.sliderImage,
+        appImage: data.appImage,
+        webMobImage: data.webMobImage
       };
 
       Object.entries(reqData).forEach(([key, value]) => {

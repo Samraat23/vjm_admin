@@ -8,6 +8,8 @@ export type IEventSlider = BaseModel & {
   name?: string;
   sequence?: number;
   sliderImage?: string;
+  appImage?: string;
+  webAppImage?: string;
   active?: string;
   eventId?: string;
   title?: {
@@ -61,6 +63,8 @@ export const addEditEventSliderList = createAsyncThunk<
         sequence: data.sequence,
         active: data.active,
         sliderImage: data.sliderImage,
+        appImage: data.appImage,
+        webAppImage: data.webAppImage,
         title: data.title ? JSON.stringify(data.title) : undefined
       };
 

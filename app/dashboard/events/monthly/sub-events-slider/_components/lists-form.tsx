@@ -48,6 +48,8 @@ export default function ListForm() {
   console.log('The wData value is:', wData);
 
   const [sliderImageUrl, setSliderImage] = React.useState<File | null>(null);
+  const [appImage, setAppImage] = React.useState<File | null>(null);
+  const [webMobImage, setWebMobImage] = React.useState<File | null>(null);
 
   const form = useForm();
 
@@ -174,6 +176,59 @@ export default function ListForm() {
                   <div className="max-h-48 space-y-4">
                     <FileViewCard
                       existingImageURL={(wData as IEventSubSlider)?.sliderImage}
+                    />
+                  </div>
+                )}
+              </FormItem>
+
+              <FormItem className="space-y-3">
+                <FormLabel>App Image</FormLabel>
+                <FileUploader
+                  value={appImage ? [appImage] : []}
+                  onValueChange={(newFiles: any) => {
+                    setAppImage(newFiles[0] || null);
+                    handleInputChange({
+                      target: {
+                        name: 'appImage',
+                        type: 'file',
+                        files: newFiles
+                      }
+                    });
+                  }}
+                  accept={{ 'image/*': [] }}
+                  maxSize={1024 * 1024 * 2}
+                />
+                {typeof (wData as IEventSubSlider)?.appImage === 'string' && (
+                  <div className="max-h-48 space-y-4">
+                    <FileViewCard
+                      existingImageURL={(wData as IEventSubSlider)?.appImage}
+                    />
+                  </div>
+                )}
+              </FormItem>
+
+              <FormItem className="space-y-3">
+                <FormLabel>Web Mobile Image</FormLabel>
+                <FileUploader
+                  value={webMobImage ? [webMobImage] : []}
+                  onValueChange={(newFiles: any) => {
+                    setWebMobImage(newFiles[0] || null);
+                    handleInputChange({
+                      target: {
+                        name: 'webMobImage',
+                        type: 'file',
+                        files: newFiles
+                      }
+                    });
+                  }}
+                  accept={{ 'image/*': [] }}
+                  maxSize={1024 * 1024 * 2}
+                />
+                {typeof (wData as IEventSubSlider)?.webMobImage ===
+                  'string' && (
+                  <div className="max-h-48 space-y-4">
+                    <FileViewCard
+                      existingImageURL={(wData as IEventSubSlider)?.webMobImage}
                     />
                   </div>
                 )}

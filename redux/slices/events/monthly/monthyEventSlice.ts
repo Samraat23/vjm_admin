@@ -12,18 +12,11 @@ export type IMonthlyEvent = BaseModel & {
     en?: string;
     hi?: string;
   };
-  shortDescription?: string;
   sequence?: number;
   metaTitle?: string;
   metaDescription?: string;
   metaKeywords?: string;
   active?: boolean;
-  startDateTime?: string;
-  endDateTime?: string;
-  eventLocation?: {
-    en?: string;
-    hi?: string;
-  };
 };
 
 const initialState = {
@@ -70,16 +63,10 @@ export const addEditMonthlyEventList = createAsyncThunk<
         slug: data.slug,
         name: data.name,
         sequence: data.sequence,
-        shortDescription: data.shortDescription,
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
-        startDateTime: data.startDateTime,
-        endDateTime: data.endDateTime,
         metaKeywords: data.metaKeywords,
-        active: data.active,
-        eventLocation: data.eventLocation
-          ? JSON.stringify(data.eventLocation)
-          : undefined
+        active: data.active
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
