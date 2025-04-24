@@ -338,6 +338,7 @@ export const addEditWisdomConfigPage = createAsyncThunk<
       if (!data) {
         return rejectWithValue('Please Provide Details');
       }
+
       // Create a deep clone of data to avoid mutating the original object
       const clonedData = cloneDeep(data);
 
@@ -360,8 +361,6 @@ export const addEditWisdomConfigPage = createAsyncThunk<
         web: clonedData.web ? JSON.stringify(clonedData.web) : undefined,
         app: clonedData.app ? JSON.stringify(clonedData.app) : undefined
       };
-
-      console.log('reqbody data come on', reqData);
 
       Object.entries(reqData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
@@ -661,8 +660,6 @@ export const addEditWisdomConfigCategory = createAsyncThunk<
 
       // Create a deep clone of data to avoid mutating the original object
       const clonedData = cloneDeep(data);
-
-      console.log('cloneddata', clonedData);
 
       let updatedWebContent = {};
       if (clonedData.web?.web_images) {
