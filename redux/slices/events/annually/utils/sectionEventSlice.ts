@@ -893,6 +893,21 @@ export type IAnnuallySection = BaseModel & {
       };
     };
   };
+  heading5?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      color: string;
+    };
+    headerSection: {
+      leftImage?: File | string;
+      rightImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+
   faq1?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
@@ -905,6 +920,18 @@ export type IAnnuallySection = BaseModel & {
     };
   };
   faq2?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+    };
+    faqTitle: {
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+
+  faq3?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
     };
@@ -975,6 +1002,9 @@ export const addEditAnnuallySection = createAsyncThunk<
       const clonedData = cloneDeep(data);
 
       // Process AWS Fields for Image Uploads
+      if (clonedData.hero1) {
+        clonedData.hero1 = await processNestedAWSFields(clonedData.hero1);
+      }
       if (clonedData.design1) {
         clonedData.design1 = await processNestedAWSFields(clonedData.design1);
       }
@@ -1081,6 +1111,18 @@ export const addEditAnnuallySection = createAsyncThunk<
       if (clonedData.design35) {
         clonedData.design35 = await processNestedAWSFields(clonedData.design35);
       }
+      if (clonedData.design36) {
+        clonedData.design36 = await processNestedAWSFields(clonedData.design36);
+      }
+      if (clonedData.design37) {
+        clonedData.design37 = await processNestedAWSFields(clonedData.design37);
+      }
+      if (clonedData.design38) {
+        clonedData.design38 = await processNestedAWSFields(clonedData.design38);
+      }
+      if (clonedData.design39) {
+        clonedData.design39 = await processNestedAWSFields(clonedData.design39);
+      }
       if (clonedData.heading1) {
         clonedData.heading1 = await processNestedAWSFields(clonedData.heading1);
       }
@@ -1095,11 +1137,18 @@ export const addEditAnnuallySection = createAsyncThunk<
         clonedData.heading4 = await processNestedAWSFields(clonedData.heading4);
       }
 
+      if (clonedData.heading5) {
+        clonedData.heading5 = await processNestedAWSFields(clonedData.heading5);
+      }
+
       if (clonedData.faq1) {
         clonedData.faq1 = await processNestedAWSFields(clonedData.faq1);
       }
       if (clonedData.faq2) {
         clonedData.faq2 = await processNestedAWSFields(clonedData.faq2);
+      }
+      if (clonedData.faq3) {
+        clonedData.faq3 = await processNestedAWSFields(clonedData.faq3);
       }
       if (clonedData.overview) {
         clonedData.overview = await processNestedAWSFields(clonedData.overview);
@@ -1126,6 +1175,9 @@ export const addEditAnnuallySection = createAsyncThunk<
               design9: false,
               design10: false
             }),
+        hero1: clonedData.hero1
+          ? JSON.stringify(clonedData.hero1)
+          : JSON.stringify({}),
         design1: clonedData.design1
           ? JSON.stringify(clonedData.design1)
           : JSON.stringify({}),
@@ -1230,6 +1282,18 @@ export const addEditAnnuallySection = createAsyncThunk<
         design35: clonedData.design35
           ? JSON.stringify(clonedData.design35)
           : JSON.stringify({}),
+        design36: clonedData.design36
+          ? JSON.stringify(clonedData.design36)
+          : JSON.stringify({}),
+        design37: clonedData.design37
+          ? JSON.stringify(clonedData.design37)
+          : JSON.stringify({}),
+        design38: clonedData.design38
+          ? JSON.stringify(clonedData.design38)
+          : JSON.stringify({}),
+        design39: clonedData.design39
+          ? JSON.stringify(clonedData.design39)
+          : JSON.stringify({}),
         heading1: clonedData.heading1
           ? JSON.stringify(clonedData.heading1)
           : JSON.stringify({}),
@@ -1242,11 +1306,17 @@ export const addEditAnnuallySection = createAsyncThunk<
         heading4: clonedData.heading4
           ? JSON.stringify(clonedData.heading4)
           : JSON.stringify({}),
+        heading5: clonedData.heading5
+          ? JSON.stringify(clonedData.heading5)
+          : JSON.stringify({}),
         faq1: clonedData.faq1
           ? JSON.stringify(clonedData.faq1)
           : JSON.stringify({}),
         faq2: clonedData.faq2
           ? JSON.stringify(clonedData.faq2)
+          : JSON.stringify({}),
+        faq3: clonedData.faq3
+          ? JSON.stringify(clonedData.faq3)
           : JSON.stringify({}),
         overview: clonedData.overview
           ? JSON.stringify(clonedData.overview)
