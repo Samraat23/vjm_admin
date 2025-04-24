@@ -358,22 +358,79 @@ export default function ListForm() {
                               onChange={handleInputChange}
                             />
                           </div>
-                          <div className="space-x-2 space-y-1">
-                            <Checkbox
-                              checked={(jData as IFeaturedStories)?.readMore}
-                              // onCheckedChange={handleToggle}
-                              onCheckedChange={(checked: any) =>
-                                handleInputChange({
-                                  target: {
-                                    type: 'checkbox',
-                                    name: 'readMore',
-                                    checked
-                                  }
-                                })
-                              }
-                              aria-label="Toggle Active Status"
-                            />
-                            <Label htmlFor="name">Read More</Label>
+
+                          <div className="">
+                            <div className="space-x-2 space-y-1">
+                              <Checkbox
+                                checked={(jData as IFeaturedStories)?.readMore}
+                                // onCheckedChange={handleToggle}
+                                onCheckedChange={(checked: any) =>
+                                  handleInputChange({
+                                    target: {
+                                      type: 'checkbox',
+                                      name: 'readMore',
+                                      checked
+                                    }
+                                  })
+                                }
+                                aria-label="Toggle Active Status"
+                              />
+                              <Label htmlFor="name">Read More</Label>
+                            </div>
+                            <div className="space-x-2 space-y-1">
+                              <Checkbox
+                                checked={(jData as IFeaturedStories)?.media}
+                                // onCheckedChange={handleToggle}
+                                onCheckedChange={(checked: any) =>
+                                  handleInputChange({
+                                    target: {
+                                      type: 'checkbox',
+                                      name: 'media',
+                                      checked
+                                    }
+                                  })
+                                }
+                                aria-label="Toggle Active Status"
+                              />
+                              <Label htmlFor="name">Media</Label>
+                            </div>
+                            <div className="space-x-2 space-y-1">
+                              <Checkbox
+                                checked={(jData as IFeaturedStories)?.interview}
+                                // onCheckedChange={handleToggle}
+                                onCheckedChange={(checked: any) =>
+                                  handleInputChange({
+                                    target: {
+                                      type: 'checkbox',
+                                      name: 'interview',
+                                      checked
+                                    }
+                                  })
+                                }
+                                aria-label="Toggle Active Status"
+                              />
+                              <Label htmlFor="name">Interview</Label>
+                            </div>
+                            <div className="space-x-2 space-y-1">
+                              <Checkbox
+                                checked={
+                                  (jData as IFeaturedStories)
+                                    ?.collabrativeProgram
+                                }
+                                // onCheckedChange={handleToggle}
+                                onCheckedChange={(checked: any) =>
+                                  handleInputChange({
+                                    target: {
+                                      type: 'checkbox',
+                                      name: 'collabrativeProgram',
+                                      checked
+                                    }
+                                  })
+                                }
+                                aria-label="Toggle Active Status"
+                              />
+                              <Label htmlFor="name">Collabrative Program</Label>
+                            </div>
                           </div>
 
                           <FormItem className="space-y-3">
