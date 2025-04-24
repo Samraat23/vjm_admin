@@ -16,7 +16,7 @@ import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';
 import {
   fetchSliderEventList,
-  IEventSlider,
+  IEventAnnuallySlider,
   setSliderEventListData
 } from '@/redux/slices/events/annually/utils/annuallySliderSlice';
 import { fetchSingleAnnuallyEventList } from '@/redux/slices/events/annually/utils/annuallyEventSlice';
@@ -44,7 +44,7 @@ export default function EventListPage({
       data: sliderEventData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.annuallySliderEvents);
+  } = useAppSelector((state) => state.annuallySlider);
 
   const {
     singleAnnuallyEventState: { data }
@@ -57,7 +57,7 @@ export default function EventListPage({
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const sliderEventList: IEventSlider[] = sliderEventData;
+  const sliderEventList: IEventAnnuallySlider[] = sliderEventData;
 
   if (empPermissions?.permission?.view === false) {
     return (

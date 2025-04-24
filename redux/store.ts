@@ -74,6 +74,8 @@ import meditationHeaderEventsReducer from './slices/events/meditation/utils/head
 import meditationOverviewReducer from './slices/events/meditation/utils/overviewEventSlice';
 import meditationGiftSlidersEventsReducer from './slices/events/meditation/utils/meditationGiftSliderSlice';
 import annuallySliderEventsReducer from './slices/events/annually/utils/annuallySliderSlice';
+import annuallyCompetitionEventsReducer from './slices/events/annually/utils/eventCompetitonSlice';
+import annuallyCulturalEventsReducer from './slices/events/annually/utils/eventCulturalSlice';
 
 import introScreenReducer from './slices/introScreenSlice';
 
@@ -147,7 +149,9 @@ export const makeStore = () => {
       specialAboutEvents: homeAboutEventReducer,
       annuallyEventsTestimonial: annuallyEventsTestimonialReducer,
       annualyOverview: annualOverviewReducer,
-      annuallySliderEvents: annuallySliderEventsReducer,
+      annuallySlider: annuallySliderEventsReducer,
+      annuallyCompetition: annuallyCompetitionEventsReducer,
+      annuallyCultural: annuallyCulturalEventsReducer,
 
       // Meditation
       meditationEvents: meditationEventsReducer,

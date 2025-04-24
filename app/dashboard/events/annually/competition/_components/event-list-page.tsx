@@ -16,10 +16,10 @@ import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';
 import {
   fetchCompetitionEventList,
-  ISpecialCompetition,
+  IAnnuallyCompetition,
   setCompetitionEventListData
-} from '@/redux/slices/events/special/utils/eventCompetitonSlice';
-import { fetchSingleSpecialEventList } from '@/redux/slices/events/special/specialEventSlice';
+} from '@/redux/slices/events/annually/utils/eventCompetitonSlice';
+import { fetchSingleAnnuallyEventList } from '@/redux/slices/events/annually/utils/annuallyEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -44,20 +44,20 @@ export default function EventListPage({
       data: competitionEventData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.specialCompetitionEvent);
+  } = useAppSelector((state) => state.annuallyCompetition);
 
   const {
-    singleSpecialEventState: { data }
-  } = useAppSelector((state) => state.specialEvents);
+    singleAnnuallyEventState: { data }
+  } = useAppSelector((state) => state.annuallyEvents);
 
   useEffect(() => {
     dispatch(fetchCompetitionEventList({ page, pageSize, eventId }));
     dispatch(setCompetitionEventListData(null));
-    dispatch(fetchSingleSpecialEventList(eventId));
+    dispatch(fetchSingleAnnuallyEventList(eventId));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const competitonEventList: ISpecialCompetition[] = competitionEventData;
+  const competitonEventList: IAnnuallyCompetition[] = competitionEventData;
 
   if (empPermissions?.permission?.view === false) {
     return (
@@ -81,7 +81,7 @@ export default function EventListPage({
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/special/competition/add?eventId=${eventId}`}
+                  href={`/dashboard/events/annually/competition/add?eventId=${eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New

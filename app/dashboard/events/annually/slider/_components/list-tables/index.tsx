@@ -19,7 +19,7 @@ import {
   useListTableFilters
 } from './use-lists-table-filters';
 import {
-  IEventSlider,
+  IEventAnnuallySlider,
   updateSilderEventListData,
   addEditEventSliderList
 } from '@/redux/slices/events/annually/utils/annuallySliderSlice';
@@ -29,7 +29,7 @@ export default function EventListTable({
   totalData,
   eventId
 }: {
-  data: IEventSlider[];
+  data: IEventAnnuallySlider[];
   totalData: number;
   eventId: any;
 }) {
@@ -46,7 +46,7 @@ export default function EventListTable({
     setSearchQuery
   } = useListTableFilters();
 
-  const columns: ColumnDef<IEventSlider>[] = [
+  const columns: ColumnDef<IEventAnnuallySlider>[] = [
     // {
     //     id: 'select',
     //     header: ({ table }) => (

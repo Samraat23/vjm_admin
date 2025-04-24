@@ -19,17 +19,17 @@ import {
   useListTableFilters
 } from './use-lists-table-filters';
 import {
-  ISpecialCultural,
+  IAnnuallyCultural,
   updateCulturalEventListData,
   addEditEventCulturalList
-} from '@/redux/slices/events/special/utils/eventCulturalSlice';
+} from '@/redux/slices/events/annually/utils/eventCulturalSlice';
 
 export default function EventListTable({
   data,
   totalData,
   eventId
 }: {
-  data: ISpecialCultural[];
+  data: IAnnuallyCultural[];
   totalData: number;
   eventId: any;
 }) {
@@ -46,7 +46,7 @@ export default function EventListTable({
     setSearchQuery
   } = useListTableFilters();
 
-  const columns: ColumnDef<ISpecialCultural>[] = [
+  const columns: ColumnDef<IAnnuallyCultural>[] = [
     // {
     //     id: 'select',
     //     header: ({ table }) => (

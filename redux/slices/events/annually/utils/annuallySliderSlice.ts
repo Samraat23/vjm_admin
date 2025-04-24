@@ -4,12 +4,12 @@ import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
-export type IEventSlider = BaseModel & {
+export type IEventAnnuallySlider = BaseModel & {
   name?: string;
   sequence?: number;
-  sliderImage?: string;
-  appImage?: string;
-  webAppImage?: string;
+  deskSliderImage?: string;
+  mobSliderImage?: string;
+  appSliderImage?: string;
   active?: string;
   eventId?: string;
   title?: {
@@ -28,12 +28,12 @@ const initialState = {
       pageSize: 10,
       totalCount: 0
     }
-  } as PaginationState<IEventSlider[]>,
+  } as PaginationState<IEventAnnuallySlider[]>,
   singleSliderEventState: {
     data: null,
     loading: null,
     error: null
-  } as BaseState<IEventSlider | null>
+  } as BaseState<IEventAnnuallySlider | null>
 };
 
 export const addEditEventSliderList = createAsyncThunk<
@@ -45,7 +45,7 @@ export const addEditEventSliderList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       const {
-        annuallySliderEvents: {
+        annuallySlider: {
           singleSliderEventState: { data }
         }
       } = getState();
@@ -62,9 +62,9 @@ export const addEditEventSliderList = createAsyncThunk<
         eventId: data.eventId,
         sequence: data.sequence,
         active: data.active,
-        sliderImage: data.sliderImage,
-        appImage: data.appImage,
-        webAppImage: data.webAppImage,
+        deskSliderImage: data.deskSliderImage,
+        mobSliderImage: data.mobSliderImage,
+        appSliderImage: data.appSliderImage,
         title: data.title ? JSON.stringify(data.title) : undefined
       };
 
@@ -76,12 +76,12 @@ export const addEditEventSliderList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/slider-events/create', {
+        response = await fetchApi('/annually-slider/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/slider-events/update/${entityId}`, {
+        response = await fetchApi(`/annually-slider/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -125,7 +125,7 @@ export const fetchSliderEventList = createAsyncThunk<
       dispatch(fetchSliderEventListStart());
 
       const response = await fetchApi(
-        `/slider-events/all/${eventId}?page=${page || 1}&limit=${
+        `/annually-slider/all/${eventId}?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''
@@ -165,7 +165,7 @@ export const fetchSingleSliderEventList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleSliderEventListStart());
-      const response = await fetchApi(`/slider-events/get/${entityId}`, {
+      const response = await fetchApi(`/annually-slider/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -184,7 +184,7 @@ export const fetchSingleSliderEventList = createAsyncThunk<
   }
 );
 
-const sliderEventSlice = createSlice({
+const sliderAnnuallyEventSlice = createSlice({
   name: 'sliderEvents',
   initialState,
   reducers: {
@@ -268,5 +268,5 @@ export const {
   fetchSingleSliderEventListStart,
   fetchSingleSliderEventListSuccess,
   fetchSingleSliderEventListFailure
-} = sliderEventSlice.actions;
-export default sliderEventSlice.reducer;
+} = sliderAnnuallyEventSlice.actions;
+export default sliderAnnuallyEventSlice.reducer;
