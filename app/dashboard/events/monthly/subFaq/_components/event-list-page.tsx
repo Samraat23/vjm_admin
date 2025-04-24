@@ -17,7 +17,7 @@ import {
   ISubEventFaq,
   setSubEventFaqListData
 } from '@/redux/slices/events/utils/eventSubFaqSlice';
-import { fetchSingleMonthlyEventList } from '@/redux/slices/events/monthly/monthyEventSlice';
+import { fetchSingleMonthlySubEventList } from '@/redux/slices/events/monthly/monthlySubEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -47,14 +47,14 @@ export default function EventListPage({
   } = useAppSelector((state) => state.subEventFaq);
 
   const {
-    singleMonthlyEventState: { data }
-  } = useAppSelector((state) => state.monthlyEvents);
+    singleMonthlySubEventState: { data }
+  } = useAppSelector((state) => state.monthlySubEvents);
 
   useEffect(() => {
     dispatch(fetchSubEventFaqList({ page, pageSize, subEventId }));
     dispatch(setSubEventFaqListData(null));
-    dispatch(fetchSingleMonthlyEventList(eventId));
-  }, [page, pageSize, eventId]);
+    dispatch(fetchSingleMonthlySubEventList(subEventId));
+  }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
   const subEventFaqList: ISubEventFaq[] = subEventFaqData;
@@ -81,7 +81,7 @@ export default function EventListPage({
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/monthly/subFaq/add?eventId=${eventId}`}
+                  href={`/dashboard/events/monthly/subFaq/add?subEventId=${subEventId}&eventId=${data?.eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New
@@ -96,7 +96,7 @@ export default function EventListPage({
             //assume data pass
             data={subEventFaqList}
             totalData={totalCount}
-            eventId={eventId}
+            subEventId={subEventId}
           />
         </div>
       </PageContainer>

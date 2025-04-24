@@ -200,17 +200,7 @@ export default function ListForm() {
                               value={(eData as IMonthlySubEvent)?.slug}
                               onChange={handleInputChange}
                             />
-                            <CustomTextField
-                              name="shortDescription"
-                              // control={form.control}
-                              label="Short Description"
-                              required={true}
-                              placeholder="Enter your Wisdom Podcast Episode Short Description"
-                              value={
-                                (eData as IMonthlySubEvent)?.shortDescription
-                              }
-                              onChange={handleInputChange}
-                            />
+
                             <CustomTextField
                               name="sequence"
                               // control={form.control}

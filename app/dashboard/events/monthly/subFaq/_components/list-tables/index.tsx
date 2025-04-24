@@ -1,9 +1,4 @@
 import { DataTable } from '@/components/ui/table/data-table';
-import {
-  addEditWisdomPodcastEpisodeList,
-  IWisdomPodcastEpisode,
-  updateWisdomPodcastEpisodeData
-} from '@/redux/slices/wisdomSlice';
 import { ColumnDef } from '@tanstack/react-table';
 import { useAppDispatch } from '@/redux/hooks';
 import { toast } from 'sonner';
@@ -23,11 +18,11 @@ import {
 export default function EventListTable({
   data,
   totalData,
-  eventId
+  subEventId
 }: {
   data: ISubEventFaq[];
   totalData: number;
-  eventId: any;
+  subEventId: any;
 }) {
   const dispatch = useAppDispatch();
   const {
@@ -93,7 +88,9 @@ export default function EventListTable({
     {
       header: 'ACTIONS',
       id: 'actions',
-      cell: ({ row }) => <CellAction data={row.original} eventId={eventId} />
+      cell: ({ row }) => (
+        <CellAction data={row.original} subEventId={subEventId} />
+      )
     }
   ];
 

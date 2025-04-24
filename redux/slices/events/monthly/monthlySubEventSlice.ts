@@ -7,7 +7,6 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 export type IMonthlySubEvent = BaseModel & {
   name?: string;
   slug?: string;
-  shortDescription?: string;
   sequence?: number;
   eventId?: string;
   link?: string;
@@ -97,7 +96,6 @@ export const addEditMonthlySubEventList = createAsyncThunk<
         link: data.link,
         locationLink: data.locationLink,
         videoLink: data.videoLink,
-        shortDescription: data.shortDescription,
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         startDateTime: data.startDateTime,

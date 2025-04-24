@@ -8,10 +8,15 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { IEventSubSlider } from '@/redux/slices/events/utils/subEventSliderSlice';
+import { useAppDispatch } from '@/redux/hooks';
+import {
+  deleteMonthlySubEventSlider,
+  fetchSliderSubEventList,
+  IEventSubSlider
+} from '@/redux/slices/events/utils/subEventSliderSlice';
 import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface CellActionProps {
   data: IEventSubSlider;
@@ -21,9 +26,26 @@ interface CellActionProps {
 export const CellAction: React.FC<CellActionProps> = ({ data, subEventId }) => {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
+  const dispatch = useAppDispatch();
   const router = useRouter();
 
-  const onConfirm = async () => {};
+  const onConfirm = async () => {
+    try {
+      setLoading(true);
+      // Dispatch the delete action with the slider ID
+      if (data._id) {
+        await dispatch(deleteMonthlySubEventSlider(data._id)).unwrap();
+        await dispatch(fetchSliderSubEventList({ subEventId }));
+      } else {
+        console.error('Invalid ID: ID is undefined');
+      }
+      setOpen(false);
+    } catch (error) {
+      console.error('Failed to delete:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -53,9 +75,9 @@ export const CellAction: React.FC<CellActionProps> = ({ data, subEventId }) => {
           >
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
-          {/* <DropdownMenuItem onClick={() => router.push(`/dashboard/events/monthly/view/${data._id}`)}>
-            <View className="mr-2 h-4 w-4" /> View
-          </DropdownMenuItem> */}
+          <DropdownMenuItem onClick={() => setOpen(true)}>
+            <Trash className="mr-2 h-4 w-4" /> Delete
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </>

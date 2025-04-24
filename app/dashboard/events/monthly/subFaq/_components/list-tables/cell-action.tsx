@@ -9,17 +9,16 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
 import { ISubEventFaq } from '@/redux/slices/events/utils/eventSubFaqSlice';
-import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
 import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
   data: ISubEventFaq;
-  eventId: any;
+  subEventId: any;
 }
 
-export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
+export const CellAction: React.FC<CellActionProps> = ({ data, subEventId }) => {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -48,7 +47,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/monthly/faq/edit?id=${data._id}&eventId=${eventId}`
+                `/dashboard/events/monthly/faq/edit?id=${data._id}&subEventId=${subEventId}`
               )
             }
           >
