@@ -8,14 +8,14 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { IEventSlider } from '@/redux/slices/events/annually/utils/annuallySliderSlice';
+import { IEventMeditationSlider } from '@/redux/slices/events/meditation/utils/meditationSliderSlice';
 import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
 import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: IEventSlider;
+  data: IEventMeditationSlider;
   eventId: any;
 }
 
@@ -48,7 +48,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/annually/slider/edit?id=${data._id}&eventId=${eventId}`
+                `/dashboard/events/meditation/slider/edit?id=${data._id}&eventId=${eventId}`
               )
             }
           >

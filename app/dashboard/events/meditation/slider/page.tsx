@@ -11,7 +11,7 @@ type PageProps = {
 };
 
 export const metadata = {
-  title: 'Dashboard : Special Event Slider List'
+  title: 'Dashboard : Meditation Slider Event Slider List'
 };
 
 export default async function Page({ searchParams }: PageProps) {
