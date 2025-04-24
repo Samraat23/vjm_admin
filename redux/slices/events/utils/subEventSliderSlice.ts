@@ -3,6 +3,7 @@ import { fetchApi } from '@/services/utlis/fetchApi';
 import { BaseModel, BaseState, PaginationState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { toast } from 'sonner';
 
 export type IEventSubSlider = BaseModel & {
   name?: string;
@@ -183,6 +184,38 @@ export const fetchSingleSliderSubEventList = createAsyncThunk<
   }
 );
 
+export const deleteMonthlySubEventSlider = createAsyncThunk<
+  any,
+  string,
+  { state: RootState }
+>('sliderSubEvent/deleteMonthlySubEventSlider', async (id, { dispatch }) => {
+  dispatch(deleteMonthlySubEventSliderStart());
+
+  console.log('deleteMonthlySubEventSlider', id);
+  try {
+    const response = await fetchApi(`/sub-event-slider/delete/${id}`, {
+      method: 'DELETE'
+    });
+    if (response.success) {
+      dispatch(deleteMonthlySubEventSliderSuccess(id));
+
+      toast.success('Sub Event Slider deleted successfuly');
+      return response;
+    } else {
+      let errorMsg = response?.data?.message || 'Something Went Wrong';
+      toast.error(errorMsg);
+      dispatch(deleteMonthlySubEventSliderFailure(errorMsg));
+    }
+  } catch (error: any) {
+    dispatch(
+      deleteMonthlySubEventSliderFailure(
+        error.message || 'Failed to delete Slider'
+      )
+    );
+    toast.error(error.message);
+  }
+});
+
 const sliderSubEventSlice = createSlice({
   name: 'sliderSubEvents',
   initialState,
@@ -250,6 +283,17 @@ const sliderSubEventSlice = createSlice({
     },
     fetchSliderSubEventExportLoading(state, action) {
       state.sliderSubEventList.loading = action.payload;
+    },
+    deleteMonthlySubEventSliderStart(state) {
+      state.singleSliderSubEventState.loading = true;
+      state.singleSliderSubEventState.error = null;
+    },
+    deleteMonthlySubEventSliderSuccess(state, action) {
+      state.singleSliderSubEventState.loading = false;
+    },
+    deleteMonthlySubEventSliderFailure(state, action) {
+      state.singleSliderSubEventState.loading = false;
+      state.singleSliderSubEventState.error = action.payload;
     }
   }
 });
@@ -266,6 +310,9 @@ export const {
   fetchSliderSubEventExportLoading,
   fetchSingleSliderSubEventListStart,
   fetchSingleSliderSubEventListSuccess,
-  fetchSingleSliderSubEventListFailure
+  fetchSingleSliderSubEventListFailure,
+  deleteMonthlySubEventSliderStart,
+  deleteMonthlySubEventSliderSuccess,
+  deleteMonthlySubEventSliderFailure
 } = sliderSubEventSlice.actions;
 export default sliderSubEventSlice.reducer;

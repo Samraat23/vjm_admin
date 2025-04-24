@@ -21,53 +21,54 @@ import { fetchTagList } from '@/redux/slices/tagsSlice';
 import { debounce } from 'lodash';
 import { Loader2 } from 'lucide-react';
 import {
-  addEditEventFaqList,
-  fetchEventFaqList,
-  fetchSingleFaqList,
-  IEventFaq,
-  updateEventFaqListData
-} from '@/redux/slices/events/utils/eventFaqSlice';
+  addEditSubEventFaqList,
+  fetchSubEventFaqList,
+  fetchSingleSubFaqList,
+  ISubEventFaq,
+  updateSubEventFaqListData
+} from '@/redux/slices/events/utils/eventSubFaqSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
   const entityId = params.get('id');
-  const dispatch = useAppDispatch();
   const eventId = params.get('eventId');
+  const subEventId = params.get('subEventId');
+  const dispatch = useAppDispatch();
   const router = useRouter();
 
   const {
-    singleEventFaqState: {
-      loading: eventFaqLoading,
+    singleSubEventFaqState: {
+      loading: subEventFaqLoading,
       addEditLoading,
       data: wData = []
     }
-  } = useAppSelector((state) => state.eventFaq);
+  } = useAppSelector((state) => state.subEventFaq);
 
   // Code for the Multiple Selection on Search For Tags DropDown
   const [tagQuery, setTagQuery] = React.useState<string>('');
 
   useEffect(() => {
-    dispatch(fetchEventFaqList());
+    dispatch(fetchSubEventFaqList());
   }, []);
 
   const form = useForm();
 
   useEffect(() => {
     if (entityId) {
-      dispatch(fetchSingleFaqList(entityId));
+      dispatch(fetchSingleSubFaqList(entityId));
     }
   }, [entityId]);
 
   useEffect(() => {
     if (eventId) {
-      dispatch(updateEventFaqListData({ ['eventId']: eventId }));
+      dispatch(updateSubEventFaqListData({ ['eventId']: eventId }));
     }
   }, [eventId]);
 
   const handleInputChange = (e: any) => {
     const { name, value, type, files, checked } = e.target;
     dispatch(
-      updateEventFaqListData({
+      updateSubEventFaqListData({
         [name]:
           type === 'file'
             ? files[0]
@@ -81,14 +82,14 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IEventFaq)[] = ['name'];
+    const requiredFields: (keyof ISubEventFaq)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IEventFaq)?.[field]
+      (field) => !(wData as ISubEventFaq)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IEventFaq]?: string } = {
+      const fieldLabels: { [key in keyof ISubEventFaq]?: string } = {
         name: 'name'
       };
 
@@ -102,14 +103,16 @@ export default function ListForm() {
     }
 
     try {
-      dispatch(addEditEventFaqList(entityId || null)).then((response: any) => {
-        if (!response?.error) {
-          router.push(`/dashboard/events/monthly/faq?eventId=${eventId}`);
-          toast.success(response?.payload?.message);
-        } else {
-          toast.error(response.payload);
+      dispatch(addEditSubEventFaqList(entityId || null)).then(
+        (response: any) => {
+          if (!response?.error) {
+            router.push(`/dashboard/events/monthly/faq?eventId=${eventId}`);
+            toast.success(response?.payload?.message);
+          } else {
+            toast.error(response.payload);
+          }
         }
-      });
+      );
     } catch (error) {
       toast.error('Something Went Wrong');
     }
@@ -175,7 +178,7 @@ export default function ListForm() {
                               <Input
                                 name="name"
                                 placeholder="Enter your Title"
-                                value={(wData as IEventFaq)?.name || ''}
+                                value={(wData as ISubEventFaq)?.name || ''}
                                 onChange={handleInputChange}
                               />
                             </div>
@@ -184,7 +187,7 @@ export default function ListForm() {
                               <Input
                                 name="sequence"
                                 placeholder="Enter your Sequence"
-                                value={(wData as IEventFaq)?.sequence || ''}
+                                value={(wData as ISubEventFaq)?.sequence || ''}
                                 type="number"
                                 onChange={handleInputChange}
                               />
@@ -212,8 +215,8 @@ export default function ListForm() {
                               name="content.question.en"
                               placeholder="Enter your FAQ question"
                               value={
-                                (wData as IEventFaq)?.content?.question?.en ||
-                                ''
+                                (wData as ISubEventFaq)?.content?.question
+                                  ?.en || ''
                               }
                               onChange={handleInputChange}
                             />
@@ -225,7 +228,8 @@ export default function ListForm() {
                               placeholder="Enter your FAQ answer"
                               // aria-controls={form.control}
                               value={
-                                (wData as IEventFaq)?.content?.answer?.en || ''
+                                (wData as ISubEventFaq)?.content?.answer?.en ||
+                                ''
                               }
                               onChange={handleInputChange}
                             />
@@ -252,8 +256,8 @@ export default function ListForm() {
                                 name="content.question.hi"
                                 placeholder="Enter your FAQ question"
                                 value={
-                                  (wData as IEventFaq)?.content?.question?.hi ||
-                                  ''
+                                  (wData as ISubEventFaq)?.content?.question
+                                    ?.hi || ''
                                 }
                                 onChange={handleInputChange}
                               />
@@ -265,8 +269,8 @@ export default function ListForm() {
                                 placeholder="Enter your FAQ answer"
                                 // aria-controls={form.control}
                                 value={
-                                  (wData as IEventFaq)?.content?.answer?.hi ||
-                                  ''
+                                  (wData as ISubEventFaq)?.content?.answer
+                                    ?.hi || ''
                                 }
                                 onChange={handleInputChange}
                               />
