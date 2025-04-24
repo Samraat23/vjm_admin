@@ -17,6 +17,9 @@ export type IFeaturedStories = BaseModel & {
   seoImage?: string;
   active?: boolean;
   readMore?: boolean;
+  media?: boolean;
+  interview?: boolean;
+  collabrativeProgram?: boolean;
   thumbnailImage?: File[] | string;
   contentItems?: { type: 'video' | 'image'; value: string }[];
   web?: {
@@ -118,6 +121,9 @@ export const addEditFeaturedStoriesList = createAsyncThunk<
         metaTitle: data.metaTitle,
         metaDescription: data.metaDescription,
         readMore: data.readMore,
+        media: data.media,
+        interview: data.interview,
+        collabrativeProgram: data.collabrativeProgram,
         metaKeyword: data.metaKeyword,
         customCode: data.customCode,
         seoImage: data.seoImage,
