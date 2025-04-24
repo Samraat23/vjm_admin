@@ -14,6 +14,7 @@ import { Slider } from '@radix-ui/react-slider';
 import {
   CalendarArrowUpIcon,
   CalendarDays,
+  ChevronDown,
   Edit,
   FileQuestion,
   FileQuestionIcon,
@@ -57,8 +58,16 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           </Button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent align="end">
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+        <DropdownMenuContent
+          align="end"
+          className="no-scrollbar max-h-72 min-w-40 overflow-y-auto"
+        >
+          <DropdownMenuLabel className="flex items-center justify-between">
+            Actions
+            <span className="text-whtie ml-2 animate-bounce font-bold">
+              <ChevronDown className="h-5 w-5 " />
+            </span>
+          </DropdownMenuLabel>
           <DropdownMenuItem
             onClick={() =>
               router.push(`/dashboard/events/annually/list/edit?id=${data._id}`)

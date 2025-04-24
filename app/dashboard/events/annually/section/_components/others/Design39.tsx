@@ -90,7 +90,7 @@ export default function Design39({
               }
             />
             <CustomTextField
-              name="design39.backgroundSection.backgrondBgColor"
+              name="design39.backgroundSection.backgroundBgColor"
               label="Background Color"
               type="color"
               value={
