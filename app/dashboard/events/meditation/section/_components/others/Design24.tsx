@@ -2,16 +2,16 @@
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import {
-  IAnnuallySection,
-  updateAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { Button } from '@/components/ui/button';
 import { Plus, Trash2 } from 'lucide-react';
 import { useDispatch } from 'react-redux';
+import {
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design24({
   cData,
@@ -50,7 +50,7 @@ export default function Design24({
 
       setItems([defaultItem]);
       dispatch(
-        updateAnnuallySectionData({
+        updateMeditationSectionData({
           'design24.detailSection.cardSection': [defaultItem]
         })
       );
@@ -82,7 +82,7 @@ export default function Design24({
     ];
     setItems(newItems);
     dispatch(
-      updateAnnuallySectionData({
+      updateMeditationSectionData({
         'design24.detailSection.cardSection': newItems
       })
     );
@@ -100,7 +100,7 @@ export default function Design24({
 
     setItems(finalItems);
     dispatch(
-      updateAnnuallySectionData({
+      updateMeditationSectionData({
         'design24.detailSection.cardSection': finalItems
       })
     );
@@ -127,7 +127,7 @@ export default function Design24({
 
     setItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({
+      updateMeditationSectionData({
         'design24.detailSection.cardSection': updatedItems
       })
     );
@@ -184,11 +184,11 @@ export default function Design24({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design24?.backgroundSection
+                (cData as IMeditationSection)?.design24?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design24?.backgroundSection
+                (cData as IMeditationSection)?.design24?.backgroundSection
                   ?.sectionType || 'full'
               }
               data={[
@@ -237,7 +237,7 @@ export default function Design24({
                     name="design24.headerSection.title.en"
                     label="Header Section Title English"
                     value={
-                      (cData as IAnnuallySection)?.design24?.headerSection
+                      (cData as IMeditationSection)?.design24?.headerSection
                         ?.title?.en || ''
                     }
                     onChange={(value: any) =>
@@ -259,7 +259,7 @@ export default function Design24({
                     name="design24.header.title.hi"
                     label="Header Section Title Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design24?.headerSection
+                      (cData as IMeditationSection)?.design24?.headerSection
                         ?.title?.hi || ''
                     }
                     onChange={(value: any) =>
@@ -290,7 +290,7 @@ export default function Design24({
             label="Map Link"
             type="text"
             value={
-              (cData as IAnnuallySection)?.design24?.detailSection?.mapLink ||
+              (cData as IMeditationSection)?.design24?.detailSection?.mapLink ||
               ''
             }
             onChange={handleInputChange}

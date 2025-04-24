@@ -2,9 +2,9 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import CustomDropdown from '@/utils/CustomDropdown';
+import { IMeditationSection } from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design5({
   cData,
@@ -26,21 +26,21 @@ export default function Design5({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -62,11 +62,11 @@ export default function Design5({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design5?.backgroundSection
+                (cData as IMeditationSection)?.design5?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design5?.backgroundSection
+                (cData as IMeditationSection)?.design5?.backgroundSection
                   ?.sectionType || 'full'
               }
               data={[
@@ -99,7 +99,7 @@ export default function Design5({
                 label="Featured Video Url"
                 type="text"
                 value={
-                  (cData as IAnnuallySection)?.design5?.featuredVideoSection
+                  (cData as IMeditationSection)?.design5?.featuredVideoSection
                     ?.featuredVideo || ''
                 }
                 onChange={handleInputChange}

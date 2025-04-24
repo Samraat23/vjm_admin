@@ -2,10 +2,7 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import {
-  IAnnuallySection,
-  updateAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
+
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
@@ -14,6 +11,10 @@ import CustomDropdown from '@/utils/CustomDropdown';
 import { Button } from '@/components/ui/button';
 import { Loader2, Plus, Trash2, X } from 'lucide-react';
 import { useAppDispatch } from '@/redux/hooks';
+import {
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design14({
   cData,
@@ -38,23 +39,46 @@ export default function Design14({
     }
   ]);
 
+  const hasInitialized = React.useRef(false);
+
   React.useEffect(() => {
-    if (cData?.design14 && Array.isArray(cData.design14.cardSection)) {
-      const normalizedItems = cData.design14.cardSection.map((item: any) => ({
-        cardImage: item.cardImage ?? null, // this can be a string
+    if (!cData?.design14) return;
+    if (hasInitialized.current) return;
+
+    const cardSection = cData?.design14?.cardSection;
+
+    if (!Array.isArray(cardSection) || cardSection?.length === 0) {
+      const defaultItem: ItemType = {
+        cardImage: null,
         title: {
-          en: item.title?.en ?? '',
-          hi: item.title?.hi ?? ''
+          en: '',
+          hi: ''
         },
         description: {
-          en: item.description?.en ?? '',
-          hi: item.description?.hi ?? ''
+          en: '',
+          hi: ''
+        }
+      };
+      setItems([defaultItem]);
+      dispatch(
+        updateMeditationSectionData({ 'design14.cardSection': [defaultItem] })
+      );
+    } else {
+      const normalizedItems = cardSection?.map((item: ItemType) => ({
+        cardImage: item?.cardImage ?? null,
+        title: {
+          en: item?.title?.en ?? '',
+          hi: item?.title?.hi ?? ''
+        },
+        description: {
+          en: item?.description?.en ?? '',
+          hi: item?.description?.hi ?? ''
         }
       }));
-
       setItems(normalizedItems);
     }
-  }, [(cData as IAnnuallySection)?.design14?.cardSection]);
+    hasInitialized.current = true;
+  }, [cData?.design14]);
 
   const addItem = () => {
     setItems([
@@ -95,7 +119,7 @@ export default function Design14({
     }
     setItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({ 'design14.cardSection': updatedItems })
+      updateMeditationSectionData({ 'design14.cardSection': updatedItems })
     );
   };
 
@@ -115,7 +139,7 @@ export default function Design14({
     // Update the state and dispatch the update
     setItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({
+      updateMeditationSectionData({
         [`design14.cardSection`]: updatedItems
       })
     );
@@ -137,21 +161,21 @@ export default function Design14({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -171,11 +195,11 @@ export default function Design14({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design14?.backgroundSection
+                (cData as IMeditationSection)?.design14?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design14?.backgroundSection
+                (cData as IMeditationSection)?.design14?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -197,7 +221,7 @@ export default function Design14({
               label="Background Color"
               type="color"
               value={
-                (cData as IAnnuallySection)?.design14?.backgroundSection
+                (cData as IMeditationSection)?.design14?.backgroundSection
                   ?.color || ''
               }
               onChange={handleInputChange}
@@ -215,15 +239,15 @@ export default function Design14({
         <CardContent>
           <CustomDropdown
             label="Detail Alignment"
-            name="design14.detailSection.titleAlignment"
+            name="design14.detailSection.detailAlignment"
             required={true}
             placeholder="Select Title Alignment"
             value={
-              (cData as IAnnuallySection)?.design14?.detailSection
+              (cData as IMeditationSection)?.design14?.detailSection
                 ?.detailAlignment
             }
             defaultValue={
-              (cData as IAnnuallySection)?.design14?.detailSection
+              (cData as IMeditationSection)?.design14?.detailSection
                 ?.detailAlignment || ''
             }
             data={[
@@ -263,7 +287,7 @@ export default function Design14({
                     name="design14.detailSection.title.en"
                     label="Title English"
                     value={
-                      (cData as IAnnuallySection)?.design14?.detailSection
+                      (cData as IMeditationSection)?.design14?.detailSection
                         ?.title?.en || ''
                     }
                     onChange={(value: any) =>
@@ -281,7 +305,7 @@ export default function Design14({
                     label="Short Description English"
                     placeholder="Enter short description english"
                     value={
-                      (cData as IAnnuallySection)?.design14?.detailSection
+                      (cData as IMeditationSection)?.design14?.detailSection
                         ?.shortDescription?.en || ''
                     }
                     onChange={(value: any) =>
@@ -303,7 +327,7 @@ export default function Design14({
                     name="design14.detailSection.title.hi"
                     label="Title Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design14?.detailSection
+                      (cData as IMeditationSection)?.design14?.detailSection
                         ?.title?.hi || ''
                     }
                     onChange={(value) =>
@@ -321,7 +345,7 @@ export default function Design14({
                     label="Short Description Hindi"
                     placeholder="Enter short description hindi"
                     value={
-                      (cData as IAnnuallySection)?.design14?.detailSection
+                      (cData as IMeditationSection)?.design14?.detailSection
                         ?.shortDescription?.hi || ''
                     }
                     onChange={(value) =>

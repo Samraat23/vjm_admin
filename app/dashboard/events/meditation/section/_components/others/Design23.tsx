@@ -2,10 +2,10 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
+import { IMeditationSection } from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design23({
   cData,
@@ -36,7 +36,7 @@ export default function Design23({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
 
@@ -44,14 +44,14 @@ export default function Design23({
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -72,11 +72,11 @@ export default function Design23({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design23?.backgroundSection
+                (cData as IMeditationSection)?.design23?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design23?.backgroundSection
+                (cData as IMeditationSection)?.design23?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -110,13 +110,13 @@ export default function Design23({
                 maxSize={1024 * 1024 * 2}
               />
               <>
-                {typeof (cData as IAnnuallySection)?.design23?.backgroundSection
-                  ?.deskBackgroundImage === 'string' && (
+                {typeof (cData as IMeditationSection)?.design23
+                  ?.backgroundSection?.deskBackgroundImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design23
+                          (cData as IMeditationSection)?.design23
                             ?.backgroundSection?.deskBackgroundImage
                         }
                       />
@@ -145,13 +145,13 @@ export default function Design23({
                 maxSize={1024 * 1024 * 2}
               />
               <>
-                {typeof (cData as IAnnuallySection)?.design23?.backgroundSection
-                  ?.mobBackgroundImage === 'string' && (
+                {typeof (cData as IMeditationSection)?.design23
+                  ?.backgroundSection?.mobBackgroundImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design23
+                          (cData as IMeditationSection)?.design23
                             ?.backgroundSection?.mobBackgroundImage
                         }
                       />

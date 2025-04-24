@@ -2,13 +2,13 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
+import { IMeditationSection } from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design18({
   cData,
@@ -36,7 +36,7 @@ export default function Design18({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
 
@@ -44,13 +44,13 @@ export default function Design18({
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId || ''}
+              value={(cData as IMeditationSection)?.scrollCSSId || ''}
               type="text"
               onChange={handleInputChange}
             />
@@ -71,11 +71,11 @@ export default function Design18({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design18?.backgroundSection
+                (cData as IMeditationSection)?.design18?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design18?.backgroundSection
+                (cData as IMeditationSection)?.design18?.backgroundSection
                   ?.sectionType
               }
               data={[
@@ -109,13 +109,13 @@ export default function Design18({
                 maxSize={1024 * 1024 * 2}
               />
               <>
-                {typeof (cData as IAnnuallySection)?.design18?.backgroundSection
-                  ?.backgroundImage === 'string' && (
+                {typeof (cData as IMeditationSection)?.design18
+                  ?.backgroundSection?.backgroundImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design18
+                          (cData as IMeditationSection)?.design18
                             ?.backgroundSection?.backgroundImage
                         }
                       />
@@ -135,7 +135,7 @@ export default function Design18({
           <Switch
             className="!m-0"
             checked={
-              (cData as IAnnuallySection)?.design18?.headingSection?.active
+              (cData as IMeditationSection)?.design18?.headingSection?.active
             }
             onCheckedChange={(checked: any) =>
               handleInputChange({
@@ -169,14 +169,14 @@ export default function Design18({
                 maxSize={1024 * 1024 * 2}
               />
               <>
-                {typeof (cData as IAnnuallySection)?.design18?.headingSection
+                {typeof (cData as IMeditationSection)?.design18?.headingSection
                   ?.topImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design18?.headingSection
-                            ?.topImage
+                          (cData as IMeditationSection)?.design18
+                            ?.headingSection?.topImage
                         }
                       />
                     </div>
@@ -206,7 +206,7 @@ export default function Design18({
                     name="design18.headingSection.title.en"
                     label="Title English"
                     value={
-                      (cData as IAnnuallySection)?.design18?.headingSection
+                      (cData as IMeditationSection)?.design18?.headingSection
                         ?.title?.en || ''
                     }
                     onChange={(value: any) =>
@@ -224,7 +224,7 @@ export default function Design18({
                     label="Description English"
                     placeholder="Enter description english"
                     value={
-                      (cData as IAnnuallySection)?.design18?.headingSection
+                      (cData as IMeditationSection)?.design18?.headingSection
                         ?.description?.en || ''
                     }
                     onChange={(value: any) =>
@@ -246,7 +246,7 @@ export default function Design18({
                     name="design18.headingSection.title.hi"
                     label="Title Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design18?.headingSection
+                      (cData as IMeditationSection)?.design18?.headingSection
                         ?.title?.hi || ''
                     }
                     onChange={(value) =>
@@ -264,7 +264,7 @@ export default function Design18({
                     label="Description Hindi"
                     placeholder="Enter description hindi"
                     value={
-                      (cData as IAnnuallySection)?.design18?.headingSection
+                      (cData as IMeditationSection)?.design18?.headingSection
                         ?.description?.hi || ''
                     }
                     onChange={(value: any) =>
@@ -297,11 +297,11 @@ export default function Design18({
               required={true}
               placeholder="Select Image Alignment"
               value={
-                (cData as IAnnuallySection)?.design18?.featuredImageSection
+                (cData as IMeditationSection)?.design18?.featuredImageSection
                   ?.imageAlignment
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design18?.featuredImageSection
+                (cData as IMeditationSection)?.design18?.featuredImageSection
                   ?.imageAlignment || ''
               }
               data={[
@@ -335,13 +335,13 @@ export default function Design18({
                 maxSize={1024 * 1024 * 2}
               />
               <>
-                {typeof (cData as IAnnuallySection)?.design18
+                {typeof (cData as IMeditationSection)?.design18
                   ?.featuredImageSection?.featuredImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design18
+                          (cData as IMeditationSection)?.design18
                             ?.featuredImageSection?.featuredImage
                         }
                       />
@@ -372,7 +372,7 @@ export default function Design18({
                     name="design18.featuredImageSection.title.en"
                     label="Title English"
                     value={
-                      (cData as IAnnuallySection)?.design18
+                      (cData as IMeditationSection)?.design18
                         ?.featuredImageSection?.title?.en || ''
                     }
                     onChange={(value: any) =>
@@ -394,7 +394,7 @@ export default function Design18({
                     name="design18.featuredImageSection.title.hi"
                     label="Title Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design18
+                      (cData as IMeditationSection)?.design18
                         ?.featuredImageSection?.title?.hi || ''
                     }
                     onChange={(value) =>
@@ -428,7 +428,7 @@ export default function Design18({
             <Switch
               className="!m-0"
               checked={
-                (cData as IAnnuallySection)?.design18?.detailSection
+                (cData as IMeditationSection)?.design18?.detailSection
                   ?.buttonActive
               }
               onCheckedChange={(checked: any) =>
@@ -443,7 +443,7 @@ export default function Design18({
               aria-label="Toggle Active Status"
             />
           </div>
-          {(cData as IAnnuallySection)?.design18?.detailSection
+          {(cData as IMeditationSection)?.design18?.detailSection
             ?.buttonActive && (
             <>
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -452,7 +452,7 @@ export default function Design18({
                   name="design18.detailSection.buttonLink"
                   label="Button Link"
                   value={
-                    (cData as IAnnuallySection)?.design18?.detailSection
+                    (cData as IMeditationSection)?.design18?.detailSection
                       ?.buttonLink || ''
                   }
                   onChange={handleInputChange}
@@ -465,7 +465,7 @@ export default function Design18({
                   required={true}
                   placeholder="Select Button Alignment Type"
                   value={
-                    (cData as IAnnuallySection)?.design18?.detailSection
+                    (cData as IMeditationSection)?.design18?.detailSection
                       ?.buttonAlignment
                   }
                   defaultValue={''}
@@ -489,7 +489,7 @@ export default function Design18({
                   label="Button Label Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design18?.detailSection
+                    (cData as IMeditationSection)?.design18?.detailSection
                       ?.buttonLabelColor || ''
                   }
                   onChange={handleInputChange}
@@ -501,7 +501,7 @@ export default function Design18({
                   label="Button Background Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design18?.detailSection
+                    (cData as IMeditationSection)?.design18?.detailSection
                       ?.buttonBgColor || ''
                   }
                   onChange={handleInputChange}
@@ -532,7 +532,7 @@ export default function Design18({
                   label="Event Description English"
                   placeholder="Enter title english"
                   value={
-                    (cData as IAnnuallySection)?.design18?.detailSection
+                    (cData as IMeditationSection)?.design18?.detailSection
                       ?.eventDescription?.en || ''
                   }
                   onChange={(value: any) =>
@@ -546,14 +546,14 @@ export default function Design18({
                   }
                 />
               </div>
-              {(cData as IAnnuallySection)?.design18?.detailSection
+              {(cData as IMeditationSection)?.design18?.detailSection
                 ?.buttonActive && (
                 <div className="space-y-3">
                   <CustomTextField
                     name="design18.detailSection.buttonLabel.en"
                     label="Button Label English"
                     value={
-                      (cData as IAnnuallySection)?.design18?.detailSection
+                      (cData as IMeditationSection)?.design18?.detailSection
                         ?.buttonLabel?.en || ''
                     }
                     onChange={handleInputChange}
@@ -569,7 +569,7 @@ export default function Design18({
                   label="Event Description Hindi"
                   placeholder="Enter title hindi"
                   value={
-                    (cData as IAnnuallySection)?.design18?.detailSection
+                    (cData as IMeditationSection)?.design18?.detailSection
                       ?.eventDescription?.hi || ''
                   }
                   onChange={(value: any) =>
@@ -583,14 +583,14 @@ export default function Design18({
                   }
                 />
               </div>
-              {(cData as IAnnuallySection)?.design18?.detailSection
+              {(cData as IMeditationSection)?.design18?.detailSection
                 ?.buttonActive && (
                 <div className="space-y-3">
                   <CustomTextField
                     name="design18.detailSection.buttonLabel.hi"
                     label="Button Label Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design18?.detailSection
+                      (cData as IMeditationSection)?.design18?.detailSection
                         ?.buttonLabel?.hi || ''
                     }
                     onChange={handleInputChange}

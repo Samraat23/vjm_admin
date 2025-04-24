@@ -2,10 +2,7 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import {
-  IAnnuallySection,
-  updateAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
+
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -15,6 +12,10 @@ import CustomDropdown from '@/utils/CustomDropdown';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAppDispatch } from '@/redux/hooks';
+import {
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 type Design11PageProps = {
   cData: any;
@@ -31,20 +32,57 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
 
   const [buttonLogoImage, setButtonLogoImage] = useState<File | null>(null);
 
-  const [videoLinkList, setVideoLinkList] = useState([{ videoLink: '' }]);
+  type videoList = {
+    videoLink?: string;
+  };
+  const [videoLinkList, setVideoLinkList] = useState<videoList[]>([
+    { videoLink: '' }
+  ]);
+
+  const hasInitialized = React.useRef(false);
+
+  console.log('The hasInitialized value is:', hasInitialized);
 
   React.useEffect(() => {
-    if (cData?.design11 && cData?.design11?.multiVideoSection) {
-      setVideoLinkList(cData?.design11?.multiVideoSection);
+    if (!cData?.design11) return;
+    if (hasInitialized.current) return;
+
+    const videoLinkList = cData?.design11?.multiVideoSection;
+
+    if (!Array.isArray(videoLinkList) || videoLinkList?.length === 0) {
+      const defaultItem: videoList = {
+        videoLink: ''
+      };
+
+      setVideoLinkList([defaultItem]);
+      dispatch(
+        updateMeditationSectionData({
+          'design11.multiVideoSection': [defaultItem]
+        })
+      );
+    } else {
+      const normalizedItems = videoLinkList?.map((item: any) => ({
+        videoLink: item?.videoLink ?? ''
+      }));
+
+      setVideoLinkList(normalizedItems);
     }
-  }, [(cData as IAnnuallySection)?.design11]);
+
+    hasInitialized.current = true;
+  }, [cData?.design11]);
+
+  // React.useEffect(() => {
+  //   if (cData?.design11 && cData?.design11?.multiVideoSection) {
+  //     setVideoLinkList(cData?.design11?.multiVideoSection);
+  //   }
+  // }, [(cData as IMeditationSection)?.design11]);
 
   // Add a new video link input
   const handleAddVideoLink = () => {
     const updatedList = [...videoLinkList, { videoLink: '' }];
     setVideoLinkList(updatedList);
     dispatch(
-      updateAnnuallySectionData({ 'design11.multiVideoSection': updatedList })
+      updateMeditationSectionData({ 'design11.multiVideoSection': updatedList })
     );
   };
 
@@ -53,7 +91,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
     const updatedList = videoLinkList.filter((_, i) => i !== index);
     setVideoLinkList(updatedList);
     dispatch(
-      updateAnnuallySectionData({ 'design11.multiVideoSection': updatedList })
+      updateMeditationSectionData({ 'design11.multiVideoSection': updatedList })
     );
   };
 
@@ -64,7 +102,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
     );
     setVideoLinkList(updatedList);
     dispatch(
-      updateAnnuallySectionData({ 'design11.multiVideoSection': updatedList })
+      updateMeditationSectionData({ 'design11.multiVideoSection': updatedList })
     );
   };
 
@@ -81,21 +119,21 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -117,11 +155,11 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design11?.backgroundSection
+                (cData as IMeditationSection)?.design11?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design11?.backgroundSection
+                (cData as IMeditationSection)?.design11?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -142,7 +180,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
               label="Background Color"
               type="color"
               value={
-                (cData as IAnnuallySection)?.design11?.backgroundSection
+                (cData as IMeditationSection)?.design11?.backgroundSection
                   ?.value || ''
               }
               onChange={handleInputChange}
@@ -158,7 +196,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
           <Switch
             className="!m-0"
             checked={
-              (cData as IAnnuallySection)?.design11?.quoteSection?.active
+              (cData as IMeditationSection)?.design11?.quoteSection?.active
             }
             onCheckedChange={(checked: any) =>
               handleInputChange({
@@ -172,7 +210,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
             aria-label="Toggle Active Status"
           />
         </CardHeader>
-        {(cData as IAnnuallySection)?.design11?.quoteSection?.active && (
+        {(cData as IMeditationSection)?.design11?.quoteSection?.active && (
           <CardContent>
             <form className="space-y-8">
               <Tabs defaultValue="english" className="mt-4 w-full">
@@ -197,7 +235,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                       name="design11.quoteSection.quote.en"
                       label="Quotes English"
                       value={
-                        (cData as IAnnuallySection)?.design11?.quoteSection
+                        (cData as IMeditationSection)?.design11?.quoteSection
                           ?.quote?.en || ''
                       }
                       onChange={(value: any) =>
@@ -219,7 +257,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                       name="design11.quoteSection.quote.hi"
                       label="Quotes Hindi"
                       value={
-                        (cData as IAnnuallySection)?.design11?.quoteSection
+                        (cData as IMeditationSection)?.design11?.quoteSection
                           ?.quote?.hi || ''
                       }
                       onChange={(value) =>
@@ -247,7 +285,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
           <Switch
             className="!m-0"
             checked={
-              (cData as IAnnuallySection)?.design11?.headerSection?.active
+              (cData as IMeditationSection)?.design11?.headerSection?.active
             }
             onCheckedChange={(checked: any) =>
               handleInputChange({
@@ -261,7 +299,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
             aria-label="Toggle Active Status"
           />
         </CardHeader>
-        {(cData as IAnnuallySection)?.design11?.headerSection?.active && (
+        {(cData as IMeditationSection)?.design11?.headerSection?.active && (
           <CardContent>
             <form className="space-y-8">
               <FormItem className="space-y-3">
@@ -282,14 +320,14 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                   maxSize={1024 * 1024 * 2}
                 />
                 <>
-                  {typeof (cData as IAnnuallySection)?.design11?.headerSection
+                  {typeof (cData as IMeditationSection)?.design11?.headerSection
                     ?.leftImage === 'string' && (
                     <>
                       <div className="max-h-48 space-y-4">
                         <FileViewCard
                           existingImageURL={
-                            (cData as IAnnuallySection)?.design11?.headerSection
-                              ?.leftImage
+                            (cData as IMeditationSection)?.design11
+                              ?.headerSection?.leftImage
                           }
                         />
                       </div>
@@ -313,14 +351,14 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                   maxSize={1024 * 1024 * 2}
                 />
                 <>
-                  {typeof (cData as IAnnuallySection)?.design11?.headerSection
+                  {typeof (cData as IMeditationSection)?.design11?.headerSection
                     ?.rightImage === 'string' && (
                     <>
                       <div className="max-h-48 space-y-4">
                         <FileViewCard
                           existingImageURL={
-                            (cData as IAnnuallySection)?.design11?.headerSection
-                              ?.rightImage
+                            (cData as IMeditationSection)?.design11
+                              ?.headerSection?.rightImage
                           }
                         />
                       </div>
@@ -344,14 +382,14 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                   maxSize={1024 * 1024 * 2}
                 />
                 <>
-                  {typeof (cData as IAnnuallySection)?.design11?.headerSection
+                  {typeof (cData as IMeditationSection)?.design11?.headerSection
                     ?.bottomImage === 'string' && (
                     <>
                       <div className="max-h-48 space-y-4">
                         <FileViewCard
                           existingImageURL={
-                            (cData as IAnnuallySection)?.design11?.headerSection
-                              ?.bottomImage
+                            (cData as IMeditationSection)?.design11
+                              ?.headerSection?.bottomImage
                           }
                         />
                       </div>
@@ -381,7 +419,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                       name="design11.headerSection.title.en"
                       label="Title English"
                       value={
-                        (cData as IAnnuallySection)?.design11?.headerSection
+                        (cData as IMeditationSection)?.design11?.headerSection
                           ?.title?.en || ''
                       }
                       onChange={(value: any) =>
@@ -403,7 +441,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                       name="design11.headerSection.title.hi"
                       label="Title Hindi"
                       value={
-                        (cData as IAnnuallySection)?.design11?.headerSection
+                        (cData as IMeditationSection)?.design11?.headerSection
                           ?.title?.hi || ''
                       }
                       onChange={(value) =>
@@ -438,7 +476,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
             <Switch
               className="!m-0"
               checked={
-                (cData as IAnnuallySection)?.design11?.detailSection
+                (cData as IMeditationSection)?.design11?.detailSection
                   ?.buttonActive
               }
               // onCheckedChange={handleToggle}
@@ -454,7 +492,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
               aria-label="Toggle Active Status"
             />
           </div>
-          {(cData as IAnnuallySection)?.design11?.detailSection
+          {(cData as IMeditationSection)?.design11?.detailSection
             ?.buttonActive && (
             <>
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -463,7 +501,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                   name="design11.detailSection.buttonLink"
                   label="Button Link"
                   value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
+                    (cData as IMeditationSection)?.design11?.detailSection
                       ?.buttonLink || ''
                   }
                   onChange={handleInputChange}
@@ -476,7 +514,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                   required={true}
                   placeholder="Select Button Alignment Type"
                   value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
+                    (cData as IMeditationSection)?.design11?.detailSection
                       ?.buttonAlignment
                   }
                   defaultValue={''}
@@ -500,7 +538,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                   label="Button Label Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
+                    (cData as IMeditationSection)?.design11?.detailSection
                       ?.buttonLabelColor || ''
                   }
                   onChange={handleInputChange}
@@ -512,7 +550,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                   label="Button Background Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
+                    (cData as IMeditationSection)?.design11?.detailSection
                       ?.buttonBgColor || ''
                   }
                   onChange={handleInputChange}
@@ -537,14 +575,14 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                   maxSize={1024 * 1024 * 2}
                 />{' '}
                 <>
-                  {typeof (cData as IAnnuallySection)?.design11?.detailSection
+                  {typeof (cData as IMeditationSection)?.design11?.detailSection
                     ?.buttonLogoImage === 'string' && (
                     <>
                       <div className="max-h-48 space-y-4">
                         <FileViewCard
                           existingImageURL={
-                            (cData as IAnnuallySection)?.design11?.detailSection
-                              ?.buttonLogoImage
+                            (cData as IMeditationSection)?.design11
+                              ?.detailSection?.buttonLogoImage
                           }
                         />
                       </div>
@@ -579,7 +617,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                   label="Description English"
                   placeholder="Enter description english"
                   value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
+                    (cData as IMeditationSection)?.design11?.detailSection
                       ?.description?.en
                   }
                   onChange={(value: any) =>
@@ -595,13 +633,13 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
               </div>
 
               {/* button label English*/}
-              {(cData as IAnnuallySection)?.design11?.detailSection
+              {(cData as IMeditationSection)?.design11?.detailSection
                 ?.buttonActive && (
                 <CustomTextField
                   name="design11.detailSection.buttonLabel.en"
                   label="Button Label English"
                   value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
+                    (cData as IMeditationSection)?.design11?.detailSection
                       ?.buttonLabel?.en || ''
                   }
                   onChange={handleInputChange}
@@ -616,7 +654,7 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                   label="Description Hindi"
                   placeholder="Enter description hindi"
                   value={
-                    (cData as IAnnuallySection)?.design11?.detailSection
+                    (cData as IMeditationSection)?.design11?.detailSection
                       ?.description?.hi || ''
                   }
                   onChange={(value: any) =>
@@ -629,13 +667,13 @@ const Design11 = ({ cData, handleInputChange }: Design11PageProps) => {
                     })
                   }
                 />
-                {(cData as IAnnuallySection)?.design11?.detailSection
+                {(cData as IMeditationSection)?.design11?.detailSection
                   ?.buttonActive && (
                   <CustomTextField
                     name="design11.detailSection.buttonLabel.hi"
                     label="Button Label Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design11?.detailSection
+                      (cData as IMeditationSection)?.design11?.detailSection
                         ?.buttonLabel?.hi || ''
                     }
                     onChange={handleInputChange}

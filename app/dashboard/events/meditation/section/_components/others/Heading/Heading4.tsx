@@ -2,13 +2,13 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
+import { IMeditationSection } from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Heading4({
   cData,
@@ -36,7 +36,7 @@ export default function Heading4({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
 
@@ -44,14 +44,14 @@ export default function Heading4({
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -72,11 +72,11 @@ export default function Heading4({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.heading4?.backgroundSection
+                (cData as IMeditationSection)?.heading4?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.heading4?.backgroundSection
+                (cData as IMeditationSection)?.heading4?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -98,7 +98,7 @@ export default function Heading4({
               label="Background Color"
               type="color"
               value={
-                (cData as IAnnuallySection)?.heading4?.backgroundSection
+                (cData as IMeditationSection)?.heading4?.backgroundSection
                   ?.color || ''
               }
               onChange={handleInputChange}
@@ -132,13 +132,13 @@ export default function Heading4({
                 maxSize={1024 * 1024 * 2}
               />
               <>
-                {typeof (cData as IAnnuallySection)?.heading4?.headerSection
+                {typeof (cData as IMeditationSection)?.heading4?.headerSection
                   ?.bottomImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.heading4?.headerSection
+                          (cData as IMeditationSection)?.heading4?.headerSection
                             ?.bottomImage
                         }
                       />
@@ -169,7 +169,7 @@ export default function Heading4({
                     name="heading4.headerSection.title.en"
                     label="Title English"
                     value={
-                      (cData as IAnnuallySection)?.heading4?.headerSection
+                      (cData as IMeditationSection)?.heading4?.headerSection
                         ?.title?.en || ''
                     }
                     onChange={(value: any) =>
@@ -191,7 +191,7 @@ export default function Heading4({
                     name="heading4.headerSection.title.hi"
                     label="Title Hindi"
                     value={
-                      (cData as IAnnuallySection)?.heading4?.headerSection
+                      (cData as IMeditationSection)?.heading4?.headerSection
                         ?.title?.hi || ''
                     }
                     onChange={(value) =>

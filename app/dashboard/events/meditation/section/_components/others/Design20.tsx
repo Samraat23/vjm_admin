@@ -2,10 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import {
-  IAnnuallySection,
-  updateAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
+
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -15,6 +12,10 @@ import CustomDropdown from '@/utils/CustomDropdown';
 import { Button } from '@/components/ui/button';
 import { Plus, Trash2 } from 'lucide-react';
 import { useDispatch } from 'react-redux';
+import {
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design20({
   cData,
@@ -46,7 +47,7 @@ export default function Design20({
       };
       setDetailSection([defaultCard]);
       dispatch(
-        updateAnnuallySectionData({
+        updateMeditationSectionData({
           'design20.detailSection': [defaultCard]
         })
       );
@@ -56,7 +57,7 @@ export default function Design20({
   const updatedetailSection = (updatedItems: any[]) => {
     setDetailSection(updatedItems);
     dispatch(
-      updateAnnuallySectionData({
+      updateMeditationSectionData({
         'design20.detailSection': updatedItems
       })
     );
@@ -160,7 +161,7 @@ export default function Design20({
               label="Background Color"
               type="color"
               value={
-                (cData as IAnnuallySection)?.design20?.backgroundSection
+                (cData as IMeditationSection)?.design20?.backgroundSection
                   ?.color || ''
               }
               onChange={handleInputChange}
@@ -171,11 +172,11 @@ export default function Design20({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design20?.backgroundSection
+                (cData as IMeditationSection)?.design20?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design20?.backgroundSection
+                (cData as IMeditationSection)?.design20?.backgroundSection
                   ?.sectionType || 'container'
               }
               data={[
@@ -224,7 +225,7 @@ export default function Design20({
                     name="design20.headingSection.title.en"
                     label="Title English"
                     value={
-                      (cData as IAnnuallySection)?.design20?.headingSection
+                      (cData as IMeditationSection)?.design20?.headingSection
                         ?.title?.en || ''
                     }
                     onChange={(value: any) =>
@@ -246,7 +247,7 @@ export default function Design20({
                     name="design20.headingSection.title.hi"
                     label="Title Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design20?.headingSection
+                      (cData as IMeditationSection)?.design20?.headingSection
                         ?.title?.hi || ''
                     }
                     onChange={(value) =>
@@ -282,12 +283,12 @@ export default function Design20({
                 maxSize={1024 * 1024 * 2}
               />
               <>
-                {typeof (cData as IAnnuallySection)?.design20?.headingSection
+                {typeof (cData as IMeditationSection)?.design20?.headingSection
                   ?.belowImage === 'string' && (
                   <div className="max-h-48 space-y-4">
                     <FileViewCard
                       existingImageURL={
-                        (cData as IAnnuallySection)?.design20?.headingSection
+                        (cData as IMeditationSection)?.design20?.headingSection
                           ?.belowImage
                       }
                     />

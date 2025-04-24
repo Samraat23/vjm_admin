@@ -2,10 +2,6 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import {
-  IAnnuallySection,
-  updateAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -16,6 +12,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAppDispatch } from '@/redux/hooks';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import {
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 type Design11PageProps = {
   cData: any;
@@ -23,6 +23,7 @@ type Design11PageProps = {
 };
 
 const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
+  const dispatch = useAppDispatch();
   const [design12BackgroundImage, setDesign12BackgroundImage] =
     useState<File | null>(null);
 
@@ -35,7 +36,7 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
     const updatedList = [...videoLinkList, { videoLink: '' }];
     setVideoLinkList(updatedList);
     dispatch(
-      updateAnnuallySectionData({ 'design11.multiVideoSection': updatedList })
+      updateMeditationSectionData({ 'design11.multiVideoSection': updatedList })
     );
   };
 
@@ -44,7 +45,7 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
     const updatedList = videoLinkList.filter((_, i) => i !== index);
     setVideoLinkList(updatedList);
     dispatch(
-      updateAnnuallySectionData({ 'design11.multiVideoSection': updatedList })
+      updateMeditationSectionData({ 'design11.multiVideoSection': updatedList })
     );
   };
 
@@ -55,7 +56,7 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
     );
     setVideoLinkList(updatedList);
     dispatch(
-      updateAnnuallySectionData({ 'design11.multiVideoSection': updatedList })
+      updateMeditationSectionData({ 'design11.multiVideoSection': updatedList })
     );
   };
 
@@ -72,21 +73,21 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -108,7 +109,7 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design12?.backgroundSection
+                (cData as IMeditationSection)?.design12?.backgroundSection
                   ?.sectionType
               }
               data={[
@@ -128,7 +129,7 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
             <RadioGroup
               className="flex space-x-4"
               value={
-                (cData as IAnnuallySection)?.design12?.backgroundSection
+                (cData as IMeditationSection)?.design12?.backgroundSection
                   ?.type || ''
               }
               onValueChange={(value: 'image' | 'color') =>
@@ -149,8 +150,8 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
                 <span>Color</span>
               </label>
             </RadioGroup>
-            {(cData as IAnnuallySection)?.design12?.backgroundSection?.type ===
-              'image' && (
+            {(cData as IMeditationSection)?.design12?.backgroundSection
+              ?.type === 'image' && (
               <FormItem className="space-y-3">
                 <FormLabel>Background Image</FormLabel>
                 <FileUploader
@@ -170,27 +171,27 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
                   accept={{ 'image/*': [] }}
                   maxSize={1024 * 1024 * 2}
                 />
-                {typeof (cData as IAnnuallySection)?.design12?.backgroundSection
-                  ?.value === 'string' && (
+                {typeof (cData as IMeditationSection)?.design12
+                  ?.backgroundSection?.value === 'string' && (
                   <div className="max-h-48 space-y-4">
                     <FileViewCard
                       existingImageURL={
-                        (cData as IAnnuallySection)?.design12?.backgroundSection
-                          ?.value || ''
+                        (cData as IMeditationSection)?.design12
+                          ?.backgroundSection?.value || ''
                       }
                     />
                   </div>
                 )}
               </FormItem>
             )}
-            {(cData as IAnnuallySection)?.design12?.backgroundSection?.type ===
-              'color' && (
+            {(cData as IMeditationSection)?.design12?.backgroundSection
+              ?.type === 'color' && (
               <CustomTextField
                 name="design12.backgroundSection.value"
                 label="Background Color"
                 type="color"
                 value={
-                  (cData as IAnnuallySection)?.design12?.backgroundSection
+                  (cData as IMeditationSection)?.design12?.backgroundSection
                     ?.value || ''
                 }
                 onChange={handleInputChange}
@@ -213,7 +214,7 @@ const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
                 label=" Video Url"
                 type="text"
                 value={
-                  (cData as IAnnuallySection)?.design12?.videoSection
+                  (cData as IMeditationSection)?.design12?.videoSection
                     ?.videoLink || ''
                 }
                 onChange={handleInputChange}

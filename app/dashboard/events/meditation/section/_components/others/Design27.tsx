@@ -2,10 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import {
-  IAnnuallySection,
-  updateAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
+
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -15,6 +12,10 @@ import CustomDropdown from '@/utils/CustomDropdown';
 import { Button } from '@/components/ui/button';
 import { Plus, Trash2 } from 'lucide-react';
 import { useDispatch } from 'react-redux';
+import {
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design27({
   cData,
@@ -58,7 +59,7 @@ export default function Design27({
 
       setItems([defaultItem]);
       dispatch(
-        updateAnnuallySectionData({
+        updateMeditationSectionData({
           'design27.cardSection': [defaultItem]
         })
       );
@@ -91,7 +92,7 @@ export default function Design27({
       }
     ];
     setItems(newItems);
-    dispatch(updateAnnuallySectionData({ 'design27.cardSection': newItems }));
+    dispatch(updateMeditationSectionData({ 'design27.cardSection': newItems }));
   };
 
   const removeItem = (index: number) => {
@@ -111,7 +112,9 @@ export default function Design27({
           ];
 
     setItems(finalItems);
-    dispatch(updateAnnuallySectionData({ 'design27.cardSection': finalItems }));
+    dispatch(
+      updateMeditationSectionData({ 'design27.cardSection': finalItems })
+    );
   };
 
   const handleItemChange = (
@@ -139,7 +142,7 @@ export default function Design27({
 
     setItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({ 'design27.cardSection': updatedItems })
+      updateMeditationSectionData({ 'design27.cardSection': updatedItems })
     );
   };
 
@@ -153,7 +156,7 @@ export default function Design27({
       };
 
       dispatch(
-        updateAnnuallySectionData({
+        updateMeditationSectionData({
           'design27.cardSection': updatedItems
         })
       );
@@ -177,21 +180,21 @@ export default function Design27({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -213,11 +216,11 @@ export default function Design27({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design27?.backgroundSection
+                (cData as IMeditationSection)?.design27?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design27?.backgroundSection
+                (cData as IMeditationSection)?.design27?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -238,7 +241,7 @@ export default function Design27({
               label="Background Color"
               type="backgroundBgColor"
               value={
-                (cData as IAnnuallySection)?.design27?.backgroundSection
+                (cData as IMeditationSection)?.design27?.backgroundSection
                   ?.backgroundBgColor || ''
               }
               onChange={handleInputChange}

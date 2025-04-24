@@ -2,10 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import {
-  IAnnuallySection,
-  updateAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
+
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -15,6 +12,10 @@ import CustomDropdown from '@/utils/CustomDropdown';
 import { Button } from '@/components/ui/button';
 import { Plus, Trash2 } from 'lucide-react';
 import { useDispatch } from 'react-redux';
+import {
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design7({
   cData,
@@ -76,7 +77,7 @@ export default function Design7({
 
       setItems([defaultItem]);
       dispatch(
-        updateAnnuallySectionData({
+        updateMeditationSectionData({
           'design7.cardSection': [defaultItem]
         })
       );
@@ -124,7 +125,7 @@ export default function Design7({
       }
     ];
     setItems(newItems);
-    dispatch(updateAnnuallySectionData({ 'design7.cardSection': newItems }));
+    dispatch(updateMeditationSectionData({ 'design7.cardSection': newItems }));
   };
 
   const removeItem = (index: number) => {
@@ -150,7 +151,9 @@ export default function Design7({
           ];
 
     setItems(finalItems);
-    dispatch(updateAnnuallySectionData({ 'design7.cardSection': finalItems }));
+    dispatch(
+      updateMeditationSectionData({ 'design7.cardSection': finalItems })
+    );
   };
 
   const handleItemChange = (
@@ -178,7 +181,7 @@ export default function Design7({
 
     setItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({ 'design7.cardSection': updatedItems })
+      updateMeditationSectionData({ 'design7.cardSection': updatedItems })
     );
   };
 
@@ -192,7 +195,7 @@ export default function Design7({
       };
 
       dispatch(
-        updateAnnuallySectionData({
+        updateMeditationSectionData({
           'design7.cardSection': updatedItems
         })
       );
@@ -216,21 +219,21 @@ export default function Design7({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -252,11 +255,11 @@ export default function Design7({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design7?.backgroundSection
+                (cData as IMeditationSection)?.design7?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design7?.backgroundSection
+                (cData as IMeditationSection)?.design7?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -289,12 +292,12 @@ export default function Design7({
                 accept={{ 'image/*': [] }}
                 maxSize={1024 * 1024 * 2}
               />
-              {typeof (cData as IAnnuallySection)?.design7?.backgroundSection
+              {typeof (cData as IMeditationSection)?.design7?.backgroundSection
                 ?.backgroundImage === 'string' && (
                 <div className="max-h-48 space-y-4">
                   <FileViewCard
                     existingImageURL={
-                      (cData as IAnnuallySection)?.design7?.backgroundSection
+                      (cData as IMeditationSection)?.design7?.backgroundSection
                         ?.backgroundImage
                     }
                   />
@@ -306,7 +309,7 @@ export default function Design7({
               label="Background Color"
               type="color"
               value={
-                (cData as IAnnuallySection)?.design7?.backgroundSection
+                (cData as IMeditationSection)?.design7?.backgroundSection
                   ?.backgroundBgColor || ''
               }
               onChange={handleInputChange}
@@ -328,11 +331,11 @@ export default function Design7({
             required={true}
             placeholder="Select Title Alignment"
             value={
-              (cData as IAnnuallySection)?.design7?.detailSection
+              (cData as IMeditationSection)?.design7?.detailSection
                 ?.titleAlignment
             }
             defaultValue={
-              (cData as IAnnuallySection)?.design7?.detailSection
+              (cData as IMeditationSection)?.design7?.detailSection
                 ?.titleAlignment || 'center'
             }
             data={[
@@ -373,8 +376,8 @@ export default function Design7({
                     name="design7.detailSection.title.en"
                     label="Title English"
                     value={
-                      (cData as IAnnuallySection)?.design7?.detailSection?.title
-                        ?.en || ''
+                      (cData as IMeditationSection)?.design7?.detailSection
+                        ?.title?.en || ''
                     }
                     onChange={(value: any) =>
                       handleInputChange({
@@ -395,8 +398,8 @@ export default function Design7({
                     name="design7.detailSection.title.hi"
                     label="Title Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design7?.detailSection?.title
-                        ?.hi || ''
+                      (cData as IMeditationSection)?.design7?.detailSection
+                        ?.title?.hi || ''
                     }
                     onChange={(value) =>
                       handleInputChange({

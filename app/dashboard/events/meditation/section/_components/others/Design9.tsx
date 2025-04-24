@@ -2,12 +2,12 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { FormItem, FormLabel } from '@/components/ui/form';
+import { IMeditationSection } from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design9({
   cData,
@@ -33,21 +33,21 @@ export default function Design9({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -68,11 +68,11 @@ export default function Design9({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design9?.backgroundSection
+                (cData as IMeditationSection)?.design9?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design9?.backgroundSection
+                (cData as IMeditationSection)?.design9?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -94,7 +94,7 @@ export default function Design9({
                 label="Background Color"
                 type="color"
                 value={
-                  (cData as IAnnuallySection)?.design9?.backgroundSection
+                  (cData as IMeditationSection)?.design9?.backgroundSection
                     ?.backgroundBgColor || ''
                 }
                 onChange={handleInputChange}
@@ -116,11 +116,11 @@ export default function Design9({
             required={true}
             placeholder="Select Alignment Type"
             value={
-              (cData as IAnnuallySection)?.design9?.detailSection
+              (cData as IMeditationSection)?.design9?.detailSection
                 ?.detailAlignment
             }
             defaultValue={
-              (cData as IAnnuallySection)?.design9?.detailSection
+              (cData as IMeditationSection)?.design9?.detailSection
                 ?.detailAlignment || ''
             }
             data={[
@@ -142,7 +142,7 @@ export default function Design9({
               name="design9.detailSection.appleLink"
               label="Apple Link"
               value={
-                (cData as IAnnuallySection)?.design9?.detailSection
+                (cData as IMeditationSection)?.design9?.detailSection
                   ?.appleLink || ''
               }
               type="text"
@@ -152,7 +152,7 @@ export default function Design9({
               name="design9.detailSection.googleLink"
               label="Google Link"
               value={
-                (cData as IAnnuallySection)?.design9?.detailSection
+                (cData as IMeditationSection)?.design9?.detailSection
                   ?.googleLink || ''
               }
               type="text"
@@ -178,12 +178,12 @@ export default function Design9({
               maxSize={1024 * 1024 * 2}
             />
             <>
-              {typeof (cData as IAnnuallySection)?.design9?.detailSection
+              {typeof (cData as IMeditationSection)?.design9?.detailSection
                 ?.detailAlignImage === 'string' && (
                 <div className="max-h-48 space-y-4">
                   <FileViewCard
                     existingImageURL={
-                      (cData as IAnnuallySection)?.design9?.detailSection
+                      (cData as IMeditationSection)?.design9?.detailSection
                         ?.detailAlignImage
                     }
                   />
@@ -208,12 +208,12 @@ export default function Design9({
               maxSize={1024 * 1024 * 2}
             />
             <>
-              {typeof (cData as IAnnuallySection)?.design9?.detailSection
+              {typeof (cData as IMeditationSection)?.design9?.detailSection
                 ?.mainFeaturedImage === 'string' && (
                 <div className="max-h-48 space-y-4">
                   <FileViewCard
                     existingImageURL={
-                      (cData as IAnnuallySection)?.design9?.detailSection
+                      (cData as IMeditationSection)?.design9?.detailSection
                         ?.mainFeaturedImage
                     }
                   />
@@ -244,7 +244,7 @@ export default function Design9({
                   name="design9.detailSection.title.en"
                   label="Title English"
                   value={
-                    (cData as IAnnuallySection)?.design9?.detailSection?.title
+                    (cData as IMeditationSection)?.design9?.detailSection?.title
                       ?.en || ''
                   }
                   onChange={(value: any) =>
@@ -262,7 +262,7 @@ export default function Design9({
                   label="Description English"
                   placeholder="Enter description in English"
                   value={
-                    (cData as IAnnuallySection)?.design9?.detailSection
+                    (cData as IMeditationSection)?.design9?.detailSection
                       ?.description?.en || ''
                   }
                   onChange={(value: any) =>
@@ -284,7 +284,7 @@ export default function Design9({
                   name="design9.detailSection.title.hi"
                   label="Title Hindi"
                   value={
-                    (cData as IAnnuallySection)?.design9?.detailSection?.title
+                    (cData as IMeditationSection)?.design9?.detailSection?.title
                       ?.hi || ''
                   }
                   onChange={(value) =>
@@ -302,7 +302,7 @@ export default function Design9({
                   label="Description Hindi"
                   placeholder="Enter description in Hindi"
                   value={
-                    (cData as IAnnuallySection)?.design9?.detailSection
+                    (cData as IMeditationSection)?.design9?.detailSection
                       ?.description?.hi || ''
                   }
                   onChange={(value) =>

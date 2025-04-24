@@ -47,12 +47,21 @@ import design30 from '../utils/design30.jpg';
 import design31 from '../utils/design31.jpg';
 import design32 from '../utils/design32.jpg';
 import design33 from '../utils/design33.jpg';
+import design34 from '../utils/Design34.jpeg';
+import design35 from '../utils/Design35.jpeg';
+import design36 from '../utils/design36.png';
+import design37 from '../utils/design37.png';
+import design38 from '../utils/design38.png';
+import design39 from '../utils/design39.png';
 import heading1 from '../utils/heading1.jpg';
 import heading2 from '../utils/heading2.jpg';
 import heading3 from '../utils/heading3.jpg';
 import heading4 from '../utils/heading4.png';
+import heading5 from '../utils/heading5.png';
 import faq1 from '../utils/faq1.jpg';
 import faq2 from '../utils/faq2.jpg';
+import faq3 from '../utils/faq3.png';
+import hero1 from '../utils/hero1.png';
 import donation from '../utils/donation.jpg';
 import overview from '../utils/overview.png';
 
@@ -60,12 +69,6 @@ import { toast } from 'sonner';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { useForm } from 'react-hook-form';
 
-import {
-  addEditMeditationSection,
-  fetchSingleMeditationSection,
-  IMeditationSection,
-  updateMeditationSectionData
-} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 import Design1 from './others/Design1';
 import Design2 from './others/Design2';
 import Design3 from './others/Design3';
@@ -89,6 +92,15 @@ import Design20 from './others/Design20';
 import Design21 from './others/Design21';
 import Design22 from './others/Design22';
 import Design23 from './others/Design23';
+import Design24 from './others/Design24';
+import Design25 from './others/Design25';
+import Design26 from './others/Design26';
+import Design27 from './others/Design27';
+import Design28 from './others/Design28';
+import Design29 from './others/Design29';
+import Design30 from './others/Design30';
+import Design31 from './others/Design31';
+
 import Heading1 from './others/Heading/Heading1';
 import Heading2 from './others/Heading/Heading2';
 import Heading3 from './others/Heading/Heading3';
@@ -99,12 +111,27 @@ import Overview from './others/Overview/Overview';
 import Donation from './others/Donation/Donation';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import Design24 from './others/Design24';
-import Design25 from './others/Design25';
-import Design26 from './others/Design26';
-import Design27 from './others/Design27';
-import Design28 from './others/Design28';
-import Design29 from './others/Design29';
+import Design32 from './others/Design32';
+import Design33 from './others/Design33';
+import Design34 from './others/Design34';
+import Design35 from './others/Design35';
+import Hero1 from './others/Hero1';
+import Design36 from './others/Design36';
+import Design37 from './others/Design37';
+import Design38 from './others/Design38';
+import Design39 from './others/Design39';
+import Heading5 from './others/Heading/Heading5';
+import Faq3 from './others/Faq/Faq3';
+import {
+  addEditMeditationSection,
+  fetchSingleMeditationSection,
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
+import {
+  addEditMeditationEventList,
+  fetchSingleMeditationEventList
+} from '@/redux/slices/events/meditation/meditationEventSlice';
 
 type DesignOption = {
   id: string;
@@ -112,6 +139,7 @@ type DesignOption = {
 };
 
 const designOptions: DesignOption[] = [
+  { id: 'hero1', src: hero1 },
   { id: 'design1', src: design1 },
   { id: 'design2', src: design2 },
   { id: 'design3', src: design3 },
@@ -145,18 +173,28 @@ const designOptions: DesignOption[] = [
   { id: 'design31', src: design31 },
   { id: 'design32', src: design32 },
   { id: 'design33', src: design33 },
+  { id: 'design34', src: design34 },
+  { id: 'design35', src: design35 },
+  { id: 'design36', src: design36 },
+  { id: 'design37', src: design37 },
+  { id: 'design38', src: design38 },
+  { id: 'design39', src: design39 },
   { id: 'heading1', src: heading1 },
   { id: 'heading2', src: heading2 },
   { id: 'heading3', src: heading3 },
   { id: 'heading4', src: heading4 },
+  { id: 'heading5', src: heading5 },
+
   { id: 'faq1', src: faq1 },
   { id: 'faq2', src: faq2 },
+  { id: 'faq3', src: faq3 },
   { id: 'donation', src: donation },
   { id: 'overview', src: overview }
 ];
 
 const defaultDesignState = {
-  design1: true,
+  hero1: true,
+  design1: false,
   design2: false,
   design3: false,
   design4: false,
@@ -187,12 +225,22 @@ const defaultDesignState = {
   design29: false,
   design30: false,
   design31: false,
+  design32: false,
+  design33: false,
+  design34: false,
+  design35: false,
+  design36: false,
+  design37: false,
+  design38: false,
+  design39: false,
   heading1: false,
   heading2: false,
   heading3: false,
   heading4: false,
+  heading5: false,
   faq1: false,
   faq2: false,
+  faq3: false,
   donation: false,
   overview: false
 };
@@ -296,6 +344,7 @@ const ListForm = () => {
     );
   };
 
+  console.log('The cData value is in Main Meditation Page:', cData);
   // Add scroll event listener to keep track of scroll position
   React.useEffect(() => {
     const container = document.getElementById(scrollContainerId);
@@ -557,6 +606,12 @@ const ListForm = () => {
             {showForm && (
               <Form {...form}>
                 <>
+                  {designState?.hero1 && (
+                    <Hero1
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
                   {designState?.design1 && (
                     <Design1
                       cData={cData}
@@ -731,6 +786,66 @@ const ListForm = () => {
                       handleInputChange={handleInputChange}
                     />
                   )}
+                  {designState?.design30 && (
+                    <Design30
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design31 && (
+                    <Design31
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design32 && (
+                    <Design32
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design33 && (
+                    <Design33
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design34 && (
+                    <Design34
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design35 && (
+                    <Design35
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design36 && (
+                    <Design36
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design37 && (
+                    <Design37
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design38 && (
+                    <Design38
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
+                  {designState?.design39 && (
+                    <Design39
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
                   {designState?.heading1 && (
                     <Heading1
                       cData={cData}
@@ -755,11 +870,20 @@ const ListForm = () => {
                       handleInputChange={handleInputChange}
                     />
                   )}
+                  {designState?.heading5 && (
+                    <Heading5
+                      cData={cData}
+                      handleInputChange={handleInputChange}
+                    />
+                  )}
                   {designState?.faq1 && (
                     <Faq1 cData={cData} handleInputChange={handleInputChange} />
                   )}
                   {designState?.faq2 && (
                     <Faq2 cData={cData} handleInputChange={handleInputChange} />
+                  )}
+                  {designState?.faq3 && (
+                    <Faq3 cData={cData} handleInputChange={handleInputChange} />
                   )}
                   {designState?.donation && (
                     <Donation

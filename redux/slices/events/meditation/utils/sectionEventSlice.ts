@@ -15,6 +15,7 @@ export type IMeditationSection = BaseModel & {
   scrollCSSId?: string;
   active?: boolean;
   designState?: {
+    hero1: boolean;
     design1: boolean;
     design2: boolean;
     design3: boolean;
@@ -25,7 +26,6 @@ export type IMeditationSection = BaseModel & {
     design8: boolean;
     design9: boolean;
     design10: boolean;
-
     design11: boolean;
     design12: boolean;
     design13: boolean;
@@ -45,12 +45,31 @@ export type IMeditationSection = BaseModel & {
     design27: boolean;
     design28: boolean;
     design29: boolean;
+    design30: boolean;
+    design31: boolean;
+    design32: boolean;
+    design33: boolean;
+    design34: boolean;
+    design35: boolean;
+    design36: boolean;
+    design37: boolean;
+    design38: boolean;
+    design39: boolean;
     heading1: boolean;
     heading2: boolean;
     heading3: boolean;
     heading4: boolean;
+    heading5: boolean;
     faq1: boolean;
     faq2: boolean;
+    faq3: boolean;
+    donation: boolean;
+    overview: boolean;
+  };
+  hero1?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+    };
   };
   design1?: {
     backgroundSection?: {
@@ -461,7 +480,7 @@ export type IMeditationSection = BaseModel & {
   };
   design6?: {
     backgroundSection?: {
-      sectiontype?: {
+      sectionType?: {
         name?: 'full' | 'container';
       };
       value: File | string;
@@ -680,6 +699,140 @@ export type IMeditationSection = BaseModel & {
       };
     }[];
   };
+
+  design30?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundImage?: File | string | null;
+    };
+    detailSection?: {
+      detailAlignment?: 'left' | 'right';
+      title?: {
+        en: string;
+        hi: string;
+      };
+      description?: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  design31?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundImage?: File | string | null;
+    };
+    detailSection?: {
+      featuredImage?: File | string | null;
+      title?: {
+        en: string;
+        hi: string;
+      };
+      description?: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  design32?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+    };
+  };
+
+  design33?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundBgColor?: string;
+    };
+    featuredImageSection?: {
+      leftImage?: File | string | null;
+      midTopImage?: File | string | null;
+      midBottomImage?: File | string | null;
+      rightImage?: File | string | null;
+    };
+    detailSection?: {
+      detailAlignment: 'left' | 'right';
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+    };
+  };
+
+  design34?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+    };
+  };
+
+  design35?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+    };
+    detailSection?: {
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+  design36?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+    };
+  };
+
+  design37?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundBgColor?: string;
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+    };
+  };
+
+  design38?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      backgroundBgColor?: string;
+    };
+    detailSection?: {
+      title: { en?: string; hi?: string };
+      description: { en?: string; hi?: string };
+    };
+  };
+
+  design39?: {
+    backgroundSection?: {
+      sectionType: 'full' | 'container';
+      backgroundBgColor: string;
+    };
+    featuredImageSection?: {
+      featuredImage: File | string | null;
+      imageAlignment?: 'left' | 'center' | 'right';
+      imagePosition?: 'top' | 'bottom';
+    };
+    detailSection?: {
+      title?: {
+        en?: string;
+        hi?: string;
+      };
+      description?: {
+        en?: string;
+        hi?: string;
+      };
+      subTitle?: {
+        en?: string;
+        hi?: string;
+      };
+      quotes?: {
+        en?: string;
+        hi?: string;
+      };
+    };
+  };
+
   heading1?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
@@ -742,6 +895,21 @@ export type IMeditationSection = BaseModel & {
       };
     };
   };
+  heading5?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+      color: string;
+    };
+    headerSection: {
+      leftImage?: File | string;
+      rightImage?: File | string;
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+
   faq1?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
@@ -754,6 +922,18 @@ export type IMeditationSection = BaseModel & {
     };
   };
   faq2?: {
+    backgroundSection?: {
+      sectionType?: 'full' | 'container';
+    };
+    faqTitle: {
+      title: {
+        en: string;
+        hi: string;
+      };
+    };
+  };
+
+  faq3?: {
     backgroundSection?: {
       sectionType?: 'full' | 'container';
     };
@@ -824,6 +1004,9 @@ export const addEditMeditationSection = createAsyncThunk<
       const clonedData = cloneDeep(data);
 
       // Process AWS Fields for Image Uploads
+      if (clonedData.hero1) {
+        clonedData.hero1 = await processNestedAWSFields(clonedData.hero1);
+      }
       if (clonedData.design1) {
         clonedData.design1 = await processNestedAWSFields(clonedData.design1);
       }
@@ -912,6 +1095,36 @@ export const addEditMeditationSection = createAsyncThunk<
       if (clonedData.design29) {
         clonedData.design29 = await processNestedAWSFields(clonedData.design29);
       }
+      if (clonedData.design30) {
+        clonedData.design30 = await processNestedAWSFields(clonedData.design30);
+      }
+      if (clonedData.design31) {
+        clonedData.design31 = await processNestedAWSFields(clonedData.design31);
+      }
+      if (clonedData.design32) {
+        clonedData.design32 = await processNestedAWSFields(clonedData.design32);
+      }
+      if (clonedData.design33) {
+        clonedData.design33 = await processNestedAWSFields(clonedData.design33);
+      }
+      if (clonedData.design34) {
+        clonedData.design34 = await processNestedAWSFields(clonedData.design34);
+      }
+      if (clonedData.design35) {
+        clonedData.design35 = await processNestedAWSFields(clonedData.design35);
+      }
+      if (clonedData.design36) {
+        clonedData.design36 = await processNestedAWSFields(clonedData.design36);
+      }
+      if (clonedData.design37) {
+        clonedData.design37 = await processNestedAWSFields(clonedData.design37);
+      }
+      if (clonedData.design38) {
+        clonedData.design38 = await processNestedAWSFields(clonedData.design38);
+      }
+      if (clonedData.design39) {
+        clonedData.design39 = await processNestedAWSFields(clonedData.design39);
+      }
       if (clonedData.heading1) {
         clonedData.heading1 = await processNestedAWSFields(clonedData.heading1);
       }
@@ -926,11 +1139,18 @@ export const addEditMeditationSection = createAsyncThunk<
         clonedData.heading4 = await processNestedAWSFields(clonedData.heading4);
       }
 
+      if (clonedData.heading5) {
+        clonedData.heading5 = await processNestedAWSFields(clonedData.heading5);
+      }
+
       if (clonedData.faq1) {
         clonedData.faq1 = await processNestedAWSFields(clonedData.faq1);
       }
       if (clonedData.faq2) {
         clonedData.faq2 = await processNestedAWSFields(clonedData.faq2);
+      }
+      if (clonedData.faq3) {
+        clonedData.faq3 = await processNestedAWSFields(clonedData.faq3);
       }
       if (clonedData.overview) {
         clonedData.overview = await processNestedAWSFields(clonedData.overview);
@@ -957,6 +1177,9 @@ export const addEditMeditationSection = createAsyncThunk<
               design9: false,
               design10: false
             }),
+        hero1: clonedData.hero1
+          ? JSON.stringify(clonedData.hero1)
+          : JSON.stringify({}),
         design1: clonedData.design1
           ? JSON.stringify(clonedData.design1)
           : JSON.stringify({}),
@@ -1043,6 +1266,36 @@ export const addEditMeditationSection = createAsyncThunk<
         design29: clonedData.design29
           ? JSON.stringify(clonedData.design29)
           : JSON.stringify({}),
+        design30: clonedData.design30
+          ? JSON.stringify(clonedData.design30)
+          : JSON.stringify({}),
+        design31: clonedData.design31
+          ? JSON.stringify(clonedData.design31)
+          : JSON.stringify({}),
+        design32: clonedData.design32
+          ? JSON.stringify(clonedData.design32)
+          : JSON.stringify({}),
+        design33: clonedData.design33
+          ? JSON.stringify(clonedData.design33)
+          : JSON.stringify({}),
+        design34: clonedData.design34
+          ? JSON.stringify(clonedData.design34)
+          : JSON.stringify({}),
+        design35: clonedData.design35
+          ? JSON.stringify(clonedData.design35)
+          : JSON.stringify({}),
+        design36: clonedData.design36
+          ? JSON.stringify(clonedData.design36)
+          : JSON.stringify({}),
+        design37: clonedData.design37
+          ? JSON.stringify(clonedData.design37)
+          : JSON.stringify({}),
+        design38: clonedData.design38
+          ? JSON.stringify(clonedData.design38)
+          : JSON.stringify({}),
+        design39: clonedData.design39
+          ? JSON.stringify(clonedData.design39)
+          : JSON.stringify({}),
         heading1: clonedData.heading1
           ? JSON.stringify(clonedData.heading1)
           : JSON.stringify({}),
@@ -1055,11 +1308,17 @@ export const addEditMeditationSection = createAsyncThunk<
         heading4: clonedData.heading4
           ? JSON.stringify(clonedData.heading4)
           : JSON.stringify({}),
+        heading5: clonedData.heading5
+          ? JSON.stringify(clonedData.heading5)
+          : JSON.stringify({}),
         faq1: clonedData.faq1
           ? JSON.stringify(clonedData.faq1)
           : JSON.stringify({}),
         faq2: clonedData.faq2
           ? JSON.stringify(clonedData.faq2)
+          : JSON.stringify({}),
+        faq3: clonedData.faq3
+          ? JSON.stringify(clonedData.faq3)
           : JSON.stringify({}),
         overview: clonedData.overview
           ? JSON.stringify(clonedData.overview)

@@ -2,10 +2,6 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import {
-  IAnnuallySection,
-  updateAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -15,6 +11,10 @@ import CustomDropdown from '@/utils/CustomDropdown';
 import { Button } from '@/components/ui/button';
 import { Loader2, Plus, Trash2, X } from 'lucide-react';
 import { useAppDispatch } from '@/redux/hooks';
+import {
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design19({
   cData,
@@ -40,23 +40,47 @@ export default function Design19({
     }
   ]);
 
+  const hasInitialized = React.useRef(false);
+
   React.useEffect(() => {
-    if (cData?.design19 && Array.isArray(cData.design19.cardSection)) {
-      const normalizedItems = cData.design19.cardSection.map((item: any) => ({
-        cardImage: item.cardImage ?? null, // this can be a string
+    if (!cData?.design19) return;
+    if (hasInitialized.current) return;
+
+    const cardSection = cData?.design19?.cardSection;
+
+    if (!Array.isArray(cardSection) || cardSection?.length === 0) {
+      const defaultItem: ItemType = {
+        cardImage: null,
         title: {
-          en: item.title?.en ?? '',
-          hi: item.title?.hi ?? ''
+          en: '',
+          hi: ''
         },
         location: {
-          en: item.location?.en ?? '',
-          hi: item.location?.hi ?? ''
+          en: '',
+          hi: ''
+        }
+      };
+      setItems([defaultItem]);
+      dispatch(
+        updateMeditationSectionData({ 'design19.cardSection': [defaultItem] })
+      );
+    } else {
+      const normalizedItems = cardSection?.map((item: ItemType) => ({
+        cardImage: item?.cardImage ?? null,
+        title: {
+          en: item?.title?.en ?? '',
+          hi: item?.title?.hi ?? ''
+        },
+        location: {
+          en: item?.location?.en ?? '',
+          hi: item?.location?.hi ?? ''
         }
       }));
-
       setItems(normalizedItems);
     }
-  }, [(cData as IAnnuallySection)?.design19?.cardSection]);
+
+    hasInitialized.current = true;
+  }, [cData?.design19]);
 
   const addItem = () => {
     setItems([
@@ -97,7 +121,7 @@ export default function Design19({
     }
     setItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({ 'design19.cardSection': updatedItems })
+      updateMeditationSectionData({ 'design19.cardSection': updatedItems })
     );
   };
 
@@ -117,7 +141,7 @@ export default function Design19({
     // Update the state and dispatch the update
     setItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({
+      updateMeditationSectionData({
         [`design19.cardSection`]: updatedItems
       })
     );
@@ -139,20 +163,20 @@ export default function Design19({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId || ''}
+              value={(cData as IMeditationSection)?.scrollCSSId || ''}
               type="text"
               onChange={handleInputChange}
             />
@@ -173,11 +197,11 @@ export default function Design19({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design19?.backgroundSection
+                (cData as IMeditationSection)?.design19?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design19?.backgroundSection
+                (cData as IMeditationSection)?.design19?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -211,13 +235,13 @@ export default function Design19({
                 maxSize={1024 * 1024 * 2}
               />
               <>
-                {typeof (cData as IAnnuallySection)?.design19?.backgroundSection
-                  ?.backgroundImage === 'string' && (
+                {typeof (cData as IMeditationSection)?.design19
+                  ?.backgroundSection?.backgroundImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design19
+                          (cData as IMeditationSection)?.design19
                             ?.backgroundSection?.backgroundImage
                         }
                       />

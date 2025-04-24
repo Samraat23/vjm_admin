@@ -2,13 +2,13 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
+import { IMeditationSection } from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design10({
   cData,
@@ -35,21 +35,21 @@ export default function Design10({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -70,11 +70,11 @@ export default function Design10({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design10?.backgroundSection
+                (cData as IMeditationSection)?.design10?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design10?.backgroundSection
+                (cData as IMeditationSection)?.design10?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -108,13 +108,13 @@ export default function Design10({
                 maxSize={1024 * 1024 * 2}
               />{' '}
               <>
-                {typeof (cData as IAnnuallySection)?.design10?.backgroundSection
-                  ?.backgroundImage === 'string' && (
+                {typeof (cData as IMeditationSection)?.design10
+                  ?.backgroundSection?.backgroundImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design10
+                          (cData as IMeditationSection)?.design10
                             ?.backgroundSection?.backgroundImage
                         }
                       />
@@ -140,11 +140,11 @@ export default function Design10({
             required={true}
             placeholder="Select Content Type"
             value={
-              (cData as IAnnuallySection)?.design10?.detailSection
+              (cData as IMeditationSection)?.design10?.detailSection
                 ?.detailAlignment
             }
             defaultValue={
-              (cData as IAnnuallySection)?.design10?.detailSection
+              (cData as IMeditationSection)?.design10?.detailSection
                 ?.detailAlignment || 'top'
             }
             data={[
@@ -166,7 +166,7 @@ export default function Design10({
             label="Background Color"
             type="color"
             value={
-              (cData as IAnnuallySection)?.design10?.detailSection
+              (cData as IMeditationSection)?.design10?.detailSection
                 ?.backgroundColor || ''
             }
             onChange={handleInputChange}
@@ -179,7 +179,7 @@ export default function Design10({
             <Switch
               className="!m-0"
               checked={
-                (cData as IAnnuallySection)?.design10?.detailSection
+                (cData as IMeditationSection)?.design10?.detailSection
                   ?.buttonActive
               }
               // onCheckedChange={handleToggle}
@@ -195,7 +195,7 @@ export default function Design10({
               aria-label="Toggle Active Status"
             />
           </div>
-          {(cData as IAnnuallySection)?.design10?.detailSection
+          {(cData as IMeditationSection)?.design10?.detailSection
             ?.buttonActive && (
             <>
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -204,7 +204,7 @@ export default function Design10({
                   name="design10.detailSection.buttonLink"
                   label="Button Link"
                   value={
-                    (cData as IAnnuallySection)?.design10?.detailSection
+                    (cData as IMeditationSection)?.design10?.detailSection
                       ?.buttonLink || ''
                   }
                   onChange={handleInputChange}
@@ -217,7 +217,7 @@ export default function Design10({
                   required={true}
                   placeholder="Select Button Alignment Type"
                   value={
-                    (cData as IAnnuallySection)?.design10?.detailSection
+                    (cData as IMeditationSection)?.design10?.detailSection
                       ?.buttonAlignment
                   }
                   defaultValue={''}
@@ -241,7 +241,7 @@ export default function Design10({
                   label="Button Label Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design10?.detailSection
+                    (cData as IMeditationSection)?.design10?.detailSection
                       ?.buttonLabelColor || ''
                   }
                   onChange={handleInputChange}
@@ -253,7 +253,7 @@ export default function Design10({
                   label="Button Background Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design10?.detailSection
+                    (cData as IMeditationSection)?.design10?.detailSection
                       ?.buttonBgColor || ''
                   }
                   onChange={handleInputChange}
@@ -284,8 +284,8 @@ export default function Design10({
                   name="design10.detailSection.title.en"
                   label="Title English"
                   value={
-                    (cData as IAnnuallySection)?.design10?.detailSection?.title
-                      ?.en || ''
+                    (cData as IMeditationSection)?.design10?.detailSection
+                      ?.title?.en || ''
                   }
                   onChange={(value: any) =>
                     handleInputChange({
@@ -303,7 +303,7 @@ export default function Design10({
                   label="Description English"
                   placeholder="Enter description english"
                   value={
-                    (cData as IAnnuallySection)?.design10?.detailSection
+                    (cData as IMeditationSection)?.design10?.detailSection
                       ?.description?.en
                   }
                   onChange={(value: any) =>
@@ -317,13 +317,13 @@ export default function Design10({
                   }
                 />
               </div>
-              {(cData as IAnnuallySection)?.design10?.detailSection
+              {(cData as IMeditationSection)?.design10?.detailSection
                 ?.buttonActive && (
                 <CustomTextField
                   name="design10.detailSection.buttonLabel.en"
                   label="Button Label English"
                   value={
-                    (cData as IAnnuallySection)?.design10?.detailSection
+                    (cData as IMeditationSection)?.design10?.detailSection
                       ?.buttonLabel?.en || ''
                   }
                   onChange={handleInputChange}
@@ -337,8 +337,8 @@ export default function Design10({
                   name="design10.detailSection.title.hi"
                   label="Title Hindi"
                   value={
-                    (cData as IAnnuallySection)?.design10?.detailSection?.title
-                      ?.hi || ''
+                    (cData as IMeditationSection)?.design10?.detailSection
+                      ?.title?.hi || ''
                   }
                   onChange={(value) =>
                     handleInputChange({
@@ -355,7 +355,7 @@ export default function Design10({
                   label="Description Hindi"
                   placeholder="Enter description hindi"
                   value={
-                    (cData as IAnnuallySection)?.design10?.detailSection
+                    (cData as IMeditationSection)?.design10?.detailSection
                       ?.description?.hi || ''
                   }
                   onChange={(value) =>
@@ -368,13 +368,13 @@ export default function Design10({
                     })
                   }
                 />
-                {(cData as IAnnuallySection)?.design10?.detailSection
+                {(cData as IMeditationSection)?.design10?.detailSection
                   ?.buttonActive && (
                   <CustomTextField
                     name="design10.detailSection.buttonLabel.hi"
                     label="Button Label Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design10?.detailSection
+                      (cData as IMeditationSection)?.design10?.detailSection
                         ?.buttonLabel?.hi || ''
                     }
                     onChange={handleInputChange}

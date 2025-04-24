@@ -2,13 +2,13 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
+import { IMeditationSection } from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design2({
   cData,
@@ -33,21 +33,21 @@ export default function Design2({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -68,11 +68,11 @@ export default function Design2({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design2?.backgroundSection
+                (cData as IMeditationSection)?.design2?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design2?.backgroundSection
+                (cData as IMeditationSection)?.design2?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -106,13 +106,13 @@ export default function Design2({
                 maxSize={1024 * 1024 * 2}
               />{' '}
               <>
-                {typeof (cData as IAnnuallySection)?.design2?.backgroundSection
-                  ?.backgroundImage === 'string' && (
+                {typeof (cData as IMeditationSection)?.design2
+                  ?.backgroundSection?.backgroundImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design2
+                          (cData as IMeditationSection)?.design2
                             ?.backgroundSection?.backgroundImage
                         }
                       />
@@ -138,11 +138,11 @@ export default function Design2({
             required={true}
             placeholder="Select Content Type"
             value={
-              (cData as IAnnuallySection)?.design2?.detailSection
+              (cData as IMeditationSection)?.design2?.detailSection
                 ?.detailAlignment
             }
             defaultValue={
-              (cData as IAnnuallySection)?.design2?.detailSection
+              (cData as IMeditationSection)?.design2?.detailSection
                 ?.detailAlignment || ''
             }
             data={[
@@ -166,7 +166,7 @@ export default function Design2({
             <Switch
               className="!m-0"
               checked={
-                (cData as IAnnuallySection)?.design2?.detailSection
+                (cData as IMeditationSection)?.design2?.detailSection
                   ?.buttonActive
               }
               // onCheckedChange={handleToggle}
@@ -182,7 +182,7 @@ export default function Design2({
               aria-label="Toggle Active Status"
             />
           </div>
-          {(cData as IAnnuallySection)?.design2?.detailSection
+          {(cData as IMeditationSection)?.design2?.detailSection
             ?.buttonActive && (
             <>
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -191,7 +191,7 @@ export default function Design2({
                   name="design2.detailSection.buttonLink"
                   label="Button Link"
                   value={
-                    (cData as IAnnuallySection)?.design2?.detailSection
+                    (cData as IMeditationSection)?.design2?.detailSection
                       ?.buttonLink || ''
                   }
                   onChange={handleInputChange}
@@ -204,7 +204,7 @@ export default function Design2({
                   required={true}
                   placeholder="Select Button Alignment Type"
                   value={
-                    (cData as IAnnuallySection)?.design2?.detailSection
+                    (cData as IMeditationSection)?.design2?.detailSection
                       ?.buttonAlignment
                   }
                   defaultValue={''}
@@ -228,7 +228,7 @@ export default function Design2({
                   label="Button Label Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design2?.detailSection
+                    (cData as IMeditationSection)?.design2?.detailSection
                       ?.buttonLabelColor || ''
                   }
                   onChange={handleInputChange}
@@ -240,7 +240,7 @@ export default function Design2({
                   label="Button Background Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design2?.detailSection
+                    (cData as IMeditationSection)?.design2?.detailSection
                       ?.buttonBgColor || ''
                   }
                   onChange={handleInputChange}
@@ -269,14 +269,14 @@ export default function Design2({
                   maxSize={1024 * 1024 * 2}
                 />{' '}
                 <>
-                  {typeof (cData as IAnnuallySection)?.design2?.detailSection
+                  {typeof (cData as IMeditationSection)?.design2?.detailSection
                     ?.buttonLogoImage === 'string' && (
                     <>
                       <div className="max-h-48 space-y-4">
                         <FileViewCard
                           existingImageURL={
-                            (cData as IAnnuallySection)?.design2?.detailSection
-                              ?.buttonLogoImage
+                            (cData as IMeditationSection)?.design2
+                              ?.detailSection?.buttonLogoImage
                           }
                         />
                       </div>
@@ -309,7 +309,7 @@ export default function Design2({
                   name="design2.detailSection.title.en"
                   label="Title English"
                   value={
-                    (cData as IAnnuallySection)?.design2?.detailSection?.title
+                    (cData as IMeditationSection)?.design2?.detailSection?.title
                       ?.en || ''
                   }
                   onChange={(value: any) =>
@@ -328,7 +328,7 @@ export default function Design2({
                   label="Description English"
                   placeholder="Enter description english"
                   value={
-                    (cData as IAnnuallySection)?.design2?.detailSection
+                    (cData as IMeditationSection)?.design2?.detailSection
                       ?.description?.en
                   }
                   onChange={(value: any) =>
@@ -342,13 +342,13 @@ export default function Design2({
                   }
                 />
               </div>
-              {(cData as IAnnuallySection)?.design2?.detailSection
+              {(cData as IMeditationSection)?.design2?.detailSection
                 ?.buttonActive && (
                 <CustomTextField
                   name="design2.detailSection.buttonLabel.en"
                   label="Button Label English"
                   value={
-                    (cData as IAnnuallySection)?.design2?.detailSection
+                    (cData as IMeditationSection)?.design2?.detailSection
                       ?.buttonLabel?.en || ''
                   }
                   onChange={handleInputChange}
@@ -362,7 +362,7 @@ export default function Design2({
                   name="design2.detailSection.title.hi"
                   label="Title Hindi"
                   value={
-                    (cData as IAnnuallySection)?.design2?.detailSection?.title
+                    (cData as IMeditationSection)?.design2?.detailSection?.title
                       ?.hi || ''
                   }
                   onChange={(value) =>
@@ -380,7 +380,7 @@ export default function Design2({
                   label="Description Hindi"
                   placeholder="Enter description hindi"
                   value={
-                    (cData as IAnnuallySection)?.design2?.detailSection
+                    (cData as IMeditationSection)?.design2?.detailSection
                       ?.description?.hi || ''
                   }
                   onChange={(value) =>
@@ -393,13 +393,13 @@ export default function Design2({
                     })
                   }
                 />
-                {(cData as IAnnuallySection)?.design2?.detailSection
+                {(cData as IMeditationSection)?.design2?.detailSection
                   ?.buttonActive && (
                   <CustomTextField
                     name="design2.detailSection.buttonLabel.hi"
                     label="Button Label Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design2?.detailSection
+                      (cData as IMeditationSection)?.design2?.detailSection
                         ?.buttonLabel?.hi || ''
                     }
                     onChange={handleInputChange}

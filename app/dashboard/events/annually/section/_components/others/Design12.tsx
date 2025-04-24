@@ -23,6 +23,7 @@ type Design11PageProps = {
 };
 
 const Design12 = ({ cData, handleInputChange }: Design11PageProps) => {
+  const dispatch = useAppDispatch();
   const [design12BackgroundImage, setDesign12BackgroundImage] =
     useState<File | null>(null);
 

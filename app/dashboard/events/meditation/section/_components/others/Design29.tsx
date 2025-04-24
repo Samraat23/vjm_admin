@@ -2,10 +2,7 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import {
-  IAnnuallySection,
-  updateAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
+
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -15,6 +12,10 @@ import CustomDropdown from '@/utils/CustomDropdown';
 import { useAppDispatch } from '@/redux/hooks';
 import { Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design29({
   cData,
@@ -53,7 +54,7 @@ export default function Design29({
 
       setItems([defaultItem]);
       dispatch(
-        updateAnnuallySectionData({
+        updateMeditationSectionData({
           'design29.cardSection': [defaultItem]
         })
       );
@@ -79,7 +80,7 @@ export default function Design29({
       }
     ];
     setItems(newItems);
-    dispatch(updateAnnuallySectionData({ 'design29.cardSection': newItems }));
+    dispatch(updateMeditationSectionData({ 'design29.cardSection': newItems }));
   };
 
   const removeItem = (index: number) => {
@@ -105,7 +106,9 @@ export default function Design29({
           ];
 
     setItems(finalItems);
-    dispatch(updateAnnuallySectionData({ 'design29.cardSection': finalItems }));
+    dispatch(
+      updateMeditationSectionData({ 'design29.cardSection': finalItems })
+    );
   };
 
   const handleItemChange = (
@@ -133,7 +136,7 @@ export default function Design29({
 
     setItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({ 'design29.cardSection': updatedItems })
+      updateMeditationSectionData({ 'design29.cardSection': updatedItems })
     );
   };
 
@@ -153,21 +156,21 @@ export default function Design29({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -189,11 +192,11 @@ export default function Design29({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design29?.backgroundSection
+                (cData as IMeditationSection)?.design29?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design29?.backgroundSection
+                (cData as IMeditationSection)?.design29?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -214,7 +217,7 @@ export default function Design29({
               label="Background Color"
               type="backgroundBgColor"
               value={
-                (cData as IAnnuallySection)?.design29?.backgroundSection
+                (cData as IMeditationSection)?.design29?.backgroundSection
                   ?.backgroundBgColor || ''
               }
               onChange={handleInputChange}
@@ -248,13 +251,13 @@ export default function Design29({
                 maxSize={1024 * 1024 * 2}
               />{' '}
               <>
-                {typeof (cData as IAnnuallySection)?.design29
+                {typeof (cData as IMeditationSection)?.design29
                   ?.featuredImageSection?.featuredImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design29
+                          (cData as IMeditationSection)?.design29
                             ?.featuredImageSection?.featuredImage
                         }
                       />
@@ -269,11 +272,11 @@ export default function Design29({
               required={true}
               placeholder="Select Content Type"
               value={
-                (cData as IAnnuallySection)?.design29?.featuredImageSection
+                (cData as IMeditationSection)?.design29?.featuredImageSection
                   ?.imageAlignment
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design29?.featuredImageSection
+                (cData as IMeditationSection)?.design29?.featuredImageSection
                   ?.imageAlignment || ''
               }
               data={[
@@ -307,7 +310,7 @@ export default function Design29({
             <Switch
               className="!m-0"
               checked={
-                (cData as IAnnuallySection)?.design29?.detailSection
+                (cData as IMeditationSection)?.design29?.detailSection
                   ?.buttonActive
               }
               // onCheckedChange={handleToggle}
@@ -323,7 +326,7 @@ export default function Design29({
               aria-label="Toggle Active Status"
             />
           </div>
-          {(cData as IAnnuallySection)?.design29?.detailSection
+          {(cData as IMeditationSection)?.design29?.detailSection
             ?.buttonActive && (
             <>
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -332,7 +335,7 @@ export default function Design29({
                   name="design29.detailSection.buttonLink"
                   label="Button Link"
                   value={
-                    (cData as IAnnuallySection)?.design29?.detailSection
+                    (cData as IMeditationSection)?.design29?.detailSection
                       ?.buttonLink || ''
                   }
                   onChange={handleInputChange}
@@ -345,7 +348,7 @@ export default function Design29({
                   required={true}
                   placeholder="Select Button Alignment Type"
                   value={
-                    (cData as IAnnuallySection)?.design29?.detailSection
+                    (cData as IMeditationSection)?.design29?.detailSection
                       ?.buttonAlignment
                   }
                   defaultValue={''}
@@ -369,7 +372,7 @@ export default function Design29({
                   label="Button Label Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design29?.detailSection
+                    (cData as IMeditationSection)?.design29?.detailSection
                       ?.buttonLabelColor || ''
                   }
                   onChange={handleInputChange}
@@ -381,7 +384,7 @@ export default function Design29({
                   label="Button Background Color"
                   type="color"
                   value={
-                    (cData as IAnnuallySection)?.design29?.detailSection
+                    (cData as IMeditationSection)?.design29?.detailSection
                       ?.buttonLabelColor || ''
                   }
                   onChange={handleInputChange}
@@ -412,8 +415,8 @@ export default function Design29({
                   name="design29.detailSection.title.en"
                   label="Title English"
                   value={
-                    (cData as IAnnuallySection)?.design29?.detailSection?.title
-                      ?.en || ''
+                    (cData as IMeditationSection)?.design29?.detailSection
+                      ?.title?.en || ''
                   }
                   onChange={(value: any) =>
                     handleInputChange({
@@ -431,7 +434,7 @@ export default function Design29({
                   label="Description English"
                   placeholder="Enter Description English"
                   value={
-                    (cData as IAnnuallySection)?.design29?.detailSection
+                    (cData as IMeditationSection)?.design29?.detailSection
                       ?.description?.en
                   }
                   onChange={(value: any) =>
@@ -445,13 +448,13 @@ export default function Design29({
                   }
                 />
               </div>
-              {(cData as IAnnuallySection)?.design29?.detailSection
+              {(cData as IMeditationSection)?.design29?.detailSection
                 ?.buttonActive && (
                 <CustomTextField
                   name="design29.detailSection.buttonLabel.en"
                   label="Button Label English"
                   value={
-                    (cData as IAnnuallySection)?.design29?.detailSection
+                    (cData as IMeditationSection)?.design29?.detailSection
                       ?.buttonLabel?.en || ''
                   }
                   onChange={handleInputChange}
@@ -465,8 +468,8 @@ export default function Design29({
                   name="design29.detailSection.title.hi"
                   label="Title Hindi"
                   value={
-                    (cData as IAnnuallySection)?.design29?.detailSection?.title
-                      ?.hi || ''
+                    (cData as IMeditationSection)?.design29?.detailSection
+                      ?.title?.hi || ''
                   }
                   onChange={(value) =>
                     handleInputChange({
@@ -483,7 +486,7 @@ export default function Design29({
                   label="Description Hindi"
                   placeholder="Enter Description Hindi"
                   value={
-                    (cData as IAnnuallySection)?.design29?.detailSection
+                    (cData as IMeditationSection)?.design29?.detailSection
                       ?.description?.hi || ''
                   }
                   onChange={(value) =>
@@ -496,13 +499,13 @@ export default function Design29({
                     })
                   }
                 />
-                {(cData as IAnnuallySection)?.design29?.detailSection
+                {(cData as IMeditationSection)?.design29?.detailSection
                   ?.buttonActive && (
                   <CustomTextField
                     name="design29.detailSection.buttonLabel.hi"
                     label="Button Label Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design29?.detailSection
+                      (cData as IMeditationSection)?.design29?.detailSection
                         ?.buttonLabel?.hi || ''
                     }
                     onChange={handleInputChange}

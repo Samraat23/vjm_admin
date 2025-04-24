@@ -2,13 +2,13 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Switch } from '@/components/ui/switch';
+import { IMeditationSection } from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Donation({
   cData,
@@ -17,13 +17,6 @@ export default function Donation({
   cData: any;
   handleInputChange: any;
 }) {
-  const [donationBackgroundImage, setDonationBackgroundImage] =
-    useState<File | null>(null);
-  const [donationLeftImage, setDonationLeftImage] = useState<File | null>(null);
-  const [donationRightImage, setDonationRightImage] = useState<File | null>(
-    null
-  );
-
   return (
     <>
       {/* Detail Section */}
@@ -37,7 +30,7 @@ export default function Donation({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
 
@@ -45,14 +38,14 @@ export default function Donation({
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -74,11 +67,11 @@ export default function Donation({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.donation?.backgroundSection
+                (cData as IMeditationSection)?.donation?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.donation?.backgroundSection
+                (cData as IMeditationSection)?.donation?.backgroundSection
                   ?.sectionType || ''
               }
               data={[

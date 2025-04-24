@@ -3,9 +3,9 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
 import {
-  IAnnuallySection,
-  updateAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
@@ -54,7 +54,7 @@ export default function Design3({
 
       setItems([defaultItem]);
       dispatch(
-        updateAnnuallySectionData({
+        updateMeditationSectionData({
           'design3.logoSection': [defaultItem]
         })
       );
@@ -82,7 +82,7 @@ export default function Design3({
       }
     ];
     setItems(newItems);
-    dispatch(updateAnnuallySectionData({ 'design3.logoSection': newItems }));
+    dispatch(updateMeditationSectionData({ 'design3.logoSection': newItems }));
   };
 
   const removeItem = (index: number) => {
@@ -96,7 +96,9 @@ export default function Design3({
         : [{ logoImage: null, title: { en: '', hi: '' } }];
 
     setItems(finalItems);
-    dispatch(updateAnnuallySectionData({ 'design3.logoSection': finalItems }));
+    dispatch(
+      updateMeditationSectionData({ 'design3.logoSection': finalItems })
+    );
   };
 
   const handleItemChange = (index: number, field: string, value: string) => {
@@ -120,7 +122,7 @@ export default function Design3({
 
     setItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({ 'design3.logoSection': updatedItems })
+      updateMeditationSectionData({ 'design3.logoSection': updatedItems })
     );
   };
 
@@ -133,7 +135,7 @@ export default function Design3({
 
     setItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({
+      updateMeditationSectionData({
         'design3.logoSection': updatedItems
       })
     );
@@ -190,11 +192,11 @@ export default function Design3({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design3?.backgroundSection
+                (cData as IMeditationSection)?.design3?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design3?.backgroundSection
+                (cData as IMeditationSection)?.design3?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -228,13 +230,13 @@ export default function Design3({
                 maxSize={1024 * 1024 * 2}
               />{' '}
               <>
-                {typeof (cData as IAnnuallySection)?.design3?.backgroundSection
-                  ?.backgroundImage === 'string' && (
+                {typeof (cData as IMeditationSection)?.design3
+                  ?.backgroundSection?.backgroundImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design3
+                          (cData as IMeditationSection)?.design3
                             ?.backgroundSection?.backgroundImage
                         }
                       />

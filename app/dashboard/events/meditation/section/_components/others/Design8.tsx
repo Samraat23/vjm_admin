@@ -2,10 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import {
-  IAnnuallySection,
-  updateAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
+
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -23,6 +20,10 @@ import {
   SelectTrigger,
   SelectValue
 } from '@/components/ui/select';
+import {
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 export default function Design8({
   cData,
   handleInputChange
@@ -59,7 +60,7 @@ export default function Design8({
       };
       setContentItems([defaultItem]);
       dispatch(
-        updateAnnuallySectionData({
+        updateMeditationSectionData({
           'design8.multipleImageVideoSection.contentItems': [defaultItem]
         })
       );
@@ -71,7 +72,7 @@ export default function Design8({
       setContentItems(normalizedItems);
     }
     hasInitialized.current = true;
-  }, [(cData as IAnnuallySection)?.design8]);
+  }, [(cData as IMeditationSection)?.design8]);
 
   const handleContentTypeChange = (index: number, type: string) => {
     const updatedItems = [...contentItems];
@@ -87,7 +88,7 @@ export default function Design8({
     };
     setContentItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({
+      updateMeditationSectionData({
         'design8.multipleImageVideoSection.contentItems': updatedItems
       })
     );
@@ -96,7 +97,7 @@ export default function Design8({
     const updatedItems = [...contentItems, { type: 'video', value: '' }];
     setContentItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({
+      updateMeditationSectionData({
         'design8.multipleImageVideoSection.contentItems': updatedItems
       })
     );
@@ -106,7 +107,7 @@ export default function Design8({
     const updatedItems = contentItems.filter((_, i) => i !== index);
     setContentItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({
+      updateMeditationSectionData({
         'design8.multipleImageVideoSection.contentItems': updatedItems
       })
     );
@@ -128,21 +129,21 @@ export default function Design8({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -164,11 +165,11 @@ export default function Design8({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design8?.backgroundSection
+                (cData as IMeditationSection)?.design8?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design8?.backgroundSection
+                (cData as IMeditationSection)?.design8?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -201,12 +202,12 @@ export default function Design8({
                 accept={{ 'image/*': [] }}
                 maxSize={1024 * 1024 * 2}
               />
-              {typeof (cData as IAnnuallySection)?.design8?.backgroundSection
+              {typeof (cData as IMeditationSection)?.design8?.backgroundSection
                 ?.backgroundImage === 'string' && (
                 <div className="max-h-48 space-y-4">
                   <FileViewCard
                     existingImageURL={
-                      (cData as IAnnuallySection)?.design8?.backgroundSection
+                      (cData as IMeditationSection)?.design8?.backgroundSection
                         ?.backgroundImage
                     }
                   />
@@ -231,11 +232,11 @@ export default function Design8({
             required={true}
             placeholder="Select Content Type"
             value={
-              (cData as IAnnuallySection)?.design8?.detailSection
+              (cData as IMeditationSection)?.design8?.detailSection
                 ?.detailAlignment
             }
             defaultValue={
-              (cData as IAnnuallySection)?.design8?.detailSection
+              (cData as IMeditationSection)?.design8?.detailSection
                 ?.detailAlignment || 'left'
             }
             data={[
@@ -275,8 +276,8 @@ export default function Design8({
                     name="design8.detailSection.title.en"
                     label="Title English"
                     value={
-                      (cData as IAnnuallySection)?.design8?.detailSection?.title
-                        ?.en || ''
+                      (cData as IMeditationSection)?.design8?.detailSection
+                        ?.title?.en || ''
                     }
                     onChange={(value: any) =>
                       handleInputChange({
@@ -294,7 +295,7 @@ export default function Design8({
                     label="Description English"
                     placeholder="Enter description english"
                     value={
-                      (cData as IAnnuallySection)?.design8?.detailSection
+                      (cData as IMeditationSection)?.design8?.detailSection
                         ?.description?.en
                     }
                     onChange={(value: any) =>
@@ -316,8 +317,8 @@ export default function Design8({
                     name="design8.detailSection.title.hi"
                     label="Title Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design8?.detailSection?.title
-                        ?.hi || ''
+                      (cData as IMeditationSection)?.design8?.detailSection
+                        ?.title?.hi || ''
                     }
                     onChange={(value) =>
                       handleInputChange({
@@ -334,7 +335,7 @@ export default function Design8({
                     label="Description Hindi"
                     placeholder="Enter description hindi"
                     value={
-                      (cData as IAnnuallySection)?.design8?.detailSection
+                      (cData as IMeditationSection)?.design8?.detailSection
                         ?.description?.hi || ''
                     }
                     onChange={(value) =>
@@ -361,7 +362,7 @@ export default function Design8({
           <Switch
             className="!m-0"
             checked={
-              (cData as IAnnuallySection)?.design8?.multipleImageVideoSection
+              (cData as IMeditationSection)?.design8?.multipleImageVideoSection
                 ?.active
             }
             onCheckedChange={(checked: any) =>

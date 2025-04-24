@@ -2,13 +2,13 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
-import { IAnnuallySection } from '@/redux/slices/events/annually/utils/sectionEventSlice';
 import { Switch } from '@/components/ui/switch';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import CustomDropdown from '@/utils/CustomDropdown';
+import { IMeditationSection } from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design28({
   cData,
@@ -37,21 +37,21 @@ export default function Design28({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
 
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId}
+              value={(cData as IMeditationSection)?.scrollCSSId}
               type="text"
               onChange={handleInputChange}
             />
@@ -73,11 +73,11 @@ export default function Design28({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design28?.backgroundSection
+                (cData as IMeditationSection)?.design28?.backgroundSection
                   ?.sectionType
               }
               defaultValue={
-                (cData as IAnnuallySection)?.design28?.backgroundSection
+                (cData as IMeditationSection)?.design28?.backgroundSection
                   ?.sectionType || ''
               }
               data={[
@@ -98,7 +98,7 @@ export default function Design28({
               label="Background Color"
               type="color"
               value={
-                (cData as IAnnuallySection)?.design28?.backgroundSection
+                (cData as IMeditationSection)?.design28?.backgroundSection
                   ?.backgroundBgColor || ''
               }
               onChange={handleInputChange}
@@ -132,13 +132,13 @@ export default function Design28({
                 maxSize={1024 * 1024 * 2}
               />{' '}
               <>
-                {typeof (cData as IAnnuallySection)?.design28
+                {typeof (cData as IMeditationSection)?.design28
                   ?.featuredImageSection?.firstImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design28
+                          (cData as IMeditationSection)?.design28
                             ?.featuredImageSection?.firstImage
                         }
                       />
@@ -165,13 +165,13 @@ export default function Design28({
                 maxSize={1024 * 1024 * 2}
               />{' '}
               <>
-                {typeof (cData as IAnnuallySection)?.design28
+                {typeof (cData as IMeditationSection)?.design28
                   ?.featuredImageSection?.secondImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design28
+                          (cData as IMeditationSection)?.design28
                             ?.featuredImageSection?.secondImage
                         }
                       />
@@ -198,13 +198,13 @@ export default function Design28({
                 maxSize={1024 * 1024 * 2}
               />{' '}
               <>
-                {typeof (cData as IAnnuallySection)?.design28
+                {typeof (cData as IMeditationSection)?.design28
                   ?.featuredImageSection?.thirdImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design28
+                          (cData as IMeditationSection)?.design28
                             ?.featuredImageSection?.thirdImage
                         }
                       />
@@ -231,13 +231,13 @@ export default function Design28({
                 maxSize={1024 * 1024 * 2}
               />{' '}
               <>
-                {typeof (cData as IAnnuallySection)?.design28
+                {typeof (cData as IMeditationSection)?.design28
                   ?.featuredImageSection?.fourthImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design28
+                          (cData as IMeditationSection)?.design28
                             ?.featuredImageSection?.fourthImage
                         }
                       />
@@ -264,13 +264,13 @@ export default function Design28({
                 maxSize={1024 * 1024 * 2}
               />{' '}
               <>
-                {typeof (cData as IAnnuallySection)?.design28
+                {typeof (cData as IMeditationSection)?.design28
                   ?.featuredImageSection?.fifthImage === 'string' && (
                   <>
                     <div className="max-h-48 space-y-4">
                       <FileViewCard
                         existingImageURL={
-                          (cData as IAnnuallySection)?.design28
+                          (cData as IMeditationSection)?.design28
                             ?.featuredImageSection?.fifthImage
                         }
                       />
@@ -301,7 +301,7 @@ export default function Design28({
                     name="design28.featuredImageSection.title.en"
                     label="Title English"
                     value={
-                      (cData as IAnnuallySection)?.design28
+                      (cData as IMeditationSection)?.design28
                         ?.featuredImageSection?.title?.en || ''
                     }
                     onChange={(value: any) =>
@@ -323,7 +323,7 @@ export default function Design28({
                     name="design28.featuredImageSection.title.hi"
                     label="Title Hindi"
                     value={
-                      (cData as IAnnuallySection)?.design28
+                      (cData as IMeditationSection)?.design28
                         ?.featuredImageSection?.title?.hi || ''
                     }
                     onChange={(value) =>
@@ -372,8 +372,8 @@ export default function Design28({
                   name="design28.detailSection.title.en"
                   label="Title English"
                   value={
-                    (cData as IAnnuallySection)?.design28?.detailSection?.title
-                      ?.en || ''
+                    (cData as IMeditationSection)?.design28?.detailSection
+                      ?.title?.en || ''
                   }
                   onChange={(value: any) =>
                     handleInputChange({
@@ -391,7 +391,7 @@ export default function Design28({
                   label="Description English"
                   placeholder="Enter description english"
                   value={
-                    (cData as IAnnuallySection)?.design28?.detailSection
+                    (cData as IMeditationSection)?.design28?.detailSection
                       ?.description?.en
                   }
                   onChange={(value: any) =>
@@ -413,8 +413,8 @@ export default function Design28({
                   name="design28.detailSection.title.hi"
                   label="Title Hindi"
                   value={
-                    (cData as IAnnuallySection)?.design28?.detailSection?.title
-                      ?.hi || ''
+                    (cData as IMeditationSection)?.design28?.detailSection
+                      ?.title?.hi || ''
                   }
                   onChange={(value) =>
                     handleInputChange({
@@ -431,7 +431,7 @@ export default function Design28({
                   label="Description Hindi"
                   placeholder="Enter description hindi"
                   value={
-                    (cData as IAnnuallySection)?.design28?.detailSection
+                    (cData as IMeditationSection)?.design28?.detailSection
                       ?.description?.hi || ''
                   }
                   onChange={(value: any) =>

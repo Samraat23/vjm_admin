@@ -3,16 +3,17 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import CustomTextField from '@/utils/CustomTextField';
 import CustomDropdown from '@/utils/CustomDropdown';
-import {
-  IAnnuallySection,
-  updateAnnuallySectionData
-} from '@/redux/slices/events/annually/utils/sectionEventSlice';
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FormItem, FormLabel } from '@/components/ui/form';
 import { FileUploader, FileViewCard } from '@/components/file-uploader';
 import { Button } from '@/components/ui/button';
 import { Plus, Trash2 } from 'lucide-react';
 import { useAppDispatch } from '@/redux/hooks';
+import {
+  IMeditationSection,
+  updateMeditationSectionData
+} from '@/redux/slices/events/meditation/utils/sectionEventSlice';
 
 export default function Design17({
   cData,
@@ -34,19 +35,39 @@ export default function Design17({
     }
   ]);
 
+  const hasInitialized = React.useRef(false);
+
   React.useEffect(() => {
-    if (cData?.design17 && Array.isArray(cData.design17.cardSection)) {
-      const normalizedItems = cData.design17.cardSection.map((item: any) => ({
-        cardImage: item.cardImage ?? null, // this can be a string
+    if (!cData?.design17) return;
+    if (hasInitialized.current) return;
+
+    const cardSection = cData?.design17?.cardSection;
+
+    if (!Array.isArray(cardSection) || cardSection?.length === 0) {
+      const defaultItem: ItemType = {
+        cardImage: null,
         title: {
-          en: item.title?.en ?? '',
-          hi: item.title?.hi ?? ''
+          en: '',
+          hi: ''
+        }
+      };
+      setItems([defaultItem]);
+      dispatch(
+        updateMeditationSectionData({ 'design17.cardSection': [defaultItem] })
+      );
+    } else {
+      const normalizedItems = cardSection?.map((item: ItemType) => ({
+        cardImage: item?.cardImage ?? null,
+        title: {
+          en: item?.title?.en ?? '',
+          hi: item?.title?.hi ?? ''
         }
       }));
-
       setItems(normalizedItems);
     }
-  }, [(cData as IAnnuallySection)?.design17?.cardSection]);
+
+    hasInitialized.current = true;
+  }, [cData?.design17]);
 
   const addItem = () => {
     setItems([
@@ -86,7 +107,7 @@ export default function Design17({
     }
     setItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({ 'design17.cardSection': updatedItems })
+      updateMeditationSectionData({ 'design17.cardSection': updatedItems })
     );
   };
 
@@ -106,7 +127,7 @@ export default function Design17({
     // Update the state and dispatch the update
     setItems(updatedItems);
     dispatch(
-      updateAnnuallySectionData({
+      updateMeditationSectionData({
         [`design17.cardSection`]: updatedItems
       })
     );
@@ -128,20 +149,20 @@ export default function Design17({
               name="name"
               label="Design Name"
               type="text"
-              value={(cData as IAnnuallySection)?.name || ''}
+              value={(cData as IMeditationSection)?.name || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="sequence"
               label="Sequence"
               type="number"
-              value={(cData as IAnnuallySection)?.sequence || ''}
+              value={(cData as IMeditationSection)?.sequence || ''}
               onChange={handleInputChange}
             />
             <CustomTextField
               name="scrollCSSId"
               label="Scroll CSS ID"
-              value={(cData as IAnnuallySection)?.scrollCSSId || ''}
+              value={(cData as IMeditationSection)?.scrollCSSId || ''}
               type="text"
               onChange={handleInputChange}
             />
@@ -161,7 +182,7 @@ export default function Design17({
               label="Background Color"
               type="color"
               value={
-                (cData as IAnnuallySection)?.design17?.backgroundSection
+                (cData as IMeditationSection)?.design17?.backgroundSection
                   ?.color || ''
               }
               onChange={handleInputChange}
@@ -172,7 +193,7 @@ export default function Design17({
               required={true}
               placeholder="Select Section Type"
               value={
-                (cData as IAnnuallySection)?.design17?.backgroundSection
+                (cData as IMeditationSection)?.design17?.backgroundSection
                   ?.sectionType
               }
               data={[
