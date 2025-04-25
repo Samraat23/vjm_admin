@@ -90,13 +90,13 @@ export const addEditHeaderEventList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/meditation-events/header/create', {
+        response = await fetchApi('/meditation-header/header/create', {
           method: 'POST',
           body: formData
         });
       } else {
         response = await fetchApi(
-          `/meditation-events/header/update/${entityId}`,
+          `/meditation-header/header/update/${entityId}`,
           {
             method: 'PUT',
             body: formData
@@ -142,7 +142,7 @@ export const fetchHeaderEventList = createAsyncThunk<
       dispatch(fetchHeaderEventListStart());
 
       const response = await fetchApi(
-        `/meditation-events/header/all/${eventId}?page=${page || 1}&limit=${
+        `/meditation-header/header/all/${eventId}?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''
@@ -183,7 +183,7 @@ export const fetchSingleHeaderEventList = createAsyncThunk<
     try {
       dispatch(fetchSingleHeaderEventListStart());
       const response = await fetchApi(
-        `/meditation-events/header/get/${entityId}`,
+        `/meditation-header/header/get/${entityId}`,
         {
           method: 'GET'
         }

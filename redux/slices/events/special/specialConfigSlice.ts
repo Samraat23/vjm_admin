@@ -1,6 +1,6 @@
 import { RootState } from '@/redux/store';
 import { fetchApi } from '@/services/utlis/fetchApi';
-import { BaseModel, BaseState, PaginationState } from '@/types/globals';
+import { BaseModel, BaseState } from '@/types/globals';
 import { setNestedProperty } from '@/utils/SetNestedProperty';
 import {
   processNestedAWSFields,
@@ -10,72 +10,12 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { cloneDeep } from 'lodash';
 
 export type ISpecialConfig = BaseModel & {
-  aboutSpecialEvent?: {
-    active?: boolean;
-  };
-  specialMidSection?: {
-    active?: boolean;
-    title?: {
-      en?: string;
-      hi?: string;
-    };
-    shortDescription?: {
-      en?: string;
-      hi?: string;
-    };
-  };
-  specialCulturalSection?: {
-    active?: boolean;
-    title?: {
-      en?: string;
-      hi?: string;
-    };
-    shortDescription?: {
-      en?: string;
-      hi?: string;
-    };
-  };
-  specialExtraDetailsSection?: {
-    active?: boolean;
-    title?: {
-      en?: string;
-      hi?: string;
-    };
-    shortDescription?: {
-      en?: string;
-      hi?: string;
-    };
-  };
-  competitionSpecialEventSection?: {
-    active?: boolean;
-  };
-  mainVideoSection?: {
-    active?: boolean;
-    videoLink?: string;
-  };
-  whyJoinEventSection?: {
-    active?: boolean;
-    title?: {
-      en?: string;
-      hi?: string;
-    };
-  };
-  faqSection?: {
-    active?: boolean;
-    title?: {
-      en?: string;
-      hi?: string;
-    };
-  };
-  gallerySection?: {
-    active?: boolean;
-    title?: {
-      en?: string;
-      hi?: string;
-    };
-  };
-
   eventId?: string;
+  mainVideoSection?: {
+    videoLink?: string;
+    active?: boolean;
+  };
+  headerType?: string;
 };
 
 const initialState = {
@@ -87,7 +27,7 @@ const initialState = {
   } as BaseState<ISpecialConfig | null>
 };
 
-export const addEditSpecialEvnetConfig = createAsyncThunk<
+export const addEditSpecialEventConfig = createAsyncThunk<
   any,
   string | null,
   { state: RootState }
@@ -101,45 +41,26 @@ export const addEditSpecialEvnetConfig = createAsyncThunk<
         }
       } = getState();
 
-      dispatch(addEditSpecialEvnetConfigStart());
+      dispatch(addEditSpecialEventConfigStart());
 
       if (!data) {
         return rejectWithValue('Please Provide Details');
       }
-
       // Create a deep clone of data to avoid mutating the original object
       const clonedData = cloneDeep(data);
 
+      if (clonedData.mainVideoSection) {
+        clonedData.mainVideoSection = {
+          ...clonedData.mainVideoSection,
+          active: true
+        };
+      }
       const formData = new FormData();
       const reqData: any = {
-        aboutSpecialEvent: clonedData.aboutSpecialEvent
-          ? JSON.stringify(clonedData.aboutSpecialEvent)
-          : JSON.stringify({ active: false }),
-        specialMidSection: clonedData.specialMidSection
-          ? JSON.stringify(clonedData.specialMidSection)
-          : JSON.stringify({ active: false }),
-        specialExtraDetailsSection: clonedData.specialExtraDetailsSection
-          ? JSON.stringify(clonedData.specialExtraDetailsSection)
-          : JSON.stringify({ active: false }),
-        specialCulturalSection: clonedData.specialCulturalSection
-          ? JSON.stringify(clonedData.specialCulturalSection)
-          : JSON.stringify({ active: false }),
-        competitionSpecialEventSection:
-          clonedData.competitionSpecialEventSection
-            ? JSON.stringify(clonedData.competitionSpecialEventSection)
-            : JSON.stringify({ active: false }),
         mainVideoSection: clonedData.mainVideoSection
           ? JSON.stringify(clonedData.mainVideoSection)
           : JSON.stringify({ active: false }),
-        whyJoinEventSection: clonedData.whyJoinEventSection
-          ? JSON.stringify(clonedData.whyJoinEventSection)
-          : JSON.stringify({ active: false }),
-        faqSection: clonedData.faqSection
-          ? JSON.stringify(clonedData.faqSection)
-          : JSON.stringify({ active: false }),
-        gallerySection: clonedData.gallerySection
-          ? JSON.stringify(clonedData.gallerySection)
-          : JSON.stringify({ active: false })
+        headerType: clonedData.headerType
       };
 
       Object.entries(reqData).forEach(([key, value]) => {
@@ -156,18 +77,16 @@ export const addEditSpecialEvnetConfig = createAsyncThunk<
         }
       );
       if (response?.success) {
-        dispatch(addEditSpecialEvnetConfigSuccess());
-        // dispatch(setSpecialEventConfigData(null));
-        // dispatch(fetchSpecialEventConfig(null));
+        dispatch(addEditSpecialEventConfigSuccess());
         return response;
       } else {
-        const errorMsg = response?.data?.message ?? 'Something Went Wrong1!!';
-        dispatch(addEditSpecialEvnetConfigSuccess(errorMsg));
+        const errorMsg = response?.data?.message ?? 'Something Went Wrong!';
+        dispatch(addEditSpecialEventConfigFailure(errorMsg));
         return rejectWithValue(errorMsg);
       }
     } catch (error: any) {
-      const errorMsg = error?.message ?? 'Something Went Wrong!!';
-      dispatch(addEditSpecialEvnetConfigFailure(errorMsg));
+      const errorMsg = error?.message ?? 'Something Went Wrong!';
+      dispatch(addEditSpecialEventConfigFailure(errorMsg));
       return rejectWithValue(errorMsg);
     }
   }
@@ -178,8 +97,8 @@ export const fetchSpecialEventConfig = createAsyncThunk<
   string | null,
   { state: RootState }
 >(
-  'special-event/fetchSpecialEventConfig',
-  async (eventId, { dispatch, rejectWithValue, getState }) => {
+  'special-event-config/fetchSpecialEventConfig',
+  async (eventId, { dispatch, rejectWithValue }) => {
     try {
       dispatch(fetchSpecialEventConfigStart());
 
@@ -203,12 +122,12 @@ export const fetchSpecialEventConfig = createAsyncThunk<
 );
 
 const specialConfigSlice = createSlice({
-  name: 'specialConfig',
+  name: 'specialEventConfig',
   initialState,
   reducers: {
     fetchSpecialEventConfigStart(state) {
-      (state.specialEventConfigState.loading = true),
-        (state.specialEventConfigState.loading = null);
+      state.specialEventConfigState.loading = true;
+      state.specialEventConfigState.error = null;
     },
     fetchSpecialEventConfigSuccess(state, action) {
       state.specialEventConfigState.loading = false;
@@ -216,9 +135,8 @@ const specialConfigSlice = createSlice({
       state.specialEventConfigState.error = null;
     },
     fetchSpecialEventConfigFailure(state, action) {
-      (state.specialEventConfigState.loading = false),
-        (state.specialEventConfigState.data = action.payload);
-      state.specialEventConfigState.error = null;
+      state.specialEventConfigState.loading = false;
+      state.specialEventConfigState.error = action.payload;
     },
     setSpecialEventConfigData(state, action) {
       state.specialEventConfigState.data = action.payload;
@@ -238,28 +156,28 @@ const specialConfigSlice = createSlice({
         };
       }
     },
-    addEditSpecialEvnetConfigStart(state) {
+    addEditSpecialEventConfigStart(state) {
       state.specialEventConfigState.loading = true;
       state.specialEventConfigState.addEditLoading = true;
       state.specialEventConfigState.error = null;
     },
-    addEditSpecialEvnetConfigSuccess(state) {
+    addEditSpecialEventConfigSuccess(state) {
       state.specialEventConfigState.loading = false;
       state.specialEventConfigState.addEditLoading = false;
       state.specialEventConfigState.error = null;
     },
-    addEditSpecialEvnetConfigFailure(state, action) {
+    addEditSpecialEventConfigFailure(state, action) {
       state.specialEventConfigState.loading = false;
-      state.specialEventConfigState.loading = false;
+      state.specialEventConfigState.addEditLoading = false;
       state.specialEventConfigState.error = action.payload;
     }
   }
 });
 
 export const {
-  addEditSpecialEvnetConfigFailure,
-  addEditSpecialEvnetConfigStart,
-  addEditSpecialEvnetConfigSuccess,
+  addEditSpecialEventConfigFailure,
+  addEditSpecialEventConfigStart,
+  addEditSpecialEventConfigSuccess,
   fetchSpecialEventConfigFailure,
   fetchSpecialEventConfigStart,
   fetchSpecialEventConfigSuccess,
