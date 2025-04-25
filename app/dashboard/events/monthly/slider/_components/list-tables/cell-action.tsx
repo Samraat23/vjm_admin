@@ -8,7 +8,12 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { IEventSlider } from '@/redux/slices/events/utils/eventSliderSlice';
+import { useAppDispatch } from '@/redux/hooks';
+import {
+  deleteMonthlyEventSlider,
+  fetchSliderEventList,
+  IEventSlider
+} from '@/redux/slices/events/utils/eventSliderSlice';
 import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
 import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -23,8 +28,24 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const router = useRouter();
-
-  const onConfirm = async () => {};
+  const dispatch = useAppDispatch();
+  const onConfirm = async () => {
+    try {
+      setLoading(true);
+      // Dispatch the delete action with the slider ID
+      if (data._id) {
+        await dispatch(deleteMonthlyEventSlider(data._id)).unwrap();
+        await dispatch(fetchSliderEventList({ eventId: eventId }));
+      } else {
+        console.error('Invalid ID: ID is undefined');
+      }
+      setOpen(false);
+    } catch (error) {
+      console.error('Failed to delete:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -54,9 +75,9 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           >
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
-          {/* <DropdownMenuItem onClick={() => router.push(`/dashboard/events/monthly/view/${data._id}`)}>
-            <View className="mr-2 h-4 w-4" /> View
-          </DropdownMenuItem> */}
+          <DropdownMenuItem onClick={() => setOpen(true)}>
+            <Trash className="mr-2 h-4 w-4" /> Delete
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </>

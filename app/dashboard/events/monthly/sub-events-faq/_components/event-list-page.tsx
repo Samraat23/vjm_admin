@@ -81,7 +81,7 @@ export default function EventListPage({
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/monthly/subFaq/add?subEventId=${subEventId}&eventId=${data?.eventId}`}
+                  href={`/dashboard/events/monthly/sub-events-faq/add?subEventId=${subEventId}&eventId=${data?.eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New
