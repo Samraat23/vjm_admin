@@ -8,14 +8,14 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { ISpecialCultural } from '@/redux/slices/events/special/utils/eventCulturalSlice';
+import { IAnnuallyCultural } from '@/redux/slices/events/annually/utils/eventCulturalSlice';
 import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
 import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: ISpecialCultural;
+  data: IAnnuallyCultural;
   eventId: any;
 }
 
@@ -48,7 +48,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/special/cultural/edit?id=${data._id}&eventId=${eventId}`
+                `/dashboard/events/annually/cultural/edit?id=${data._id}&eventId=${eventId}`
               )
             }
           >

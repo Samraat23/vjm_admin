@@ -16,10 +16,10 @@ import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';
 import {
   fetchSliderEventList,
-  IEventSlider,
+  IEventMeditationSlider,
   setSliderEventListData
-} from '@/redux/slices/events/annually/utils/annuallySliderSlice';
-import { fetchSingleAnnuallyEventList } from '@/redux/slices/events/annually/utils/annuallyEventSlice';
+} from '@/redux/slices/events/meditation/utils/meditationSliderSlice';
+import { fetchSingleMeditationEventList } from '@/redux/slices/events/meditation/meditationEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -44,20 +44,20 @@ export default function EventListPage({
       data: sliderEventData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.annuallySliderEvents);
+  } = useAppSelector((state) => state.meditationSlider);
 
   const {
-    singleAnnuallyEventState: { data }
-  } = useAppSelector((state) => state.annuallyEvents);
+    singleMeditationEventState: { data }
+  } = useAppSelector((state) => state.meditationEvents);
 
   useEffect(() => {
     dispatch(fetchSliderEventList({ page, pageSize, eventId }));
     dispatch(setSliderEventListData(null));
-    dispatch(fetchSingleAnnuallyEventList(eventId));
+    dispatch(fetchSingleMeditationEventList(eventId));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const sliderEventList: IEventSlider[] = sliderEventData;
+  const sliderEventList: IEventMeditationSlider[] = sliderEventData;
 
   if (empPermissions?.permission?.view === false) {
     return (
@@ -81,7 +81,7 @@ export default function EventListPage({
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/annually/slider/add?eventId=${eventId}`}
+                  href={`/dashboard/events/meditation/slider/add?eventId=${eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New

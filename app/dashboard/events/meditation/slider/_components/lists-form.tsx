@@ -27,9 +27,9 @@ import { Loader2 } from 'lucide-react';
 import {
   addEditEventSliderList,
   fetchSingleSliderEventList,
-  IEventSlider,
+  IEventMeditationSlider,
   updateSilderEventListData
-} from '@/redux/slices/events/annually/utils/annuallySliderSlice';
+} from '@/redux/slices/events/meditation/utils/meditationSliderSlice';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -41,9 +41,13 @@ export default function ListForm() {
 
   const {
     singleSliderEventState: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.sliderEvents);
+  } = useAppSelector((state) => state.meditationSlider);
 
-  const [sliderImage, setSliderImage] = React.useState<File | null>(null);
+  const [deskSliderImage, setDeskSliderImage] = React.useState<File | null>(
+    null
+  );
+  const [mobSliderImage, setMobSliderImage] = React.useState<File | null>(null);
+  const [appSliderImage, setAppSliderImage] = React.useState<File | null>(null);
 
   const form = useForm();
 
@@ -76,14 +80,14 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof IEventSlider)[] = ['name'];
+    const requiredFields: (keyof IEventMeditationSlider)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as IEventSlider)?.[field]
+      (field) => !(wData as IEventMeditationSlider)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof IEventSlider]?: string } = {
+      const fieldLabels: { [key in keyof IEventMeditationSlider]?: string } = {
         name: 'Name'
       };
 
@@ -100,7 +104,9 @@ export default function ListForm() {
       dispatch(addEditEventSliderList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push(`/dashboard/events/special/slider?eventId=${eventId}`);
+            router.push(
+              `/dashboard/events/meditation/slider?eventId=${eventId}`
+            );
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -117,7 +123,7 @@ export default function ListForm() {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Special Event Slider List
+            Meditation Event Slider List
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -126,129 +132,194 @@ export default function ListForm() {
               onSubmit={form.handleSubmit(handleSubmit)}
               className="space-y-8"
             >
-              <div className="flex items-center space-x-2">
-                <Card className="mx-auto mb-16 w-full">
-                  <CardContent>
-                    <Form {...form}>
-                      <form
-                        onSubmit={form.handleSubmit(handleSubmit)}
-                        className="space-y-8"
-                      >
-                        {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
-                        <CustomTextField
-                          name="name"
-                          // control={form.control}
-                          label="Name"
-                          required={true}
-                          placeholder="Enter the Special Event Slider Name"
-                          value={(wData as IEventSlider)?.name || ''}
-                          onChange={handleInputChange}
-                        />
-                        <CustomTextField
-                          name="sequence"
-                          label="Sequence"
-                          placeholder="Enter your Sequence"
-                          type="number"
-                          value={(wData as IEventSlider)?.sequence || ''}
-                          onChange={handleInputChange}
-                        />
+              <div className="space-y-2">
+                {/* <div className="grid grid-cols-1 gap-6 md:grid-cols-2"> */}
+                <CustomTextField
+                  name="name"
+                  // control={form.control}
+                  label="Name"
+                  required={true}
+                  placeholder="Enter the Special Event Slider Name"
+                  value={(wData as IEventMeditationSlider)?.name || ''}
+                  onChange={handleInputChange}
+                />
+                <CustomTextField
+                  name="sequence"
+                  label="Sequence"
+                  placeholder="Enter your Sequence"
+                  type="number"
+                  value={(wData as IEventMeditationSlider)?.sequence || ''}
+                  onChange={handleInputChange}
+                />
 
-                        <FormItem className="space-y-3">
-                          <FormLabel>Slider Image</FormLabel>
-                          <FileUploader
-                            value={sliderImage ? [sliderImage] : []}
-                            onValueChange={(newFiles: any) => {
-                              setSliderImage(newFiles[0] || null);
-                              handleInputChange({
-                                target: {
-                                  name: 'sliderImage',
-                                  type: 'file',
-                                  files: newFiles
-                                }
-                              });
-                            }}
-                            // onUpload={handleInputChange}
-                            accept={{ 'image/*': [] }}
-                            // maxFiles={2}
-                            maxSize={1024 * 1024 * 2}
-                            // multiple
+                <FormItem className="space-y-3">
+                  <FormLabel>Desktop Slider Image (Website)</FormLabel>
+                  <FileUploader
+                    value={deskSliderImage ? [deskSliderImage] : []}
+                    onValueChange={(newFiles: any) => {
+                      setDeskSliderImage(newFiles[0] || null);
+                      handleInputChange({
+                        target: {
+                          name: 'deskSliderImage',
+                          type: 'file',
+                          files: newFiles
+                        }
+                      });
+                    }}
+                    // onUpload={handleInputChange}
+                    accept={{ 'image/*': [] }}
+                    // maxFiles={2}
+                    maxSize={1024 * 1024 * 2}
+                    // multiple
+                  />
+                  <>
+                    {typeof (wData as IEventMeditationSlider)
+                      ?.deskSliderImage === 'string' && (
+                      <>
+                        <div className="max-h-48 space-y-4">
+                          <FileViewCard
+                            existingImageURL={
+                              (wData as IEventMeditationSlider)?.deskSliderImage
+                            }
                           />
-                          <>
-                            {typeof (wData as IEventSlider)?.sliderImage ===
-                              'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileViewCard
-                                    existingImageURL={
-                                      (wData as IEventSlider)?.sliderImage
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
-                          </>
-                        </FormItem>
+                        </div>
+                      </>
+                    )}
+                  </>
+                </FormItem>
 
-                        <Tabs defaultValue="English" className="mt-4 w-full">
-                          <TabsList className="flex w-full space-x-2 p-0">
-                            <TabsTrigger
-                              value="English"
-                              className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                            >
-                              English
-                            </TabsTrigger>
-                            <TabsTrigger
-                              value="Hindi"
-                              className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
-                            >
-                              Hindi
-                            </TabsTrigger>
-                          </TabsList>
+                <FormItem className="space-y-3">
+                  <FormLabel>Mobile Slider Image (Website)</FormLabel>
+                  <FileUploader
+                    value={mobSliderImage ? [mobSliderImage] : []}
+                    onValueChange={(newFiles: any) => {
+                      setMobSliderImage(newFiles[0] || null);
+                      handleInputChange({
+                        target: {
+                          name: 'mobSliderImage',
+                          type: 'file',
+                          files: newFiles
+                        }
+                      });
+                    }}
+                    // onUpload={handleInputChange}
+                    accept={{ 'image/*': [] }}
+                    // maxFiles={2}
+                    maxSize={1024 * 1024 * 2}
+                    // multiple
+                  />
+                  <>
+                    {typeof (wData as IEventMeditationSlider)
+                      ?.mobSliderImage === 'string' && (
+                      <>
+                        <div className="max-h-48 space-y-4">
+                          <FileViewCard
+                            existingImageURL={
+                              (wData as IEventMeditationSlider)?.mobSliderImage
+                            }
+                          />
+                        </div>
+                      </>
+                    )}
+                  </>
+                </FormItem>
 
-                          <TabsContent value="English">
-                            <div className="mb-4">
-                              <CustomTextEditor
-                                name="title.en"
-                                // control={form.control}
-                                label="Title"
-                                value={(wData as IEventSlider)?.title?.en || ''}
-                                onChange={(value) =>
-                                  handleInputChange({
-                                    target: {
-                                      name: 'title.en',
-                                      value: value,
-                                      type: 'text'
-                                    }
-                                  })
-                                }
-                              />
-                            </div>
-                          </TabsContent>
+                <FormItem className="space-y-3">
+                  <FormLabel>Application Slider Image</FormLabel>
+                  <FileUploader
+                    value={appSliderImage ? [appSliderImage] : []}
+                    onValueChange={(newFiles: any) => {
+                      setAppSliderImage(newFiles[0] || null);
+                      handleInputChange({
+                        target: {
+                          name: 'appSliderImage',
+                          type: 'file',
+                          files: newFiles
+                        }
+                      });
+                    }}
+                    // onUpload={handleInputChange}
+                    accept={{ 'image/*': [] }}
+                    // maxFiles={2}
+                    maxSize={1024 * 1024 * 2}
+                    // multiple
+                  />
+                  <>
+                    {typeof (wData as IEventMeditationSlider)
+                      ?.mobSliderImage === 'string' && (
+                      <>
+                        <div className="max-h-48 space-y-4">
+                          <FileViewCard
+                            existingImageURL={
+                              (wData as IEventMeditationSlider)?.mobSliderImage
+                            }
+                          />
+                        </div>
+                      </>
+                    )}
+                  </>
+                </FormItem>
 
-                          <TabsContent value="Hindi">
-                            <div className="mb-4">
-                              <CustomTextEditor
-                                name="title.hi"
-                                // control={form.control}
-                                label="Slider Title Hindi"
-                                value={(wData as IEventSlider)?.title?.hi || ''}
-                                onChange={(value) =>
-                                  handleInputChange({
-                                    target: {
-                                      name: 'title.hi',
-                                      value: value,
-                                      type: 'text'
-                                    }
-                                  })
-                                }
-                              />
-                            </div>
-                          </TabsContent>
-                        </Tabs>
-                      </form>
-                    </Form>
-                  </CardContent>
-                </Card>
+                <Tabs defaultValue="English" className="mt-4 w-full">
+                  <TabsList className="flex w-full space-x-2 p-0">
+                    <TabsTrigger
+                      value="English"
+                      className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                    >
+                      English
+                    </TabsTrigger>
+                    <TabsTrigger
+                      value="Hindi"
+                      className="flex-1 rounded-md py-2 text-center hover:bg-gray-200"
+                    >
+                      Hindi
+                    </TabsTrigger>
+                  </TabsList>
+
+                  <TabsContent value="English">
+                    <div className="mb-4">
+                      <CustomTextEditor
+                        name="title.en"
+                        // control={form.control}
+                        label="Title"
+                        value={
+                          (wData as IEventMeditationSlider)?.title?.en || ''
+                        }
+                        onChange={(value) =>
+                          handleInputChange({
+                            target: {
+                              name: 'title.en',
+                              value: value,
+                              type: 'text'
+                            }
+                          })
+                        }
+                      />
+                    </div>
+                  </TabsContent>
+
+                  <TabsContent value="Hindi">
+                    <div className="mb-4">
+                      <CustomTextEditor
+                        name="title.hi"
+                        // control={form.control}
+                        label="Slider Title Hindi"
+                        value={
+                          (wData as IEventMeditationSlider)?.title?.hi || ''
+                        }
+                        onChange={(value) =>
+                          handleInputChange({
+                            target: {
+                              name: 'title.hi',
+                              value: value,
+                              type: 'text'
+                            }
+                          })
+                        }
+                      />
+                    </div>
+                  </TabsContent>
+                </Tabs>
               </div>
             </form>
           </Form>

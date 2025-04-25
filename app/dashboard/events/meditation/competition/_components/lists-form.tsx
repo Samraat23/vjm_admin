@@ -27,9 +27,9 @@ import { Loader2 } from 'lucide-react';
 import {
   addEditEventCompetitionList,
   fetchSingleCompetitionEventList,
-  ISpecialCompetition,
+  IMeditationCompetition,
   updateCompetitionEventListData
-} from '@/redux/slices/events/special/utils/eventCompetitonSlice';
+} from '@/redux/slices/events/meditation/utils/eventCompetitonSlice';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -43,7 +43,7 @@ export default function ListForm() {
 
   const {
     singleCompetitionEventState: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.specialCompetitionEvent);
+  } = useAppSelector((state) => state.meditationCompetition);
 
   console.log('The wData value is:', wData);
 
@@ -84,14 +84,14 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof ISpecialCompetition)[] = ['name'];
+    const requiredFields: (keyof IMeditationCompetition)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as ISpecialCompetition)?.[field]
+      (field) => !(wData as IMeditationCompetition)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof ISpecialCompetition]?: string } = {
+      const fieldLabels: { [key in keyof IMeditationCompetition]?: string } = {
         name: 'Name'
       };
 
@@ -109,7 +109,7 @@ export default function ListForm() {
         (response: any) => {
           if (!response?.error) {
             router.push(
-              `/dashboard/events/special/competition?eventId=${eventId}`
+              `/dashboard/events/meditation/competition?eventId=${eventId}`
             );
             toast.success(response?.payload?.message);
           } else {
@@ -133,7 +133,7 @@ export default function ListForm() {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Special Event Competition List
+            Meditation Event Competition List
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -152,8 +152,8 @@ export default function ListForm() {
                       // control={form.control}
                       label="Name"
                       required={true}
-                      placeholder="Enter the Special Event Competition Name"
-                      value={(wData as ISpecialCompetition)?.name || ''}
+                      placeholder="Enter the Meditation Event Competition Name"
+                      value={(wData as IMeditationCompetition)?.name || ''}
                       onChange={handleInputChange}
                     />
                     <CustomTextField
@@ -161,7 +161,7 @@ export default function ListForm() {
                       label="Sequence"
                       placeholder="Enter your Sequence"
                       type="number"
-                      value={(wData as ISpecialCompetition)?.sequence || ''}
+                      value={(wData as IMeditationCompetition)?.sequence || ''}
                       onChange={handleInputChange}
                     />
                     <FormItem className="space-y-3">
@@ -185,13 +185,13 @@ export default function ListForm() {
                         // multiple
                       />
                       <>
-                        {typeof (wData as ISpecialCompetition)?.iconImage ===
+                        {typeof (wData as IMeditationCompetition)?.iconImage ===
                           'string' && (
                           <>
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
-                                  (wData as ISpecialCompetition)?.iconImage
+                                  (wData as IMeditationCompetition)?.iconImage
                                 }
                               />
                             </div>
@@ -220,13 +220,13 @@ export default function ListForm() {
                         // multiple
                       />
                       <>
-                        {typeof (wData as ISpecialCompetition)
+                        {typeof (wData as IMeditationCompetition)
                           ?.competitionImage === 'string' && (
                           <>
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
-                                  (wData as ISpecialCompetition)
+                                  (wData as IMeditationCompetition)
                                     ?.competitionImage
                                 }
                               />
@@ -258,7 +258,7 @@ export default function ListForm() {
                           label="Title"
                           placeholder="Enter your Title"
                           value={
-                            (wData as ISpecialCompetition)?.content?.title
+                            (wData as IMeditationCompetition)?.content?.title
                               ?.en || ''
                           }
                           onChange={handleInputChange}
@@ -270,7 +270,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Main Title"
                             value={
-                              (wData as ISpecialCompetition)?.content
+                              (wData as IMeditationCompetition)?.content
                                 ?.competitonTitle?.en || ''
                             }
                             onChange={(value) =>
@@ -290,7 +290,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Main Desciption"
                             value={
-                              (wData as ISpecialCompetition)?.content
+                              (wData as IMeditationCompetition)?.content
                                 ?.competitonDesciption?.en || ''
                             }
                             onChange={(value) =>
@@ -310,7 +310,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Top"
                             value={
-                              (wData as ISpecialCompetition)?.content?.topic
+                              (wData as IMeditationCompetition)?.content?.topic
                                 ?.en || ''
                             }
                             onChange={(value) =>
@@ -330,7 +330,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Topic Description"
                             value={
-                              (wData as ISpecialCompetition)?.content
+                              (wData as IMeditationCompetition)?.content
                                 ?.topicDesciption?.en || ''
                             }
                             onChange={(value) =>
@@ -352,7 +352,7 @@ export default function ListForm() {
                           label="Title"
                           placeholder="Enter your Title"
                           value={
-                            (wData as ISpecialCompetition)?.content?.title
+                            (wData as IMeditationCompetition)?.content?.title
                               ?.hi || ''
                           }
                           onChange={handleInputChange}
@@ -363,7 +363,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Main Title"
                             value={
-                              (wData as ISpecialCompetition)?.content
+                              (wData as IMeditationCompetition)?.content
                                 ?.competitonTitle?.hi || ''
                             }
                             onChange={(value) =>
@@ -383,7 +383,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Main Desciption"
                             value={
-                              (wData as ISpecialCompetition)?.content
+                              (wData as IMeditationCompetition)?.content
                                 ?.competitonDesciption?.hi || ''
                             }
                             onChange={(value) =>
@@ -403,7 +403,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Top"
                             value={
-                              (wData as ISpecialCompetition)?.content?.topic
+                              (wData as IMeditationCompetition)?.content?.topic
                                 ?.hi || ''
                             }
                             onChange={(value) =>
@@ -423,7 +423,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Topic Description"
                             value={
-                              (wData as ISpecialCompetition)?.content
+                              (wData as IMeditationCompetition)?.content
                                 ?.topicDesciption?.hi || ''
                             }
                             onChange={(value) =>
@@ -445,7 +445,9 @@ export default function ListForm() {
                       </Label>
                       <Switch
                         className="!m-0"
-                        checked={(wData as ISpecialCompetition)?.buttonStatus}
+                        checked={
+                          (wData as IMeditationCompetition)?.buttonStatus
+                        }
                         onCheckedChange={(checked: any) =>
                           handleInputChange({
                             target: {
@@ -458,15 +460,15 @@ export default function ListForm() {
                         aria-label="Toggle Parent Status"
                       />
                     </div>
-                    {(wData as ISpecialCompetition)?.buttonStatus && (
+                    {(wData as IMeditationCompetition)?.buttonStatus && (
                       <div className="">
                         <CustomTextField
                           name="content.buttonText.en"
                           label="Button Text English"
                           placeholder="Enter your Button Text"
                           value={
-                            (wData as ISpecialCompetition)?.content?.buttonText
-                              ?.en || ''
+                            (wData as IMeditationCompetition)?.content
+                              ?.buttonText?.en || ''
                           }
                           onChange={handleInputChange}
                         />
@@ -475,8 +477,8 @@ export default function ListForm() {
                           label="Button Text English"
                           placeholder="Enter your Button Text"
                           value={
-                            (wData as ISpecialCompetition)?.content?.buttonText
-                              ?.hi || ''
+                            (wData as IMeditationCompetition)?.content
+                              ?.buttonText?.hi || ''
                           }
                           onChange={handleInputChange}
                         />

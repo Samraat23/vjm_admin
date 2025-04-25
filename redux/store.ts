@@ -74,12 +74,17 @@ import meditationHeaderEventsReducer from './slices/events/meditation/utils/head
 import meditationOverviewReducer from './slices/events/meditation/utils/overviewEventSlice';
 import meditationGiftSlidersEventsReducer from './slices/events/meditation/utils/meditationGiftSliderSlice';
 import annuallySliderEventsReducer from './slices/events/annually/utils/annuallySliderSlice';
+import annuallyCompetitionEventsReducer from './slices/events/annually/utils/eventCompetitonSlice';
+import annuallyCulturalEventsReducer from './slices/events/annually/utils/eventCulturalSlice';
 
 import introScreenReducer from './slices/introScreenSlice';
 
 import meditationBenefitSliderReducer from './slices/events/meditation/utils/meditationBenefitsSlice';
 import meditationGalleryEventsReducer from './slices/events/meditation/utils/gallerySlice';
 import meditationSectionsEventReducer from './slices/events/meditation/utils/sectionEventSlice';
+import meditationSliderEventsReducer from './slices/events/meditation/utils/meditationSliderSlice';
+import meditationCompetitionEventsReducer from './slices/events/meditation/utils/eventCompetitonSlice';
+import meditationCulturalEventsReducer from './slices/events/meditation/utils/eventCulturalSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -147,7 +152,9 @@ export const makeStore = () => {
       specialAboutEvents: homeAboutEventReducer,
       annuallyEventsTestimonial: annuallyEventsTestimonialReducer,
       annualyOverview: annualOverviewReducer,
-      annuallySliderEvents: annuallySliderEventsReducer,
+      annuallySlider: annuallySliderEventsReducer,
+      annuallyCompetition: annuallyCompetitionEventsReducer,
+      annuallyCultural: annuallyCulturalEventsReducer,
 
       // Meditation
       meditationEvents: meditationEventsReducer,
@@ -155,6 +162,9 @@ export const makeStore = () => {
       meditationHeaderEvents: meditationHeaderEventsReducer,
       meditationOverview: meditationOverviewReducer,
       meditationGiftSlidersEvents: meditationGiftSlidersEventsReducer,
+      meditationSlider: meditationSliderEventsReducer,
+      meditationCompetition: meditationCompetitionEventsReducer,
+      meditationCultural: meditationCulturalEventsReducer,
 
       specialGalleryEvent: specialGalleryReducer,
       specialWhyJoin: specialWhyJoinReducer,

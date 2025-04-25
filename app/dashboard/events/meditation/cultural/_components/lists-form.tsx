@@ -27,9 +27,9 @@ import { Loader2 } from 'lucide-react';
 import {
   addEditEventCulturalList,
   fetchSingleCulturalEventList,
-  ISpecialCultural,
+  IMeditationCultural,
   updateCulturalEventListData
-} from '@/redux/slices/events/special/utils/eventCulturalSlice';
+} from '@/redux/slices/events/meditation/utils/eventCulturalSlice';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -43,7 +43,7 @@ export default function ListForm() {
 
   const {
     singleCulturalEventState: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.specialCulturalEvent);
+  } = useAppSelector((state) => state.meditationCultural);
 
   console.log('The wData value is:', wData);
 
@@ -82,14 +82,14 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof ISpecialCultural)[] = ['name'];
+    const requiredFields: (keyof IMeditationCultural)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as ISpecialCultural)?.[field]
+      (field) => !(wData as IMeditationCultural)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof ISpecialCultural]?: string } = {
+      const fieldLabels: { [key in keyof IMeditationCultural]?: string } = {
         name: 'Name'
       };
 
@@ -107,7 +107,7 @@ export default function ListForm() {
         (response: any) => {
           if (!response?.error) {
             router.push(
-              `/dashboard/events/special/cultural?eventId=${eventId}`
+              `/dashboard/events/meditation/cultural?eventId=${eventId}`
             );
             toast.success(response?.payload?.message);
           } else {
@@ -131,7 +131,7 @@ export default function ListForm() {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Special Event Cultural List
+            Meditation Event Cultural List
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -150,8 +150,8 @@ export default function ListForm() {
                       // control={form.control}
                       label="Name"
                       required={true}
-                      placeholder="Enter the Special Event Cultural Name"
-                      value={(wData as ISpecialCultural)?.name || ''}
+                      placeholder="Enter the Meditation Event Cultural Name"
+                      value={(wData as IMeditationCultural)?.name || ''}
                       onChange={handleInputChange}
                     />
                     <CustomTextField
@@ -159,7 +159,7 @@ export default function ListForm() {
                       label="Sequence"
                       placeholder="Enter your Sequence"
                       type="number"
-                      value={(wData as ISpecialCultural)?.sequence || ''}
+                      value={(wData as IMeditationCultural)?.sequence || ''}
                       onChange={handleInputChange}
                     />
                     <FormItem className="space-y-3">
@@ -183,13 +183,13 @@ export default function ListForm() {
                         // multiple
                       />
                       <>
-                        {typeof (wData as ISpecialCultural)?.culturalImage ===
-                          'string' && (
+                        {typeof (wData as IMeditationCultural)
+                          ?.culturalImage === 'string' && (
                           <>
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
-                                  (wData as ISpecialCultural)?.culturalImage
+                                  (wData as IMeditationCultural)?.culturalImage
                                 }
                               />
                             </div>
@@ -221,8 +221,8 @@ export default function ListForm() {
                             // control={form.control}
                             label="Title"
                             value={
-                              (wData as ISpecialCultural)?.content?.title?.en ||
-                              ''
+                              (wData as IMeditationCultural)?.content?.title
+                                ?.en || ''
                             }
                             onChange={(value) =>
                               handleInputChange({
@@ -241,7 +241,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Short Description"
                             value={
-                              (wData as ISpecialCultural)?.content
+                              (wData as IMeditationCultural)?.content
                                 ?.shortDescription?.en || ''
                             }
                             onChange={(value) =>
@@ -261,7 +261,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Full Description"
                             value={
-                              (wData as ISpecialCultural)?.content
+                              (wData as IMeditationCultural)?.content
                                 ?.fullDescription?.en || ''
                             }
                             onChange={(value) =>
@@ -284,8 +284,8 @@ export default function ListForm() {
                             // control={form.control}
                             label="Title"
                             value={
-                              (wData as ISpecialCultural)?.content?.title?.hi ||
-                              ''
+                              (wData as IMeditationCultural)?.content?.title
+                                ?.hi || ''
                             }
                             onChange={(value) =>
                               handleInputChange({
@@ -304,7 +304,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Short Description"
                             value={
-                              (wData as ISpecialCultural)?.content
+                              (wData as IMeditationCultural)?.content
                                 ?.shortDescription?.hi || ''
                             }
                             onChange={(value) =>
@@ -324,7 +324,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Full Description"
                             value={
-                              (wData as ISpecialCultural)?.content
+                              (wData as IMeditationCultural)?.content
                                 ?.fullDescription?.hi || ''
                             }
                             onChange={(value) =>

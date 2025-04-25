@@ -19,17 +19,17 @@ import {
   useListTableFilters
 } from './use-lists-table-filters';
 import {
-  ISpecialCompetition,
+  IAnnuallyCompetition,
   updateCompetitionEventListData,
   addEditEventCompetitionList
-} from '@/redux/slices/events/special/utils/eventCompetitonSlice';
+} from '@/redux/slices/events/annually/utils/eventCompetitonSlice';
 
 export default function EventListTable({
   data,
   totalData,
   eventId
 }: {
-  data: ISpecialCompetition[];
+  data: IAnnuallyCompetition[];
   totalData: number;
   eventId: any;
 }) {
@@ -46,7 +46,7 @@ export default function EventListTable({
     setSearchQuery
   } = useListTableFilters();
 
-  const columns: ColumnDef<ISpecialCompetition>[] = [
+  const columns: ColumnDef<IAnnuallyCompetition>[] = [
     // {
     //     id: 'select',
     //     header: ({ table }) => (

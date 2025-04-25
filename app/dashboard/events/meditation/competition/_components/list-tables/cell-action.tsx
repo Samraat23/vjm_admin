@@ -8,14 +8,14 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import { ISpecialCompetition } from '@/redux/slices/events/special/utils/eventCompetitonSlice';
+import { IMeditationCompetition } from '@/redux/slices/events/meditation/utils/eventCompetitonSlice';
 import { IWisdom, IWisdomPodcastEpisode } from '@/redux/slices/wisdomSlice';
 import { Edit, MoreHorizontal, Trash, View } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 interface CellActionProps {
-  data: ISpecialCompetition;
+  data: IMeditationCompetition;
   eventId: any;
 }
 
@@ -48,13 +48,13 @@ export const CellAction: React.FC<CellActionProps> = ({ data, eventId }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/special/competition/edit?id=${data._id}&eventId=${eventId}`
+                `/dashboard/events/meditation/competition/edit?id=${data._id}&eventId=${eventId}`
               )
             }
           >
             <Edit className="mr-2 h-4 w-4" /> Update
           </DropdownMenuItem>
-          {/* <DropdownMenuItem onClick={() => router.push(`/dashboard/events/special/view/${data._id}`)}>
+          {/* <DropdownMenuItem onClick={() => router.push(`/dashboard/events/meditation/view/${data._id}`)}>
             <View className="mr-2 h-4 w-4" /> View
           </DropdownMenuItem> */}
         </DropdownMenuContent>

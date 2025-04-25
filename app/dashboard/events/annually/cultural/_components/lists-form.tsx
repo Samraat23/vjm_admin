@@ -27,9 +27,9 @@ import { Loader2 } from 'lucide-react';
 import {
   addEditEventCulturalList,
   fetchSingleCulturalEventList,
-  ISpecialCultural,
+  IAnnuallyCultural,
   updateCulturalEventListData
-} from '@/redux/slices/events/special/utils/eventCulturalSlice';
+} from '@/redux/slices/events/annually/utils/eventCulturalSlice';
 import CustomDropdown from '@/utils/CustomDropdown';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -43,7 +43,7 @@ export default function ListForm() {
 
   const {
     singleCulturalEventState: { addEditLoading, data: wData }
-  } = useAppSelector((state) => state.specialCulturalEvent);
+  } = useAppSelector((state) => state.annuallyCultural);
 
   console.log('The wData value is:', wData);
 
@@ -82,14 +82,14 @@ export default function ListForm() {
   };
 
   const handleSubmit = () => {
-    const requiredFields: (keyof ISpecialCultural)[] = ['name'];
+    const requiredFields: (keyof IAnnuallyCultural)[] = ['name'];
 
     const missingFields = requiredFields.filter(
-      (field) => !(wData as ISpecialCultural)?.[field]
+      (field) => !(wData as IAnnuallyCultural)?.[field]
     );
 
     if (missingFields.length > 0) {
-      const fieldLabels: { [key in keyof ISpecialCultural]?: string } = {
+      const fieldLabels: { [key in keyof IAnnuallyCultural]?: string } = {
         name: 'Name'
       };
 
@@ -107,7 +107,7 @@ export default function ListForm() {
         (response: any) => {
           if (!response?.error) {
             router.push(
-              `/dashboard/events/special/cultural?eventId=${eventId}`
+              `/dashboard/events/annually/cultural?eventId=${eventId}`
             );
             toast.success(response?.payload?.message);
           } else {
@@ -131,7 +131,7 @@ export default function ListForm() {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Special Event Cultural List
+            Annually Event Cultural List
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -151,7 +151,7 @@ export default function ListForm() {
                       label="Name"
                       required={true}
                       placeholder="Enter the Special Event Cultural Name"
-                      value={(wData as ISpecialCultural)?.name || ''}
+                      value={(wData as IAnnuallyCultural)?.name || ''}
                       onChange={handleInputChange}
                     />
                     <CustomTextField
@@ -159,7 +159,7 @@ export default function ListForm() {
                       label="Sequence"
                       placeholder="Enter your Sequence"
                       type="number"
-                      value={(wData as ISpecialCultural)?.sequence || ''}
+                      value={(wData as IAnnuallyCultural)?.sequence || ''}
                       onChange={handleInputChange}
                     />
                     <FormItem className="space-y-3">
@@ -183,13 +183,13 @@ export default function ListForm() {
                         // multiple
                       />
                       <>
-                        {typeof (wData as ISpecialCultural)?.culturalImage ===
+                        {typeof (wData as IAnnuallyCultural)?.culturalImage ===
                           'string' && (
                           <>
                             <div className="max-h-48 space-y-4">
                               <FileViewCard
                                 existingImageURL={
-                                  (wData as ISpecialCultural)?.culturalImage
+                                  (wData as IAnnuallyCultural)?.culturalImage
                                 }
                               />
                             </div>
@@ -221,8 +221,8 @@ export default function ListForm() {
                             // control={form.control}
                             label="Title"
                             value={
-                              (wData as ISpecialCultural)?.content?.title?.en ||
-                              ''
+                              (wData as IAnnuallyCultural)?.content?.title
+                                ?.en || ''
                             }
                             onChange={(value) =>
                               handleInputChange({
@@ -241,7 +241,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Short Description"
                             value={
-                              (wData as ISpecialCultural)?.content
+                              (wData as IAnnuallyCultural)?.content
                                 ?.shortDescription?.en || ''
                             }
                             onChange={(value) =>
@@ -261,7 +261,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Full Description"
                             value={
-                              (wData as ISpecialCultural)?.content
+                              (wData as IAnnuallyCultural)?.content
                                 ?.fullDescription?.en || ''
                             }
                             onChange={(value) =>
@@ -284,8 +284,8 @@ export default function ListForm() {
                             // control={form.control}
                             label="Title"
                             value={
-                              (wData as ISpecialCultural)?.content?.title?.hi ||
-                              ''
+                              (wData as IAnnuallyCultural)?.content?.title
+                                ?.hi || ''
                             }
                             onChange={(value) =>
                               handleInputChange({
@@ -304,7 +304,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Short Description"
                             value={
-                              (wData as ISpecialCultural)?.content
+                              (wData as IAnnuallyCultural)?.content
                                 ?.shortDescription?.hi || ''
                             }
                             onChange={(value) =>
@@ -324,7 +324,7 @@ export default function ListForm() {
                             // control={form.control}
                             label="Full Description"
                             value={
-                              (wData as ISpecialCultural)?.content
+                              (wData as IAnnuallyCultural)?.content
                                 ?.fullDescription?.hi || ''
                             }
                             onChange={(value) =>

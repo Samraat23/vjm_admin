@@ -19,17 +19,17 @@ import {
   useListTableFilters
 } from './use-lists-table-filters';
 import {
-  IEventSlider,
+  IEventMeditationSlider,
   updateSilderEventListData,
   addEditEventSliderList
-} from '@/redux/slices/events/annually/utils/annuallySliderSlice';
+} from '@/redux/slices/events/meditation/utils/meditationSliderSlice';
 
 export default function EventListTable({
   data,
   totalData,
   eventId
 }: {
-  data: IEventSlider[];
+  data: IEventMeditationSlider[];
   totalData: number;
   eventId: any;
 }) {
@@ -46,7 +46,7 @@ export default function EventListTable({
     setSearchQuery
   } = useListTableFilters();
 
-  const columns: ColumnDef<IEventSlider>[] = [
+  const columns: ColumnDef<IEventMeditationSlider>[] = [
     // {
     //     id: 'select',
     //     header: ({ table }) => (

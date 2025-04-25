@@ -16,10 +16,10 @@ import * as XLSX from 'xlsx';
 import EventListTable from './list-tables';
 import {
   fetchCompetitionEventList,
-  ISpecialCompetition,
+  IMeditationCompetition,
   setCompetitionEventListData
-} from '@/redux/slices/events/special/utils/eventCompetitonSlice';
-import { fetchSingleSpecialEventList } from '@/redux/slices/events/special/specialEventSlice';
+} from '@/redux/slices/events/meditation/utils/eventCompetitonSlice';
+import { fetchSingleMeditationEventList } from '@/redux/slices/events/meditation/meditationEventSlice';
 
 type TEmployeeListingPage = {
   currentEmp: TCurrentEmployee;
@@ -44,20 +44,20 @@ export default function EventListPage({
       data: competitionEventData = [],
       pagination: { totalCount }
     }
-  } = useAppSelector((state) => state.specialCompetitionEvent);
+  } = useAppSelector((state) => state.meditationCompetition);
 
   const {
-    singleSpecialEventState: { data }
-  } = useAppSelector((state) => state.specialEvents);
+    singleMeditationEventState: { data }
+  } = useAppSelector((state) => state.meditationEvents);
 
   useEffect(() => {
     dispatch(fetchCompetitionEventList({ page, pageSize, eventId }));
     dispatch(setCompetitionEventListData(null));
-    dispatch(fetchSingleSpecialEventList(eventId));
+    dispatch(fetchSingleMeditationEventList(eventId));
   }, [page, pageSize]);
 
   // You can safely assume `eData` is populated now
-  const competitonEventList: ISpecialCompetition[] = competitionEventData;
+  const competitonEventList: IMeditationCompetition[] = competitionEventData;
 
   if (empPermissions?.permission?.view === false) {
     return (
@@ -81,7 +81,7 @@ export default function EventListPage({
             <div className="flex gap-5">
               {empPermissions.permission.add ? (
                 <Link
-                  href={`/dashboard/events/special/competition/add?eventId=${eventId}`}
+                  href={`/dashboard/events/meditation/competition/add?eventId=${eventId}`}
                   className={buttonVariants({ variant: 'default' })}
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add New
