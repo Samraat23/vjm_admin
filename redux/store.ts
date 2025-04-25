@@ -57,14 +57,18 @@ import headerEventReducer from './slices/events/annually/utils/headerEventSlice'
 import annualFaqReducer from './slices/events/annually/utils/annuallyFaqSlice';
 import annuallyEventsTestimonialReducer from './slices/events/annually/utils/testimonialSlice';
 import homeSliderEventReducer from './slices/events/special/utils/eventSliderSlice';
-import homeAboutEventReducer from './slices/events/special/utils/eventAboutSlice';
 import annualOverviewReducer from './slices/events/annually/utils/overviewEventSlice';
 import giftSlidersEventReducer from './slices/events/annually/utils/annuallyGiftSliderSlice';
 import annuallyEventConfigReducer from './slices/events/annually/utils/annuallyConfigSlice';
 import benefitsSlidersEventsReducer from './slices/events/annually/utils/annuallyBenefitsSlice';
 import meditationEventsReducer from './slices/events/meditation/meditationEventSlice';
 import specialGalleryReducer from './slices/events/special/utils/galleryEventSlice';
-import specialWhyJoinReducer from './slices/events/special/utils/whyJoinSlice';
+import specialHeaderReducer from './slices/events/special/utils/headerEventSlice';
+import specialOverviewReducer from './slices/events/special/utils/overviewEventSlice';
+import specialSectionReducer from './slices/events/special/utils/sectionEventSlice';
+import specialBenefitReducer from './slices/events/special/utils/specialBenefitsSlice';
+import specialGiftReducer from './slices/events/special/utils/specialGiftSliderSlice';
+
 import specialCompetitonReducer from './slices/events/special/utils/eventCompetitonSlice';
 import specialCulturalReducer from './slices/events/special/utils/eventCulturalSlice';
 import annuallySectionsEventReducer from './slices/events/annually/utils/sectionEventSlice';
@@ -85,6 +89,7 @@ import meditationSectionsEventReducer from './slices/events/meditation/utils/sec
 import meditationSliderEventsReducer from './slices/events/meditation/utils/meditationSliderSlice';
 import meditationCompetitionEventsReducer from './slices/events/meditation/utils/eventCompetitonSlice';
 import meditationCulturalEventsReducer from './slices/events/meditation/utils/eventCulturalSlice';
+import meditationConfigReducer from './slices/events/meditation/utils/meditationConfigSlice';
 
 export const makeStore = () => {
   return configureStore({
@@ -149,7 +154,6 @@ export const makeStore = () => {
       headerEvents: headerEventReducer,
       annualEventsFaq: annualFaqReducer,
       homeSliderEvents: homeSliderEventReducer,
-      specialAboutEvents: homeAboutEventReducer,
       annuallyEventsTestimonial: annuallyEventsTestimonialReducer,
       annualyOverview: annualOverviewReducer,
       annuallySlider: annuallySliderEventsReducer,
@@ -165,9 +169,15 @@ export const makeStore = () => {
       meditationSlider: meditationSliderEventsReducer,
       meditationCompetition: meditationCompetitionEventsReducer,
       meditationCultural: meditationCulturalEventsReducer,
+      meditationEventConfig: meditationConfigReducer,
 
       specialGalleryEvent: specialGalleryReducer,
-      specialWhyJoin: specialWhyJoinReducer,
+      specialHeaderEvents: specialHeaderReducer,
+      specialOverview: specialOverviewReducer,
+      specialSections: specialSectionReducer,
+      specialBenefitSlider: specialBenefitReducer,
+      specialGiftSlidersEvents: specialGiftReducer,
+
       specialCompetitionEvent: specialCompetitonReducer,
       specialCulturalEvent: specialCulturalReducer,
       giftSlidersEvents: giftSlidersEventReducer,
