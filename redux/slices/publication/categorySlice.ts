@@ -94,7 +94,7 @@ export const fetchPublicationCategoryList = createAsyncThunk<
         input || {};
       dispatch(fetchPublicationCategoryListStart());
       const response = await fetchApi(
-        `/publication-category/all?page=${page}&limit=${pageSize}&field=${
+        `/publication/category/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -175,12 +175,12 @@ export const addEditPublicationCategory = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/publication-category/create', {
+        response = await fetchApi('/publication/category/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/publication-category/update/${entityId}`, {
+        response = await fetchApi(`/publication/category/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });

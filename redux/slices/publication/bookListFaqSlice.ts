@@ -91,15 +91,18 @@ export const addEditBookListFaq = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/book-faq/create', {
+        response = await fetchApi('/publication/book-list-faq/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/book-faq/update/${entityId}`, {
-          method: 'PUT',
-          body: formData
-        });
+        response = await fetchApi(
+          `/publication/book-list-faq/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: formData
+          }
+        );
       }
 
       if (response?.success) {
@@ -138,11 +141,11 @@ export const fetchBookListFaq = createAsyncThunk<
         input || {};
       dispatch(fetchBookListFaqStart());
       const response = await fetchApi(
-        `/book-faq/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/publication/book-list-faq/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
@@ -178,9 +181,12 @@ export const fetchSingleBookListFaq = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleWisdomListFaqStart());
-      const response = await fetchApi(`/book-faq/single/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/publication/book-list-faq/single/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(fetchSingleWisdomListFaqSuccess(response.wisdomBookFaqData));
         return response;

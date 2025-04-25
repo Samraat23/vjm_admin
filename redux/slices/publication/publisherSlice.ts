@@ -61,11 +61,11 @@ export const fetchPublisherList = createAsyncThunk<
 
       dispatch(fetchPublisherStart());
       const response = await fetchApi(
-        `/publisher/all?page=${page || 1}&limit=${pageSize || 10}&text=${
-          keyword || ''
-        }&field=${field || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/publication/book-publisher/all?page=${page || 1}&limit=${
+          pageSize || 10
+        }&text=${keyword || ''}&field=${field || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       // Check if the API response is valid and has the expected data
@@ -129,15 +129,18 @@ export const addEditPublisher = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/publisher/new', {
+        response = await fetchApi('/publication/book-publisher/new', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/publisher/update/${entityId}`, {
-          method: 'PUT',
-          body: formData
-        });
+        response = await fetchApi(
+          `publication/book-publisher/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: formData
+          }
+        );
       }
 
       if (response?.success) {
@@ -165,9 +168,12 @@ export const fetchSinglePublisher = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePublisherStart());
-      const response = await fetchApi(`/publisher/single/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `publication/book-publisher/single/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(fetchSinglePublisherSuccess(response?.publisherdata));
         return response;
@@ -191,7 +197,7 @@ export const deletePublisher = createAsyncThunk<
 >('publisher/delete', async (id, { dispatch }) => {
   dispatch(deletePublisherStart());
   try {
-    const response = await fetchApi(`/publisher/delete/${id}`, {
+    const response = await fetchApi(`publication/book-publisher/delete/${id}`, {
       method: 'DELETE'
     });
     if (response.success) {
