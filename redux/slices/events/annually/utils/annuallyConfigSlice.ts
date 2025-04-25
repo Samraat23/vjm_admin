@@ -11,7 +11,6 @@ import { cloneDeep } from 'lodash';
 
 export type IAnnuallyConfig = BaseModel & {
   eventId?: string;
-
   mainVideoSection?: {
     videoLink?: string;
     active?: boolean;

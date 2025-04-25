@@ -14,14 +14,17 @@ import { Slider } from '@radix-ui/react-slider';
 import {
   CalendarArrowUpIcon,
   CalendarDays,
+  ChevronDown,
   Edit,
   FileQuestion,
+  FileQuestionIcon,
   GalleryHorizontal,
   MailOpen,
   MonitorCog,
   MoreHorizontal,
   SeparatorVertical,
   Settings2,
+  Settings2Icon,
   Trash,
   View
 } from 'lucide-react';
@@ -55,8 +58,16 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           </Button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent align="end">
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+        <DropdownMenuContent
+          align="end"
+          className="no-scrollbar max-h-72 min-w-40 overflow-y-auto"
+        >
+          <DropdownMenuLabel className="flex items-center justify-between">
+            Actions
+            <span className="text-whtie ml-2 animate-bounce font-bold">
+              <ChevronDown className="h-5 w-5 " />
+            </span>
+          </DropdownMenuLabel>
           <DropdownMenuItem
             onClick={() =>
               router.push(`/dashboard/events/special/list/edit?id=${data._id}`)
@@ -67,19 +78,32 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
+                `/dashboard/events/special/header?eventId=${data._id}`
+              )
+            }
+          >
+            <Settings2 className="mr-2 h-4  w-4" /> Header
+          </DropdownMenuItem>
+
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
                 `/dashboard/events/special/slider?eventId=${data._id}`
               )
             }
           >
-            <Settings2 className="mr-2 h-4 w-4" /> Home Slider
+            <Settings2 className="mr-2 h-4 w-4" /> Hero Slider
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() =>
-              router.push(`/dashboard/events/special/about?eventId=${data._id}`)
+              router.push(
+                `/dashboard/events/special/overview?eventId=${data._id}`
+              )
             }
           >
-            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> About
+            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Overview
           </DropdownMenuItem>
+
           <DropdownMenuItem
             onClick={() =>
               router.push(
@@ -102,19 +126,50 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
           <DropdownMenuItem
             onClick={() =>
               router.push(
-                `/dashboard/events/special/why-join?eventId=${data._id}`
+                `/dashboard/events/special/gift-slider?eventId=${data._id}`
               )
             }
           >
-            <CalendarArrowUpIcon className="mr-2 h-4 w-4" /> Why Join
+            <Settings2Icon className="mr-2 h-4 w-4" /> Gift Slider
           </DropdownMenuItem>
+
           <DropdownMenuItem
             onClick={() =>
               router.push(`/dashboard/events/special/faq?eventId=${data._id}`)
             }
           >
-            <FileQuestion className="mr-2 h-4 w-4" /> FAQ's
+            <FileQuestionIcon className="mr-2 h-4 w-4" /> FAQ's
           </DropdownMenuItem>
+
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/special/benefits-slider?eventId=${data._id}`
+              )
+            }
+          >
+            <FileQuestionIcon className="mr-2 h-4 w-4" /> Benefits
+          </DropdownMenuItem>
+
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/special/testimonial?eventId=${data._id}`
+              )
+            }
+          >
+            <View className="mr-2 h-4 w-4" /> Testimonial
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(
+                `/dashboard/events/special/section?eventId=${data._id}`
+              )
+            }
+          >
+            <FileQuestionIcon className="mr-2 h-4 w-4" /> Sections
+          </DropdownMenuItem>
+
           <DropdownMenuItem
             onClick={() =>
               router.push(
@@ -122,8 +177,9 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
               )
             }
           >
-            <GalleryHorizontal className="mr-2 h-4 w-4" /> Gallery
+            <FileQuestionIcon className="mr-2 h-4 w-4" /> Gallery
           </DropdownMenuItem>
+
           <DropdownMenuItem
             onClick={() =>
               router.push(

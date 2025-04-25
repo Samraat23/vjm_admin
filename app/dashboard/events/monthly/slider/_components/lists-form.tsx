@@ -155,7 +155,7 @@ export default function ListForm() {
                         />
 
                         <FormItem className="space-y-3">
-                          <FormLabel>Slider Image</FormLabel>
+                          <FormLabel>Web Desktop Image</FormLabel>
                           <FileUploader
                             value={sliderImage ? [sliderImage] : []}
                             onValueChange={(newFiles: any) => {
@@ -182,6 +182,42 @@ export default function ListForm() {
                                   <FileViewCard
                                     existingImageURL={
                                       (wData as IEventSlider)?.sliderImage
+                                    }
+                                  />
+                                </div>
+                              </>
+                            )}
+                          </>
+                        </FormItem>
+
+                        <FormItem className="space-y-3">
+                          <FormLabel>Web Mobile Image</FormLabel>
+                          <FileUploader
+                            value={webAppImage ? [webAppImage] : []}
+                            onValueChange={(newFiles: any) => {
+                              setWebAppImage(newFiles[0] || null);
+                              handleInputChange({
+                                target: {
+                                  name: 'webAppImage',
+                                  type: 'file',
+                                  files: newFiles
+                                }
+                              });
+                            }}
+                            // onUpload={handleInputChange}
+                            accept={{ 'image/*': [] }}
+                            // maxFiles={2}
+                            maxSize={1024 * 1024 * 2}
+                            // multiple
+                          />
+                          <>
+                            {typeof (wData as IEventSlider)?.webAppImage ===
+                              'string' && (
+                              <>
+                                <div className="max-h-48 space-y-4">
+                                  <FileViewCard
+                                    existingImageURL={
+                                      (wData as IEventSlider)?.webAppImage
                                     }
                                   />
                                 </div>
@@ -218,42 +254,6 @@ export default function ListForm() {
                                   <FileViewCard
                                     existingImageURL={
                                       (wData as IEventSlider)?.appImage
-                                    }
-                                  />
-                                </div>
-                              </>
-                            )}
-                          </>
-                        </FormItem>
-
-                        <FormItem className="space-y-3">
-                          <FormLabel>Web App Image</FormLabel>
-                          <FileUploader
-                            value={webAppImage ? [webAppImage] : []}
-                            onValueChange={(newFiles: any) => {
-                              setWebAppImage(newFiles[0] || null);
-                              handleInputChange({
-                                target: {
-                                  name: 'webAppImage',
-                                  type: 'file',
-                                  files: newFiles
-                                }
-                              });
-                            }}
-                            // onUpload={handleInputChange}
-                            accept={{ 'image/*': [] }}
-                            // maxFiles={2}
-                            maxSize={1024 * 1024 * 2}
-                            // multiple
-                          />
-                          <>
-                            {typeof (wData as IEventSlider)?.webAppImage ===
-                              'string' && (
-                              <>
-                                <div className="max-h-48 space-y-4">
-                                  <FileViewCard
-                                    existingImageURL={
-                                      (wData as IEventSlider)?.webAppImage
                                     }
                                   />
                                 </div>
