@@ -27,6 +27,7 @@ import {
   ISubEventFaq,
   updateSubEventFaqListData
 } from '@/redux/slices/events/utils/eventSubFaqSlice';
+import CustomTextEditor from '@/utils/CustomTextEditor';
 
 export default function ListForm() {
   const params = useSearchParams();
@@ -62,6 +63,9 @@ export default function ListForm() {
   useEffect(() => {
     if (eventId) {
       dispatch(updateSubEventFaqListData({ ['eventId']: eventId }));
+    }
+    if (subEventId) {
+      dispatch(updateSubEventFaqListData({ ['subEventId']: subEventId }));
     }
   }, [eventId]);
 
@@ -106,7 +110,9 @@ export default function ListForm() {
       dispatch(addEditSubEventFaqList(entityId || null)).then(
         (response: any) => {
           if (!response?.error) {
-            router.push(`/dashboard/events/monthly/faq?eventId=${eventId}`);
+            router.push(
+              `/dashboard/events/monthly/sub-events-faq?eventId=${eventId}`
+            );
             toast.success(response?.payload?.message);
           } else {
             toast.error(response.payload);
@@ -128,7 +134,7 @@ export default function ListForm() {
       <Card className="mx-auto mb-16 w-full">
         <CardHeader>
           <CardTitle className="text-left text-2xl font-bold">
-            Monthly Event FAQ's List
+            Monthly SUB Event FAQ's List
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -204,34 +210,47 @@ export default function ListForm() {
                     <Card>
                       <CardHeader className="flex flex-row items-center justify-center gap-5">
                         <CardTitle>
-                          MONTHLY EVENT FAQ'S ENGLISH CONTENT
+                          MONTHLY SUB EVENT FAQ'S ENGLISH CONTENT
                         </CardTitle>
                       </CardHeader>
                       <>
                         <CardContent className="space-y-2">
                           <div className="space-y-1">
-                            <Label htmlFor="name">Question</Label>
-                            <Input
+                            <CustomTextEditor
                               name="content.question.en"
-                              placeholder="Enter your FAQ question"
+                              label="Question"
                               value={
                                 (wData as ISubEventFaq)?.content?.question
                                   ?.en || ''
                               }
-                              onChange={handleInputChange}
+                              onChange={(value) =>
+                                handleInputChange({
+                                  target: {
+                                    name: 'content.question.en',
+                                    value: value,
+                                    type: 'text'
+                                  }
+                                })
+                              }
                             />
                           </div>
                           <div className="space-y-1">
-                            <Label htmlFor="name">Answer</Label>
-                            <Input
+                            <CustomTextEditor
                               name="content.answer.en"
-                              placeholder="Enter your FAQ answer"
-                              // aria-controls={form.control}
+                              label="Answer"
                               value={
                                 (wData as ISubEventFaq)?.content?.answer?.en ||
                                 ''
                               }
-                              onChange={handleInputChange}
+                              onChange={(value) =>
+                                handleInputChange({
+                                  target: {
+                                    name: 'content.answer.en',
+                                    value: value,
+                                    type: 'text'
+                                  }
+                                })
+                              }
                             />
                           </div>
                         </CardContent>
@@ -245,34 +264,47 @@ export default function ListForm() {
                       <Card>
                         <CardHeader className="flex flex-row items-center justify-center gap-5">
                           <CardTitle>
-                            MONTHLY EVENT FAQ'S HINDI CONTENT
+                            MONTHLY SUB EVENT FAQ'S HINDI CONTENT
                           </CardTitle>
                         </CardHeader>
                         <>
                           <CardContent className="space-y-2">
                             <div className="space-y-1">
-                              <Label htmlFor="name">Question</Label>
-                              <Input
+                              <CustomTextEditor
                                 name="content.question.hi"
-                                placeholder="Enter your FAQ question"
+                                label="Question"
                                 value={
                                   (wData as ISubEventFaq)?.content?.question
                                     ?.hi || ''
                                 }
-                                onChange={handleInputChange}
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'content.question.hi',
+                                      value: value,
+                                      type: 'text'
+                                    }
+                                  })
+                                }
                               />
                             </div>
                             <div className="space-y-1">
-                              <Label htmlFor="name">Answer</Label>
-                              <Input
+                              <CustomTextEditor
                                 name="content.answer.hi"
-                                placeholder="Enter your FAQ answer"
-                                // aria-controls={form.control}
+                                label="Answer"
                                 value={
                                   (wData as ISubEventFaq)?.content?.answer
                                     ?.hi || ''
                                 }
-                                onChange={handleInputChange}
+                                onChange={(value) =>
+                                  handleInputChange({
+                                    target: {
+                                      name: 'content.answer.hi',
+                                      value: value,
+                                      type: 'text'
+                                    }
+                                  })
+                                }
                               />
                             </div>
                           </CardContent>

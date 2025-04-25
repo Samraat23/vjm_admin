@@ -155,7 +155,7 @@ export default function ListForm() {
               />
 
               <FormItem className="space-y-3">
-                <FormLabel>Slider Image</FormLabel>
+                <FormLabel>Web Desktop Image</FormLabel>
                 <FileUploader
                   value={sliderImageUrl ? [sliderImageUrl] : []}
                   onValueChange={(newFiles: any) => {
@@ -176,32 +176,6 @@ export default function ListForm() {
                   <div className="max-h-48 space-y-4">
                     <FileViewCard
                       existingImageURL={(wData as IEventSubSlider)?.sliderImage}
-                    />
-                  </div>
-                )}
-              </FormItem>
-
-              <FormItem className="space-y-3">
-                <FormLabel>App Image</FormLabel>
-                <FileUploader
-                  value={appImage ? [appImage] : []}
-                  onValueChange={(newFiles: any) => {
-                    setAppImage(newFiles[0] || null);
-                    handleInputChange({
-                      target: {
-                        name: 'appImage',
-                        type: 'file',
-                        files: newFiles
-                      }
-                    });
-                  }}
-                  accept={{ 'image/*': [] }}
-                  maxSize={1024 * 1024 * 2}
-                />
-                {typeof (wData as IEventSubSlider)?.appImage === 'string' && (
-                  <div className="max-h-48 space-y-4">
-                    <FileViewCard
-                      existingImageURL={(wData as IEventSubSlider)?.appImage}
                     />
                   </div>
                 )}
@@ -229,6 +203,32 @@ export default function ListForm() {
                   <div className="max-h-48 space-y-4">
                     <FileViewCard
                       existingImageURL={(wData as IEventSubSlider)?.webMobImage}
+                    />
+                  </div>
+                )}
+              </FormItem>
+
+              <FormItem className="space-y-3">
+                <FormLabel>App Image</FormLabel>
+                <FileUploader
+                  value={appImage ? [appImage] : []}
+                  onValueChange={(newFiles: any) => {
+                    setAppImage(newFiles[0] || null);
+                    handleInputChange({
+                      target: {
+                        name: 'appImage',
+                        type: 'file',
+                        files: newFiles
+                      }
+                    });
+                  }}
+                  accept={{ 'image/*': [] }}
+                  maxSize={1024 * 1024 * 2}
+                />
+                {typeof (wData as IEventSubSlider)?.appImage === 'string' && (
+                  <div className="max-h-48 space-y-4">
+                    <FileViewCard
+                      existingImageURL={(wData as IEventSubSlider)?.appImage}
                     />
                   </div>
                 )}
