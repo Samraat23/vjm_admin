@@ -188,6 +188,16 @@ export default function ListForm() {
                           onChange={handleInputChange}
                         />
 
+                        <CustomTextField
+                          name="link"
+                          // control={form.control}
+                          label="Link"
+                          required={true}
+                          placeholder="Enter your monthly event Link"
+                          value={(wData as ISocialImpact)?.link}
+                          onChange={handleInputChange}
+                        />
+
                         <FormItem className="space-y-3">
                           <FormLabel>Gallery Image</FormLabel>
                           <FileUploader

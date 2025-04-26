@@ -8,6 +8,7 @@ export type ISocialImpact = BaseModel & {
   name?: string;
   sequence?: number;
   eventId?: string;
+  link?: string;
   thumbnailImage?: string;
   content?: {
     title?: {
@@ -61,6 +62,7 @@ export const addEditEventSocialImpactList = createAsyncThunk<
       const reqData: any = {
         name: data.name,
         eventId: data.eventId,
+        link: data.link,
         thumbnailImage: data.thumbnailImage,
         sequence: data.sequence,
         active: data.active,

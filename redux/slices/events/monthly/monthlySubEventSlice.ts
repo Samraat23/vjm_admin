@@ -9,7 +9,6 @@ export type IMonthlySubEvent = BaseModel & {
   slug?: string;
   sequence?: number;
   eventId?: string;
-  link?: string;
   videoLink?: string;
   locationLink?: string;
   metaTitle?: string;
@@ -93,7 +92,7 @@ export const addEditMonthlySubEventList = createAsyncThunk<
         sequence: data.sequence,
         eventId: data.eventId,
         contact: data.contact,
-        link: data.link,
+        // link: data.link,
         locationLink: data.locationLink,
         videoLink: data.videoLink,
         metaTitle: data.metaTitle,
