@@ -456,11 +456,11 @@ export const fetchYoutubeShortsList = createAsyncThunk<
       dispatch(fetchYoutubeShortsListStart());
 
       const response = await fetchApi(
-        `/youtube-short/all?page=${page || 1}&limit=${pageSize || 10}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/wisdom/youtube-shorts/all?page=${page || 1}&limit=${
+          pageSize || 10
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
 
@@ -526,12 +526,12 @@ export const addEditYoutubeShorts = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/youtube-short/create', {
+        response = await fetchApi('/wisdom/youtube-shorts/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/youtube-short/update/${entityId}`, {
+        response = await fetchApi(`/wisdom/youtube-shorts/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -563,9 +563,12 @@ export const fetchSingleYoutubeShorts = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleYoutubeShortsStart());
-      const response = await fetchApi(`/youtube-short/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/wisdom/youtube-shorts/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
 
       if (response?.success) {
         dispatch(fetchSingleYoutubeShortsSuccess(response.youtubeShortsData));
@@ -603,7 +606,7 @@ export const fetchWisdomCategoryList = createAsyncThunk<
         input || {};
       dispatch(fetchWisdomCategoryListStart());
       const response = await fetchApi(
-        `/wisdom-category/all?page=${page}&limit=${pageSize}&field=${
+        `/wisdom/category/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -681,12 +684,12 @@ export const addEditWisdomCategory = createAsyncThunk<
 
     let response;
     if (!entityId) {
-      response = await fetchApi('/wisdom-category/create', {
+      response = await fetchApi('/wisdom/category/create', {
         method: 'POST',
         body: formData
       });
     } else {
-      response = await fetchApi(`/wisdom-category/update/${entityId}`, {
+      response = await fetchApi(`/wisdom/category/update/${entityId}`, {
         method: 'PUT',
         body: formData
       });
@@ -717,7 +720,7 @@ export const fetchSingleWisdomCategory = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleWisdomCategoryStart());
-      const response = await fetchApi(`/wisdom-category/get/${entityId}`, {
+      const response = await fetchApi(`/wisdom/category/get/${entityId}`, {
         method: 'GET'
       });
 
@@ -828,12 +831,12 @@ export const addEditWisdomList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/wisdom-list/create', {
+        response = await fetchApi('/wisdom/list/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/wisdom-list/update/${entityId}`, {
+        response = await fetchApi(`/wisdom/list/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -876,7 +879,7 @@ export const fetchWisdomList = createAsyncThunk<
 
       dispatch(fetchWisdomListStart());
       const response = await fetchApi(
-        `/wisdom-list/all?page=${page}&limit=${pageSize}&field=${
+        `/wisdom/list/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -918,7 +921,7 @@ export const fetchSingleWisdomList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleWisdomCategoryStart());
-      const response = await fetchApi(`/wisdom-list/get/${entityId}`, {
+      const response = await fetchApi(`/wisdom/list/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -960,7 +963,7 @@ export const fetchWisdomPodcastAlbumList = createAsyncThunk<
 
       dispatch(fetchWisdomPodcastAlbumListStart());
       const response = await fetchApi(
-        `/podcast-album/all?page=${page}&limit=${pageSize}&field=${
+        `/wisdom/podcast-album/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -1047,12 +1050,12 @@ export const addEditWisdomPodcastAlbumList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/podcast-album/create', {
+        response = await fetchApi('/wisdom/podcast-album/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/podcast-album/update/${entityId}`, {
+        response = await fetchApi(`/wisdom/podcast-album/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -1084,7 +1087,7 @@ export const fetchSingleWisdomPodcastAlbum = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleWisdomPodcastAlbumStart());
-      const response = await fetchApi(`/podcast-album/get/${entityId}`, {
+      const response = await fetchApi(`/wisdom/podcast-album/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -1175,15 +1178,18 @@ export const addEditWisdomPodcastEpisodeList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/podcast-episode/create', {
+        response = await fetchApi('/wisdom//podcast-album-episode/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/podcast-episode/update/${entityId}`, {
-          method: 'PUT',
-          body: formData
-        });
+        response = await fetchApi(
+          `/wisdom//podcast-album-episode/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: formData
+          }
+        );
       }
 
       if (response?.success) {
@@ -1223,7 +1229,7 @@ export const fetchWisdomPodcastEpisodeList = createAsyncThunk<
 
       dispatch(fetchWisdomPodcastEpisodeListStart());
       const response = await fetchApi(
-        `/podcast-episode/all?page=${page}&limit=${pageSize}&field=${
+        `/wisdom//podcast-album-episode/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -1265,9 +1271,12 @@ export const fetchSingleWisdomPodcastEpisodeList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleWisdomPodcastEpisodeStart());
-      const response = await fetchApi(`/podcast-episode/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/wisdom//podcast-album-episode/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(fetchSingleWisdomPodcastEpisodeSuccess(response.listData));
         return response;

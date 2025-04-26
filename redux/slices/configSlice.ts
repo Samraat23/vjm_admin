@@ -399,7 +399,7 @@ export const fetchWisdomConfigPage = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchWisdomConfigPageStart());
-      const response = await fetchApi(`/wisdom-page/get`, {
+      const response = await fetchApi(`/wisdom-config-page/page/get`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -508,7 +508,7 @@ export const fetchWisdomConfigPrayer = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchWisdomConfigPrayerStart());
-      const response = await fetchApi(`/wisdom-prayer/get`, {
+      const response = await fetchApi(`/wisdom-config-page/prayer/get`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -618,7 +618,7 @@ export const fetchWisdomConfigDetails = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchWisdomConfigDetailsStart());
-      const response = await fetchApi(`/wisdom-detail/get`, {
+      const response = await fetchApi(`/wisdom-config-page/detail/get`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -727,7 +727,7 @@ export const fetchWisdomConfigCategory = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchWisdomConfigCategoryStart());
-      const response = await fetchApi(`/wisdom-category-page/get`, {
+      const response = await fetchApi(`/wisdom-config-page/category/get`, {
         method: 'GET'
       });
 
@@ -838,7 +838,7 @@ export const fetchWisdomPodcastConfigPage = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchWisdomPodcastConfigPageStart());
-      const response = await fetchApi(`/wisdom-podcast-page/get`, {
+      const response = await fetchApi(`/wisdom-config-page/podcast-page/get`, {
         method: 'GET'
       });
       if (response?.success) {

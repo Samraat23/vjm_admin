@@ -109,15 +109,18 @@ export const addEditJeevanSanchetnaList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/jeevan-sanchetna-list/create', {
+        response = await fetchApi('/publication/sanchetna-list/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/jeevan-sanchetna-list/update/${entityId}`, {
-          method: 'PUT',
-          body: formData
-        });
+        response = await fetchApi(
+          `/publication/sanchetna-list/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: formData
+          }
+        );
       }
 
       if (response?.success) {
@@ -157,7 +160,7 @@ export const fetchJeevanSanchetnaList = createAsyncThunk<
 
       dispatch(fetchJeevanSanchetnaListStart());
       const response = await fetchApi(
-        `/jeevan-sanchetna-list/all?page=${page || 1}&limit=${
+        `/publication/sanchetna-list/all?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''
@@ -198,7 +201,7 @@ export const fetchSingleJeevanSanchetnaList = createAsyncThunk<
     try {
       dispatch(fetchSingleJeevanSanchetnaListStart());
       const response = await fetchApi(
-        `/jeevan-sanchetna-list/get/${entityId}`,
+        `/publication/sanchetna-list/get/${entityId}`,
         {
           method: 'GET'
         }
