@@ -504,6 +504,21 @@ export const navItems: NavItem[] = [
             title: 'Press Release',
             url: '/dashboard/news/others/pressRelease',
             icon: 'settings'
+          },
+          {
+            title: 'Media',
+            url: '/dashboard/news/others/media',
+            icon: 'settings'
+          },
+          {
+            title: 'Collaborative Program',
+            url: '/dashboard/news/others/collaborative',
+            icon: 'settings'
+          },
+          {
+            title: 'Interviews',
+            url: '/dashboard/news/others/interview',
+            icon: 'settings'
           }
         ]
       }
