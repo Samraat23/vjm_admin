@@ -194,7 +194,7 @@ export const addEditFeaturedStoriesConfig = createAsyncThunk<
       });
 
       let response = await fetchApi(
-        '/featured-stories/config/create-or-update',
+        '/news/featured-stories/config/create-or-update',
         {
           method: 'POST',
           body: formData
@@ -228,7 +228,7 @@ export const fetchFeaturedStories = createAsyncThunk<
     try {
       dispatch(fetchFeaturedStoriesStart());
 
-      const response = await fetchApi(`/featured-stories/config/get`, {
+      const response = await fetchApi(`/news/featured-stories/config/get`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -303,10 +303,13 @@ export const addEditPressReleaseConfig = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/press-release/config/create-or-update', {
-        method: 'POST',
-        body: formData
-      });
+      let response = await fetchApi(
+        '/news/press-release/config/create-or-update',
+        {
+          method: 'POST',
+          body: formData
+        }
+      );
       if (response?.success) {
         dispatch(addEditPressReleaseSuccess());
         dispatch(setPressRelease(null));
@@ -335,7 +338,7 @@ export const fetchPressRelease = createAsyncThunk<
     try {
       dispatch(fetchPressReleaseStart());
 
-      const response = await fetchApi(`/press-release/config/get`, {
+      const response = await fetchApi(`/news/press-release/config/get`, {
         method: 'GET'
       });
       if (response?.success) {
