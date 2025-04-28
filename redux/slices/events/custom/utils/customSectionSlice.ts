@@ -1066,6 +1066,9 @@ export const addEditCustomSection = createAsyncThunk<
       if (clonedData.design19) {
         clonedData.design19 = await processNestedAWSFields(clonedData.design19);
       }
+      if (clonedData.design20) {
+        clonedData.design20 = await processNestedAWSFields(clonedData.design20);
+      }
       if (clonedData.design21) {
         clonedData.design21 = await processNestedAWSFields(clonedData.design21);
       }
@@ -1238,6 +1241,9 @@ export const addEditCustomSection = createAsyncThunk<
           : JSON.stringify({}),
         design19: clonedData.design19
           ? JSON.stringify(clonedData.design19)
+          : JSON.stringify({}),
+        design20: clonedData.design20
+          ? JSON.stringify(clonedData.design20)
           : JSON.stringify({}),
         design21: clonedData.design21
           ? JSON.stringify(clonedData.design21)
