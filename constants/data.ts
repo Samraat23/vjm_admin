@@ -253,7 +253,7 @@ export const navItems: NavItem[] = [
       },
       {
         title: 'Annually',
-        url: '/dashboard/events/annually/list',
+        url: '/dashboard/events/custom/list?type=annually',
         icon: 'events'
         // items: [
         //   {
@@ -270,7 +270,7 @@ export const navItems: NavItem[] = [
       },
       {
         title: 'Special',
-        url: '/dashboard/events/special/list',
+        url: '/dashboard/events/custom/list?type=special',
         icon: 'events'
         // items: [
         //   {
@@ -287,7 +287,7 @@ export const navItems: NavItem[] = [
       },
       {
         title: 'Meditation',
-        url: '/dashboard/events/meditation/list',
+        url: '/dashboard/events/custom/list?type=meditation',
         icon: 'events'
         // items: [
         //   {

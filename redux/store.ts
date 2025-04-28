@@ -91,6 +91,21 @@ import meditationCompetitionEventsReducer from './slices/events/meditation/utils
 import meditationCulturalEventsReducer from './slices/events/meditation/utils/eventCulturalSlice';
 import meditationConfigReducer from './slices/events/meditation/utils/meditationConfigSlice';
 
+// Custom Events
+import customEventReducers from './slices/events/custom/customEventSlice';
+import customBenefitReducers from './slices/events/custom/utils/customBenefitSlice';
+import customCompetitionReducers from './slices/events/custom/utils/customCompetitionSlice';
+import customConfigReducers from './slices/events/custom/utils/customConfigSlice';
+import customCulturalReducers from './slices/events/custom/utils/customCulturalSlice';
+import customFaqReducers from './slices/events/custom/utils/customFaqSlice';
+import customGalleryReducers from './slices/events/custom/utils/customGallerySlice';
+import customGiftReducers from './slices/events/custom/utils/customGiftSlice';
+import customHeaderReducers from './slices/events/custom/utils/customHeaderSlice';
+import customOverviewReducers from './slices/events/custom/utils/customOverviewSlice';
+import customSectionReducers from './slices/events/custom/utils/customSectionSlice';
+import customSliderReducers from './slices/events/custom/utils/customSliderSlice';
+import customTestimonialReducers from './slices/events/custom/utils/customTestimonialSlice';
+
 export const makeStore = () => {
   return configureStore({
     reducer: {
@@ -191,7 +206,22 @@ export const makeStore = () => {
 
       meditationBenefitSlider: meditationBenefitSliderReducer,
       mediatationGalleryEvents: meditationGalleryEventsReducer,
-      meditationSections: meditationSectionsEventReducer
+      meditationSections: meditationSectionsEventReducer,
+
+      // Custom Event
+      customEvents: customEventReducers,
+      customBenefit: customBenefitReducers,
+      customCompetition: customCompetitionReducers,
+      customCultural: customCulturalReducers,
+      customFaq: customFaqReducers,
+      customGallery: customGalleryReducers,
+      customGift: customGiftReducers,
+      customHeader: customHeaderReducers,
+      customConfig: customConfigReducers,
+      customOverview: customOverviewReducers,
+      customSection: customSectionReducers,
+      customSlider: customSliderReducers,
+      customTestimonial: customTestimonialReducers
     }
   });
 };
