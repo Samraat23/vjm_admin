@@ -91,7 +91,7 @@ export const addEditCustomEventList = createAsyncThunk<
       }
       if (response?.success) {
         dispatch(addEditCustomEventListSuccess());
-        dispatch(fetchCustomEventList());
+        dispatch(fetchCustomEventList({ eventType: data?.eventType }));
         return response;
       } else {
         const errorMsg = response?.data?.message ?? 'Something Went Wrong!!';
