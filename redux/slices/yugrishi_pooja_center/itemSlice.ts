@@ -100,7 +100,7 @@ export const fetchPoojaMainItemList = createAsyncThunk<
         input || {};
       dispatch(fetchPoojaMainItemListStart());
       const response = await fetchApi(
-        `/pooja-items/main/all?page=${page}&limit=${pageSize}&field=${
+        `/yugrishi-pooja/items/main/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -162,15 +162,18 @@ export const addEditPoojaMainItems = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja-items/main/create', {
+        response = await fetchApi('/yugrishi-pooja/items/main/create', {
           method: 'POST',
           body: reqData
         });
       } else {
-        response = await fetchApi(`/pooja-items/main/update/${entityId}`, {
-          method: 'PUT',
-          body: reqData
-        });
+        response = await fetchApi(
+          `/yugrishi-pooja/items/main/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: reqData
+          }
+        );
       }
 
       if (response?.success) {
@@ -199,9 +202,12 @@ export const fetchSinglePoojaMainItem = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePoojaMainItemStart());
-      const response = await fetchApi(`/pooja-items/main/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/yugrishi-pooja/items/main/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(fetchSinglePoojaMainItemSuccess(response.poojaMainItemData));
         return response;
@@ -238,7 +244,7 @@ export const fetchPoojaSubItemList = createAsyncThunk<
         input || {};
       dispatch(fetchPoojaSubItemListStart());
       const response = await fetchApi(
-        `/pooja-items/sub/all?page=${page}&limit=${pageSize}&field=${
+        `/yugrishi-pooja/items/sub/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -302,7 +308,7 @@ export const fetchPoojaSubItemListBasedOnSelectedMainItems = createAsyncThunk<
       };
 
       const response = await fetchApi(
-        `/pooja-items/sub/main-items?field=${field || ''}&text=${
+        `/yugrishi-pooja/items/sub/main-items?field=${field || ''}&text=${
           keyword || ''
         }&active=${active || ''}&exportData=${exportData || false}`,
         {
@@ -375,15 +381,18 @@ export const addEditPoojaSubItems = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja-items/sub/create', {
+        response = await fetchApi('/yugrishi-pooja/items/sub/create', {
           method: 'POST',
           body: reqData
         });
       } else {
-        response = await fetchApi(`/pooja-items/sub/update/${entityId}`, {
-          method: 'PUT',
-          body: reqData
-        });
+        response = await fetchApi(
+          `/yugrishi-pooja/items/sub/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: reqData
+          }
+        );
       }
 
       if (response?.success) {
@@ -412,9 +421,12 @@ export const fetchSinglePoojaSubItem = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePoojaSubItemStart());
-      const response = await fetchApi(`/pooja-items/sub/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/yugrishi-pooja/items/sub/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(fetchSinglePoojaSubItemSuccess(response.poojaSubItemData));
         return response;
