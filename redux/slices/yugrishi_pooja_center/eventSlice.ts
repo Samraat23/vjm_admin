@@ -73,11 +73,11 @@ export const fetchPoojaEventList = createAsyncThunk<
         input || {};
       dispatch(fetchPoojaEventListStart());
       const response = await fetchApi(
-        `/pooja-event/all?page=${page || 1}&limit=${pageSize || 10}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/yugrishi-pooja/event/all?page=${page || 1}&limit=${
+          pageSize || 10
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
 
@@ -148,12 +148,12 @@ export const addEditPoojaEventList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja-event/create', {
+        response = await fetchApi('/yugrishi-pooja/event/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/pooja-event/update/${entityId}`, {
+        response = await fetchApi(`/yugrishi-pooja/event/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -185,7 +185,7 @@ export const fetchSinglePoojaEventList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePoojaEventListStart());
-      const response = await fetchApi(`/pooja-event/get/${entityId}`, {
+      const response = await fetchApi(`/yugrishi-pooja/event/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {

@@ -144,12 +144,12 @@ export const addEditFeaturedStoriesList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/featured-stories/create', {
+        response = await fetchApi('/news/featured-stories/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/featured-stories/update/${entityId}`, {
+        response = await fetchApi(`/news/featured-stories/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -193,11 +193,11 @@ export const fetchFeaturedStoriesList = createAsyncThunk<
       dispatch(fetchFeaturedStoriesListStart());
 
       const response = await fetchApi(
-        `/featured-stories/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/news/featured-stories/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
@@ -233,9 +233,12 @@ export const fetchSingleFeaturedStoriesList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleFeaturedStoriesListStart());
-      const response = await fetchApi(`/featured-stories/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/news/featured-stories/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(
           fetchSingleFeaturedStoriesListSuccess(response.featuredStoriesData)

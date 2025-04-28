@@ -111,12 +111,12 @@ export const addEditPressReleaseList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/press-release/create', {
+        response = await fetchApi('/news/press-release/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/press-release/update/${entityId}`, {
+        response = await fetchApi(`/news/press-release/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -160,11 +160,11 @@ export const fetchPressReleaseList = createAsyncThunk<
       dispatch(fetchPressReleaseListStart());
 
       const response = await fetchApi(
-        `/press-release/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/news/press-release/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
@@ -200,7 +200,7 @@ export const fetchSinglePressReleaseList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePressReleaseListStart());
-      const response = await fetchApi(`/press-release/get/${entityId}`, {
+      const response = await fetchApi(`/news/press-release/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {

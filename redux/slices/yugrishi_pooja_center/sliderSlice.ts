@@ -124,15 +124,18 @@ export const addEditHeroSlidersList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja-slider/hero/create', {
+        response = await fetchApi('/yugrishi-pooja/slider/hero/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/pooja-slider/hero/update/${entityId}`, {
-          method: 'PUT',
-          body: formData
-        });
+        response = await fetchApi(
+          `/yugrishi-pooja/slider/hero/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: formData
+          }
+        );
       }
 
       if (response?.success) {
@@ -173,7 +176,7 @@ export const fetchHeroSlidersList = createAsyncThunk<
       dispatch(fetchHeroSlidersListStart());
 
       const response = await fetchApi(
-        `/pooja-slider/hero/all?page=${page || 1}&limit=${
+        `/yugrishi-pooja/slider/hero/all?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''
@@ -213,9 +216,12 @@ export const fetchSingleHeroSlidersList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleHeroSlidersListStart());
-      const response = await fetchApi(`/pooja-slider/hero/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/yugrishi-pooja/slider/hero/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(fetchSingleHeroSlidersListSuccess(response.heroSlidersData));
         return response;
@@ -271,15 +277,18 @@ export const addEditIconSlidersList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja-slider/icon/create', {
+        response = await fetchApi('/yugrishi-pooja/slider/icon/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/pooja-slider/icon/update/${entityId}`, {
-          method: 'PUT',
-          body: formData
-        });
+        response = await fetchApi(
+          `/yugrishi-pooja/slider/icon/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: formData
+          }
+        );
       }
 
       if (response?.success) {
@@ -320,7 +329,7 @@ export const fetchIconSlidersList = createAsyncThunk<
       dispatch(fetchIconSlidersListStart());
 
       const response = await fetchApi(
-        `/pooja-slider/icon/all?page=${page || 1}&limit=${
+        `/yugrishi-pooja/slider/icon/all?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''
@@ -360,9 +369,12 @@ export const fetchSingleIconSlidersList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleIconSlidersListStart());
-      const response = await fetchApi(`/pooja-slider/icon/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/yugrishi-pooja/slider/icon/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(fetchSingleIconSlidersListSuccess(response.SliderIconData));
         return response;
@@ -416,15 +428,18 @@ export const addEditActivitySlidersList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja-slider/activity/create', {
+        response = await fetchApi('/yugrishi-pooja/slider/activity/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/pooja-slider/activity/update/${entityId}`, {
-          method: 'PUT',
-          body: formData
-        });
+        response = await fetchApi(
+          `/yugrishi-pooja/slider/activity/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: formData
+          }
+        );
       }
 
       if (response?.success) {
@@ -465,7 +480,7 @@ export const fetchActivitySlidersList = createAsyncThunk<
       dispatch(fetchActivitySlidersListStart());
 
       const response = await fetchApi(
-        `/pooja-slider/activity/all?page=${page || 1}&limit=${
+        `/yugrishi-pooja/slider/activity/all?page=${page || 1}&limit=${
           pageSize || 5
         }&field=${field || ''}&text=${keyword || ''}&active=${
           active || ''
@@ -506,7 +521,7 @@ export const fetchSingleActivitySlidersList = createAsyncThunk<
     try {
       dispatch(fetchSingleActivitySlidersListStart());
       const response = await fetchApi(
-        `/pooja-slider/activity/get/${entityId}`,
+        `/yugrishi-pooja/slider/activity/get/${entityId}`,
         {
           method: 'GET'
         }

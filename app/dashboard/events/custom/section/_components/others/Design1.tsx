@@ -135,7 +135,7 @@ export default function Design1({
               onChange={handleRadioChange}
               value={
                 (cData as ICustomSection)?.design1?.featuredDataSection?.type ||
-                ''
+                'image'
               }
             />
             {(cData as ICustomSection)?.design1?.featuredDataSection?.type ===
