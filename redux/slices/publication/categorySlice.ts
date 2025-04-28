@@ -212,7 +212,7 @@ export const fetchSinglePublicationCategory = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePublicationCategoryStart());
-      const response = await fetchApi(`/publication-category/get/${entityId}`, {
+      const response = await fetchApi(`/publication/category/get/${entityId}`, {
         method: 'GET'
       });
       if (response?.success) {

@@ -125,6 +125,187 @@ export type IPressReleaseConfigPage = {
     };
   };
 };
+
+export type IMediaConfigPage = {
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeyword?: string;
+  customCode?: string;
+  seoImage?: string;
+
+  web?: {
+    webImages: {
+      deskBannerImage?: string;
+      mobBannerImage?: string;
+      advertisementImage?: string;
+    };
+    desk: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      fullDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    mob: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      fullDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    advertisementLink?: string;
+    advertisementStatus?: boolean;
+  };
+  app?: {
+    appImages: {
+      appBannerImage?: string;
+      appThumbnailImage?: string;
+    };
+    title: {
+      en: string;
+      hi: string;
+    };
+    description: {
+      en: string;
+      hi: string;
+    };
+  };
+};
+
+export type ICollaborativeProgramConfigPage = {
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeyword?: string;
+  customCode?: string;
+  seoImage?: string;
+
+  web?: {
+    webImages: {
+      deskBannerImage?: string;
+      mobBannerImage?: string;
+      advertisementImage?: string;
+    };
+    desk: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      fullDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    mob: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      fullDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    advertisementLink?: string;
+    advertisementStatus?: boolean;
+  };
+  app?: {
+    appImages: {
+      appBannerImage?: string;
+      appThumbnailImage?: string;
+    };
+    title: {
+      en: string;
+      hi: string;
+    };
+    description: {
+      en: string;
+      hi: string;
+    };
+  };
+};
+
+export type IInterviewConfigPage = {
+  metaTitle?: string;
+  metaDescription?: string;
+  metaKeyword?: string;
+  customCode?: string;
+  seoImage?: string;
+
+  web?: {
+    webImages: {
+      deskBannerImage?: string;
+      mobBannerImage?: string;
+      advertisementImage?: string;
+    };
+    desk: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      fullDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    mob: {
+      title: {
+        en: string;
+        hi: string;
+      };
+      description: {
+        en: string;
+        hi: string;
+      };
+      fullDescription: {
+        en: string;
+        hi: string;
+      };
+    };
+    advertisementLink?: string;
+    advertisementStatus?: boolean;
+  };
+  app?: {
+    appImages: {
+      appBannerImage?: string;
+      appThumbnailImage?: string;
+    };
+    title: {
+      en: string;
+      hi: string;
+    };
+    description: {
+      en: string;
+      hi: string;
+    };
+  };
+};
+
 const initialState = {
   featuredStoriesConfigState: {
     data: null,
@@ -136,6 +317,21 @@ const initialState = {
     loading: null,
     error: null
   } as BaseState<IPressReleaseConfigPage | null>
+  // MediaConfigState: {
+  //   data: null,
+  //   loading: null,
+  //   error: null
+  // } as BaseState<IMediaConfigPage | null>,
+  // CollaborativeProgramConfigState: {
+  //   data: null,
+  //   loading: null,
+  //   error: null
+  // } as BaseState<ICollaborativeProgramConfigPage | null>,
+  // InterviewConfigState: {
+  //   data: null,
+  //   loading: null,
+  //   error: null
+  // } as BaseState<IInterviewConfigPage | null>,
 };
 
 export const addEditFeaturedStoriesConfig = createAsyncThunk<
@@ -194,7 +390,7 @@ export const addEditFeaturedStoriesConfig = createAsyncThunk<
       });
 
       let response = await fetchApi(
-        '/featured-stories/config/create-or-update',
+        '/news/featured-stories/config/create-or-update',
         {
           method: 'POST',
           body: formData
@@ -228,7 +424,7 @@ export const fetchFeaturedStories = createAsyncThunk<
     try {
       dispatch(fetchFeaturedStoriesStart());
 
-      const response = await fetchApi(`/featured-stories/config/get`, {
+      const response = await fetchApi(`/news/featured-stories/config/get`, {
         method: 'GET'
       });
       if (response?.success) {
@@ -303,10 +499,13 @@ export const addEditPressReleaseConfig = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/press-release/config/create-or-update', {
-        method: 'POST',
-        body: formData
-      });
+      let response = await fetchApi(
+        '/news/press-release/config/create-or-update',
+        {
+          method: 'POST',
+          body: formData
+        }
+      );
       if (response?.success) {
         dispatch(addEditPressReleaseSuccess());
         dispatch(setPressRelease(null));
@@ -335,7 +534,7 @@ export const fetchPressRelease = createAsyncThunk<
     try {
       dispatch(fetchPressReleaseStart());
 
-      const response = await fetchApi(`/press-release/config/get`, {
+      const response = await fetchApi(`/news/press-release/config/get`, {
         method: 'GET'
       });
       if (response?.success) {

@@ -135,7 +135,7 @@ export const addEditPublisher = createAsyncThunk<
         });
       } else {
         response = await fetchApi(
-          `publication/book-publisher/update/${entityId}`,
+          `/publication/book-publisher/update/${entityId}`,
           {
             method: 'PUT',
             body: formData
@@ -169,7 +169,7 @@ export const fetchSinglePublisher = createAsyncThunk<
     try {
       dispatch(fetchSinglePublisherStart());
       const response = await fetchApi(
-        `publication/book-publisher/single/${entityId}`,
+        `/publication/book-publisher/single/${entityId}`,
         {
           method: 'GET'
         }
@@ -197,9 +197,12 @@ export const deletePublisher = createAsyncThunk<
 >('publisher/delete', async (id, { dispatch }) => {
   dispatch(deletePublisherStart());
   try {
-    const response = await fetchApi(`publication/book-publisher/delete/${id}`, {
-      method: 'DELETE'
-    });
+    const response = await fetchApi(
+      `/publication/book-publisher/delete/${id}`,
+      {
+        method: 'DELETE'
+      }
+    );
     if (response.success) {
       dispatch(deletePublisherSuccess(id));
       dispatch(fetchPublisherList());

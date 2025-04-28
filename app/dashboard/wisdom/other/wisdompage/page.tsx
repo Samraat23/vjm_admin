@@ -34,15 +34,29 @@ import {
 } from '@/redux/slices/configSlice';
 import CustomTextEditor from '@/utils/CustomTextEditor';
 import CustomDropdown from '@/utils/CustomDropdown';
+import CustomReactSelect from '@/utils/CustomReactSelect';
+import { fetchWisdomCategoryList, IWisdom } from '@/redux/slices/wisdomSlice';
+import { debounce } from 'lodash';
 
 const Page = () => {
   const dispatch = useAppDispatch();
   const {
     wisdomPageConfigState: { loading, data: cData = [] }
   } = useAppSelector((state) => state.config);
+
+  const {
+    wisdomCategoryList: {
+      loading: wisdomCategoryLoading,
+      data: categoryList = []
+      //   pagination: { totalCount }
+    },
+    singleWisdomListState: { addEditLoading, data: wData }
+  } = useAppSelector((state) => state.wisdom);
+
   const [deskBannerImage, setDeskBannerImage] = React.useState<File | null>(
     null
   );
+
   const [mobBannerImage, setMobBannerImage] = React.useState<File | null>(null);
   const [appBannerImage, setAppBannerImage] = React.useState<File | null>(null);
   const [appThumbNailImage, setAppThumbNailImage] = React.useState<File | null>(
@@ -59,11 +73,28 @@ const Page = () => {
     React.useState<File | null>(null);
 
   type WantToExploreItem = {
-    thumbnailImage: File | string | null;
-    sequence: number | null;
-    contentType: string | null;
-    sort: string | null;
-    category: string | null;
+    thumbnailImage?: File | string | null;
+    sequence?: number | null;
+    contentType?: string | null;
+    sort?: string | null;
+    category?: string | null;
+  };
+
+  // Code for the Multiple Selection on Search For Category DropDown
+  const [categoryQuery, setCategoryQuery] = React.useState<string>('');
+  // Debounced function for searching categories
+  const debouncedSearchCategory = React.useCallback(
+    debounce((query) => {
+      if (query) {
+        dispatch(fetchWisdomCategoryList({ field: 'name', keyword: query }));
+      }
+    }, 800),
+    [dispatch]
+  );
+  // Handle search input change
+  const handleSearchCategory = (inputValue: string) => {
+    setCategoryQuery(inputValue);
+    debouncedSearchCategory(inputValue);
   };
 
   const [items, setItems] = useState<WantToExploreItem[]>([
@@ -76,71 +107,181 @@ const Page = () => {
     }
   ]);
 
-  const addItem = () => {
-    const newItem = {
-      thumbnailImage: null,
-      sequence: null,
-      contentType: null,
-      sort: null,
-      category: null
-    };
+  const hasInitialized = React.useRef(false);
 
-    const updatedItems = [...items, newItem];
-    setItems(updatedItems);
+  React.useEffect(() => {
+    if (!(cData as IWisdomConfigPage)?.app) return;
+    if (hasInitialized.current) return;
 
-    const configData = cData as IWisdomConfigPage;
-    if (configData && configData.app) {
+    const wantToExploreSection = (cData as IWisdomConfigPage)?.app
+      ?.wantToExploreSection;
+
+    if (
+      !Array.isArray(wantToExploreSection) ||
+      wantToExploreSection?.length === 0
+    ) {
+      const defaultItem: WantToExploreItem = {
+        thumbnailImage: null,
+        sequence: null,
+        contentType: null,
+        sort: null,
+        category: null
+      };
+      setItems([defaultItem]);
       dispatch(
-        updateWisdomConfigPage({
-          app: {
-            ...configData.app,
-            wantToExploreSection: updatedItems
-          }
+        updateWisdomConfigPage({ 'app.wantToExploreSection': [defaultItem] })
+      );
+    } else {
+      const normalizedItems = wantToExploreSection?.map(
+        (item: WantToExploreItem) => ({
+          thumbnailImage: item?.thumbnailImage ?? null,
+          sequence: item?.sequence ?? null,
+          contentType: item?.contentType ?? null,
+          sort: item?.sort ?? null,
+          category: item?.category ?? null
         })
       );
+      setItems(normalizedItems);
     }
+
+    hasInitialized.current = true;
+  }, [(cData as IWisdomConfigPage)?.app]);
+
+  const addItem = () => {
+    setItems([
+      ...items,
+      {
+        thumbnailImage: null,
+        sequence: null,
+        contentType: null,
+        sort: null,
+        category: null
+      }
+    ]);
   };
 
   const removeItem = (index: number) => {
     const updatedItems = [...items];
     updatedItems.splice(index, 1);
     setItems(updatedItems);
-
-    // Type-safe update to the global state
-    const configData = cData as IWisdomConfigPage;
-    if (configData && configData.app) {
-      dispatch(
-        updateWisdomConfigPage({
-          app: {
-            ...configData.app,
-            wantToExploreSection: updatedItems
-          }
-        })
-      );
-    }
   };
 
-  const handleItemChange = (index: number, field: string, value: any) => {
+  // New function to handle input changes specifically for the items array
+  const handleItemChange = (index: number, field: string, value: string) => {
     const updatedItems = [...items];
-    updatedItems[index] = {
-      ...updatedItems[index],
-      [field]: value
-    };
-    setItems(updatedItems);
 
-    // Type-safe update to the global state
-    const configData = cData as IWisdomConfigPage;
-    if (configData && configData.app) {
-      dispatch(
-        updateWisdomConfigPage({
-          app: {
-            ...configData.app,
-            wantToExploreSection: updatedItems
-          }
-        })
-      );
+    // Handle nested fields like 'title.en', 'description.hi', etc.
+    if (field.includes('.')) {
+      const [mainField, subField] = field.split('.');
+      updatedItems[index] = {
+        ...updatedItems[index],
+        [mainField]: {
+          ...(updatedItems[index][mainField as keyof WantToExploreItem] as any),
+          [subField]: value
+        }
+      };
+    } else {
+      updatedItems[index] = {
+        ...updatedItems[index],
+        [field]: value
+      };
     }
+    setItems(updatedItems);
+    dispatch(
+      updateWisdomConfigPage({ 'app.wantToExploreSection': updatedItems })
+    );
   };
+
+  const handleFileChange = (index: number, file: File | null) => {
+    // Deep clone the array
+    const updatedItems = [...items];
+
+    // Clone the specific item at index
+    const updatedItem = { ...updatedItems[index] };
+
+    // Update the logoImage field (handling the mutable file object)
+    updatedItem.thumbnailImage = file;
+
+    // Replace the modified item with the updated item
+    updatedItems[index] = updatedItem;
+
+    // Update the state and dispatch the update
+    setItems(updatedItems);
+    dispatch(
+      updateWisdomConfigPage({
+        [`app.wantToExploreSection`]: updatedItems
+      })
+    );
+  };
+
+  console.log('The items value is Wisdom Page Config:', items);
+  console.log('The cData value of Wisdom App Page Config:', cData);
+
+  // const addItem = () => {
+  //   const newItem = {
+  //     thumbnailImage: null,
+  //     sequence: null,
+  //     contentType: null,
+  //     sort: null,
+  //     category: null
+  //   };
+
+  //   const updatedItems = [...items, newItem];
+  //   setItems(updatedItems);
+
+  //   const configData = cData as IWisdomConfigPage;
+  //   if (configData && configData.app) {
+  //     dispatch(
+  //       updateWisdomConfigPage({
+  //         app: {
+  //           ...configData.app,
+  //           wantToExploreSection: updatedItems
+  //         }
+  //       })
+  //     );
+  //   }
+  // };
+
+  // const removeItem = (index: number) => {
+  //   const updatedItems = [...items];
+  //   updatedItems.splice(index, 1);
+  //   setItems(updatedItems);
+
+  //   // Type-safe update to the global state
+  //   const configData = cData as IWisdomConfigPage;
+  //   if (configData && configData.app) {
+  //     dispatch(
+  //       updateWisdomConfigPage({
+  //         app: {
+  //           ...configData.app,
+  //           wantToExploreSection: updatedItems
+  //         }
+  //       })
+  //     );
+  //   }
+  // };
+
+  // const handleItemChange = (index: number, field: string, value: any) => {
+  //   const updatedItems = [...items];
+  //   updatedItems[index] = {
+  //     ...updatedItems[index],
+  //     [field]: value
+  //   };
+  //   setItems(updatedItems);
+
+  //   // Type-safe update to the global state
+  //   const configData = cData as IWisdomConfigPage;
+  //   if (configData && configData.app) {
+  //     dispatch(
+  //       updateWisdomConfigPage({
+  //         app: {
+  //           ...configData.app,
+  //           wantToExploreSection: updatedItems
+  //         }
+  //       })
+  //     );
+  //   }
+  // };
 
   useEffect(() => {
     dispatch(fetchWisdomConfigPage(null));
@@ -233,7 +374,10 @@ const Page = () => {
     }
   };
 
-  console.log('wisdome data', cData);
+  console.log(
+    'Wisdom Page Config Data Value is:',
+    (cData as IWisdomConfigPage)?.app
+  );
 
   return (
     <PageContainer scrollable>
@@ -891,9 +1035,7 @@ const Page = () => {
 
                     <Card className="my-5">
                       <CardHeader className="flex flex-row items-center justify-center gap-5">
-                        <CardTitle className="text-xl">
-                          WANT TO EXPLORE SECTION
-                        </CardTitle>
+                        <CardTitle>WANT TO EXPLORE SECTION</CardTitle>
                       </CardHeader>
 
                       {items?.map((item: any, index: number) => (
@@ -912,48 +1054,39 @@ const Page = () => {
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           )}
-                          <div>
-                            <FormItem className="space-y-3 px-8">
+                          <div className="space-y-4 px-3">
+                            <FormItem className="space-y-3">
                               <FormLabel>Explore Image</FormLabel>
-                              <FileUploader
-                                value={
-                                  item.thumbnailImage
-                                    ? [item.thumbnailImage]
-                                    : []
-                                }
-                                onValueChange={(newFiles: any) => {
-                                  const fileValue = newFiles[0] || null;
-                                  handleItemChange(
-                                    index,
-                                    'thumbnailImage',
-                                    fileValue
-                                  );
-
-                                  // Also update parent component state
-                                  handleInputChange({
-                                    target: {
-                                      // name: `app.want_to_explore[${index}].app_explore_image`,
-                                      name: `app.wantToExploreSection[${index}].thumbnailImage`,
-                                      type: 'file',
-                                      files: newFiles
+                              {typeof item.thumbnailImage !== 'string' && (
+                                <FileUploader
+                                  value={
+                                    item.thumbnailImage
+                                      ? [item.thumbnailImage]
+                                      : []
+                                  }
+                                  onValueChange={(value) => {
+                                    if (Array.isArray(value)) {
+                                      handleFileChange(index, value[0] || null);
                                     }
-                                  });
-                                }}
-                                accept={{ 'image/*': [] }}
-                                maxSize={1024 * 1024 * 2}
-                              />
+                                    return value;
+                                  }}
+                                  accept={{ 'image/*': [] }}
+                                  maxSize={1024 * 1024 * 2}
+                                />
+                              )}
+
+                              {/* Optional Preview if needed */}
                               {typeof item.thumbnailImage === 'string' && (
                                 <div className="max-h-48 space-y-4">
-                                  <FileCard
+                                  <FileViewCard
                                     existingImageURL={item.thumbnailImage}
                                   />
                                 </div>
                               )}
                             </FormItem>
-                          </div>
-                          <div className="px-8 py-4">
+
                             <CustomTextField
-                              name={`app.wantToExploreSection[${index}].sequence`}
+                              name={`item.sequence`}
                               label="Sequence"
                               placeholder="Enter your Sequence"
                               type="number"
@@ -964,16 +1097,8 @@ const Page = () => {
                                   'sequence',
                                   e.target.value
                                 );
-                                handleInputChange({
-                                  target: {
-                                    name: `app.wantToExploreSection[${index}].sequence`,
-                                    value: e.target.value
-                                  }
-                                });
                               }}
                             />
-                          </div>
-                          <div className="px-8 py-4">
                             <CustomDropdown
                               label="Content Type"
                               name={`app.wantToExploreSection[${index}].contentType`}
@@ -985,7 +1110,7 @@ const Page = () => {
                                 { _id: 'article', name: 'Article' },
                                 { _id: 'video', name: 'Video' },
                                 { _id: 'audio', name: 'Audio' },
-                                { _id: 'quotes', name: 'Qqotes' },
+                                { _id: 'quotes', name: 'Quotes' },
                                 { _id: 'jaago', name: 'Jaago' },
                                 { _id: 'prayer', name: 'Prayer' },
                                 { _id: 'podcast', name: 'Podcast' }
@@ -996,17 +1121,9 @@ const Page = () => {
                                   'contentType',
                                   value.value
                                 );
-                                handleInputChange({
-                                  target: {
-                                    name: `app.wantToExploreSection[${index}].contentType`,
-                                    value: value.value
-                                  }
-                                });
                               }}
                             />
-                          </div>
 
-                          <div className="px-8 py-4">
                             <CustomDropdown
                               label="Sort"
                               name={`app.wantToExploreSection[${index}].sort`}
@@ -1022,35 +1139,20 @@ const Page = () => {
                               ]}
                               onChange={(value) => {
                                 handleItemChange(index, 'sort', value.value);
-                                handleInputChange({
-                                  target: {
-                                    name: `app.wantToExploreSection[${index}].sort`,
-                                    value: value.value
-                                  }
-                                });
                               }}
                             />
-                          </div>
 
-                          <div className="px-8 py-4">
-                            <CustomTextField
-                              name={`app.wantToExploreSection[${index}].category`}
+                            <CustomReactSelect
+                              options={categoryQuery ? categoryList : []}
                               label="Category"
-                              placeholder="Enter Category"
-                              value={item.category || ''}
-                              onChange={(e) => {
-                                handleItemChange(
-                                  index,
-                                  'category',
-                                  e.target.value
-                                );
-                                handleInputChange({
-                                  target: {
-                                    name: `app.wantToExploreSection[${index}].category`,
-                                    value: e.target.value
-                                  }
-                                });
+                              getOptionLabel={(option) => option.name}
+                              getOptionValue={(option) => option._id}
+                              placeholder="Select Wisdom Category"
+                              onInputChange={handleSearchCategory}
+                              onChange={(e: any) => {
+                                handleItemChange(index, 'category', e);
                               }}
+                              value={item?.category || []}
                             />
                           </div>
                         </div>

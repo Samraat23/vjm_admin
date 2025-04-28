@@ -351,6 +351,13 @@ export const addEditWisdomConfigPage = createAsyncThunk<
         clonedData.web.web_images = updatedWebContent; // Update cloned data
       }
 
+      let updatedAppContent = {};
+
+      if (clonedData?.app) {
+        updatedAppContent = await processNestedAWSFields(clonedData?.app || {});
+        clonedData.app = updatedAppContent;
+      }
+
       const formData = new FormData();
       const reqData: any = {
         metaTitle: clonedData.metaTitle,
@@ -368,10 +375,13 @@ export const addEditWisdomConfigPage = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/wisdom-page/create-or-update', {
-        method: 'POST',
-        body: formData
-      });
+      let response = await fetchApi(
+        '/wisdom-config-page/page/create-or-update',
+        {
+          method: 'POST',
+          body: formData
+        }
+      );
       if (response?.success) {
         dispatch(addEditWisdomConfigPageSuccess());
         dispatch(setWisdomConfigPage(null));
