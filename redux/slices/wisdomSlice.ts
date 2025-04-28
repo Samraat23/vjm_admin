@@ -1184,7 +1184,7 @@ export const addEditWisdomPodcastEpisodeList = createAsyncThunk<
         });
       } else {
         response = await fetchApi(
-          `/wisdom//podcast-album-episode/update/${entityId}`,
+          `/wisdom/podcast-album-episode/update/${entityId}`,
           {
             method: 'PUT',
             body: formData
@@ -1229,7 +1229,7 @@ export const fetchWisdomPodcastEpisodeList = createAsyncThunk<
 
       dispatch(fetchWisdomPodcastEpisodeListStart());
       const response = await fetchApi(
-        `/wisdom//podcast-album-episode/all?page=${page}&limit=${pageSize}&field=${
+        `/wisdom/podcast-album-episode/all?page=${page}&limit=${pageSize}&field=${
           field || ''
         }&text=${keyword || ''}&active=${active || ''}&exportData=${
           exportData || false
@@ -1272,7 +1272,7 @@ export const fetchSingleWisdomPodcastEpisodeList = createAsyncThunk<
     try {
       dispatch(fetchSingleWisdomPodcastEpisodeStart());
       const response = await fetchApi(
-        `/wisdom//podcast-album-episode/get/${entityId}`,
+        `/wisdom/podcast-album-episode/get/${entityId}`,
         {
           method: 'GET'
         }

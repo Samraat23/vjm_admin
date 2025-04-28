@@ -519,10 +519,13 @@ export const addEditPublicationConfigPage = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/publication-main/create-or-update', {
-        method: 'POST',
-        body: formData
-      });
+      let response = await fetchApi(
+        '/publication-config-page/publication/create-or-update',
+        {
+          method: 'POST',
+          body: formData
+        }
+      );
       if (response?.success) {
         dispatch(addEditPublicationConfigPageSuccess());
         dispatch(setPublicationConfigPage(null));
@@ -630,7 +633,7 @@ export const addEditPublicationConfigSpiritual = createAsyncThunk<
       });
 
       let response = await fetchApi(
-        '/publication/spiritual/createorupdatepublictionspiritual',
+        '/publication-config-page/spiritual/createorupdatepublictionspiritual',
         {
           method: 'POST',
           body: formData
@@ -740,10 +743,13 @@ export const addEditPublicationConfigEbook = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/ebook/create-or-update', {
-        method: 'POST',
-        body: formData
-      });
+      let response = await fetchApi(
+        '/publication-config-page/ebook/create-or-update',
+        {
+          method: 'POST',
+          body: formData
+        }
+      );
       if (response?.success) {
         dispatch(addEditEbookSuccess());
         dispatch(setEbook(null));
@@ -849,10 +855,13 @@ export const addEditPublicationConfigNewsLatter = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/news-letter/create-or-update', {
-        method: 'POST',
-        body: formData
-      });
+      let response = await fetchApi(
+        '/publication-config-page/news-letter/create-or-update',
+        {
+          method: 'POST',
+          body: formData
+        }
+      );
       if (response?.success) {
         dispatch(addEditNewsLatterSuccess());
         dispatch(setNewsLatter(null));
@@ -958,10 +967,13 @@ export const addEditPublicationConfigJeevanSanchetna = createAsyncThunk<
         }
       });
 
-      let response = await fetchApi('/jeevan-sanchetna/create-or-update', {
-        method: 'POST',
-        body: formData
-      });
+      let response = await fetchApi(
+        '/publication-config-page/jeevan-sanchetna/create-or-update',
+        {
+          method: 'POST',
+          body: formData
+        }
+      );
       if (response?.success) {
         dispatch(addEditJeevanSanchetnaSuccess());
         dispatch(setJeevanSanchetna(null));
