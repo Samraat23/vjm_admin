@@ -8,6 +8,7 @@ import { Content } from 'next/font/google';
 export type ICommonSubEvent = BaseModel & {
   name?: string;
   sequence?: number;
+  link?: string;
   thumbnailImage?: string;
   eventId?: string;
   content?: {
@@ -66,6 +67,7 @@ export const addEditCommonSubEventList = createAsyncThunk<
         name: data.name,
         eventId: data.eventId,
         sequence: data.sequence,
+        link: data.link,
         active: data.active,
         thumbnailImage: data.thumbnailImage,
         content: data.content ? JSON.stringify(data.content) : undefined

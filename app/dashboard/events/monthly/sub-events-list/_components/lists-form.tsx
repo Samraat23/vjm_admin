@@ -212,14 +212,14 @@ export default function ListForm() {
                               }
                               onChange={handleInputChange}
                             />
-                            <CustomTextField
+                            {/* <CustomTextField
                               name="link"
                               // control={form.control}
                               label="Link"
                               placeholder="Enter your sub event/program link"
                               value={(eData as IMonthlySubEvent)?.link || ''}
                               onChange={handleInputChange}
-                            />
+                            /> */}
                             <CustomTextField
                               name="videoLink"
                               // control={form.control}

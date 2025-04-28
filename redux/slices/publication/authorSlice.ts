@@ -62,11 +62,11 @@ export const fetchAuthorList = createAsyncThunk<
       dispatch(fetchAuthorListStart());
 
       const response = await fetchApi(
-        `/author/all?page=${page || 1}&limit=${pageSize || 10}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/publication/book-author/all?page=${page || 1}&limit=${
+          pageSize || 10
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
 
@@ -130,12 +130,12 @@ export const addEditAuthor = createAsyncThunk<
     });
     let response;
     if (!entityId) {
-      response = await fetchApi('/author/create', {
+      response = await fetchApi('/publication/book-author/create', {
         method: 'POST',
         body: formData
       });
     } else {
-      response = await fetchApi(`/author/update/${entityId}`, {
+      response = await fetchApi(`/publication/book-author/update/${entityId}`, {
         method: 'PUT',
         body: formData
       });
@@ -166,9 +166,12 @@ export const fetchSingleAuthor = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleAuthorStart());
-      const response = await fetchApi(`/author/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/publication/book-author/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
 
       if (response?.success) {
         dispatch(fetchSingleAuthorSuccess(response.authorData));

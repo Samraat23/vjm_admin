@@ -93,12 +93,12 @@ export const addEditEnewsList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/enews-list/create', {
+        response = await fetchApi('/publication/enews/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/enews-list/update/${entityId}`, {
+        response = await fetchApi(`/publication/enews/update/${entityId}`, {
           method: 'PUT',
           body: formData
         });
@@ -141,11 +141,11 @@ export const fetchEnewsList = createAsyncThunk<
 
       dispatch(fetchEnewsListStart());
       const response = await fetchApi(
-        `/enews-list/all?page=${page || 1}&limit=${pageSize || 5}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/publication/enews/all?page=${page || 1}&limit=${
+          pageSize || 5
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
       if (response?.success) {
@@ -182,7 +182,7 @@ export const fetchSingleEnewsList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSingleWisdomListStart());
-      const response = await fetchApi(`/enews-list/get/${entityId}`, {
+      const response = await fetchApi(`/publication/enews/get/${entityId}`, {
         method: 'GET'
       });
 

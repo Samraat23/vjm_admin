@@ -550,9 +550,12 @@ export const fetchPublicationConfigPage = createAsyncThunk<
   async (input, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchPublicationConfigPageStart());
-      const response = await fetchApi(`/publication-main/get`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/publication-config-page/publication/get`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(
           fetchPublicationConfigPageSuccess(response?.publicationPageData)
@@ -662,7 +665,7 @@ export const fetchSpiritual = createAsyncThunk<
       dispatch(fetchSpiritualStart());
 
       const response = await fetchApi(
-        `/publication/spiritual/getpublictionspiritualconfig`,
+        `/publication-config-page/spiritual/get`,
         { method: 'GET' }
       );
       if (response?.success) {
@@ -769,7 +772,9 @@ export const fetchEbook = createAsyncThunk<
     try {
       dispatch(fetchEbookStart());
 
-      const response = await fetchApi(`/ebook/get`, { method: 'GET' });
+      const response = await fetchApi(`/publication-config-page/ebook/get`, {
+        method: 'GET'
+      });
       if (response?.success) {
         dispatch(fetchEbookSuccess(response?.data));
         return response;
@@ -876,7 +881,10 @@ export const fetchNewsLatter = createAsyncThunk<
     try {
       dispatch(fetchNewsLatterStart());
 
-      const response = await fetchApi(`/news-letter/get`, { method: 'GET' });
+      const response = await fetchApi(
+        `/publication-config-page/news-letter/get`,
+        { method: 'GET' }
+      );
 
       if (response?.success) {
         dispatch(fetchNewsLatterSuccess(response?.data));
@@ -982,9 +990,12 @@ export const fetchJeevanSanchetna = createAsyncThunk<
     try {
       dispatch(fetchJeevanSanchetnaStart());
 
-      const response = await fetchApi(`/jeevan-sanchetna/get`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/publication-config-page/jeevan-sanchetna/get`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(fetchJeevanSanchetnaSuccess(response?.data));
         return response;

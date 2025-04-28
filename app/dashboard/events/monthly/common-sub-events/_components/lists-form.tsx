@@ -231,6 +231,15 @@ export default function ListForm() {
                   )}
                 </>
               </FormItem>
+              <div className="space-y-1">
+                <Label htmlFor="name">Link</Label>
+                <Input
+                  name="link"
+                  placeholder="Enter Your Link"
+                  value={(wData as ICommonSubEvent)?.link}
+                  onChange={handleInputChange}
+                />
+              </div>
               <Tabs defaultValue="english" className="mt-4 w-full">
                 <TabsList className="flex w-full space-x-1 p-0">
                   <TabsTrigger
