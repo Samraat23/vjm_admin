@@ -68,11 +68,11 @@ export const fetchPoojaPurnimaList = createAsyncThunk<
         input || {};
       dispatch(fetchPoojaPurnimaListStart());
       const response = await fetchApi(
-        `/pooja-purnima/all?page=${page || 1}&limit=${pageSize || 10}&field=${
-          field || ''
-        }&text=${keyword || ''}&active=${active || ''}&exportData=${
-          exportData || false
-        }`,
+        `/yugrishi-pooja/purnima/all?page=${page || 1}&limit=${
+          pageSize || 10
+        }&field=${field || ''}&text=${keyword || ''}&active=${
+          active || ''
+        }&exportData=${exportData || false}`,
         { method: 'GET' }
       );
 
@@ -140,15 +140,18 @@ export const addEditPoojaPurnimaList = createAsyncThunk<
 
       let response;
       if (!entityId) {
-        response = await fetchApi('/pooja-purnima/create', {
+        response = await fetchApi('/yugrishi-pooja/purnima/create', {
           method: 'POST',
           body: formData
         });
       } else {
-        response = await fetchApi(`/pooja-purnima/update/${entityId}`, {
-          method: 'PUT',
-          body: formData
-        });
+        response = await fetchApi(
+          `/yugrishi-pooja/purnima/update/${entityId}`,
+          {
+            method: 'PUT',
+            body: formData
+          }
+        );
       }
 
       if (response?.success) {
@@ -177,9 +180,12 @@ export const fetchSinglePoojaPurnimaList = createAsyncThunk<
   async (entityId, { dispatch, rejectWithValue, getState }) => {
     try {
       dispatch(fetchSinglePoojaPurnimaListStart());
-      const response = await fetchApi(`/pooja-purnima/get/${entityId}`, {
-        method: 'GET'
-      });
+      const response = await fetchApi(
+        `/yugrishi-pooja/purnima/get/${entityId}`,
+        {
+          method: 'GET'
+        }
+      );
       if (response?.success) {
         dispatch(
           fetchSinglePoojaPurnimaListSuccess(response.YugrishipurnimaData)
